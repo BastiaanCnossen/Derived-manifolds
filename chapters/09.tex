@@ -3,92 +3,179 @@
 \chapter{Stacks and local representability}
 \label[chapter]{chap:Coherence_Descent_Local_Representability}
 
-In \Cref{sec:Local_Zero_Loci_Not_Enough} we saw how two finite-dimensional
-reductions of an elliptic equation near the same solution can give maps
+Over a sufficiently small arc of the circle the M\"obius line
+bundle is indistinguishable from the trivial line bundle. In
+particular, if we trivialize both bundles over this arc, the
+derived self-intersections of their zero sections are given by
+exactly the same equation $0=0$. Yet over the whole circle the
+self-intersection in the trivial bundle is cobordant to the
+empty manifold and the one in the M\"obius bundle to a single
+point
+(\Cref{ex:Trivial_Line_Derived_Self_Intersection,ex:Mobius_Line_Derived_Self_Intersection}).
+
+To see the difference we have to know how the local equations
+are identified on overlaps. If we cover the circle by two arcs,
+we can choose frames for the M\"obius bundle that agree on one
+component of the overlap and differ by a sign on the other.
+Although this sign change leaves the zero function unchanged,
+it reverses the sign of the generator in degree one in its
+Koszul algebra.
+
+In this example we knew the changes of frame from the outset,
+since we started with a global vector bundle. When we construct
+Kuranishi charts for an elliptic equation, we will have to find
+the identifications ourselves. Even near a single solution,
+different choices in the finite-dimensional reduction may lead
+to Kuranishi maps
 \[
   \kappa\colon U\longrightarrow C
   \qquad\text{and}\qquad
   \kappa'\colon U'\longrightarrow C'
 \]
-with different numbers of variables and equations. Their zero sets
-describe nearby solutions. What identifies their derived zero loci where
-the two descriptions apply? If we make a third reduction, how do the
-three identifications fit together?
+with different numbers of variables and equations.
 
-We begin with the families of solutions to the original equation.
-Suppose that for each derived manifold $T$ these families form an anima
-$\mathcal F(T)$, that we can pull families back along maps $T'\to T$,
-and that families and their identifications glue over open covers of $T$.
-Such a functor $\mathcal F$ is called a stack. To use a reduction as a
-chart, we must show that its derived zero locus represents the families
-in an open substack of $\mathcal F$. Once we have done this for two
-reductions, a family in their overlap consists of a family in each chart
-together with an identification of their images in $\mathcal F(T)$. Thus
-the overlap is the fibre product of the charts over $\mathcal F$. For
-three charts the triple fibre product records how the identifications
-compose.
+What the two charts have in common is that they are intended
+to describe solutions of the same differential equation. This
+suggests that we first give a meaning to a family of solutions
+of the differential equation, independently of any
+finite-dimensional reduction.
 
-If the charts cover $\mathcal F$, these overlaps and their higher
-compatibilities allow us to glue the charts to a derived $\Cinfty$-scheme
-representing $\mathcal F$ (\Cref{thm:Open_Local_Representability}).
-For a vector bundle section, we already know that its derived zero locus
-represents the families of zeros. For the line with two origins, we
-start by gluing two copies of the real line along the punctured line
-in stacks. The theorem gives a derived scheme representing this
-pushout. We also treat equations that vary over a parameter stack
-and explain how smooth families enter the analytic construction of charts.
+Suppose we have done this, obtaining an anima $\mathcal F(T)$
+of families of solutions over every derived manifold $T$. To
+use a derived zero locus $X_i$ as a chart, we ask that maps
+$T\to X_i$ describe precisely the families in some open part
+of $\mathcal F$, naturally in $T$. We can then compare a family
+in one chart with a family in another by identifying the
+corresponding solutions in $\mathcal F(T)$. On a triple overlap
+we can compose two such identifications in $\mathcal F(T)$.
 
-\section{The open topology and descent}
+There are two gluing problems to consider here. First, if we
+describe a family of solutions locally on the parameter $T$, we
+would like to glue these descriptions to a family over all of $T$.
+This leads to the \emph{stack condition} on $\mathcal F$. We
+will then use the families themselves to glue the charts $X_i$
+to a derived $\Cinfty$-scheme representing $\mathcal F$
+(\Cref{thm:Open_Local_Representability}). The line with two
+origins will illustrate both constructions.
+
+\section{Gluing families over a parameter}
 \label[section]{sec:Open_Topology_And_Descent}
 
-Suppose a derived manifold $T$ is covered by opens $T_i$. Which data
-on the $T_i$ allow us to recover a family over $T$? We first specify
-the covers and then describe these data as a limit.
+Let us return to the two line bundles of
+\Cref{fig:Two_Sections_On_Circle} and see how to recover them
+from their restrictions to open arcs. Cover $S^1$ by two connected
+open arcs $V$ and $W$ whose intersection has two components $A$
+and $B$, and take the trivial real line bundle on each arc.
+On each component of the intersection we can identify the fibers
+of the two bundles by multiplication by $+1$ or $-1$.
 
-We write $\mathrm{DMfd}$ for the $\infty$-category of derived manifolds. By the discussion following
-\Cref{def:Derived_Cinfty_Scheme}, these are the affine derived
-$\Cinfty$-schemes of finite presentation, that is, the spectra of
-finitely presented animated $\Cinfty$-rings. An \emph{open embedding}
-$T'\to T$ is the inclusion of an open subset of $|T|$ with the restricted
-structure sheaf; algebraically it is described by smooth localization.
-An open subobject of a derived manifold is again a derived manifold.
-For a derived manifold $\Spec A$, such an open is of the form
-$\Spec A[a^{-1}]$, since every open subset of $\R^n$ is the nonvanishing
-locus of a smooth function. An \emph{open covering family}
-$\{T_i\to T\}$ is a family of open embeddings whose images cover $|T|$.
-Open embeddings and open covering families are stable under pullback.
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}
+    \draw[gray!65] (0,0) circle (1.29);
+    \draw[blue,very thick] (57:1.39) arc (57:303:1.39);
+    \draw[red!75!black,very thick] (-123:1.19) arc (-123:123:1.19);
+    \foreach \a in {57,303}
+      \draw[blue,fill=white] (\a:1.39) circle (1.6pt);
+    \foreach \a in {-123,123}
+      \draw[red!75!black,fill=white] (\a:1.19) circle (1.6pt);
+    \node[blue,left] at (-1.44,0) {$V$};
+    \node[red!75!black,right] at (1.32,0) {$W$};
+    \node at (0,1.71) {$A$};
+    \node at (0,-1.71) {$B$};
+    \node at (5.75,0) {$
+      \begin{array}{ccc}
+        \toprule
+        A & B & \text{Line bundle on }S^1\\
+        \midrule
+        +1 & +1 & \text{trivial}\\
+        +1 & -1 & \text{M\"obius}\\
+        -1 & +1 & \text{M\"obius}\\
+        -1 & -1 & \text{trivial}\\
+        \bottomrule
+      \end{array}$};
+  \end{tikzpicture}
+  \caption{Two arcs covering the circle, drawn slightly apart.
+    The two signs specify the changes of frame on the components
+    of $V\cap W$.}
+  \label[figure]{fig:Two_Arc_Descent}
+\end{figure}
+
+Changing the frame on $V$ by a factor of $-1$ reverses both
+signs at once. More generally, a change of frame on either arc
+has constant sign, so the product of the two transition signs is
+independent of our choices. When the signs agree we can choose
+frames that glue to a global frame. When they disagree we return
+from a trip around the circle with the opposite sign, as in the
+description of the M\"obius line in
+\Cref{ex:Mobius_Line_Derived_Self_Intersection}.
+
+If we recorded only the isomorphism class of the bundle on each
+arc, we would obtain exactly the same data in all four cases.
+Let us instead write $\mathcal L(V)$ for the groupoid of real
+line bundles on $V$ and their isomorphisms. A point of the pullback
+\[
+  \mathcal L(V)\times_{\mathcal L(V\cap W)}\mathcal L(W)
+\]
+consists of a bundle on each arc \emph{and} an isomorphism between
+their restrictions to the overlap. In particular we can read
+both transition signs from such a point once we have chosen frames.
+Gluing the two bundles gives an inverse to the restriction map
+\[
+  \mathcal L(S^1)\longrightarrow
+  \mathcal L(V)\times_{\mathcal L(V\cap W)}\mathcal L(W)
+\]
+up to isomorphism, since isomorphisms of bundles glue as well.
+
+For families of solutions we will also encounter homotopies
+between identifications, so we allow the families over a parameter
+to form an anima. To formulate a similar gluing condition we first
+specify how these families depend on the parameter.
 
 \begin{convention}
-\label[convention]{conv:Stacks_Chapter_Terminology}
-In this chapter, a \emph{derived scheme} is a derived
-$\Cinfty$-scheme locally of finite presentation in the sense of
-\Cref{def:Derived_Cinfty_Scheme}; the affine derived schemes are exactly
-the objects of $\mathrm{DMfd}$. A \emph{stack} is a stack on $\mathrm{DMfd}$ in the
-sense of \Cref{def:Stack_Derived_Cinfty} below. For a prestack
-$\mathcal F$, an element of $\mathcal F(T)$ is called a \emph{family
-over~$T$}.
+  \label[convention]{conv:Stacks_Chapter_Terminology}
+  A \emph{derived scheme} in this chapter is a derived
+  $\Cinfty$-scheme locally of finite presentation as in
+  \Cref{def:Derived_Cinfty_Scheme}. The affine derived schemes of finite presentation
+  are the objects of $\mathrm{DMfd}$. We use them as parameters
+  for our families.
 \end{convention}
 
 \begin{definition}[Prestack]
-\label[definition]{def:Prestack_Derived_Cinfty}
-A \emph{prestack} is a functor
-$\mathcal F\colon\mathrm{DMfd}^{\mathrm{op}}\to\An$.
+  \label[definition]{def:Prestack_Derived_Cinfty}
+  A \emph{prestack} is a functor
+  $\mathcal F\colon\mathrm{DMfd}^{\mathrm{op}}\to\An$.
+  A point $x\in\mathcal F(T)$ is a \emph{family over $T$}.
+  For $u\colon R\to T$ write $u^*x\in\mathcal F(R)$ for its pullback.
 \end{definition}
 
-Consider first the groupoid of real line bundles on an ordinary
-manifold. Cover $S^1$ by two connected open arcs whose intersection has
-two components, and take the trivial line bundle on each arc. Gluing
-the fibres by $+1$ on both components gives the trivial bundle on $S^1$.
-Gluing by $+1$ on one component and $-1$ on the other gives the
-M\"obius bundle of \Cref{ex:Mobius_Line_Derived_Self_Intersection}.
-A change of frame on either arc has constant sign, so it preserves the
-product of the two transition signs. Thus the two global bundles are
-distinct even though their restrictions to each arc are isomorphic.
-To recover the global bundle we need the chosen isomorphism between
-the restrictions on the overlap.
+An open embedding $V\to T$ identifies $V$ with an open subset of
+$|T|$ equipped with the restricted structure sheaf. By
+\Cref{lem:Open_Affine_Spectrum_Principal}, if $T=\Spec A$ then
+$V\cong\Spec(A[a^{-1}])$ for some $a\in\pi_0A$. Thus $V$ is
+again a derived manifold. Pulling back $V$ along $R\to T$ gives
+the open subobject of $R$ on the inverse image of $|V|$.
+An \emph{open covering family} is a family of open embeddings
+whose images cover $|T|$. Such families are stable under pullback.
 
-For a prestack $\mathcal F$ and an open cover $\{T_i\to T\}_{i\in I}$,
-suppose we are given a family $x_i\in\mathcal F(T_i)$ on each open.
+For a cover of $T$ by two opens $V$ and $W$ we would like the
+restriction map
+\begin{equation}\label{eq:Two_Open_Descent}
+  \mathcal F(T)\longrightarrow
+  \mathcal F(V)\times_{\mathcal F(V\cap W)}\mathcal F(W)
+\end{equation}
+to be an isomorphism. The point of taking the pullback in animae
+is that the path on $V\cap W$ plays exactly the role of the
+transition isomorphism in our example.
+
+As soon as we have a third open we can compare two ways of
+passing from one local family to another on the triple intersection.
+For line bundles we require the corresponding changes of frame
+to agree. For paths between families in an anima we have to say
+how the two paths are homotopic.
+
+More generally, suppose we have an open cover $\{T_i\to T\}_{i\in I}$
+and a family $x_i\in\mathcal F(T_i)$ on each open.
 Their domains meet along the open subobjects
 \[
  T_{i_0\cdots i_n}=T_{i_0}\times_T\cdots\times_T T_{i_n}.
@@ -107,554 +194,904 @@ a choice of path $\varphi_{ij}$ from $x_i|_{T_{ij}}$ to $x_j|_{T_{ij}}$.
 On a triple intersection the transition isomorphisms of a bundle satisfy
 $\varphi_{jk}\circ\varphi_{ij}=\varphi_{ik}$. In an anima we specify
 a homotopy from the composite path to $\varphi_{ik}$ and, on higher
-intersections, the compatibilities among these homotopies. The limit
-below collects these data. Here $\Delta$ is the category of nonempty
+intersections, the compatibilities among these homotopies.
+Repeated indices also occur. For instance, the path on $T_{ii}$
+is identified with the constant path at $x_i$. The limit below
+collects all these data. Here $\Delta$ is the category of nonempty
 finite ordinals and order-preserving maps, and the restriction map
 sends a global family to its restrictions on all the intersections.
 
 \begin{definition}[Stack]
-\label[definition]{def:Stack_Derived_Cinfty}
-A prestack $\mathcal F$ is a \emph{stack} if, for every open covering
-family $\{T_i\to T\}_{i\in I}$, the restriction map
-\begin{equation}\label{eq:Stack_Descent_Parameter_Cech}
- \mathcal F(T)\longrightarrow
- \lim_{[n]\in\Delta}
- \prod_{(i_0,\ldots,i_n)\in I^{n+1}}\mathcal F(T_{i_0\cdots i_n})
-\end{equation}
-is an isomorphism of animae.
+  \label[definition]{def:Stack_Derived_Cinfty}
+  A prestack $\mathcal F$ is a \emph{stack} if for every open
+  covering family $\{T_i\to T\}_{i\in I}$ the restriction map
+  \begin{equation}\label{eq:Stack_Descent_Parameter_Cech}
+    \mathcal F(T)\longrightarrow
+    \lim_{[n]\in\Delta}\prod_{(i_0,\ldots,i_n)\in I^{n+1}}
+    \mathcal F(T_{i_0\cdots i_n})
+  \end{equation}
+  is an isomorphism of animae.
 \end{definition}
 
-Given a coherent local datum, the fibre of
+For two opens the full limit in
+\eqref{eq:Stack_Descent_Parameter_Cech} reduces to the pullback
+in \eqref{eq:Two_Open_Descent}, as we explain in
+\Cref{sec:Local_Lifts_And_Sheaf_Gluing}.
+
+Given a coherent local datum, the fiber of
 \eqref{eq:Stack_Descent_Parameter_Cech} over it consists of global
 families \emph{equipped with an identification} of their restrictions
-with that datum. The stack condition says that this fibre is contractible.
+with that datum. The stack condition says that this fiber is contractible.
 Thus gluing is unique in this precise sense, even when the resulting
 family has automorphisms.
 
-\Cref{sec:Additional_Cech_Details} constructs the augmented \v{C}ech
-nerve of the cover and uses it to describe the restriction map in detail.
-The \emph{Lectures on topos theory}\nocite{Hoyois_Cnossen_Lectures_Topos}
-give the definition for a general site in
-\href{https://animarium.org/tag/028P/}{[Topos, Definition~6.13]} and
-identify it with descent for covering sieves in
-\href{https://animarium.org/tag/028Q/}{[Topos, Proposition~6.14]}.
-
-For example, suppose $x,y\in\mathcal F(T)$ and we want to identify
-them. A path between their images in the limit consists of local
+For example, suppose $\mathcal F$ is a stack and we want to
+identify $x,y\in\mathcal F(T)$. A path between their images in
+the limit consists of local
 identifications $x|_{T_i}\simeq y|_{T_i}$ compatible on overlaps,
 with all higher compatibilities. Descent says that the anima of such
 data is the path anima from $x$ to $y$ in $\mathcal F(T)$.
 
-The resulting $\infty$-category of stacks is denoted
-$\mathrm{dSt}_{\Cinfty}^{\mathrm{fp}}$ here.
-The superscript records the finite presentation of the animated rings defining our site.
-Steffens embeds this category fully faithfully into his category using
-all affine derived smooth schemes, and calls its objects stacks locally
-of finite presentation
-\cite[Proposition~2.1.40 and Definition~2.1.41]
-{Steffens_Representability_Elliptic_Moduli}.
-Our constructions take place in this subcategory.
+We write $\mathrm{dSt}_{\Cinfty}^{\mathrm{fp}}$ for the
+$\infty$-category of stacks on this site.
 
-\section{Represented stacks and the zero-locus example}
+\begin{remark}[The choice of parameters]
+  The superscript refers to the finite presentation of the animated
+  rings defining our site. Steffens embeds this category fully
+  faithfully into his category of stacks on all affine derived
+  smooth schemes and calls its objects stacks locally of finite
+  presentation
+  \cite[Proposition~2.1.40 and Definition~2.1.41]
+  {Steffens_Representability_Elliptic_Moduli}. We will only need
+  the smaller site.
+\end{remark}
 
-Representability asks whether all families arise as maps to a geometric
-object. The universal property of a derived pullback answers this
-question for the zero-locus functor and gives a model for the later
-elliptic moduli problem.
+\section{Families in a derived zero locus}
 
-For a derived scheme $X$, its functor of points is
-\[
- h_X(T)=\Hom(T,X).
-\]
-For a derived manifold $T$, Yoneda identifies a family $x\in\mathcal F(T)$
-with the map $h_T\to\mathcal F$ that sends $u\colon R\to T$ to $u^*x$.
+Consider a smooth map $f\colon U\to\R^r$. We know two ways to
+describe a family of solutions of $f=0$ over a derived manifold
+$T$. We can form the derived zero locus $X$ and take a map
+$T\to X$, or we can give a family in $U$ together with a path
+from its composite with $f$ to zero. The universal property of a pullback
+identifies the two descriptions.
 
-The functor $h_X$ satisfies descent because morphisms of derived locally $\Cinfty$-ringed spaces can
-be glued over an open cover of their source.
-More explicitly, the continuous maps on the underlying spaces glue
-uniquely. For the resulting map $f\colon|T|\to|X|$, the maps
-$f^{-1}\mathcal O_X\to\mathcal O_T$ glue as morphisms of sheaves,
-including all homotopies between them; this is the mapping assertion of
-\Cref{lem:Gluing_Animated_Structure_Sheaves} below. The condition that
-the maps on stalks are local can be checked on the same cover.
-This proves descent for the entire mapping anima. In particular, the open
-topology is \emph{subcanonical}, meaning that every presheaf represented
-by an object of the site is a stack.
-The functor $X\mapsto h_X$ is also fully faithful. For affine $X$
-this is Yoneda. For general $X$, a transformation $h_X\to h_Y$
-gives a map to $Y$ on each affine open of $X$ by Yoneda. Naturality
-supplies their compatible restrictions to the intersections. Descent
-for maps into $Y$ now identifies the anima of such transformations
-with $\Hom(X,Y)$
-\cite[Proposition~2.1.35(4)]{Steffens_Representability_Elliptic_Moduli}.
-
-\begin{definition}[Representability]
-\label[definition]{def:Represented_Stack}
-A stack $\mathcal F$ is \emph{represented} by a derived $\Cinfty$-scheme
-$X$ if there is an isomorphism $h_X\iso\mathcal F$ of stacks. In
-particular, the resulting isomorphisms $\Hom(T,X)\simeq\mathcal F(T)$
-are natural in the derived manifold $T$.
-\end{definition}
-
-Full faithfulness gives uniqueness of the representing object among
-derived schemes. For a derived scheme $X$ we
-write $\mathcal F(X)=\Hom(h_X,\mathcal F)$, also when $X$ is
-non-affine. One can compute this anima by descent on an affine open
-cover of $X$. A representing isomorphism $h_X\iso\mathcal F$ is thus
-itself a family over $X$. It is universal in the sense that its
-pullback along $u\colon T\to X$ is precisely the family corresponding
-to $u$ under $\Hom(T,X)\simeq\mathcal F(T)$.
-
-Let $f\colon U\to\R^r$ be smooth. Define
-\begin{equation}\label{eq:Derived_Zero_Locus_Prestack}
- \mathcal Z_f(T)=\Hom(T,U)\times_{\Hom(T,\R^r)}\Hom(T,*),
-\end{equation}
-with pullback in animae.
-A point is a map $u\colon T\to U$ together with a homotopy from $f\circ u$
-to zero. Identifications in this pullback give the isomorphisms between
-such data and their higher compatibilities. Limits of stacks are computed pointwise, so
-$\mathcal Z_f$ is a stack.
-
-By the universal property of a pullback,
-\[
- \mathcal Z_f(T)\cong\Hom(T,U\times_{\R^r}^{\mathrm{der}}*).
-\]
-Thus it is represented by the derived zero locus computed in \Cref{chap:Derived_Zero_Loci_And_Tangent_Complexes}.
-This is a simple instance of the representability question that will
-later arise for differential equations.
-
-For a section $s\colon U\to E$ of a vector bundle, the analogous stack is
-the pullback
-\[
- \mathcal Z_s=h_U\times_{h_E}h_U
-\]
-of $s$ and the zero section. It is represented by the derived zero locus
-$U\times_E^{\mathrm{der}}U$. Over an open $U_i\subseteq U$ with a
-trivialization $E|_{U_i}\cong U_i\times\R^r$, the section becomes a smooth
-map $s_i\colon U_i\to\R^r$, and
-$\mathcal Z_s\times_{h_U}h_{U_i}\simeq\mathcal Z_{s_i}$ has the Koszul
-model of \Cref{chap:Derived_Zero_Loci_And_Tangent_Complexes}.
-On an overlap $U_i\cap U_j$, the change of trivialization of $E$
-identifies the two Koszul models. The local zero loci thus give open
-charts of the global derived zero locus. Its quasi-smoothness can be
-checked on these charts, since the cotangent complex restricts to the
-cotangent complex of each open subscheme.
-
-In both examples the representing object exists because $\mathrm{DMfd}$
-has finite limits.
-
-\section{Open atlases and local representability}
-
-Over a cover of a parameter manifold $T$, descent glues families. We now
-ask when we can glue the charts of the moduli stack itself.
-
-\begin{example}[The line with two origins]
-\label[example]{ex:Line_Two_Origins}
-Let $U_1$ and $U_2$ be two copies of $\R$, and include the punctured
-line $V=\R\setminus\{0\}$ in each by the usual coordinate. Form the
-pushout of stacks
-\[
-  \mathcal F=h_{U_1}\sqcup_{h_V}h_{U_2}.
-\]
-The two lines give the same real point of $\mathcal F$ at each nonzero
-coordinate and distinct real points at the origin. Does a derived
-scheme $X$ represent $\mathcal F$? Such an $X$
-would have to describe families over every derived manifold $T$,
-including families that pass through both origins.
+\begin{example}[Families of zeros]
+  \label[example]{ex:Stack_Families_Of_Zeros}
+  For $X=U\times_{\R^r}^{\mathrm{der}}*$ we have
+  \begin{equation}\label{eq:Derived_Zero_Locus_Prestack}
+    \Hom(T,X)\cong
+    \Hom(T,U)\times_{\Hom(T,\R^r)}\Hom(T,*)
+    =:\mathcal Z_f(T).
+  \end{equation}
+  Here the last map into $\Hom(T,\R^r)$ is induced by the
+  origin. A point of $\mathcal Z_f(T)$ consists of a map
+  $u\colon T\to U$ and a path from $f\circ u$ to zero.
+  Both can be pulled back along any map $R\to T$, so the
+  right hand side defines a prestack directly from $f$.
 \end{example}
 
-To see what the two charts tell us about such a family, we first ask
-whether every family locally comes from one of them.
+For an elliptic equation we will proceed from right to left in
+\eqref{eq:Derived_Zero_Locus_Prestack}. We can specify what we mean
+by a family of solutions and how to pull it back well before we
+know whether there is a space $X$ whose maps describe these
+families. The problem of finding such an $X$ is called the
+\emph{representability problem}.
 
-Let $p\colon\mathcal U\to\mathcal F$ be a morphism of stacks.
-Applying the augmented \v{C}ech nerve construction of
-\Cref{sec:Additional_Cech_Details} in the $\infty$-category of stacks
-gives a simplicial stack over $\mathcal F$ with terms
+For a derived scheme $X$ put $h_X(T)=\Hom(T,X)$. For a derived
+manifold $T$ the Yoneda lemma gives
 \[
- \mathcal U_n=
- \underbrace{\mathcal U\times_{\mathcal F}\cdots
- \times_{\mathcal F}\mathcal U}_{n+1\text{ factors}}.
+  \Hom(h_T,\mathcal F)\cong\mathcal F(T).
 \]
-The augmentation maps its geometric realization to $\mathcal F$.
-Here geometric realization means a colimit in stacks, computed by
-taking the presheaf colimit and then sheafifying. Sheafification is
-left adjoint to the inclusion of stacks in prestacks and preserves
-finite limits \href{https://animarium.org/tag/028B/}{[Topos, Theorem~6.2]}.
+The map corresponding to $x\in\mathcal F(T)$ sends
+$u\colon R\to T$ to $u^*x$. We will freely pass between a family
+over $T$ and its map $h_T\to\mathcal F$.
 
-\begin{definition}[Effective epimorphism]
-\label[definition]{def:Effective_Epimorphism}
-The map $p$ is an effective epimorphism if
-$|\mathcal U_\bullet|\to\mathcal F$ is an isomorphism.
-\end{definition}
-
-\begin{lemma}[Local lifting criterion]
-\label[lemma]{lem:Effective_Epimorphism_Local_Lifting}
-A map $p\colon\mathcal U\to\mathcal F$ is an effective epimorphism
-if and only if, for every derived manifold $T$ and every $x\in\mathcal F(T)$,
-there is an open cover $\{T_a\to T\}$ on which $x$ lifts to
-$\mathcal U$. A lift includes an identification of its image with
-$x|_{T_a}$.
-Effective epimorphisms are preserved by pullback.
-\end{lemma}
-
-For local sections on a general site see
-\href{https://animarium.org/tag/028R/}{[Topos, Definition~6.15]}.
-\href{https://animarium.org/tag/028S/}{[Topos, Lemma~6.16]} proves
-that admitting local sections characterizes effective epimorphisms.
-For stability under pullback in any topos, see
-\href{https://animarium.org/tag/020W/}{[Topos, Lemma~2.29(2)]}.
-We give the proof for the open topology in
-\Cref{sec:Local_Lifts_And_Sheaf_Gluing}. Steffens uses the criterion
-in the proof of \cite[Corollary~2.1.49]{Steffens_Representability_Elliptic_Moduli}.
-
-For a family $\{\mathcal U_i\to\mathcal F\}$, the criterion says
-that each family in $\mathcal F(T)$ locally lifts to one of the
-$\mathcal U_i$. A map into a coproduct of stacks locally lands in
-one summand, since that coproduct is the sheafification of the
-pointwise coproduct. This accounts for the possible refinement of
-the open cover of $T$ when applying the criterion to a family.
-
-For the doubled line, form the pushout first in presheaves. On each
-$T$ it is a pushout of animae, so every component contains a map from
-$T$ to one of the two lines. Sheafifying allows these families to glue
-over open covers. Thus every $x\in\mathcal F(T)$ has an open cover
-$\{T_a\to T\}$ on which it lifts to maps $T_a\to U_1$ or $T_a\to U_2$.
-The local lifting criterion says that the two charts cover $\mathcal F$.
-Where on $T$ does a given family belong to the first chart?
-
-\begin{definition}[Open atlas]
-\label[definition]{def:Open_Atlas}
-A morphism $\mathcal V\to\mathcal F$ is an open inclusion if, for every
-derived manifold $T$ and map $h_T\to\mathcal F$, the pullback
-$h_T\times_{\mathcal F}\mathcal V$ is represented by an open subobject of $T$.
-An open atlas is a small family of open inclusions $h_{U_i}\to\mathcal F$
-from derived schemes such that
-$\coprod_i h_{U_i}\to\mathcal F$ is an effective epimorphism.
-\end{definition}
-
-Concretely, a family $x\colon h_T\to\mathcal F$ determines an open
-subobject $T_i(x)\subseteq T$ by
-\[
- h_{T_i(x)}\simeq h_T\times_{\mathcal F}h_{U_i}.
-\]
-For any $R\to T$, a factorization through $T_i(x)$ amounts to a lift of
-$x|_R$ to the chart, including the identification of its image with
-$x|_R$. The local lifting criterion says exactly that these opens
-cover $T$. This is how a cover of the moduli stack induces an ordinary
-open cover of $|T|$ for each family over $T$.
-
-We can compute these opens for the doubled line. Both inclusions of
-$h_V$ are monomorphisms. In a topos, their pushout square is also a
-pullback, and the two maps into the pushout are again monomorphisms
-\href{https://animarium.org/tag/021Y/}{[Topos, Proposition~3.10]}.
-Thus
-\[
-  h_{U_1}\times_{\mathcal F}h_{U_2}\simeq h_V,
-  \qquad
-  h_{U_i}\times_{\mathcal F}h_{U_i}\simeq h_{U_i}.
-\]
-
-Choose a local lift $u_a\colon T_a\to U_1$ or $T_a\to U_2$ of a family
-$x\in\mathcal F(T)$. If it lands in $U_1$, the pullback of the first
-chart to $T_a$ is all of $T_a$. If it lands in $U_2$, the same pullback
-is $T_a\times_{U_2}V$, the open where the coordinate of $u_a$ is
-nonzero. These opens agree on intersections since they represent
-restrictions of the same pullback $h_T\times_{\mathcal F}h_{U_1}$.
-They therefore glue to an open of $T$ representing that pullback, by
-descent. The same argument applies to the second chart. We have now
-exhibited an open atlas for $\mathcal F$. Is this enough to construct
-the representing scheme?
-
-\begin{theorem}[Open local representability]
-\label[theorem]{thm:Open_Local_Representability}
-A stack is represented by a derived $\Cinfty$-scheme
-locally of finite presentation if and only if it has an open atlas
-by affine derived schemes of finite presentation.
-One may equivalently allow derived schemes locally of finite presentation
-as the atlas objects.
-\end{theorem}
-
-This is \citet[Proposition~2.1.48]{Steffens_Representability_Elliptic_Moduli}.
-To prove the theorem, we will glue the charts along the open subschemes
-that represent their overlaps. Write $C_0$ for the disjoint union of the
-charts and $C_1$ for the disjoint union of their pairwise overlaps.
-The higher terms of a groupoid object $C_\bullet$ record how the
-overlap identifications compose. The following gluing lemma is a
-special case of \citet[Propositions~2.1.18(2), 2.1.31(5), and~2.1.35(2)]{Steffens_Representability_Elliptic_Moduli}.
-We sketch its proof in \Cref{sec:Local_Lifts_And_Sheaf_Gluing}.
-
-\begin{lemma}[Gluing derived schemes]
-\label[lemma]{lem:Gluing_Derived_Schemes}
-Let $I$ be a set, and let $C_\bullet$ be a groupoid object in derived
-schemes with a map to the \v{C}ech nerve
-$[n]\mapsto\coprod_{I^{n+1}}*$ of $\coprod_{i\in I}*\to*$. Write
-$U_{i_0\cdots i_n}$ for the fibre of $C_n$ over
-$(i_0,\ldots,i_n)\in I^{n+1}$, so that
-$C_n=\coprod_{(i_0,\ldots,i_n)}U_{i_0\cdots i_n}$. Suppose that every
-component $U_{i_0\cdots i_n}\to U_{j_0\cdots j_m}$ of a simplicial
-structure map is an open embedding. Then there is a derived scheme $X$
-with an open cover $\{U_i\to X\}_{i\in I}$ whose \v{C}ech nerve is
-$C_\bullet$, and $h_X\simeq|h_{C_\bullet}|$ in stacks.
-\end{lemma}
-
-\begin{proof}[Proof of \Cref{thm:Open_Local_Representability}]
-Suppose first that $\mathcal F=h_X$, and choose an affine open cover
-$\{U_i\to X\}$. Each $h_{U_i}\to h_X$ is an open inclusion:
-its pullback along $T\to X$ is the open subscheme $T\times_X U_i$.
-These pullbacks cover $T$. Refining them by affine opens gives local
-lifts of every $T\to X$ to the charts. By
-\Cref{lem:Effective_Epimorphism_Local_Lifting}, the chart family is
-an effective epimorphism and hence an open atlas.
-
-Conversely, given an open atlas by derived schemes, choose an affine
-open cover of each chart. The composites with the original chart maps
-are open inclusions. Every family locally lifts to an original chart,
-and pulling back its affine cover gives a further open cover on which
-the family lifts to an affine chart. We may therefore assume the atlas
-consists of affine charts $p_i\colon h_{U_i}\to\mathcal F$. Write
-$p\colon\coprod_i h_{U_i}\to\mathcal F$ for their coproduct. Since $p$
-is an effective epimorphism, its \v{C}ech nerve realizes to $\mathcal F$.
-
-In degree one its $(i,j)$-overlap is represented by an open
-$U_{ij}\subseteq U_i$, obtained by pulling back $p_j$ along $p_i$.
-In degree $n$, fixing the first chart identifies the overlap
-with the intersection of the $n$ opens $U_{i_0i_k}$ inside $U_{i_0}$.
-Since functors of points preserve coproducts of derived schemes as
-coproducts of stacks, each term of the nerve is represented by the
-disjoint union $C_n$ of these intersections.
-
-The functor of points is fully faithful, so it gives an equivalence
-from derived schemes to its essential image. Since each term of the
-\v{C}ech nerve lies in that image, the whole diagram lifts to a
-simplicial derived scheme $C_\bullet$, together with its map to the
-\v{C}ech nerve of $\coprod_i *\to *$ recording the chart indices.
-In particular, on a triple overlap the face map $U_{ijk}\to U_{ik}$
-already records the composite of the identifications through $U_j$.
-The higher compatibilities belong to the same diagram. This answers the
-coherence question of \Cref{sec:Local_Zero_Loci_Not_Enough}.
-
-The \v{C}ech nerve is a groupoid object, and the pullback identities
-expressing this property carry over to $C_\bullet$ by full faithfulness.
-On each component, omitting an index includes an open intersection
-in a larger one, and repeating an index gives an isomorphism.
-Thus \Cref{lem:Gluing_Derived_Schemes} glues the $U_i$ to a derived
-scheme $X$ with
-\[
-  h_X\simeq |h_{C_\bullet}|\simeq |\check C(p)_\bullet|\simeq\mathcal F.
-\]
-\end{proof}
-
-For \Cref{ex:Line_Two_Origins}, the theorem gives a derived scheme $X$
-with $h_X\simeq\mathcal F$. Its two open charts are copies of the
-ordinary line, glued by the identity on $V$. Thus $X$ has the usual
-smooth functions in each chart. Any neighbourhood of one origin meets
-every neighbourhood of the other in $V$, so $|X|$ is non-Hausdorff.
-An affine derived scheme of finite presentation has underlying space
-a closed subspace of some $\R^n$, so the doubled line is non-affine.
-
-The stack $BG$ for a nontrivial finite group $G$ illustrates why the
-theorem requires the charts to be open.
-The action groupoid of $G$ on a point has realization $[*/G]\simeq BG$
-\href{https://animarium.org/tag/0295/}{[Topos, Definition~6.29]}.
-By the classification of principal bundles, pulling back $*\to BG$
-identifies a map $h_T\to BG$ with a $G$-torsor over $h_T$
-\href{https://animarium.org/tag/029E/}{[Topos, Theorem~6.38]}.
-For finite discrete $G$, we can describe $BG(T)$ as the groupoid of
-locally trivial right $G$-torsors on $|T|$ and their equivariant
-isomorphisms. Indeed, on an open cover trivializing a torsor, its
-transition maps take values in the discrete manifold $G$. These are
-exactly the locally constant $G$-valued functions on the underlying
-overlaps, with the same cocycle condition. Pullback along $T'\to T$
-pulls back the torsor along $|T'|\to|T|$.
-
-The map $*\to BG$ picks out the trivial torsor. A lift of a family
-along this map is an identification of its torsor with the
-trivial torsor, that is, a trivialization. Torsors are locally
-trivial, so $*\to BG$ is an effective epimorphism. Over a point the
-trivial torsor has one trivialization for each element of $G$.
-Indeed, $*\times_{BG}*\simeq G$, the discrete manifold of
-automorphisms of the trivial torsor. Its projection to $*$ cannot be
-an open embedding. These same automorphisms obstruct representing $BG$
-by a derived scheme, since the real points of a derived scheme form a set.
-
-For an elliptic equation, we will construct an open substack
-$\Sol(\mathcal E)_t$ around each real solution $t$ and show that these
-substacks cover $\Sol(\mathcal E)$
-(\Cref{chap:Elliptic_Equations_Kuranishi_Models}).
-By \Cref{thm:Open_Local_Representability}, it then suffices to represent
-each $\Sol(\mathcal E)_t$. A Kuranishi chart must therefore identify
-the anima of maps from $T$ to its derived zero locus with the anima of
-$T$-families in $\Sol(\mathcal E)_t$, naturally in every derived
-parameter manifold $T$.
-
-\section{Relative representability and base change}
-
-Moduli problems often have a parameter stack $S$.
-For example, the metric, the domain manifold, or a coefficient in an
-equation may vary. The correct representability statement is then
-relative to $S$.
-
-\begin{definition}
-\label[definition]{def:Relative_Representability}
-A map $\mathcal F\to S$ is representable by derived $\Cinfty$-schemes
-locally of finite presentation if, for each derived manifold $T$ and each
-map $h_T\to S$, the pullback $\mathcal F\times_S h_T$ is represented by such
-a scheme. It is relatively quasi-smooth if these representing
-morphisms to $T$ are quasi-smooth.
-\end{definition}
-
-For example, let $S$ be a manifold and let
-$f\colon U\times S\to\R^r$ be a smooth family of equations on $U$.
-Projection makes the stack $\mathcal Z_f$ of
-\eqref{eq:Derived_Zero_Locus_Prestack} into a stack over $h_S$. For a
-derived manifold $T$ with a map $\sigma\colon T\to S$, the pullback
-$\mathcal Z_f\times_{h_S}h_T$ is the zero-locus stack of the
-$T$-parametrized family
-$f\circ(\mathrm{id}_U\times\sigma)\colon U\times T\to\R^r$. It is
-therefore represented by a derived manifold over $T$, which is
-quasi-smooth over $T$. Over a real point $s\in S$ it is the derived zero
-locus of the single equation $f(-,s)$. Here the total stack
-$\mathcal Z_f$ is itself representable. The relative notion becomes
-essential when the base is a genuine stack, as in
-\Cref{ex:Finite_Quotient_Relative} below.
-
-\begin{corollary}[Locality on the base]
-\label[corollary]{cor:Local_Representability_Relative}
-Representability by derived schemes locally of finite presentation
-can be checked after an effective epimorphic covering family of the base.
-The same holds with the additional requirement of relative
-quasi-smoothness.
-\end{corollary}
-
-A parameter $h_T\to S$ determines the pullback $\mathcal F\times_S h_T$
-before we choose any lifts. The maps $S_i\to S$ need not be open
-inclusions, and a parameter can admit several lifts. Effectiveness
-provides an open cover of $T$ on which lifts exist. Each chosen lift
-lets us compute the restriction of the same pullback to that open.
+\begin{proposition}[Functors of points]
+  \label[proposition]{prop:Scheme_Functor_Of_Points}
+  For every derived scheme $X$ the functor $h_X$ is a stack.
+  The functor $X\mapsto h_X$ from derived schemes to stacks is
+  fully faithful.
+\end{proposition}
 
 \begin{proof}
-Let $\{S_i\to S\}$ be a family whose coproduct is an effective
-epimorphism, and suppose each
-$\mathcal F_i=\mathcal F\times_S S_i\to S_i$ is representable.
-Fix a derived manifold $T$ with a map $h_T\to S$. By
-\Cref{lem:Effective_Epimorphism_Local_Lifting}, there is an open
-cover $\{T_a\to T\}$ and, for each $a$, a lift
-$T_a\to S_{i(a)}$ with a specified identification over $S$.
-Each $T_a$ is again a derived manifold.
-The pullback identity
-\[
- \mathcal F\times_S T_a
- \cong\mathcal F_{i(a)}\times_{S_{i(a)}}T_a
-\]
-and the assumed relative representability give a representing
-scheme $X_a$ locally of finite presentation.
+  To glue maps $T_i\to X$ on an open cover of $T$, first glue
+  their underlying continuous maps to $f\colon |T|\to|X|$.
+  Over this fixed map we have to glue maps of sheaves
+  $f^{-1}\mathcal O_X\to\mathcal O_T$. By
+  \Cref{lem:Gluing_Animated_Structure_Sheaves} their mapping
+  anima satisfies descent, including all homotopies. Locality on
+  stalks can be checked on the same cover. This proves descent
+  for $h_X$.
 
-Put $\mathcal G=\mathcal F\times_S T$.
-Each $h_{X_a}\to\mathcal G$ is the pullback of the open inclusion
-$T_a\to T$, so is open. Their coproduct is an effective epimorphism:
-for any derived manifold $R$ with a map $h_R\to\mathcal G$, the opens $R\times_T T_a$
-cover $R$ and give local lifts to the $h_{X_a}$.
-\Cref{thm:Open_Local_Representability}, including its non-affine
-atlas formulation, therefore represents $\mathcal G$ by a scheme
-$X$ locally of finite presentation. This works for every $T\to S$
-and proves the required relative representability.
+  When $X$ is affine, full faithfulness is just Yoneda. For a
+  general $X$, choose an affine open cover $X_i$ and recall that
+  all multiple intersections are again affine. We may therefore
+  apply Yoneda to the restriction of $h_X\to h_Y$ to each of these
+  opens, obtaining a coherent family of maps $X_i\to Y$ which glue
+  to a map $X\to Y$.
 
-If every $\mathcal F_i\to S_i$ is relatively quasi-smooth, then
-$X_a\to T_a$ is quasi-smooth by relative quasi-smoothness applied to
-the map $T_a\to S_{i(a)}$.
-Moreover $X_a=X\times_T T_a$. Base change for relative cotangent
-complexes identifies $\mathbb L_{X/T}|_{X_a}$ with
-$\mathbb L_{X_a/T_a}$. Perfection and Tor-amplitude in $[0,1]$
-can be checked on this open cover of $X$, so $X\to T$ is
-quasi-smooth. Conversely, representability and relative
-quasi-smoothness are preserved by base change, so the asserted
-conditions are necessary as well.
+  To see that the induced transformation agrees with the original
+  one on any $T\to X$, pull the cover back to $T$. On each open of
+  the resulting cover the agreement follows from Yoneda, and on $T$
+  itself it follows by descent for $h_Y$. In this way we obtain
+  inverse maps of mapping animae. See also
+  \cite[Proposition~2.1.35(1),(4)]{Steffens_Representability_Elliptic_Moduli}.
 \end{proof}
 
-The source formulation is
-\cite[Definition~2.1.42 and Corollary~2.1.49]
+In particular the open topology is \emph{subcanonical}, meaning
+that the presheaves represented by objects of the site are stacks.
+It also follows that $\mathcal Z_f$ is a stack. We could have
+seen this directly from the right hand side of
+\eqref{eq:Derived_Zero_Locus_Prestack}, since pullbacks commute
+with the limits expressing descent. More generally, limits of
+stacks are computed pointwise.
+
+\begin{definition}[Representability]
+  \label[definition]{def:Represented_Stack}
+  A derived scheme $X$ \emph{represents} a stack $\mathcal F$
+  if we are given an isomorphism $h_X\iso\mathcal F$ of stacks.
+\end{definition}
+
+Even for non-affine $X$ we can now write
+$\mathcal F(X)=\Hom(h_X,\mathcal F)$. This anima is computed by
+descent on an affine open cover of $X$, since every map $T\to X$
+locally factors through that cover. A representing isomorphism
+thus gives a family $\xi\in\mathcal F(X)$, called the
+\emph{universal family}. Its defining property is that
+\[
+  \Hom(T,X)\longrightarrow\mathcal F(T),\qquad
+  u\longmapsto u^*\xi
+\]
+is an isomorphism for every derived manifold $T$.
+
+For instance, take $T=X$ in \eqref{eq:Derived_Zero_Locus_Prestack}.
+The family corresponding to the identity of $X$ consists of
+the projection $u_{\mathrm{univ}}$ and the homotopy in the
+defining square
+\[
+  \begin{tikzcd}
+    X \rar["u_{\mathrm{univ}}"] \dar \drar[pullback] & U \dar["f"]\\
+    * \rar["0"'] & \R^r .
+  \end{tikzcd}
+\]
+Pulling this family back along a map $T\to X$ gives both the
+map $T\to U$ and the path from its composite with $f$ to zero.
+Conversely these two data determine the map to $X$ up to a
+contractible space of choices. More generally, if two schemes
+represent $\mathcal F$, full faithfulness gives a contractible
+space of isomorphisms equipped with an identification of their
+universal families.
+
+\begin{example}[Different solutions with the same underlying map]
+  \label[example]{ex:Families_Of_Zero_Equation}
+  Take the zero map $*\to\R$ and write
+  $X=*\times_\R^{\mathrm{der}}*$. Here the map $T\to *$ is
+  unique for every parameter, so any difference between families
+  must come from the choice of path. Let us use the three
+  structures on a point from \Cref{ex:Three_Structures_On_Point}
+  as parameters. For $T=*$ there is just one family, as indeed
+  there is for every ordinary manifold. The same holds for the
+  double point $D$ since its function ring is discrete. For
+  $T=X$, however, we obtain
+  \[
+    \mathcal Z_0(X)\cong\Omega_0\Hom(X,\R),\qquad
+    \pi_0\mathcal Z_0(X)\cong\pi_1\mathcal O(X)\cong\R
+  \]
+  by \eqref{eq:Origin_Self_Intersection_Loops} and
+  \Cref{ex:Animated_Self_Intersection_Origin}. In the model $\R[e]$
+  the endomorphism $e\mapsto\lambda e$ gives the component indexed
+  by $\lambda$. Thus the universal family and the family pulled
+  back from the ordinary point lie in different components,
+  corresponding to $1$ and $0$ respectively.
+\end{example}
+
+For a vector bundle section $s\colon U\to E$ the same argument
+identifies the pullback $\mathcal Z_s=h_U\times_{h_E}h_U$ of $s$
+and the zero section with $h_{Z^{\mathrm{der}}(s)}$. On a
+trivializing open $U_i$ write the section as
+$s_i\colon U_i\to\R^r$. Then
+\[
+  \mathcal Z_s\times_{h_U}h_{U_i}\cong\mathcal Z_{s_i}.
+\]
+On overlaps the changes of frame identify the Koszul models as
+in \Cref{prop:Vector_Bundle_Koszul_Presentation}. Here we started
+with a global representing object and found its charts by
+restriction. For an elliptic equation we will know the stack of
+solutions and have to construct the representing object from
+its charts.
+
+\section{Open charts and local lifts}
+\label[section]{sec:Open_Charts_And_Local_Lifts}
+
+Suppose we have found a candidate chart $h_U\to\mathcal F$.
+Given a family $x\in\mathcal F(T)$, we would like to know on
+which open subset of $T$ we can describe $x$ using this chart.
+Even a very simple family may require more than one chart as
+we move around the parameter space.
+
+\begin{example}[Visiting both origins]
+  \label[example]{ex:Line_Two_Origins}
+  Recall the line $X$ with two origins from
+  \Cref{ex:Doubled_Line_Scheme}. We obtained it by gluing two
+  copies $U_1,U_2$ of $\R$ along $V=\R\setminus\{0\}$ by the
+  identity. The coordinate on the two lines gives a map $X\to\R$
+  taking both origins to zero.
+
+  Let us lift the map $g(t)=t(t-1)$ to $X$ in such a way that
+  it visits the first origin at $t=0$ and the second at $t=1$.
+  On $\R\setminus\{1\}$ use $g$ as a map to $U_1$, and on
+  $\R\setminus\{0\}$ use it as a map to $U_2$. On the intersection
+  $g$ takes values in $V$, so these maps agree as maps to $X$
+  and glue to a single family $x\colon\R\to X$.
+
+  \begin{center}
+    \begin{tikzpicture}[>=stealth]
+      \foreach \a in {-3.6,-3,-2.4,-1.8,-1.2,-.6,.6,1.2,1.8,2.4,3,3.6}
+        \draw[gray,densely dashed] (\a,2.25)--(\a,3.4);
+      \foreach \y/\u in {3.4/1,2.25/2}
+        \draw[<->] (-4.2,\y) node[left] {$U_{\u}$}--(4.2,\y);
+      \fill[blue] (0,3.4) circle (2pt) node[above] {$0_1$};
+      \fill[red!75!black] (0,2.25) circle (2pt) node[right,below] {$0_2$};
+      \draw[<->] (-4.2,0)--(4.2,0) node[right] {$t$};
+      \draw[blue,thick,->] (-1.6,0)
+         .. controls (-3.65,1.35) and (-2.45,3.12) .. (-.12,3.38);
+      \draw[red!75!black,thick,->] (1.6,0)
+         .. controls (2.35,.86) and (1.84,1.91) .. (.12,2.23);
+      \foreach \x/\n in {-1.6/0,1.6/1}{
+        \fill (\x,0) circle (1.6pt) node[above] {$\n$};
+        \draw[gray,dotted] (\x,-.12)--(\x,-1.26);
+      }
+      \draw[blue,very thick] (-4.2,-.6) node[left] {$T_1$} --(4.2,-.6);
+      \draw[red!75!black,very thick] (-4.2,-1.18) node[left] {$T_2$} --(4.2,-1.18);
+      \draw[blue,fill=white,thick] (1.6,-.6) circle (2.5pt);
+      \draw[red!75!black,fill=white,thick] (-1.6,-1.18) circle (2.5pt);
+    \end{tikzpicture}
+  \end{center}
+
+  Reading off the inverse images of the two charts gives
+  \[
+    T_1=x^{-1}(U_1)=\R\setminus\{1\},\qquad
+    T_2=x^{-1}(U_2)=\R\setminus\{0\}.
+  \]
+  Although these opens cover the parameter line, neither chart
+  alone describes the whole family.
+\end{example}
+
+For a general stack $\mathcal F$ we can use this behavior under
+pullback to express what it means for a chart to be open.
+
+\begin{definition}[Open inclusion]
+  \label[definition]{def:Open_Inclusion_Stacks}
+  A map $\mathcal V\to\mathcal F$ of stacks is an \emph{open
+  inclusion} if for every derived manifold $T$ and every family
+  $x\colon h_T\to\mathcal F$ there is an open subobject $T(x)\subseteq T$
+  fitting into a pullback square of stacks
+  \[
+    \begin{tikzcd}
+      h_{T(x)}\rar\dar[hook]\drar[pullback]& \mathcal V\dar\\
+      h_T\rar["x"']&\mathcal F .
+    \end{tikzcd}
+  \]
+\end{definition}
+
+Thus a map $u\colon R\to T$ factors through $T(x)$ precisely
+when $u^*x$ lifts to $\mathcal V$. A lift consists of a family in
+$\mathcal V(R)$ together with an identification of its image with
+$u^*x$. Since $T(x)$ is open in $T$, the anima of such
+factorizations, and hence of lifts, is either empty or
+contractible. In other words, an open inclusion is a
+\emph{monomorphism}. In particular $\mathcal V\times_{\mathcal
+F}\mathcal V\cong\mathcal V$.
+
+Suppose we have a collection of open inclusions
+$p_i\colon h_{U_i}\to\mathcal F$ and write $T_i(x)$ for the
+corresponding open subsets of $T$. To say that the charts cover
+is to require that every family $x$ can be described locally in
+some chart. More explicitly, every $T$ should admit an open cover,
+depending on $x$, on each member of which $x$ lifts to one of the
+$h_{U_i}$. Equivalently, the $T_i(x)$ should cover $T$.
+
+The same lifting problem makes sense for an arbitrary map
+$p\colon\mathcal U\to\mathcal F$. Here a family may admit several
+different lifts on the same open, and we would like to keep track
+of the identifications between their images in $\mathcal F$.
+This leads to a diagram closely related to the one we used in
+the definition of a stack.
+
+The \emph{\v{C}ech nerve} of $p$ is the simplicial stack with terms
+\[
+  \check C(p)_n=
+  \underbrace{\mathcal U\times_{\mathcal F}\cdots
+    \times_{\mathcal F}\mathcal U}_{n+1\text{ factors}}.
+\]
+The face maps forget a factor and the degeneracies repeat a factor.
+The projections to $\mathcal F$ give an augmentation. We give
+the full construction in \Cref{sec:Additional_Cech_Details}.
+
+\begin{definition}[Effective epimorphism]
+  \label[definition]{def:Effective_Epimorphism}
+  A map $p\colon\mathcal U\to\mathcal F$ is an \emph{effective
+  epimorphism} if the augmentation induces an isomorphism
+  \[
+    |\check C(p)_\bullet|
+    =\operatorname*{colim}_{[n]\in\Delta^{\mathrm{op}}}\check C(p)_n
+    \iso\mathcal F .
+  \]
+\end{definition}
+
+The colimit on the left is called the geometric realization.
+To compute a colimit of stacks we first take the pointwise colimit
+of prestacks and then sheafify. Sheafification is left adjoint to
+the inclusion of stacks in prestacks and preserves finite limits
+\href{https://animarium.org/tag/028B/}{[Topos, Theorem~6.2]}.
+
+\begin{lemma}[Local lifting criterion]
+  \label[lemma]{lem:Effective_Epimorphism_Local_Lifting}
+  A map $p\colon\mathcal U\to\mathcal F$ is an effective
+  epimorphism if and only if every $x\in\mathcal F(T)$ admits
+  lifts to $\mathcal U$ on an open cover of $T$, for every derived
+  manifold $T$. Effective epimorphisms are stable under pullback.
+\end{lemma}
+
+The reason is that realizing the \v{C}ech nerve on each $T$ picks
+out the components of $\mathcal F(T)$ met by $\mathcal U(T)$.
+Sheafification then allows membership in this image to be checked
+locally. We prove the lemma in \Cref{sec:Local_Lifts_And_Sheaf_Gluing}.
+
+\begin{definition}[Open atlas]
+  \label[definition]{def:Open_Atlas}
+  An \emph{open atlas} of $\mathcal F$ is a small family of open
+  inclusions $h_{U_i}\to\mathcal F$ from derived schemes for which
+  $\coprod_i h_{U_i}\to\mathcal F$ is an effective epimorphism.
+\end{definition}
+
+A map into a coproduct of stacks locally lands in a single
+summand, since the coproduct is sheafified. Thus the local lifting
+criterion says exactly that for each $x$ the opens $T_i(x)$ cover
+$T$. Once openness is known we can check this on real points.
+
+\begin{corollary}[Testing coverage at real points]
+  \label[corollary]{cor:Open_Atlas_Real_Points}
+  A small family of open inclusions $h_{U_i}\to\mathcal F$ is an
+  open atlas if and only if every point of $\mathcal F(*)$ lifts
+  to some chart.
+\end{corollary}
+
+\begin{proof}
+  Necessity follows since any open cover of the point contains
+  the point. Conversely, for $x\in\mathcal F(T)$ each $t\in|T|$
+  gives $t^*x\in\mathcal F(*)$. A lift of $t^*x$ to chart $i$
+  says precisely that $t\in |T_i(x)|$. These opens therefore cover.
+\end{proof}
+
+\begin{example}[A bijection on real points that misses a family]
+  The inclusion $*\to D$ of the reduced point in the double point
+  $D=\Spec(\R[\varepsilon]/(\varepsilon^2))$ is bijective on real
+  points. Yet the family $\mathrm{id}_D$ cannot lift even locally,
+  since $D$ has only one nonempty open and a map factoring through
+  $*$ kills $\varepsilon$. Thus we cannot drop the openness
+  hypothesis from \Cref{cor:Open_Atlas_Real_Points}.
+\end{example}
+
+\begin{example}[The doubled line as a pushout of stacks]
+  Let us recover the doubled line of \Cref{ex:Line_Two_Origins}
+  by gluing the two charts directly in stacks. Write
+  \[
+    \mathcal F=h_{U_1}\sqcup_{h_V}h_{U_2}
+  \]
+  for the pushout in stacks. If we first take the pushout in
+  prestacks, every component of its value on $T$ contains a
+  family from one of the two lines. In particular its image in
+  $h_X(\R)$ misses the lift of $g(t)=t(t-1)$ that visits both
+  origins. The restrictions of this lift to $T_1$ and $T_2$,
+  however, already occur in the pointwise pushout and agree on
+  their overlap. Sheafification therefore supplies the missing
+  family.
+
+  More generally, every family in $\mathcal F$ locally lifts to
+  one of the two lines. Indeed the pointwise map from the
+  coproduct of the lines to the presheaf pushout is surjective
+  on components, so its \v{C}ech nerve realizes to the pushout.
+  Sheafification preserves both \v{C}ech nerves and their
+  realizations, giving an effective epimorphism
+  $h_{U_1}\sqcup h_{U_2}\to\mathcal F$.
+
+  The two maps from $h_V$ are monomorphisms. In a topos their
+  pushout square is also a pullback and the maps into the pushout
+  are again monomorphisms
+  \href{https://animarium.org/tag/021Y/}{[Topos, Proposition~3.11]}.
+  Thus
+  \[
+    h_{U_1}\times_{\mathcal F}h_{U_2}\cong h_V,\qquad
+    h_{U_i}\times_{\mathcal F}h_{U_i}\cong h_{U_i}.
+  \]
+  To pull the first chart back along a family over $T$, choose
+  local lifts on a cover $\{T_a\}$. By these formulas, on an
+  open with a lift to $U_1$ the pullback is all of $T_a$, and
+  on one with a lift to $U_2$ it is the open where that lift has
+  nonzero coordinate. Since both descriptions compute the same
+  pullback on intersections, they glue to an open in $T$
+  representing the pullback by descent. Interchanging the indices
+  gives the other open.
+
+  Thus the two lines form an open atlas of $\mathcal F$, with
+  overlap the punctured line. We will see in the next section
+  why this identifies $\mathcal F$ with $h_X$.
+\end{example}
+
+\section{Gluing an open atlas}
+\label[section]{sec:Gluing_An_Open_Atlas}
+
+So far we have used a family over $T$ to find the open subsets
+of $T$ on which a given chart applies. There is one particularly
+useful family to which we can apply this construction. If
+$p_i\colon h_{U_i}\to\mathcal F$ is an affine chart, the map
+$p_i$ itself describes a family over $U_i$. Pulling a second
+affine chart $p_j$ back along this family gives an open subset of $U_i$
+on which we can pass from the first chart to the second.
+\[
+  \begin{tikzcd}
+    h_{U_{ij}}\rar[hook]\dar[hook]\drar[pullback]&h_{U_j}\dar["p_j"]\\
+    h_{U_i}\rar["p_i"']&\mathcal F .
+  \end{tikzcd}
+\]
+By symmetry the same pullback describes an open in $U_j$.
+Thus we obtain both the domains on which we should identify
+the two charts and the identification between them.
+
+To see why these identifications are compatible, consider a
+$T$-family in the overlap. It consists of maps $u_i\colon T\to U_i$
+and $u_j\colon T\to U_j$ together with an identification
+$\alpha_{ij}$ of their images in $\mathcal F(T)$. If we have
+also described the family in a third chart, we can compose
+identifications in $\mathcal F(T)$, as in
+\Cref{fig:Three_Chart_Overlap}.
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[>=stealth]
+    \begin{scope}
+      \clip (-.82,.4) circle (1.43);
+      \clip (.82,.4) circle (1.43);
+      \fill[blue!22] (0,-.8) circle (1.43);
+    \end{scope}
+    \draw[blue,thick] (-.82,.4) circle (1.43);
+    \draw[red!75!black,thick] (.82,.4) circle (1.43);
+    \draw[black!75,thick] (0,-.8) circle (1.43);
+    \node[blue] at (-1.42,.97) {$U_i$};
+    \node[red!75!black] at (1.42,.97) {$U_j$};
+    \node at (0,-1.62) {$U_k$};
+    \fill (0,-.05) circle (1.65pt);
+    \begin{scope}[xshift=6.3cm]
+      \node[blue] (i) at (-1.82,.97) {$p_i(u_i)$};
+      \node[red!75!black] (j) at (1.82,.97) {$p_j(u_j)$};
+      \node (k) at (0,-1.62) {$p_k(u_k)$};
+      \draw[->] (i)--node[above] {$\alpha_{ij}$} (j);
+      \draw[->] (j)--node[right] {$\alpha_{jk}$} (k);
+      \draw[->] (i)--node[left] {$\alpha_{ik}$} (k);
+      \node at (0,0) {$\simeq$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Over the triple overlap, the three descriptions of a
+    family give a triangle in $\mathcal F(T)$. Its filling identifies
+    $\alpha_{jk}\circ\alpha_{ij}$ with $\alpha_{ik}$.}
+  \label[figure]{fig:Three_Chart_Overlap}
+\end{figure}
+
+For a whole atlas the \v{C}ech nerve of the map from the coproduct
+of the charts to $\mathcal F$ provides these triangles and all
+their higher compatibilities. This is the main idea behind the
+following theorem.
+
+\begin{theorem}[Open local representability, {\cite[Proposition~2.1.48]{Steffens_Representability_Elliptic_Moduli}}]
+  \label[theorem]{thm:Open_Local_Representability}
+  A stack is represented by a derived $\Cinfty$-scheme locally of
+  finite presentation if and only if it admits an open atlas.
+  Equivalently, it admits an open atlas by derived manifolds.
+\end{theorem}
+
+To carry out the gluing, we need a geometric result about diagrams
+of charts $U_i$, overlaps $U_{ij}$, triple overlaps $U_{ijk}$ and
+so on. Thinking of a point of $U_{ij}$ as an arrow from chart $i$
+to chart $j$, we can regard a point of $U_{ijk}$ as two composable
+arrows. Forgetting the middle index gives their composite. The
+notion of a \emph{groupoid object} expresses these composition and
+invertibility conditions by pullback diagrams, which we spell out
+in \Cref{sec:Groupoid_Objects_Atlas}.
+
+\begin{lemma}[Gluing derived schemes]
+  \label[lemma]{lem:Gluing_Derived_Schemes}
+  Let $C_\bullet$ be a groupoid object in derived schemes with
+  decompositions
+  \[
+    C_n=\coprod_{(i_0,\ldots,i_n)\in I^{n+1}}U_{i_0\cdots i_n}
+  \]
+  indexed by a set $I$, compatible with omitting and repeating
+  indices. Suppose that on each summand every simplicial structure
+  map is an open embedding into the corresponding summand.
+  Then there is a derived scheme $X$ with open cover
+  $\{U_i\to X\}_{i\in I}$ whose \v{C}ech nerve is $C_\bullet$.
+  Moreover $h_X\cong|h_{C_\bullet}|$ in stacks.
+\end{lemma}
+
+The open embedding condition concerns each individual overlap.
+For instance, several opens $U_{ij}$ may meet inside $U_i$, so
+the entire projection $C_1\to C_0$ need not be injective.
+We sketch the proof of the lemma in
+\Cref{sec:Gluing_Scheme_Diagram}, following
+\cite[Propositions~2.1.18(2), 2.1.31(5) and~2.1.35(2)]
 {Steffens_Representability_Elliptic_Moduli}.
-The addendum on relative quasi-smoothness is not part of Corollary~2.1.49
-there; it follows from the base change argument in the last paragraph of
-the proof. The corollary permits a proof over a smooth stack to be
-carried out on manifold charts of the base, provided the moduli
-construction is compatible with pullback.
+
+\begin{proof}[Proof of \Cref{thm:Open_Local_Representability}]
+  If $\mathcal F=h_X$, choose an affine open cover of $X$.
+  Any family $T\to X$ pulls it back to an open cover of $T$, so
+  these affine opens form an atlas.
+
+  Conversely, given an open atlas, refine each chart by an affine
+  open cover. Indeed the inverse image of a smaller chart in $T$
+  is open in $T_i(x)$, and these smaller opens cover $T_i(x)$.
+  We may thus take the charts $p_i\colon h_{U_i}\to\mathcal F$
+  to be affine. Put $p\colon\coprod_i h_{U_i}\to\mathcal F$.
+
+  \emph{The overlaps.}
+  Applying the construction above to two and three charts gives
+  \[
+    \begin{aligned}
+      h_{U_{ij}} &\cong h_{U_i}\times_{\mathcal F}h_{U_j},\\
+      h_{U_{ijk}} &\cong h_{U_{ij}}\times_{h_{U_j}}h_{U_{jk}}
+        \cong h_{U_i}\times_{\mathcal F}h_{U_j}
+                      \times_{\mathcal F}h_{U_k}.
+    \end{aligned}
+  \]
+  In chart $i$ the triple overlap is the intersection of the two
+  open subsets $U_{ij}$ and $U_{ik}$. Omitting $j$ gives the map
+  $U_{ijk}\to U_{ik}$ corresponding to composition in
+  \Cref{fig:Three_Chart_Overlap}.
+
+  \emph{The coherent diagram.}
+  In every degree the same calculation identifies
+  $\check C(p)_n$ with $h_{C_n}$, where
+  \[
+    C_n=\coprod_{i_0,\ldots,i_n}U_{i_0\cdots i_n},\qquad
+    U_{i_0\cdots i_n}=\bigcap_{k=1}^n U_{i_0i_k}\subseteq U_{i_0}.
+  \]
+  Here pullbacks distribute over coproducts in stacks, and the
+  functor of points takes disjoint unions to coproducts of stacks
+  \cite[Proposition~2.1.35(3)]{Steffens_Representability_Elliptic_Moduli}.
+  By full faithfulness of the functor of points, the entire
+  simplicial diagram lifts to derived schemes, including the maps
+  recording the chart indices. This is where we obtain all the
+  higher compatibilities. They are already present in the
+  \v{C}ech nerve of $p$.
+
+  \emph{Gluing.}
+  The pullback identities making the nerve a groupoid object
+  carry over to $C_\bullet$ by full faithfulness. On each summand,
+  omitting an index is an open embedding and repeating an index
+  gives an isomorphism since the charts are monomorphisms.
+  Now \Cref{lem:Gluing_Derived_Schemes} gives a derived scheme
+  $X$. Since $p$ is an effective epimorphism, we obtain
+  \[
+    h_X\cong|h_{C_\bullet}|\cong|\check C(p)_\bullet|\cong\mathcal F .
+  \]
+\end{proof}
+
+In particular the pushout of stacks in the preceding section is
+represented by the doubled line of \Cref{ex:Doubled_Line_Scheme},
+since we glue the same two lines along the same punctured line.
+Its global functions could not distinguish the two origins, yet
+its functor of points even remembers which origin the family
+of \Cref{ex:Line_Two_Origins} visits at each zero of $t(t-1)$.
+
+For the problem raised in \Cref{sec:Local_Zero_Loci_Not_Enough},
+the crucial step was to construct $\mathcal F$ before choosing
+the local reductions. Once we have identified each chart with
+an open part of $\mathcal F$, the comparisons on overlaps and
+their higher compatibilities come from the families of solutions
+themselves. The openness assumption matters here, as the following
+example illustrates.
+
+\begin{example}[A cover that is not an open atlas]
+  \label[example]{ex:Classifying_Stack_Finite_Group}
+  Let $G$ be a nontrivial finite group. Write $BG(T)$ for the
+  groupoid of locally trivial right $G$-torsors on $|T|$ and their
+  equivariant isomorphisms. A torsor is locally a product with
+  $G$ acting on itself by right multiplication. Its changes of
+  trivialization are locally constant maps to $G$. These glue
+  by ordinary bundle descent, so $BG$ is a stack.
+
+  The map $*\to BG$ selects the trivial torsor. Lifting a family
+  to $*$ means choosing a trivialization, which is always possible
+  locally. Thus $*\to BG$ is an effective epimorphism. But
+  \[
+    *\times_{BG}*\cong h_G ,
+  \]
+  since there is one automorphism of the trivial torsor over
+  a point for each element of $G$. Over $T$ these automorphisms
+  are locally constant maps $|T|\to G$, precisely the maps
+  $T\to G$. Hence the projection to $*$ is not an open embedding.
+  In fact no derived scheme represents $BG$. The real points
+  of any derived scheme form a set, as is clear on affine opens
+  by evaluation in the discrete ring $\R$, whereas $BG(*)$ has
+  a point with automorphism group $G$.
+
+  The nerve of $*\to BG$ has terms $h_{G^n}$. Its realization
+  identifies $BG$ with the quotient $[*/G]$. For the general
+  action groupoid and classification of torsors see
+  \href{https://animarium.org/tag/0295/}{[Topos, Definition~6.29]} and
+  \href{https://animarium.org/tag/029E/}{[Topos, Theorem~6.38]}.
+\end{example}
+
+The distinction between constructing a chart and checking that the
+charts cover will matter when we apply the open atlas criterion in
+\Cref{chap:Elliptic_Equations_Kuranishi_Models}. Over an ordinary
+parameter manifold, identifying a chart around a real solution $t$
+with an open substack $\Sol(\mathcal E)_t$ requires us to compare
+families over \emph{every} derived manifold $T$. To check coverage
+it suffices by \Cref{cor:Open_Atlas_Real_Points} to work with real
+solutions. We can then apply \Cref{thm:Open_Local_Representability}
+to obtain the representing scheme. For a stack of parameters we
+will apply the same argument after pulling back to manifolds.
+
+\section{Representability over a parameter stack}
+
+The automorphisms of a torsor prevent $BG$ from being represented
+by a derived scheme. If we include the torsor in the parameter,
+however, we may still hope to represent the solutions of an
+equation for each fixed torsor. In the elliptic applications we
+will similarly fix a family of domains before asking for the space
+of solutions.
+
+\begin{definition}[Relative representability]
+  \label[definition]{def:Relative_Representability}
+  A map $\mathcal F\to S$ of stacks is \emph{representable by
+  derived schemes} if for every derived manifold $T$ and every
+  $\sigma\colon h_T\to S$ the pullback
+  \[
+    \mathcal F_T=\mathcal F\times_S h_T
+  \]
+  is represented by a derived scheme $X_T$. We call the map
+  \emph{relatively quasi-smooth} in this case if each representing
+  morphism $X_T\to T$ is quasi-smooth.
+\end{definition}
+
+For a map $R\to T$, a family of $\mathcal F_T$ over this map is
+a family in $\mathcal F(R)$ together with an identification of
+its parameter with $\sigma|_R$. The definition is stable under
+base change by the pasting law for pullbacks.
+
+When we say that a morphism is representable by quasi-smooth
+derived schemes, quasi-smoothness refers to $X_T\to T$. For
+instance the identity of any derived manifold $T$ has zero relative
+cotangent complex, even when $T$ itself fails to be quasi-smooth.
+If $T$ is an ordinary manifold, transitivity shows that relative
+quasi-smoothness also makes $X_T$ quasi-smooth over the point.
+
+\begin{example}[A family with jumping kernels]
+  Let $S=\R$ and consider the equation $tu=0$ over the $t$-line.
+  For $\sigma\colon T\to S$ the pullback of its solution stack
+  is represented by the derived zero locus of
+  \[
+    T\times\R\longrightarrow\R,\qquad (x,u)\longmapsto\sigma(x)u .
+  \]
+  Here multiplication is the smooth operation, so the formula
+  makes sense also for derived $T$. The relative cotangent
+  complex is locally the cofiber of multiplication by $\sigma$
+  between two copies of the structure sheaf of the zero locus.
+  Indeed, we differentiate only in $u$, as in
+  \Cref{ex:Relative_Tangent_Jumping_Family}. The map to $S$ is
+  therefore relatively quasi-smooth even at $t=0$. For the map
+  $*\to S$ at zero we recover the fiber with its degree-one
+  functions from \Cref{ex:Crossing_Derived_Fibers}.
+
+  More generally a smooth family $f\colon U\times S\to\R^r$
+  over a manifold $S$ pulls back to the equation
+  $f\circ(\mathrm{id}_U\times\sigma)=0$ over $T$. The relative
+  Jacobian in the $U$-directions gives the same two-term
+  calculation, by base change.
+\end{example}
+
+To check representability over $S$ we can often make a convenient
+choice locally on the base, such as a trivialization of a torsor.
+The map $*\to BG$ of \Cref{ex:Classifying_Stack_Finite_Group}
+permits just such a choice, although it fails to be an open
+inclusion. This is enough for our present purpose. On pulling a
+cover of the \emph{base} back to a parameter $T$, all we need is
+to be able to lift the parameter locally. The open subsets of $T$
+on which we do so will then supply genuine open charts for the
+\emph{solution stack over $T$}.
+
+\begin{corollary}[Locality on the base]
+  \label[corollary]{cor:Local_Representability_Relative}
+  Suppose $\coprod_i S_i\to S$ is an effective epimorphism.
+  Then $\mathcal F\to S$ is representable by derived schemes if
+  and only if every $\mathcal F_i=\mathcal F\times_S S_i\to S_i$
+  is. The same holds with the additional requirement of relative
+  quasi-smoothness.
+\end{corollary}
+
+\begin{proof}
+  Necessity follows by base change. For the converse, let
+  $\sigma\colon h_T\to S$ be a parameter. By
+  \Cref{lem:Effective_Epimorphism_Local_Lifting} we can choose an
+  open cover $\{T_a\to T\}$ over which $\sigma$ admits lifts
+  $h_{T_a}\to S_{i(a)}$. Such a lift identifies
+  \[
+    \mathcal F_T\times_{h_T}h_{T_a}
+    \cong\mathcal F_{i(a)}\times_{S_{i(a)}}h_{T_a}.
+  \]
+  The advantage of writing the restriction in both ways is that by
+  hypothesis the right side is represented by a derived scheme
+  $X_a$, whereas on the left we recognize the pullback of the open
+  inclusion $h_{T_a}\to h_T$. Moreover the resulting opens
+  $h_{X_a}\to\mathcal F_T$ cover, since every family
+  $h_R\to\mathcal F_T$ pulls them back to the cover $R\times_T T_a$
+  of $R$. By \Cref{thm:Open_Local_Representability} they therefore
+  exhibit $\mathcal F_T$ as the functor of points of a derived
+  scheme $X_T$. Different choices of lift over $T_a$ merely present
+  the same restriction of $\mathcal F_T$.
+
+  If the base changes to $S_i$ are relatively quasi-smooth, then
+  each $X_a\to T_a$ is quasi-smooth. Since $X_a\cong X_T\times_T T_a$,
+  base change identifies $\mathbb L_{X_T/T}|_{X_a}$ with
+  $\mathbb L_{X_a/T_a}$. Perfection and Tor-amplitude in $[0,1]$
+  can be checked on this open cover, so $X_T\to T$ is quasi-smooth.
+\end{proof}
+
+Compare \cite[Definition~2.1.42 and Corollary~2.1.49]
+{Steffens_Representability_Elliptic_Moduli}. There the local
+representatives are affine and the conclusion allows non-affine
+schemes. The open atlas theorem also allows the $X_a$ to be
+non-affine. The statement about quasi-smoothness follows from
+the cotangent calculation above.
 
 \begin{example}[Quotients by finite groups]
-\label[example]{ex:Finite_Quotient_Relative}
-Let a finite group $G$ act on $U$ such that $f\colon U\to\R^r$ is
-invariant, $f(gu)=f(u)$. Then $G$ acts on $\mathcal Z_f$, and we can
-form the quotient stack $[\mathcal Z_f/G]$: the geometric realization in
-stacks of the action groupoid with terms $G^n\times\mathcal Z_f$. It
-maps to $BG=[*/G]$ by forgetting the solution and remembering the torsor.
+  \label[example]{ex:Finite_Quotient_Relative}
+  Let a finite group $G$ act on the left on $U$ preserving a
+  smooth map $f\colon U\to\R^r$. The quotient stack
+  $[\mathcal Z_f/G]$ is the realization of the action groupoid
+  with terms $h_{G^n}\times\mathcal Z_f$. The map
+  \[
+    [\mathcal Z_f/G]\longrightarrow BG
+  \]
+  remembers the torsor and forgets the solution.
 
-Fix a parameter $h_T\to BG$. Its torsor on $|T|$ gives a derived
-cover $P\to T$: on each trivializing open $T_a$ take $T_a\times G$
-with its disjoint copies of the restricted structure sheaf, and glue
-using the transition functions.
-A solution over this parameter amounts to a $G$-equivariant map
-$P\to\mathcal Z_f$, or equivalently a section of the associated family
-$P\times^G\mathcal Z_f\to T$. Indeed, after trivializing $P$ on an open
-$T_a$, the equivariant map is determined by its value on the identity
-section of $T_a\times G$. This value is a $T_a$-family in $\mathcal Z_f$.
-Changing the trivialization acts on that family by $G$, giving the
-transition maps of the associated family. Thus over $T_a$ the pullback is
-$T_a\times\mathcal Z_f$.
+  The pullback along $*\to BG$ is $\mathcal Z_f$, by the
+  construction in the proof of
+  \href{https://animarium.org/tag/0296/}{[Topos, Proposition~6.30]}.
+  Since every torsor is locally trivial,
+  \Cref{cor:Local_Representability_Relative} gives relative
+  representability and quasi-smoothness. For a trivial action
+  the total stack is $\mathcal Z_f\times BG$, so every real
+  solution still has automorphism group $G$.
 
-In particular, pulling back along $*\to BG$ gives $\mathcal Z_f$, a
-quasi-smooth derived manifold. Since $*\to BG$ is an effective
-epimorphism, \Cref{cor:Local_Representability_Relative} shows that
-$[\mathcal Z_f/G]\to BG$ is representable and relatively quasi-smooth.
-The total stack can still have automorphisms. For example, for a trivial
-action on a nonempty zero locus the quotient is $\mathcal Z_f\times BG$,
-and each real point has automorphism group $G$.
+  A parameter $h_T\to BG$ specifies a right torsor $P\to T$,
+  obtained by gluing trivial covers $T_a\times G$ using locally
+  constant transition functions. Over each $T_a$ the solutions form
+  $T_a\times\mathcal Z_f$. Since a change of trivialization acts on
+  $\mathcal Z_f$ by $G$, these schemes glue to the associated
+  family $P\times^G\mathcal Z_f\to T$.
 
+  In particular, over a map $R\to T$ the pullback stack assigns
+  the anima of equivariant maps
+  \[
+    a\colon P_R=R\times_T P\longrightarrow\mathcal Z_f,
+    \qquad a(pg)=g^{-1}a(p),
+  \]
+  with the coherent identifications implicit in equivariance.
+  Indeed, locally such a map is determined by its value on the
+  identity section of the trivial torsor. The equivariance
+  condition describes how these values change on overlaps.
+  Taking $R=T$ and the identity map gives the sections of the
+  associated family.
+
+  For a nontrivial action take $G=\{1,-1\}$ acting by sign on
+  $\R$ and $f(u)=u^2$. Over the double cover $S^1\to S^1$,
+  $z\mapsto z^2$, the associated line is the M\"obius line $L$.
+  The pullback is the derived zero locus on $L$ of the function
+  $[z,u]\mapsto u^2$. The local equations agree, while the
+  variable $u$ changes sign around the circle.
+
+  It is instructive to compare this family with the derived
+  self-intersection of the zero section of $L$ in
+  \Cref{ex:Mobius_Obstruction_Line}. In both cases the underlying
+  space is the circle. To compute the tangent complexes relative
+  to $S^1$ along this circle we differentiate only in the fiber
+  directions. For the self-intersection there is no fiber variable,
+  and the zero equation takes values in $L$. For the family of
+  double points the variable lies in $L$ and the derivative of
+  $u^2$ vanishes along the zero section. We obtain
+  \[
+    \begin{array}{lc}
+      \toprule
+      \text{Family over }S^1 &
+        \text{Relative tangent complex along }S^1\\
+      \midrule
+      \text{Self-intersection} & [0\longrightarrow L]\\
+      \text{Double points} & [L\xrightarrow{0}\underline{\R}]\\
+      \bottomrule
+    \end{array}
+  \]
+  Thus the same change of sign gives a twist in the obstruction
+  line in the first example and in the deformation line in the
+  second.
 \end{example}
 
 \section{Smooth stacks as derived stacks}
 \label[section]{sec:Smooth_Stacks_As_Derived_Stacks}
 
-The analytic part of the representability proof regards Fr\'echet
-spaces of sections as smooth stacks, which are only defined on ordinary
-manifolds (\Cref{chap:Elliptic_Representability_Smooth_Derived_Bridge}).
-We therefore compare smooth stacks with the stacks of this chapter.
+In ordinary differential geometry we are used to working with
+smooth families of functions or sections parametrized by a
+manifold. To use these families in our representability problem
+we need to allow derived parameters as well. In making this
+passage it matters at what stage we impose the equation.
 
-A smooth stack is a sheaf of animae on ordinary manifolds with their
-open-cover topology. Write $j\colon\mathrm{Mfd}\hookrightarrow
-\mathrm{DMfd}$ for the inclusion. Restriction along $j$ takes a derived
-stack $\mathcal G$ to the smooth stack $M\mapsto\mathcal G(jM)$,
-since an open cover of $M$ gives an open cover of $jM$ with the same
-intersections. Its left adjoint
+Consider, for instance, $x^2=0$. Over every ordinary manifold
+$M$ the only solution is the zero function, so the families of
+solutions are represented by a point. If we now regard this
+point as a derived manifold, we still have just one family over
+every parameter. On the other hand, we could first regard
+$x\mapsto x^2$ as a map of derived manifolds and then take its
+fiber over zero. We would obtain the double point, on which the
+coordinate $x$ is a nonzero solution of the equation.
+
+A \emph{smooth stack} is a sheaf of animae on ordinary manifolds
+for the open-cover topology. Let
+$j\colon\mathrm{Mfd}\hookrightarrow\mathrm{DMfd}$ denote the inclusion.
+Restriction $j^*$ takes a derived stack $\mathcal G$ to the smooth
+stack $M\mapsto\mathcal G(jM)$, since $j$ preserves open covers
+and their intersections.
+
+To pass in the other direction, we would like an extension
+$j_!\mathcal F$ of a smooth stack $\mathcal F$ to which we can
+map every smooth family in $\mathcal F$ and then pull it back
+along maps from derived manifolds. We ask for the universal
+such extension. More precisely, we want
 \[
- j_!\colon\mathrm{Shv}(\mathrm{Mfd})
- \longrightarrow\mathrm{dSt}_{\Cinfty}^{\mathrm{fp}}
+  \Hom(j_!\mathcal F,\mathcal G)
+    \cong\Hom(\mathcal F,j^*\mathcal G)
 \]
-is characterized by the following property. To give a map
-$j_!\mathcal F\to\mathcal G$ to a derived stack is to give a map of
-smooth stacks $\mathcal F\to j^*\mathcal G$. In particular,
-$j_!h_M\simeq h_{jM}$ for an ordinary manifold $M$, since maps from
-either stack to $\mathcal G$ form the anima $\mathcal G(jM)$ by Yoneda.
+naturally in the derived stack $\mathcal G$. In other words, we
+are looking for a left adjoint
+\[
+  j_!\colon\mathrm{Shv}(\mathrm{Mfd})
+       \longrightarrow\mathrm{dSt}_{\Cinfty}^{\mathrm{fp}}
+\]
+to restriction. For the smooth stack represented by $M$ we can
+read off the answer from Yoneda. Maps from either $j_!h_M$ or
+$h_{jM}$ to $\mathcal G$ form the anima $\mathcal G(jM)$, so
+$j_!h_M\cong h_{jM}$.
 
-For example, take $M=\R$ with coordinate $t$ and take the double point
-$D=\Spec(\R[\varepsilon]/(\varepsilon^2))$. A $D$-family in
-$j_!h_\R$ is a map $D\to j\R$. The free $\Cinfty$-ring $\Cinfty(\R)$
-allows us to send $t$ to any $a+b\varepsilon$ with $a,b\in\R$.
-Restriction to the reduced point gives $a$, and $b$ records a tangent
-vector at $a$. This is the simplest case of the tangent-vector
-calculation in \Cref{ex:Section_Stack_Tangent_Vectors}.
+\begin{example}[The double point as a target]
+  \label[example]{ex:Double_Point_Smooth_Target}
+  Put $D=\Spec(\R[\varepsilon]/(\varepsilon^2))$. Our calculation
+  with $x^2=0$ says that the inclusion $*\to D$ induces an
+  isomorphism $j^*h_*\iso j^*h_D$. In particular $j^*$ does
+  not reflect isomorphisms. In terms of the adjunction, the two
+  procedures above are related by the counit
+  \[
+    j_!j^*h_D\cong h_*\longrightarrow h_D.
+  \]
+  Evaluating on $D$ itself, we see that the image misses the
+  identity family, as in \Cref{sec:Open_Charts_And_Local_Lifts}.
+\end{example}
 
-Now use $D$ as the target. A map $jM\to D$ from an ordinary manifold
-amounts to a smooth function $g$ on $M$ satisfying $g^2=0$. Such a
-function vanishes, so every map factors uniquely through the reduced
-point $*\to D$. Thus $j^*h_*\to j^*h_D$ is an isomorphism of smooth
-stacks. The identity $D\to D$ detects the difference on derived
-parameters, since it sends $\varepsilon$ to $\varepsilon$. In particular,
-restriction along $j$ is not conservative.
+\begin{example}[The double point as a parameter]
+  A $D$-family in $j_!h_\R$ is a map $D\to j\R$. We can send
+  the coordinate $t$ to any $a+b\varepsilon$ with $a,b\in\R$.
+  Restriction to the reduced point gives $a$, and $b$ records
+  a tangent vector at $a$. We will use the same parameter to
+  differentiate families of sections in
+  \Cref{ex:Section_Stack_Tangent_Vectors}.
+\end{example}
 
-For a general smooth stack $\mathcal F$, fix a derived manifold $T$. A map $u\colon T\to jM$ and a
-family $x\in\mathcal F(M)$ should give a family over $T$ by pullback.
-The left Kan extension along $j^{\mathrm{op}}$ assembles these families
-into the anima
+For a general smooth stack $\mathcal F$, a family $x\in\mathcal F(M)$
+and a map $u\colon T\to jM$ should give a family over $T$ by
+pullback, just as a map from $D$ to the line gave us a tangent
+vector. We must also identify the families we obtain by factoring
+$u$ through other ordinary manifolds and pulling back in stages.
+The left Kan extension along $j^{\mathrm{op}}$ does precisely this,
+giving the anima
 \[
  (\operatorname{Lan}_{j^{\mathrm{op}}}\mathcal F)(T)
  \simeq \operatorname*{colim}_{(T\to jM)\in(T\downarrow j)^{\mathrm{op}}}
@@ -668,101 +1105,128 @@ back along $v$ agrees coherently with first pulling it back along $g$
 and then along $u$. Sheafifying for open covers of derived manifolds
 gives $j_!\mathcal F$. For restriction along a continuous functor of
 sites and its left adjoint, see
-\href{https://animarium.org/tag/028T/}{[Topos, Definition~6.17]} and
-\href{https://animarium.org/tag/028V/}{[Topos, Remark~6.18]}.
+\href{https://animarium.org/tag/028T/}{[Topos, Definition~6.18]} and
+\href{https://animarium.org/tag/028V/}{[Topos, Remark~6.19]}.
 
-The functor $j_!$ is fully faithful
-\cite[Proposition~2.1.40]{Steffens_Representability_Elliptic_Moduli}.
-We sketch the argument. For a representable we have just computed
-$j_!h_M\simeq h_{jM}$. As $j$ is fully faithful,
-$j^*h_{jM}\simeq h_M$, so the unit $\mathcal F\to j^*j_!\mathcal F$ is
-an isomorphism for representable $\mathcal F$. The nontrivial input is that $j^*$ preserves
-colimits of stacks.
-It holds because colimits of stacks can be detected after restriction
-to the open subsets of each derived manifold, and the open subsets of an
-ordinary manifold are again ordinary manifolds
-\cite[Lemma~2.1.38 and Proposition~2.1.40(2)]{Steffens_Representability_Elliptic_Moduli}.
-Since $j_!$ preserves colimits as a left adjoint, the smooth stacks on
-which the unit is an isomorphism are closed under colimits. Every smooth
-stack is a colimit of representables, so the unit is always an
-isomorphism. This is the full faithfulness of $j_!$.
+Our construction does recover the original families when the
+parameter is ordinary. Moreover, forming pairs of families
+commutes with extension, a fact we will use when working with
+several unknowns at once.
 
-To see what happens when we apply $j_!$ to a pullback, consider
-the self-intersection of the origin in $\R$. In smooth
-stacks the pullback of the origin along itself is $*\times_\R *=*$.
-In derived stacks the same diagram has the derived self-intersection
-of \Cref{ex:Animated_Self_Intersection_Origin} as its pullback, with
-algebra $\R[e]$, $|e|=1$ and $de=0$. Thus $j_!$ does not preserve
-arbitrary pullbacks.
+\begin{proposition}[Extension of smooth stacks]
+  \label[proposition]{prop:Smooth_Extension_Fully_Faithful}
+  The functor $j_!$ is fully faithful and preserves finite products.
+\end{proposition}
 
-Both the derived self-intersection and the ordinary point restrict to
-the point stack on ordinary manifolds, since restriction preserves limits.
-The pullbacks needed in the analytic argument will be compared using
-submersiveness in \Cref{chap:Elliptic_Representability_Smooth_Derived_Bridge}.
+\begin{proof}
+  For a representable the unit $h_M\to j^*j_!h_M$ is an isomorphism
+  since $j$ is fully faithful. The key input is that $j^*$ preserves
+  colimits of stacks. Indeed, sheafification can be computed on the
+  open subsets of each parameter, and every open of an ordinary
+  manifold is ordinary. See the argument of
+  \cite[Lemma~2.1.38 and Proposition~2.1.40]
+  {Steffens_Representability_Elliptic_Moduli} for inclusions of
+  sites stable under open subsets. Since $j_!$ also preserves
+  colimits and every smooth stack is a colimit of representables,
+  the unit is an isomorphism for all smooth stacks.
 
-\section{Exercises}
+  The terminal stack is represented by the point. For binary
+  products the comparison
+  \[
+    j_!(\mathcal A\times\mathcal B)\longrightarrow
+       j_!\mathcal A\times j_!\mathcal B
+  \]
+  is an isomorphism on representables since $j$ preserves
+  products. Products of stacks preserve colimits separately in
+  each variable, so the same argument applies first in one
+  variable and then in the other.
+\end{proof}
 
-\begin{exercise}
-For an open $V\subseteq S^1$, let $L(V)$ be the set of isomorphism
-classes of real line bundles on $V$. Cover $S^1$ by two connected arcs
-as in \Cref{sec:Open_Topology_And_Descent}. Decide which pairs of
-transition signs $(+,+),(+,-),(-,+),(-,-)$ give isomorphic bundles.
-Use the restrictions to the two arcs to show that $L$ fails the
-sheaf condition.
-\end{exercise}
+Preserving products allows us to combine independent choices of
+families. Imposing an equation involves a pullback, and here we
+have already seen a failure of preservation. For the squaring
+map $q$ we have a comparison
+\[
+  j_!\bigl(h_\R\times_{h_\R}h_*\bigr)
+   \longrightarrow
+  j_!h_\R\times_{j_!h_\R}j_!h_* ,
+\]
+where the two maps to the line are $q$ and the origin. This is
+exactly the map $h_*\to h_D$ of
+\Cref{ex:Double_Point_Smooth_Target}.
 
-\begin{exercise}
-Let $f\colon U\to\R^r$ and let $\{U_i\}$ be an open cover of $U$.
-Use the functor-of-points formula to verify that the corresponding
-zero loci form an effective open atlas of $\mathcal Z_f$.
-\end{exercise}
+For the self-intersection of the origin we lose information of
+a different kind. Again the pullback in smooth stacks is a point.
+The pullback in derived stacks is represented by
+$X=*\times_\R^{\mathrm{der}}*$ with function algebra $\R[e]$,
+$|e|=1$ and $de=0$. Here the classical truncation is still a
+point, but the choice of a path in a family over $X$ distinguishes
+the two pullbacks, as in \Cref{ex:Families_Of_Zero_Equation}.
 
-\begin{exercise}
-In \Cref{ex:Line_Two_Origins}, use the function $t\mapsto t(t-1)$
-on $\R\setminus\{1\}$ as a map to $U_1$, and the same function on
-$\R\setminus\{0\}$ as a map to $U_2$. Show that these maps glue to an
-$\R$-family in $\mathcal F$. Determine the inverse image of each chart
-and explain why the family has no global lift to either line.
-\end{exercise}
+From now on, when a smooth stack $S$ occurs as a base in a
+derived problem, we mean $j_!S$. The maps
+\[
+  h_{jM}\longrightarrow j_!S,\qquad x\in S(M),
+\]
+as $M$ and $x$ vary, jointly admit local lifts. Indeed, after
+sheafification a family over $T$ is locally represented by a
+point of the Kan extension above. Every component of that
+colimit contains a representative $(T\to jM,x)$. Thus
+\Cref{cor:Local_Representability_Relative} lets us check
+representability over $S$ after pullback to ordinary manifolds.
+Over each such manifold we still test solutions on all derived
+parameters.
 
-\begin{exercise}
-Let $G$ be a nontrivial finite group. Describe a $T$-family in
-$*\times_{BG}*$ as an automorphism of the trivial right $G$-torsor
-on $|T|$. Identify these automorphisms with locally constant maps
-$|T|\to G$ and deduce $*\times_{BG}*\simeq h_G$. Use the resulting
-projection to $*$ to show that $*\to BG$ fails to be an open inclusion.
-\end{exercise}
+For the elliptic problem we will therefore start with a map of
+smooth stacks of sections, extend it by $j_!$ and then form its
+derived fiber. To identify the extended stacks with the section
+stacks defined in \Cref{chap:Section_Stacks_Jets_Solution_Stacks}
+takes a theorem. In
+\Cref{chap:Elliptic_Representability_Smooth_Derived_Bridge}
+we will also see that submersiveness suffices for the comparison
+of pullbacks we need there.
 
-\begin{exercise}
-View $S^1\to S^1$, $z\mapsto z^2$, as a torsor for $G=\{1,-1\}$.
-For the corresponding map $h_{S^1}\to BG$, describe the pullback of
-$*\to BG$. Construct lifts on two arcs and explain why there is no
-global lift. What does the same pullback give over a single point?
-\end{exercise}
-
-\begin{exercise}
-Let $D=\Spec(\R[\varepsilon]/(\varepsilon^2))$ and
-$X=\Spec(\R[e])$, where $|e|=1$ and $de=0$.
-Compute $j^*h_D(M)$ and $j^*h_X(M)$ for every ordinary manifold $M$.
-Use the equation $g^2=0$ for a smooth function on $M$ in the first
-calculation and the pullback
-defining the derived self-intersection for the second. Show that the
-maps from $j^*h_*$ to both smooth stacks are isomorphisms.
-\end{exercise}
-
-\section{Additional details on descent and gluing}
+\section{Further details on descent and gluing}
 \label[section]{sec:Additional_Descent_Gluing}
 
-We give the construction behind \Cref{def:Stack_Derived_Cinfty}, then
-sketch the proofs of the two inputs to
-\Cref{thm:Open_Local_Representability}: the local lifting criterion
-and the gluing lemma for derived schemes. This section can be skipped
-on a first reading. The formula to take away is
-\eqref{eq:Glued_Animated_Structure_Sheaf}: it computes sections of
-the glued structure sheaf on any open from sections on its chart overlaps.
+The same diagram of multiple intersections has appeared twice
+in this chapter. For an open cover of $T$ put
+$U=\coprod_i h_{T_i}$ in prestacks. The augmented
+\v{C}ech nerve of $U\to h_T$ and the result of mapping into $\mathcal F$ begin
+as follows, with the degeneracies suppressed.
+\[
+  \begin{aligned}
+    \cdots \;\substack{\longrightarrow\\\longrightarrow\\\longrightarrow}\;
+    U_1 &\rightrightarrows U_0 \longrightarrow h_T ,\\
+    \cdots \;\substack{\longleftarrow\\\longleftarrow\\\longleftarrow}\;
+    \Hom(U_1,\mathcal F)&\leftleftarrows
+    \Hom(U_0,\mathcal F)\longleftarrow\mathcal F(T).
+  \end{aligned}
+\]
+Realizing the first diagram in stacks recovers $h_T$. In the
+second diagram, descent identifies $\mathcal F(T)$ with the limit
+over the nonnegative degrees whenever $\mathcal F$ is a stack.
+
+We first explain how the entire diagram, including its higher
+compatibilities, is determined by the cover, and prove the local
+lifting criterion of \Cref{lem:Effective_Epimorphism_Local_Lifting}.
+We then apply the same construction to an atlas. The last three
+subsections supply the details about groupoid objects, structure
+sheaves and gluing used in
+\Cref{prop:Scheme_Functor_Of_Points,thm:Open_Local_Representability}.
+These arguments can be read independently of the applications
+in the following chapters.
 
 \subsection{The \v{C}ech nerve of an open cover}
 \label[subsection]{sec:Additional_Cech_Details}
+
+To describe the restriction map in \Cref{def:Stack_Derived_Cinfty}
+we construct the augmented \v{C}ech nerve of the cover.
+The \emph{Lectures on topos theory}\nocite{Hoyois_Cnossen_Lectures_Topos}
+give the definition of a stack on a general site in
+\href{https://animarium.org/tag/028P/}{[Topos, Definition~6.14]} and
+identify it with descent for covering sieves in
+\href{https://animarium.org/tag/028Q/}{[Topos, Proposition~6.15]}.
 
 We first construct the augmented nerve of a single arrow
 $p\colon U\to X$ in an $\infty$-category $C$ with pullbacks, following
@@ -814,17 +1278,19 @@ $p\circ\mathrm{pr}_1$ with the same augmentation $U_1^+\to X$.
 Applying the same functor to longer strings of arrows gives the
 higher compatibilities for these triangles.
 
-Now take $C=\Fun(\mathrm{DMfd}^{\mathrm{op}},\An)$. For the cover
-$\{T_i\to T\}_{i\in I}$ of \Cref{def:Stack_Derived_Cinfty}, use the arrow
+In the presheaf category $C=\Fun(\mathrm{DMfd}^{\mathrm{op}},\An)$
+we can combine all the maps in a cover $\{T_i\to T\}_{i\in I}$ of
+\Cref{def:Stack_Derived_Cinfty} into a single arrow
 \[
  p\colon U=\coprod_{i\in I}h_{T_i}\longrightarrow h_T .
 \]
-This coproduct exists in presheaves for every index set $I$.
-Write $\iota\colon\Delta^{\mathrm{op}}\hookrightarrow\Delta_+^{\mathrm{op}}$
-for the inclusion and $U_\bullet=\iota^*U^+_\bullet$ for the underlying
-simplicial presheaf. Pullbacks distribute over coproducts in animae,
-presheaf limits and colimits are computed pointwise, and Yoneda
-preserves pullbacks. The pointwise formula above therefore gives
+Write
+$\iota\colon\Delta^{\mathrm{op}}\hookrightarrow\Delta_+^{\mathrm{op}}$
+for the inclusion and $U_\bullet=\iota^*U^+_\bullet$ for the
+underlying simplicial presheaf. Since limits and colimits of
+presheaves are computed pointwise, pullbacks distribute over
+coproducts just as they do in animae. Together with preservation of
+pullbacks by Yoneda, the formula above gives
 \[
  U_n\simeq \coprod_{(i_0,\ldots,i_n)\in I^{n+1}}h_{T_{i_0\cdots i_n}}.
 \]
@@ -872,51 +1338,88 @@ it gives the augmentation cocone followed by $x$. This identifies
 the displayed arrow with the restriction map of
 \Cref{def:Stack_Derived_Cinfty}.
 
-\subsection{Local lifts and gluing}
+\subsection{Local lifts and descent for two opens}
 \label[subsection]{sec:Local_Lifts_And_Sheaf_Gluing}
 
-Two uses of the \v{C}ech nerve enter the atlas argument. Realizing
-the nerve of a map detects the families in its image after passage
-to an open cover. Taking a limit over the intersections of the
-charts glues their structure sheaves, and with it the charts
-themselves.
+To pass from local lifts to a statement about stacks, first
+compute the realization in prestacks and then sheafify.
+
+On a general site the characterization of effective epimorphisms by
+local sections is given in
+\href{https://animarium.org/tag/028R/}{[Topos, Definition~6.16]}
+and \href{https://animarium.org/tag/028S/}{[Topos, Lemma~6.17]}.
+For stability under pullback in any topos see
+\href{https://animarium.org/tag/020W/}{[Topos, Lemma~2.29(2)]}.
+Steffens uses the local section criterion in
+\cite[Corollary~2.1.49]{Steffens_Representability_Elliptic_Moduli}.
 
 \begin{proof}[Explanation of \Cref{lem:Effective_Epimorphism_Local_Lifting}]
-For a map of animae $A\to B$, the realization of its \v{C}ech nerve
-is the union of the components of $B$ met by $A$. Indeed, its fibre
-over $b\in B$ is the realization of the \v{C}ech nerve of
-$A_b\to *$. This is empty if $A_b$ is empty. Otherwise, choosing a
-point of $A_b$ contracts the augmented nerve by inserting that point,
-so its realization is a point.
+  For a map of animae $A\to B$, the realization of its \v{C}ech nerve
+  is the union of the components of $B$ met by $A$. Indeed, its fiber
+  over $b\in B$ is the realization of the \v{C}ech nerve of
+  $A_b\to *$. This is empty if $A_b$ is empty. Otherwise, choosing a
+  point of $A_b$ contracts the augmented nerve by inserting that point,
+  so its realization is a point.
 
-Apply this observation to $\mathcal U(T)\to\mathcal F(T)$ for every derived manifold $T$. The presheaf realization
-of $\mathcal U_\bullet$ is the subpresheaf $\mathcal I\subseteq\mathcal F$
-whose value on $T$ consists of the components containing an image
-of $\mathcal U(T)$. Its sheafification is the substack of families
-which locally belong to $\mathcal I$: this is a local condition,
-and all identifications between such families are inherited from
-$\mathcal F$. A map from $\mathcal I$ to any stack extends uniquely
-to this substack by descent on the covers witnessing local membership,
-which verifies the universal property of sheafification.
-This substack is all of $\mathcal F$ precisely when
-the stated local lifts exist. Since realization in stacks is
-presheaf realization followed by sheafification, this proves the criterion.
+  Apply this observation to $p(T)\colon\mathcal U(T)\to\mathcal F(T)$
+  for every derived manifold $T$. The presheaf realization
+  of $\check C(p)_\bullet$ is the subpresheaf $\mathcal I\subseteq\mathcal F$
+  whose value on $T$ consists of the components containing an image
+  of $\mathcal U(T)$. Its sheafification is the substack of families
+  which locally belong to $\mathcal I$. This is a local condition,
+  and all identifications between such families are inherited from
+  $\mathcal F$. A map from $\mathcal I$ to any stack extends uniquely
+  to this substack by descent on the covers witnessing local membership,
+  which verifies the universal property of sheafification.
+  This substack is all of $\mathcal F$ precisely when
+  the stated local lifts exist. Since realization in stacks is
+  presheaf realization followed by sheafification, this proves the criterion.
 
-Suppose $p$ is effective and let $\mathcal G\to\mathcal F$ be any map.
-For $y\in\mathcal G(T)$, choose local lifts of its image in
-$\mathcal F(T)$ to $\mathcal U$. Each lift, together with the given
-identification over the open on which it is defined, pairs with the
-restriction of $y$ to give a lift to $\mathcal U\times_{\mathcal F}\mathcal G$. Thus the criterion also
-proves stability under pullback.
+  Suppose $p$ is effective and let $\mathcal G\to\mathcal F$ be any map.
+  For $y\in\mathcal G(T)$, choose local lifts of its image in
+  $\mathcal F(T)$ to $\mathcal U$. Each lift, together with the given
+  identification over the open on which it is defined, pairs with the
+  restriction of $y$ to give a lift to
+  $\mathcal U\times_{\mathcal F}\mathcal G$. Thus the criterion also
+  proves stability under pullback.
 \end{proof}
 
-For the geometric input, recall that a simplicial
-object $C_\bullet$ is a \emph{groupoid object} if its Segal maps
-$C_n\to C_1\times_{C_0}\cdots\times_{C_0}C_1$ are isomorphisms and the
-map $(d_2,d_1)\colon C_2\to C_1\times_{C_0}C_1$, which records two arrows
-with a common source, is an isomorphism as well. The latter condition
-expresses that arrows are invertible
-\href{https://animarium.org/tag/020H/}{[Topos, Definition~2.18]}. The \v{C}ech
+The same argument proves \eqref{eq:Two_Open_Descent} for a stack
+$\mathcal F$. For $T=V\cup W$, the presheaf
+pushout
+\[
+  h_V\sqcup_{h_{V\cap W}}h_W
+\]
+is the union of the two subpresheaves in $h_T$, since both are
+monomorphisms. Every $R\to T$ belongs locally to this union by
+pulling the cover back to $R$. Its sheafification is therefore
+$h_T$. Mapping this pushout of stacks into $\mathcal F$ gives
+the stated pullback.
+
+\subsection{The groupoid of an atlas}
+\label[subsection]{sec:Groupoid_Objects_Atlas}
+
+For an open atlas we used the fact that its overlap diagram
+encodes composition and inversion of identifications. We now
+spell out the pullback conditions expressing these operations
+and check how they apply to the individual charts.
+
+Let $C_\bullet$ be a simplicial object.
+For a nonempty subset $A\subseteq[n]$, write $C_A$ for the
+corresponding face, with the order inherited from $[n]$. We call
+$C_\bullet$ a \emph{groupoid object} if for every decomposition
+$[n]=A\cup B$ with $A\cap B=\{i\}$ the restriction map
+\[
+  C_n\longrightarrow C_A\times_{C_{\{i\}}}C_B
+\]
+is an isomorphism
+\href{https://animarium.org/tag/020H/}{[Topos, Definition~2.18]}.
+Splitting into consecutive intervals gives the Segal isomorphisms
+$C_n\cong C_1\times_{C_0}\cdots\times_{C_0}C_1$. Taking $A=\{0,1\}$
+and $B=\{0,2\}$ instead shows that a triangle is also determined
+by two arrows with a common source. This expresses invertibility,
+since for any such pair $f,h$ the anima of ways to complete the
+triangle by an arrow $g$ with $gf=h$ is contractible. The \v{C}ech
 nerve of a map is a groupoid object
 \href{https://animarium.org/tag/020S/}{[Topos, Lemma~2.26]}.
 
@@ -929,8 +1432,8 @@ On the resulting summand $|U_{ij}|$, the first projection is already
 injective because $U_{ij}\to U_i$ is an open embedding.
 Remark~2.1.19 there explains the special case relevant to us.
 
-To check the hypotheses for the atlas in
-\Cref{thm:Open_Local_Representability}, write $p_i\colon h_{U_i}\to\mathcal F$
+As in the proof of \Cref{thm:Open_Local_Representability},
+refine the atlas by affine charts. Write $p_i\colon h_{U_i}\to\mathcal F$
 for its charts and $p\colon\coprod_i h_{U_i}\to\mathcal F$ for their
 coproduct. Colimits in a topos are universal, meaning that pullback
 preserves colimits in the slices
@@ -940,8 +1443,8 @@ Applying this to the coproduct of the charts gives
  \check C(p)_n\simeq\coprod_{(i_0,\ldots,i_n)\in I^{n+1}}
  h_{U_{i_0}}\times_{\mathcal F}\cdots\times_{\mathcal F}h_{U_{i_n}}.
 \]
-This decomposition is compatible with the simplicial structure: it is
-the decomposition into fibres of the map of \v{C}ech nerves induced by
+This decomposition is compatible with the simplicial structure. It is
+the decomposition into fibers of the map of \v{C}ech nerves induced by
 the map from $p$ to $\coprod_{i\in I}*\to*$. For $n=1$, the summand is
 represented by an open subscheme $U_{i_0i_1}\subseteq U_{i_0}$, by the
 definition of an open inclusion applied to $p_{i_1}$ and the family
@@ -956,37 +1459,58 @@ $C_n=\coprod_{(i_0,\ldots,i_n)}U_{i_0\cdots i_n}$.
 
 Consider the structure maps of this decomposition. A monomorphism is a
 $(-1)$-truncated map \href{https://animarium.org/tag/021N/}{[Topos, Remark~3.2]}.
-For an open inclusion, each fibre on $T$-families is empty or
+For an open inclusion, each fiber on $T$-families is empty or
 contractible, since a factorization through an open subscheme is unique
-when it exists. Thus open inclusions are monomorphisms. Consequently, a component of a degeneracy map, which
+when it exists. Thus open inclusions are monomorphisms.
+Consequently, a component of a degeneracy map, which
 repeats an index, is an isomorphism. For example, the diagonal
 $h_{U_i}\to h_{U_i}\times_{\mathcal F}h_{U_i}$ is an isomorphism.
 A component of a face map, which omits an index, is a pullback of one
 of the $p_i$, and hence an open inclusion. Every component of a
 structure map is therefore an open inclusion between representable
-stacks. Such a map $h_V\to h_W$ comes from an open embedding: its
+stacks. For affine $W$, such a map $h_V\to h_W$ comes from an open embedding. Its
 pullback along the identity of $h_W$ is $h_{W'}$ for an open subscheme
 $W'\subseteq W$, and full faithfulness identifies $V$ with $W'$ over~$W$.
 
-To glue derived schemes, we must glue both their topology and their
-animated structure sheaves. For the sheaves we use the following
-descent statement. In it, coherent identifications mean
-isomorphisms on double intersections, homotopies between their
-composites on triple intersections, and all higher compatibilities.
+\subsection{Gluing the structure sheaves}
+\label[subsection]{sec:Gluing_Of_Structure_Sheaves}
+
+We have described the overlaps as open subschemes of the charts.
+To glue the structure sheaves it helps to start with just two
+opens $V_1,V_2$ covering a space $Y$. Suppose we have sheaves
+$\mathcal A_i$ of animated $\Cinfty$-rings on $V_i$ and an
+identification of their restrictions to $V_1\cap V_2$. For any
+open $W\subseteq Y$ the two-open formula suggests taking
+\[
+  \mathcal A(W)\cong
+    \mathcal A_1(W\cap V_1)
+    \times_{\mathcal A_1(W\cap V_1\cap V_2)}
+    \mathcal A_2(W\cap V_2),
+\]
+where we use the given identification to define the map from the
+second factor. For the two copies of the line in
+\Cref{ex:Doubled_Line_Scheme} this gives exactly the pairs of
+smooth functions agreeing on the punctured line when $W=Y$.
+
+With more opens we must also compare the different ways of
+passing from one sheaf to another. In the following lemma,
+coherent identifications mean isomorphisms on double intersections,
+homotopies between their composites and the specified isomorphisms
+on triple intersections, and all higher compatibilities.
 
 \begin{lemma}[Gluing structure sheaves]
-\label[lemma]{lem:Gluing_Animated_Structure_Sheaves}
-Let $Y$ be a topological space with a small open cover $\{V_i\}$.
-Suppose that each $V_i$ carries a sheaf $\mathcal A_i$ of animated
-$\Cinfty$-rings, with coherent identifications of their restrictions
-to the intersections. There is a sheaf $\mathcal A$ on $Y$ whose
-restrictions, with their identifications, recover this datum.
-It is unique, and maps between such sheaves are likewise determined
-by their coherent restrictions to the cover.
+  \label[lemma]{lem:Gluing_Animated_Structure_Sheaves}
+  Let $Y$ be a topological space with a small open cover $\{V_i\}$.
+  Suppose that each $V_i$ carries a sheaf $\mathcal A_i$ of animated
+  $\Cinfty$-rings, with coherent identifications of their restrictions
+  to the intersections. There is a sheaf $\mathcal A$ on $Y$ whose
+  restrictions, with their identifications, recover this datum.
+  It is unique, and maps between such sheaves are likewise determined
+  by their coherent restrictions to the cover.
 \end{lemma}
 
-It is the sheaf gluing mechanism in the proof of
-\citet[Proposition~2.1.18]{Steffens_Representability_Elliptic_Moduli};
+This is the gluing argument in the proof of
+\citet[Proposition~2.1.18]{Steffens_Representability_Elliptic_Moduli}.
 Remark~2.1.19(c) there describes the structure sheaf by the limit
 formula in \eqref{eq:Glued_Animated_Structure_Sheaf}.
 
@@ -999,152 +1523,253 @@ $\infty$-categories
  \lim_{[n]\in\Delta}\prod_{i_0,\ldots,i_n}
  \mathrm{Shv}_{\mathrm{rings}}(V_{i_0}\cap\cdots\cap V_{i_n}).
 \]
-An object of this limit is what we mean by a coherent gluing datum.
-The assertion about maps is the full faithfulness of restriction.
+An object of this limit is what we mean by a coherent gluing datum,
+and full faithfulness of restriction describes the maps between
+such data.
 
 \begin{proof}[Explanation of \Cref{lem:Gluing_Animated_Structure_Sheaves}]
-Write $V_{i_0\cdots i_n}=V_{i_0}\cap\cdots\cap V_{i_n}$.
-Let $W\subseteq Y$ be open. Restrict the given gluing datum to $W$.
-By the definition of a coherent gluing datum, this gives an object of the
-limit of the cosimplicial $\infty$-category
-\[
- D_W^n=\prod_{i_0,\ldots,i_n}
- \mathrm{Shv}_{\mathrm{rings}}(W\cap V_{i_0\cdots i_n}).
-\]
-Write $\mathcal A_W^n$ for its degree-$n$ component. We explain how
-to take sections of this datum coherently. For any animated $\Cinfty$-ring $B$, the constant sheaf with value $B$ on each intersection
-defines another object of the same limit, with components
-$\underline B_W^n$. Indeed, these sheaves are pulled back from the
-constant sheaf on $Y$. Taking the Hom anima between the two objects
-degreewise gives a functor
-\[
- [n]\longmapsto\Hom_{D_W^n}(\underline B_W^n,\mathcal A_W^n).
-\]
-Here we use functoriality of the Hom anima in a category with a
-specified pair of objects. The two objects of the limit supply such
-a pair over the whole diagram $\Delta\to\Cat$. On the
-$(i_0,\ldots,i_n)$-factor, the inclusion of the first vertex
-$[0]\to[n]$ identifies $\mathcal A_W^n$ with the restriction of
-$\mathcal A_{i_0}$. By the adjunction between constant sheaves and
-global sections, the displayed functor is therefore represented in
-the variable $B$, in degree $n$, by the product of rings below.
-Since Yoneda is fully faithful, the diagram of these representable
-functors determines a cosimplicial animated $\Cinfty$-ring. Its limit is
-\begin{equation}\label{eq:Glued_Animated_Structure_Sheaf}
- \mathcal A(W)=
- \lim_{[n]\in\Delta}
- \prod_{i_0,\ldots,i_n}
- \mathcal A_{i_0}(W\cap V_{i_0\cdots i_n}).
-\end{equation}
-For example, the two maps to the $(i,j)$-factor must both take values
-in $\mathcal A_i(W\cap V_i\cap V_j)$. A section of $\mathcal A_i$
-can be restricted directly. For a section of $\mathcal A_j$ we first
-restrict to the same open and then use the given identification
-with $\mathcal A_i$ there. On triple overlaps the homotopies in the
-gluing datum compare the two ways of changing the first index.
-Each functor of $W$ occurring on the right is a sheaf on $Y$:
-an open cover of $W$ restricts to an open cover of its intersection
-with $V_{i_0\cdots i_n}$. Limits of sheaves are computed on opens,
-because limits commute with the limits expressing descent.
-Thus the formula defines a sheaf.
+  The idea is to recover sections of a sheaf of animated rings by
+  mapping constant sheaves into it. Constant sheaves restrict to
+  constant sheaves, so we can do this simultaneously on all
+  intersections of our cover, with the compatibilities supplied by
+  the gluing datum.
 
-If $W\subseteq V_k$, the transition identifications identify the
-diagram with the descent diagram of $\mathcal A_k$ for the cover
-$\{W\cap V_i\}$ of $W$. Hence the sheaf condition gives
-$\mathcal A(W)\cong\mathcal A_k(W)$. These isomorphisms recover
-the specified transition data, including its higher coherences.
+  Write $V_{i_0\cdots i_n}=V_{i_0}\cap\cdots\cap V_{i_n}$. For an
+  open $W\subseteq Y$, restriction of the given gluing datum to $W$
+  defines an object of the limit of the cosimplicial
+  $\infty$-category
+  \[
+   D_W^n=\prod_{i_0,\ldots,i_n}
+   \mathrm{Shv}_{\mathrm{rings}}(W\cap V_{i_0\cdots i_n}).
+  \]
+  Denote its degree-$n$ component by $\mathcal A_W^n$. For any
+  animated $\Cinfty$-ring $B$, restricting the constant sheaf on
+  $Y$ with value $B$ gives a second object of this limit, with
+  components $\underline B_W^n$. Mapping these constant sheaves
+  into the given sheaves gives a cosimplicial anima
+  \[
+   [n]\longmapsto\Hom_{D_W^n}(\underline B_W^n,\mathcal A_W^n).
+  \]
+  Here we are using functoriality of the Hom anima in an
+  $\infty$-category equipped with a pair of objects. Our pair is
+  specified over the entire diagram $\Delta\to\Cat$, so this
+  construction includes all the cosimplicial structure maps.
 
-Conversely, a sheaf on $Y$ is recovered from its restrictions by
-the same formula, using descent for $\{W\cap V_i\}$. The construction
-is functorial in the coherent restriction data, so gluing and
-restriction are inverse functors. This proves both uniqueness and
-the assertion about maps, including homotopies between them.
+  To compute the $(i_0,\ldots,i_n)$-factor we use the first vertex
+  $[0]\to[n]$ to identify the corresponding component of $\mathcal
+  A_W^n$ with the restriction of $\mathcal A_{i_0}$. By the
+  adjunction between constant sheaves and global sections, the Hom
+  anima in degree $n$ is therefore represented as a functor of $B$
+  by the product of rings below. Full faithfulness of Yoneda makes
+  these products into a cosimplicial animated $\Cinfty$-ring with
+  limit
+  \begin{equation}\label{eq:Glued_Animated_Structure_Sheaf}
+   \mathcal A(W)=
+   \lim_{[n]\in\Delta}
+   \prod_{i_0,\ldots,i_n}
+   \mathcal A_{i_0}(W\cap V_{i_0\cdots i_n}).
+  \end{equation}
+  For example, the two maps to the $(i,j)$-factor must both take values
+  in $\mathcal A_i(W\cap V_i\cap V_j)$. A section of $\mathcal A_i$
+  can be restricted directly. For a section of $\mathcal A_j$ we first
+  restrict to the same open and then use the given identification
+  with $\mathcal A_i$ there. On triple overlaps the homotopies in the
+  gluing datum compare the two ways of changing the first index.
+  Each factor on the right is a sheaf in $W$, since an open cover
+  of $W$ restricts to one of $W\cap V_{i_0\cdots i_n}$. As limits
+  commute with the limits expressing descent, the formula defines a
+  sheaf on $Y$.
+
+  If $W\subseteq V_k$, we may use the given identifications on
+  overlaps to replace each $\mathcal A_{i_0}$ by $\mathcal A_k$. We
+  then recognize the descent diagram of $\mathcal A_k$ for the
+  cover $\{W\cap V_i\}$ of $W$. The resulting isomorphisms
+  $\mathcal A(W)\cong\mathcal A_k(W)$ recover the specified
+  transition data, including the higher coherences.
+
+  Conversely, descent for $\{W\cap V_i\}$ recovers a sheaf on $Y$
+  from its restrictions by the same formula. Since the construction
+  is functorial in the coherent restriction data, gluing and
+  restriction are inverse functors, also on the animae of maps.
 \end{proof}
+
+\subsection{From the overlap diagram to a derived scheme}
+\label[subsection]{sec:Gluing_Scheme_Diagram}
+
+For the doubled line we first identified corresponding nonzero
+points of the two lines and then identified the smooth functions
+on the common open subset. We will follow the same procedure
+for a general atlas, using the groupoid identities to show that
+the quotient still contains each chart as an open subset. Finally
+we must check that the resulting scheme represents the stack
+with which we started.
 
 \begin{proof}[Sketch of \Cref{lem:Gluing_Derived_Schemes}]
-For $i,j\in I$, the components $U_{ij}\to U_i$ and $U_{ij}\to U_j$ of
-the two face maps are open embeddings. Write $W_{ij}\subseteq|U_i|$ for
-the image of the first and $\varphi_{ij}\colon W_{ij}\to W_{ji}$ for the
-resulting homeomorphism. The degeneracy $U_i\to U_{ii}$ is an open
-embedding whose composite with either face map is the identity, so
-$U_{ii}\to U_i$ is an isomorphism. The degeneracies, the inverses, and
-the composition $U_{ij}\times_{U_j}U_{jk}\simeq U_{ijk}\to U_{ik}$ of the
-groupoid give $\varphi_{ii}=\operatorname{id}$,
-$\varphi_{ji}=\varphi_{ij}^{-1}$, and
-$\varphi_{jk}\varphi_{ij}=\varphi_{ik}$ wherever the composite is
-defined. Passing to underlying topological spaces turns the specified
-homotopies into equalities.
+  For $i,j\in I$, the components $U_{ij}\to U_i$ and $U_{ij}\to U_j$ of
+  the two face maps are open embeddings. Write $W_{ij}\subseteq|U_i|$ for
+  the image of the first and $\varphi_{ij}\colon W_{ij}\to W_{ji}$ for the
+  resulting homeomorphism. The degeneracy $U_i\to U_{ii}$ is an open
+  embedding whose composite with either face map is the identity, so
+  $U_{ii}\to U_i$ is an isomorphism. The degeneracies, the inverses, and
+  the composition $U_{ij}\times_{U_j}U_{jk}\simeq U_{ijk}\to U_{ik}$ of the
+  groupoid give $\varphi_{ii}=\operatorname{id}$,
+  $\varphi_{ji}=\varphi_{ij}^{-1}$, and
+  $\varphi_{jk}\varphi_{ij}=\varphi_{ik}$ wherever the composite is
+  defined. Passing to underlying topological spaces turns the specified
+  homotopies into equalities.
 
-Define a topological space
-\[
- |X|=\left(\coprod_i|U_i|\right)\big/\sim,
- \qquad
- x\sim\varphi_{ij}(x)\quad(x\in W_{ij}),
-\]
-with the quotient topology. The preceding identities show that the
-displayed relation is already an equivalence relation. It identifies
-no two distinct points of a single $|U_i|$, because $W_{ii}=|U_i|$
-and $\varphi_{ii}=\operatorname{id}$. Each induced map
-$q_i\colon|U_i|\to|X|$ is therefore injective.
-It is also open: for $O\subseteq|U_i|$ open, the inverse image
-of $q_i(O)$ in $|U_j|$ is
-$\varphi_{ij}(O\cap W_{ij})$, which is open. The definition of
-the quotient topology then makes $q_i(O)$ open in $|X|$.
-Thus $q_i$ is a homeomorphism onto an open subset $V_i$, the
-$V_i$ cover $|X|$, and $q_i^{-1}(V_i\cap V_j)=W_{ij}$.
+  Define a topological space
+  \[
+   |X|=\left(\coprod_i|U_i|\right)\big/\sim,
+   \qquad
+   x\sim\varphi_{ij}(x)\quad(x\in W_{ij}),
+  \]
+  with the quotient topology. The preceding identities show that the
+  displayed relation is already an equivalence relation. It identifies
+  no two distinct points of a single $|U_i|$, because $W_{ii}=|U_i|$
+  and $\varphi_{ii}=\operatorname{id}$. Each induced map
+  $q_i\colon|U_i|\to|X|$ is therefore injective.
+  It is also open. For $O\subseteq|U_i|$ open, the inverse image
+  of $q_i(O)$ in $|U_j|$ is
+  $\varphi_{ij}(O\cap W_{ij})$, which is open. The definition of
+  the quotient topology then makes $q_i(O)$ open in $|X|$.
+  Thus $q_i$ is a homeomorphism onto an open subset $V_i$, the
+  $V_i$ cover $|X|$, and $q_i^{-1}(V_i\cap V_j)=W_{ij}$.
+  In the doubled line, for instance, $W_{12}$ and $W_{21}$ are
+  the two punctured lines. Each origin therefore has a singleton
+  equivalence class, whereas every nonzero point is identified
+  with its counterpart on the other line.
 
-Transport $\mathcal O_{U_i}$ to $V_i$ along $q_i$.
-The two open embeddings from $U_{ij}$ identify the restrictions
-of $\mathcal O_{U_i}$ and $\mathcal O_{U_j}$ on $V_i\cap V_j$.
-To see the compatibility on a triple intersection, pull the three
-chart sheaves back to $U_{ijk}$. Each pullback is the structure sheaf of
-$U_{ijk}$, and the identifications from the double overlaps pull back
-along the face maps to comparisons through this common sheaf. In every
-degree, restriction to the smaller open is functorial in the simplicial
-structure maps. This gives the coherent gluing datum to which we apply
-\Cref{lem:Gluing_Animated_Structure_Sheaves} to obtain $\mathcal O_X$.
-We emphasize that this datum is obtained by applying the structure
-sheaf to the entire simplicial diagram $C_\bullet$ at once. Making this
-precise, by passing to the $\infty$-topoi of sheaves on the
-$|U_{i_0\cdots i_n}|$, is the content of the proof of
-\citet[Proposition~2.1.18]{Steffens_Representability_Elliptic_Moduli}.
-At a point in $V_i$, the stalk of $\mathcal O_X$ is the corresponding
-stalk of $\mathcal O_{U_i}$, so its degree-zero ring is local with the
-same residue map to $\R$. Consequently
-$X=(|X|,\mathcal O_X)$ is a derived locally $\Cinfty$-ringed space with
-$(V_i,\mathcal O_X|_{V_i})\cong U_i$. Since the $U_i$ are derived schemes,
-so is $X$.
+  Transport $\mathcal O_{U_i}$ to $V_i$ along $q_i$.
+  The two open embeddings from $U_{ij}$ identify the restrictions
+  of $\mathcal O_{U_i}$ and $\mathcal O_{U_j}$ on $V_i\cap V_j$.
+  To see the compatibility on a triple intersection, pull the three
+  chart sheaves back to $U_{ijk}$. Each pullback is the structure sheaf of
+  $U_{ijk}$, and the identifications from the double overlaps pull back
+  along the face maps to comparisons through this common sheaf. In every
+  degree, restriction to the smaller open is functorial in the simplicial
+  structure maps. This gives the coherent gluing datum to which we apply
+  \Cref{lem:Gluing_Animated_Structure_Sheaves} to obtain $\mathcal O_X$.
+  The construction uses the entire simplicial diagram $C_\bullet$.
+  Making this
+  precise, by passing to the $\infty$-topoi of sheaves on the
+  $|U_{i_0\cdots i_n}|$, is the content of the proof of
+  \citet[Proposition~2.1.18]{Steffens_Representability_Elliptic_Moduli}.
+  At a point in $V_i$, the stalk of $\mathcal O_X$ is the corresponding
+  stalk of $\mathcal O_{U_i}$, so its degree-zero ring is local with the
+  same residue map to $\R$. Consequently
+  $X=(|X|,\mathcal O_X)$ is a derived locally $\Cinfty$-ringed space with
+  $(V_i,\mathcal O_X|_{V_i})\cong U_i$. Since the $U_i$ are derived schemes,
+  so is $X$.
 
-It remains to identify $C_\bullet$ with the \v{C}ech nerve of the chart
-map $q\colon C_0=\coprod_i U_i\to X$. Here we use that the gluing
-construction above exhibits $X$ as the colimit of $C_\bullet$ in
-derived locally $\Cinfty$-ringed spaces
-\cite[Proposition~2.1.18(2) and Remark~2.1.19]{Steffens_Representability_Elliptic_Moduli}.
-Its colimit cocone gives an augmented simplicial diagram $C^+_\bullet$
-with degree-$(-1)$ term $X$ and augmentation $q$ in degree zero.
-Let $D^+_\bullet$ be the augmented \v{C}ech nerve of $q$. As in
-\Cref{sec:Additional_Cech_Details}, restriction $\kappa^*$ to degrees
-$0,-1$ has right adjoint $\operatorname{Ran}_{\kappa}$. The unit gives a map
-of augmented diagrams
-\[
- C^+_\bullet\longrightarrow \operatorname{Ran}_{\kappa}(\kappa^*C^+_\bullet)
- \simeq D^+_\bullet
-\]
-which is the identity on $q$ under the displayed identification.
+  It remains to identify $C_\bullet$ with the \v{C}ech nerve of the chart
+  map $q\colon C_0=\coprod_i U_i\to X$. Here we use that the gluing
+  construction above exhibits $X$ as the colimit of $C_\bullet$ in
+  derived locally $\Cinfty$-ringed spaces
+  \cite[Proposition~2.1.18(2) and Remark~2.1.19]{Steffens_Representability_Elliptic_Moduli}.
+  Its colimit cocone gives an augmented simplicial diagram $C^+_\bullet$
+  with degree-$(-1)$ term $X$ and augmentation $q$ in degree zero.
+  Let $D^+_\bullet$ be the augmented \v{C}ech nerve of $q$. As in
+  \Cref{sec:Additional_Cech_Details}, restriction $\kappa^*$ to degrees
+  $0,-1$ has right adjoint $\operatorname{Ran}_{\kappa}$. The unit gives a map
+  of augmented diagrams
+  \[
+   C^+_\bullet\longrightarrow \operatorname{Ran}_{\kappa}(\kappa^*C^+_\bullet)
+   \simeq D^+_\bullet
+  \]
+  which is the identity on $q$ under the displayed identification.
 
-In degree one this map restricts on the $(i,j)$-summand to
-$U_{ij}\to U_i\times_X U_j$. It lies over $U_i$, where both source
-and target are the open subobject with underlying open $W_{ij}$:
-for the target this follows by pulling back $U_j\to X$ along
-$U_i\to X$. Thus this component is an isomorphism, and so is
-$C_1\to D_1$. For $n\geq 2$, naturality of the Segal maps identifies
-$C_n\to D_n$ with the induced map between the $n$-fold pullbacks
-of $C_1$ over $C_0$ and of $D_1$ over $D_0$. It is an isomorphism
-since the maps in degrees zero and one are isomorphisms. This proves
-$C_\bullet\simeq D_\bullet$.
+  In degree one this map restricts on the $(i,j)$-summand to
+  $U_{ij}\to U_i\times_X U_j$. It lies over $U_i$, where both source
+  and target are the open subobject with underlying open $W_{ij}$.
+  For the target this follows by pulling back $U_j\to X$ along
+  $U_i\to X$. Thus this component is an isomorphism, and so is
+  $C_1\to D_1$. For $n\geq 2$, naturality of the Segal maps identifies
+  $C_n\to D_n$ with the induced map between the $n$-fold pullbacks
+  of $C_1$ over $C_0$ and of $D_1$ over $D_0$. It is an isomorphism
+  since the maps in degrees zero and one are isomorphisms. This proves
+  $C_\bullet\simeq D_\bullet$.
 
-Finally, functors of points preserve pullbacks, so $h_{D_\bullet}$ is
-the \v{C}ech nerve of $h_q\colon h_{C_0}\to h_X$. For every map $T\to X$ from a derived manifold the open subschemes $T\times_XU_i$ cover $T$, so $h_q$ is an
-effective epimorphism by \Cref{lem:Effective_Epimorphism_Local_Lifting}.
-Therefore $h_X\simeq|h_{D_\bullet}|\simeq|h_{C_\bullet}|$.
+  Finally, functors of points preserve pullbacks, so $h_{D_\bullet}$ is
+  the \v{C}ech nerve of $h_q\colon h_{C_0}\to h_X$. For every map
+  $T\to X$ from a derived manifold the open subschemes $T\times_XU_i$
+  cover $T$, so $h_q$ is an
+  effective epimorphism by \Cref{lem:Effective_Epimorphism_Local_Lifting}.
+  Therefore $h_X\simeq|h_{D_\bullet}|\simeq|h_{C_\bullet}|$.
 \end{proof}
+
+For the doubled line the last realization is the pushout
+$h_{U_1}\sqcup_{h_V}h_{U_2}$ in stacks by the two-open formula.
+In particular its value on the parameter line contains the
+family visiting both origins in \Cref{ex:Line_Two_Origins}.
+
+\section{Exercises}
+
+\begin{exercise}[Forgetting the transition isomorphisms]
+  For an open $V\subseteq S^1$, let $L(V)$ be the set of isomorphism
+  classes of real line bundles on $V$. Verify the table in
+  \Cref{fig:Two_Arc_Descent} by writing down changes of frame.
+  Use this cover to show that $L$ fails the sheaf condition.
+  Determine the sheafification of $L$.
+\end{exercise}
+
+\begin{exercise}[Restricting an equation]
+  Let $f\colon U\to\R^r$ and let $\{U_i\}$ be an open cover of $U$.
+  Use the functor-of-points formula to verify that the corresponding
+  zero loci form an open atlas of $\mathcal Z_f$.
+\end{exercise}
+
+\begin{exercise}[Two reductions of the same equation]
+  Consider $f(y,z)=(y-z^2,yz)$ and $g(z)=z^3$ as in
+  \Cref{fig:Eliminating_Parabola}. Describe the isomorphism
+  $\mathcal Z_f(T)\cong\mathcal Z_g(T)$ for every derived
+  parameter $T$, including its effect on the nullhomotopies.
+  Use the coordinates $w=y-z^2$, $z$ and the change of frame
+  $(w,wz+z^3)\mapsto(w,z^3)$ to see why the construction is
+  natural in $T$.
+\end{exercise}
+
+\begin{exercise}[Choosing an origin]
+  Let $g\colon\R\to\R$ be smooth with finitely many zeros. Show that a
+  lift of $g$ to the doubled line of \Cref{ex:Line_Two_Origins}
+  amounts to choosing an origin for each zero. For an arbitrary
+  smooth $g$, show that the choices must be locally constant on
+  the zero set and that this condition suffices.
+\end{exercise}
+
+\begin{exercise}[Automorphisms of a trivial torsor]
+  Let $G$ be a nontrivial finite group. Describe a $T$-family in
+  $*\times_{BG}*$ as an automorphism of the trivial right $G$-torsor
+  on $|T|$. Identify these automorphisms with locally constant maps
+  $|T|\to G$ and deduce $*\times_{BG}*\simeq h_G$. Use the resulting
+  projection to $*$ to show that $*\to BG$ fails to be an open inclusion.
+\end{exercise}
+
+\begin{exercise}[Local lifts of a double cover]
+  View $S^1\to S^1$, $z\mapsto z^2$, as a torsor for $G=\{1,-1\}$.
+  For the corresponding map $h_{S^1}\to BG$, describe the pullback of
+  $*\to BG$. Construct lifts on two arcs and explain why there is no
+  global lift. What does the same pullback give over a single point?
+\end{exercise}
+
+\begin{exercise}[Twisting the double point]
+  For the sign action in \Cref{ex:Finite_Quotient_Relative},
+  describe the sheaf of square-zero elements in the classical
+  truncation of the pullback over $S^1$. How is it related to
+  the transition functions of the double cover?
+\end{exercise}
+
+\begin{exercise}[Three targets with the same smooth families]
+  Put $D=\Spec(\R[\varepsilon]/(\varepsilon^2))$ and
+  $X=\Spec(\R[e])$, with $|e|=1$ and $de=0$. Show that
+  $j^*h_D\cong j^*h_X\cong *$. Distinguish all three derived
+  stacks $h_D,h_X,*$ by evaluating them on $D$ and on $X$.
+\end{exercise}
+
+\begin{exercise}[Extending an equation or extending its solutions]
+  For $k\geq1$ compare the result of applying $j_!$ to the smooth
+  stack of solutions of $x^k=0$ with the derived fiber over zero
+  of the extended map $x\mapsto x^k$. Determine for which $k$
+  the comparison is an isomorphism and for which $k$ the parameter
+  $D$ detects the difference.
+\end{exercise}

@@ -1,498 +1,924 @@
 % !TEX root = ../main.tex
 
-\chapter{Elliptic representability III: the analytic input}
-\label[chapter]{chap:Elliptic_Representability_Derived_Charts}
+\chapter{Elliptic representability III: the general theorem}
+\label[chapter]{chap:Elliptic_Equations_Kuranishi_Models}
 
-The local Kuranishi criterion reduces representability to an analytic
-claim: after adding finitely many auxiliary variables, the equation
-must be submersive as a map of smooth stacks. We now choose those
-variables from the cokernel of the linearized operator and prove the
-required condition for every smooth family of right-hand sides.
+One of the difficulties with using Kuranishi charts to describe
+a moduli space is that even the number of variables and equations
+in a chart can depend on the choices made in its construction.
+When we first encountered these charts in
+\Cref{chap:Why_Derived_Manifolds}, it was far from clear how we
+could compare two charts around the same solution, let alone
+charts around different solutions whose domains happen to overlap.
 
-The analytic argument uses three results. Elliptic operators on a closed
-manifold are Fredholm on suitable Sobolev spaces. The Banach implicit
-function theorem turns a surjective Fredholm derivative into a local
-finite-dimensional family of solutions. Elliptic regularity identifies
-these Sobolev solutions, and their smooth family structure, with the
-original smooth-section problem.
-
-Once the analytic condition is established, the augmentation identity
-gives a derived chart and identifies its tangent complex. We then
-retain parameters and glue the charts to complete the relative
-representability theorem. The final calculation returns to
-$\Delta u+u^2=0$ and exhibits the double point that its solution
-stack contains near zero.
-
-\section{Sobolev spaces and the loss of derivatives}
-
-Fix a closed manifold $N$ and a local equation
+We have since constructed a candidate for the entire moduli space,
+independently of any of these choices. To a differential moduli
+problem $\mathcal E$ we associated the derived solution stack
 \[
- \widetilde P\colon Q\subseteq\Gamma(N;F)\longrightarrow\Gamma(N;E)
+  \Sol(\mathcal E)=
+  \Sec_{M/S}(Y_1)\times_{\Sec_{M/S}(X)}\Sec_{M/S}(Y_2),
 \]
-of order $k$, with a chosen solution $t\in Q$.
-The bundles $F,E$ and the open set $Q$ come from
-\Cref{chap:Elliptic_Equations_Kuranishi_Models}.
-We seek a finite-dimensional space $V$, a map
-$\iota\colon V\to\Gamma(N;E)$, and a neighbourhood $U$ of $(t,0)$
-on which $G(u,a)=\widetilde P(u)+\iota(a)$ is submersive.
-Sobolev completions provide the Banach spaces on which we will first
-study this augmented operator.
+whose families of points we described in
+\Cref{chap:Section_Stacks_Jets_Solution_Stacks}. Our remaining
+task is to show that for an elliptic problem we can identify
+the Kuranishi charts around individual solutions with open
+substacks of this one stack. We will then be able to form their
+overlaps simply by taking pullbacks over $\Sol(\mathcal E)$.
 
-Choose metrics and a connection on a vector bundle $E$ over $N$.
-For a nonnegative integer $\ell$, the Sobolev norm is equivalent to
+For an elliptic equation on sections of vector bundles this is
+precisely what \Cref{thm:Elliptic_Vector_Bundle_Charts} gives us.
+To see how this special case might suffice in general, suppose
+we want to solve
 \[
- \|u\|_{H^\ell}^2
- =\sum_{j=0}^{\ell}\int_N|\nabla^ju|^2\,d\mathrm{vol}.
+  P_1(u_1)=P_2(u_2)
 \]
-Completing smooth sections gives the Hilbert space $H^\ell(N;E)$.
-Its elements have weak derivatives through order $\ell$ in $L^2$;
-they need not be smooth. Different geometric choices give equivalent
-norms.
+on a closed manifold $N$. If both outputs are sections of the
+same vector bundle, we can subtract one from the other and look
+for the zeros of the difference.
 
-The Sobolev embedding theorem implies
+Suppose, however, that both outputs are maps to a sphere. Their
+common value at a solution is a map $w\colon N\to S^2$ whose image
+may well be the entire sphere. We need not find a single coordinate
+chart containing this image, since at each $x\in N$ we can use
+exponential coordinates centered at $w(x)$ for \emph{both} outputs.
+Their difference then takes values in $T_{w(x)}S^2$.
+
+We have already met the resulting vector bundle $w^*TS^2$ in
+\eqref{eq:Tangent_Complex_Solution_Stack}, where we used it to
+subtract infinitesimal variations of the outputs. The observation
+here is that near the given solution we can use the very same
+bundle to subtract the outputs themselves.
+
+We will carry this out for the submersions of
+\Cref{def:Differential_Moduli_Problem}, first on a fixed domain
+and then in families. This will allow us to prove the main theorem
+of the seminar.
+
+\begin{theorem}[Relative elliptic representability]
+  \label[theorem]{thm:Relative_Elliptic_Representability}
+  Let $M\to S$ be a proper family of manifolds over a smooth stack
+  and let $\mathcal E$ be an elliptic differential moduli problem
+  on $M$ over $S$. Then
+  \[
+    \Sol(\mathcal E)=
+    \Sec_{M/S}(Y_1)\times_{\Sec_{M/S}(X)}\Sec_{M/S}(Y_2)
+    \longrightarrow S
+  \]
+  is representable by quasi-smooth derived $\Cinfty$-schemes
+  locally of finite presentation.
+\end{theorem}
+
+This is \cite[Theorem~3.4.3]{Steffens_Representability_Elliptic_Moduli}
+for the families of \Cref{def:Family_Of_Manifolds_Over_Stack}.
+We follow the reduction to vector bundles on pp.~66--67.
+
+Recall the meaning of the conclusion from
+\Cref{def:Relative_Representability}. For every derived manifold
+$T\to S$ there is a derived $\Cinfty$-scheme $X_T$ locally of
+finite presentation representing $\Sol(\mathcal E)\times_S T$,
+and $X_T\to T$ is quasi-smooth. In particular for $S=*$ we get a
+quasi-smooth derived scheme of solutions. For a general $S$ the
+total stack can have automorphisms coming from the parameters.
+
+Over a manifold of parameters the proof will take the following
+form.
 \[
- H^{k+\ell}(N;F)\longrightarrow C^k(N;F)
- \quad\text{if }\ell>\tfrac12\dim N.
+  \begin{tikzcd}[row sep=large]
+    \text{Elliptic differential moduli problem}
+      \dar["\text{local coordinates (this chapter)}"]\\
+    \text{Equation on vector bundles}
+      \dar["{\text{\Cref{chap:Elliptic_Representability_Smooth_Derived_Bridge,chap:Elliptic_Representability_Derived_Charts}}}"]\\
+    \text{Open cover by Kuranishi charts}
+      \dar["{\text{\Cref{chap:Coherence_Descent_Local_Representability}}}"]\\
+    \text{Derived scheme of solutions}
+  \end{tikzcd}
 \]
-Thus, at these levels, a section has a well-defined continuous $k$-jet.
-If $Q$ was defined by requiring the jet to lie in an open
-$W\subseteq J_N^k(F)$, the same requirement defines an open subset
-$Q_{k+\ell}\subseteq H^{k+\ell}(N;F)$.
+For a smooth stack of parameters we can apply this argument after
+pulling the problem back to ordinary manifolds.
 
-A differential operator of order $k$ uses $k$ derivatives.
-Its Sobolev extension therefore has the form
-\begin{equation}\label{eq:Sobolev_Extension_Nonlinear_Operator}
- \widetilde P_\ell\colon Q_{k+\ell}\longrightarrow H^\ell(N;E).
+\section{Coordinates around a section}
+
+Let us begin with a single equation $P(u)=b$ over a point.
+To express the unknown $u$ in vector bundle coordinates we can
+use a solution $u_0$ as our origin. This works even when the
+image of $u_0$ is too large to fit inside any coordinate chart.
+
+\begin{example}[Maps to a circle]
+  \label[example]{ex:Maps_To_Circle_Coordinates}
+  Let $N=\R/\Z$ and let $b$ be a real one-form on $N$. Consider
+  maps $u\colon N\to S^1\subseteq\mathbb C$ satisfying
+  \[
+    P(u)=-i u^{-1}du=b.
+  \]
+  For $n\in\Z$, the map $u_0(x)=\exp(2\pi i n x)$ solves the equation
+  for $b=2\pi n\,dx$. If $n\ne 0$, there is no real function $v$
+  on $N$ with $u_0=\exp(iv)$, since $u_0$ has winding number $n$.
+
+  To describe maps near $u_0$ we only need to measure the angle
+  from $u_0(x)$ to $u(x)$. As long as $u(x)\ne -u_0(x)$ for every
+  $x$, the ratio $u/u_0$ takes values in $S^1\setminus\{-1\}$ and
+  hence has a unique smooth argument $v$ with values in
+  $I=(-\pi,\pi)$. Thus we can write
+  \[
+    u(x)=u_0(x)\exp(iv(x)).
+  \]
+  The arc in which we measure this angle moves with $u_0(x)$,
+  as illustrated in \Cref{fig:Moving_Angle_Chart}.
+
+  \begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[>=stealth]
+      \foreach \shift/\ang/\pt in {0/10/x,6.6/130/y} {
+        \begin{scope}[xshift=\shift cm]
+          \draw[gray] (0,0) circle (1.45);
+          \draw[gray,dashed] (\ang:1.45)--({\ang+180}:1.45);
+          \draw[gray] (0,0)--({\ang+54}:1.45);
+          \draw[blue,very thick,->] (\ang:1.45)
+            arc[start angle=\ang,delta angle=54,radius=1.45];
+          \fill (\ang:1.45) circle (1.8pt);
+          \fill[blue] ({\ang+54}:1.45) circle (1.8pt);
+          \draw[red!75!black,fill=white,thick]
+            ({\ang+180}:1.45) circle (2pt);
+          \node at (\ang:2.08) {$u_0(\pt)$};
+          \node[blue] at ({\ang+54}:2.02) {$u(\pt)$};
+          \node[red!75!black] at ({\ang+180}:2.28) {$-u_0(\pt)$};
+          \node[blue] at ({\ang+27}:.89) {$v(\pt)$};
+        \end{scope}
+      }
+    \end{tikzpicture}
+    \caption{At two points of the domain we measure the signed
+      angle from the reference map to the nearby map. In each
+      circle the excluded point is antipodal to the reference
+      value.}
+    \label[figure]{fig:Moving_Angle_Chart}
+  \end{figure}
+
+  The same coordinates work for any solution $u_0$ of $P(u_0)=b$.
+  Indeed, the product rule gives
+  \[
+    -i(u_0e^{iv})^{-1}d(u_0e^{iv})
+      =-iu_0^{-1}du_0+dv=b+dv.
+  \]
+  Thus our equation becomes $dv=0$, or equivalently $v'=0$ in
+  the coordinate $x$ on $\R/\Z$. We have arrived at the operator
+  of \Cref{ex:Augmented_Circle_Derivative}, with the additional
+  restriction that $v$ take values in $I$.
+\end{example}
+
+On the circle we measured the displacement of $u(x)$ from $u_0(x)$
+by a real number. For maps to a Riemannian manifold $L$ we can
+do much the same thing, except that the displacement is now a
+tangent vector at $u_0(x)$. As $x$ varies, these tangent spaces
+fit together into the vector bundle $u_0^*TL$ on $N$. A sufficiently
+small section $v$ of this bundle determines a nearby map by
+\[
+  u(x)=\exp_{u_0(x)}v(x).
+\]
+
+More generally, suppose that $Y\to N$ is a submersion over a closed
+manifold and $u_0$ is a section. Since $u(x)$ and $u_0(x)$ both
+belong to the fiber $Y_x$, we measure the displacement within this
+fiber. The appropriate vector bundle on $N$ is therefore
+\[
+  F=u_0^*T_{Y/N},\qquad T_{Y/N}=\ker(TY\to TN).
+\]
+Choosing a Riemannian metric along the fibers of $Y\to N$, we
+obtain a diffeomorphism over $N$
+\[
+  e_Y\colon V_F\xrightarrow{\ \cong\ }U_Y,\qquad
+  v_x\longmapsto\exp_{u_0(x)}(v_x),
+\]
+from a neighborhood of the zero section in $F$ onto an open
+neighborhood of $u_0(N)$ in $Y$. Indeed, if $\pi\colon T_{Y/N}\to Y$
+is the projection, the map
+\[
+  (\pi,\exp)\colon T_{Y/N}\supseteq V\longrightarrow Y\times_N Y
+\]
+is a diffeomorphism from a sufficiently small neighborhood of
+the zero section onto a neighborhood of the diagonal. Such a map
+is called a \emph{local addition}. Pulling it back along $u_0$ in
+the first factor gives $e_Y$, whose vertical derivative at zero
+is the identity on $F$.
+
+To apply these coordinates to a family of sections we need the
+\emph{entire} image of each section to lie in $U_Y$. By compactness
+of $N$ this is an open condition in families
+(\Cref{lem:Open_Sections_Compact_Domain}). Consequently $e_Y$
+identifies the open $\Sec_N(V_F)$ in $\Sec_N(F)$ with an open
+neighborhood of $u_0$ in $\Sec_N(Y)$. For the circle this says
+that avoiding the antipodal point at every $x$ is open in families.
+
+\section{Writing the equation in vector bundles}
+
+Let $Y,X\to N$ be submersions, and suppose our equation is
+\[
+  P(u)=b,\qquad P(u)=p\circ j^ku,\qquad p\colon J_N^k(Y)\to X
+\]
+for a fixed section $b$ of $X$. Choose a solution $u_0$ and use
+the preceding construction twice. In addition to $e_Y$ we get
+a chart $e_X\colon V_E\to X$ around $b$ with $E=b^*T_{X/N}$.
+We would like to write
+\begin{equation}\label{eq:Locally_Reduced_Operator}
+  \widetilde P(v)=e_X^{-1}\bigl(P(e_Y(v))\bigr).
 \end{equation}
-The $k$-jet map is bounded linear from $H^{k+\ell}$ to $H^\ell$.
-For $\ell>\dim N/2$, substitution into a smooth bundle map defines
-a smooth map on the open set of $H^\ell$ sections taking values in
-its domain. Composing these maps gives the Banach smoothness of
-\eqref{eq:Sobolev_Extension_Nonlinear_Operator}.
-We use the compatible construction in
-\cite[Lemma~3.4.5]{Steffens_Representability_Elliptic_Moduli}.
+This expression makes sense as long as $v$ takes values in $V_F$
+and the output lies in the image of $e_X$. The first condition
+alone gives us very little control over the second.
 
-The extensions commute with the inclusions between Sobolev levels.
-Moreover,
+\begin{example}[An output leaving its coordinate chart]
+  On $N=\R/\Z$ consider the first-order operator
+  \[
+    P(u)(x)=\exp(iu'(x))
+  \]
+  from real-valued functions to circle-valued maps. At $u_0=0$
+  the output is the constant map $1$, around which we take
+  the argument chart on $S^1\setminus\{-1\}$. As in
+  \Cref{ex:Intersecting_Sobolev_Neighborhoods}, consider functions
+  of increasing frequency
+  \[
+    u_m(x)=\frac{1}{m}\sin(2\pi mx),\qquad
+    u_m'(x)=2\pi\cos(2\pi mx).
+  \]
+  Although the functions $u_m$ converge uniformly to zero, each
+  derivative takes the value $\pi$ somewhere, so every $P(u_m)$
+  passes through the excluded point $-1$. If we impose the open
+  condition $|u'|<\pi$ on the first jet, the output stays in
+  the chart and its coordinate is simply $u'$.
+\end{example}
+
+This is why we allowed an open domain in the jet bundle when we
+formulated \Cref{thm:Elliptic_Vector_Bundle_Charts}. In general,
+consider the composite
 \[
- \Gamma(N;E)\cong\lim_\ell H^\ell(N;E)
+  J_N^k(V_F)\xrightarrow{J_N^k(e_Y)}J_N^k(Y)\xrightarrow{p}X.
 \]
-as Fr\'echet spaces, with the smooth-section topology.
-The corresponding statement holds for $Q$ and its Sobolev domains.
-It is a limit statement in convenient manifolds and hence in smooth
-stacks after applying $j_{\mathrm{Con}}$.
-It is not asserted to be a limit statement after passage to derived
-stacks.
-
-\section{Choosing the auxiliary variables by elliptic theory}
-
-Ellipticity makes the missing directions in the image of the derivative
-finite-dimensional. Linear regularity supplies smooth representatives
-of those directions, so a single augmentation works at every Sobolev level.
-
-\begin{definition}
-\label[definition]{def:Fredholm_Operator}
-A bounded linear map between Banach spaces is Fredholm if its kernel
-and cokernel are finite-dimensional and its image is closed.
-Its index is
-$\dim\ker D-\dim\operatorname{coker}D$.
-\end{definition}
-
-\begin{theorem}[Linear elliptic theory]
-\label[theorem]{thm:Elliptic_Fredholm_Regularity}
-A smooth linear elliptic differential operator of order $k$ on a
-closed manifold extends to Fredholm operators
+Let $W$ be the inverse image of $e_X(V_E)$ under this map. It
+is open in $J_N^k(F)$ and contains the jet of the zero section
+because $P(u_0)=b$. On $W$ we can postcompose with $e_X^{-1}$
+to get a smooth map $\widetilde p\colon W\to E$. Thus
+\eqref{eq:Locally_Reduced_Operator} still uses only $k$ derivatives.
+Its domain is
 \[
- D_\ell\colon H^{k+\ell}(N;F)\longrightarrow H^\ell(N;E).
+  Q=(j^k)^{-1}\bigl(\Sec_N(W)\bigr)\subseteq\Sec_N(F),
 \]
-Its kernel consists of smooth sections and is independent of $\ell$.
-Its cokernel is naturally identified with
-$\Gamma(N;E)/D\Gamma(N;F)$, also independently of $\ell$.
-If $v$ is a Sobolev section and $Dv$ is smooth, then $v$ is smooth.
-\end{theorem}
-
-Ellipticity gives both a left and a right parametrix. By
-\citet[Theorems~19.5.1--19.5.2]{Hormander_Analysis_Linear_PDE_III},
-the left parametrix gives closed range and finite-dimensional kernel,
-and the right parametrix gives finite-dimensional cokernel. This is the
-Fredholm result used by \citet[proof of Theorem~3.4.3, p.~68]{Steffens_Representability_Elliptic_Moduli}.
-A basic estimate underlying it is
+an open neighborhood of zero by \Cref{lem:Open_Sections_Compact_Domain}.
+Since the two vertical coordinate derivatives at the centers are
+identities, the chain rule gives
 \[
- \|v\|_{H^{k+\ell}}
- \leq C_\ell\bigl(\|Dv\|_{H^\ell}+\|v\|_{L^2}\bigr).
+  \widetilde P(0)=0,\qquad D_0\widetilde P=D_{u_0}P
+  \colon\Gamma(N;F)\longrightarrow\Gamma(N;E).
 \]
-Ellipticity controls the highest derivatives through $Dv$.
-The lower-order term accommodates the kernel.
-If $Dv$ is smooth, applying a left parametrix recovers $v$ up to a
-smoothing operator, so $v$ is smooth as well. In particular the kernel
-is the same at every Sobolev level. Smooth sections have dense image
-in the finite-dimensional Sobolev cokernel, hence span it. If a smooth
-section lies in the Sobolev image, regularity makes its preimage smooth.
-Thus inclusion induces the asserted isomorphism on cokernels.
+In particular the principal symbols agree.
 
-At the chosen solution, put $D=T_t\widetilde P$ and
-\[
- V=\operatorname{coker}D
-   =\Gamma(N;E)/D\Gamma(N;F).
-\]
-It is finite-dimensional. Choose a linear splitting
-\[
- \iota\colon V\longrightarrow\Gamma(N;E)
-\]
-of the quotient map.
-Concretely, choose a basis of the quotient and one smooth section
-representing each basis vector, and extend linearly.
-The phrase smooth representatives refers to these sections on $N$.
-A map from finite-dimensional $V$ obtained in this way is also smooth
-as a map to the Fr\'echet section space.
-For the running example $P(u)=\Delta u+u^2$ on a closed connected
-Riemannian manifold $N$, the linearization at zero is $D=\Delta$.
-Its cokernel is represented by the constants, so we take $V=\R$
-and let $\iota(a)$ be the constant function $a$
-(\Cref{sec:Running_Example_Double_Point}).
+For ordinary sections $\widetilde P(v)=0$ if and only if
+$P(e_Y(v))=b$. On a derived test manifold a solution also includes
+a path between the outputs, so we have to check that restricting
+the target to a coordinate neighborhood does not lose any of these
+paths.
 
-The augmented derivative is
-\[
- D+\iota\colon\Gamma(N;F)\oplus V\longrightarrow\Gamma(N;E).
-\]
-It is surjective: the image of $\iota$ supplies every missing cokernel
-class. The same is true at every Sobolev level by the linear regularity
-theorem. Its kernel is finite-dimensional.
+\begin{lemma}[Open restriction of a pullback]
+  \label[lemma]{lem:Open_Restriction_Cospan}
+  Suppose we have a map of cospans of derived stacks
+  \[
+    (A\to C\leftarrow B)\longrightarrow(A'\to C'\leftarrow B')
+  \]
+  which is an open inclusion at each object. Then the induced
+  map $A\times_C B\to A'\times_{C'}B'$ is an open inclusion.
+\end{lemma}
 
-For nearby sections we restrict the jet neighbourhood so the principal
-symbol remains elliptic. This is possible because invertibility is open
-and the cosphere bundle of $N$ is compact. It also keeps the Fredholm
-index fixed near the chosen solution.
+\begin{proof}
+  Since $C\to C'$ is a monomorphism, two points of $C(T)$ have
+  the same path anima in $C(T)$ as in $C'(T)$.
+  Hence $A\times_C B\cong A\times_{C'}B$. Both maps in
+  \[
+    A\times_{C'}B\longrightarrow A'\times_{C'}B
+    \longrightarrow A'\times_{C'}B'
+  \]
+  are open inclusions, being pullbacks of $A\to A'$ and $B\to B'$
+  respectively.
+\end{proof}
 
-\section{The augmented operator on Sobolev spaces}
+This is the open case of
+\cite[Lemma~3.4.4]{Steffens_Representability_Elliptic_Moduli}.
 
-The augmented derivative is surjective Fredholm at the chosen solution.
-The Banach implicit function theorem describes its nearby fibres.
-We must then choose the neighbourhoods compatibly, so that they return
-to a single open set of smooth sections.
-
-The version needed here follows from the Banach inverse function theorem.
-
-\begin{theorem}[Implicit function theorem]
-\label[theorem]{thm:Banach_Implicit_Function}
-Let $g\colon B\supseteq O\to C$ be smooth between Banach spaces.
-Suppose $d_bg$ is surjective and its kernel $K$ has a closed complement.
-Then near $b$, there are smooth coordinates in which $g$ is the
-projection from an open subset of $K\times C$ to $C$.
-\end{theorem}
-
-Choose $B=K\oplus B'$ so that $d_bg|_{B'}$ is an isomorphism.
-The bounded inverse theorem makes its inverse bounded.
-The map
-\[
- x\longmapsto\bigl(\operatorname{pr}_K(x-b),g(x)\bigr)
-\]
-has an invertible derivative at $b$, so the inverse function theorem
-gives the required coordinates.
-For a surjective Fredholm operator, the finite-dimensional kernel has
-a closed complement. In the Hilbert spaces used here one can take
-its orthogonal complement.
-
-Consequently, a smooth map with everywhere surjective Fredholm
-derivative has local finite-dimensional fibres.
-More generally, pull it back along a smooth map from a finite-dimensional
-manifold $Z$. In the local coordinates above, the pullback is an open
-subset of $K\times Z$, and its projection to $Z$ is a submersion.
-This family statement is exactly the form required in \Cref{chap:Elliptic_Representability_Smooth_Derived_Bridge}.
-
-Fix an integer $\ell_0>\dim N/2$. For $\ell\geq\ell_0$, define
-\[
- G_\ell(u,a)=\widetilde P_\ell(u)+\iota(a).
-\]
-Within the elliptic jet neighbourhood chosen above, let
-$A_\ell\subseteq Q_{k+\ell}\times V$ consist of all points where
-$dG_\ell$ is surjective Fredholm of index $\operatorname{ind}D+\dim V$.
-This is an open neighbourhood of $(t,0)$ since split surjectivity is
-open and the Fredholm operators of a fixed index form an open set.
-At a smooth point $(u,a)$, linear elliptic regularity identifies the
-kernel and cokernel of $T_u\widetilde P_\ell$ at every level.
-The same holds after adding $\iota$, whose values are smooth.
-Thus the intersection $U=A_\ell\cap(Q\times V)$ is independent of $\ell$.
-
-Let $i_{\ell+1,\ell}\colon Q_{k+\ell+1}\times V\to Q_{k+\ell}\times V$
-be Sobolev inclusion on sections and the identity on $V$. Set
-\[
- U_{\ell_0}=A_{\ell_0},\qquad
- U_{\ell+1}=A_{\ell+1}\cap i_{\ell+1,\ell}^{-1}(U_\ell).
-\]
-Each $U_{\ell+1}$ is open and maps into $U_\ell$. Since the inclusions
-are the identity on smooth sections, induction gives
-$U_\ell\cap(Q\times V)=U$ for every $\ell\geq\ell_0$.
-This is the neighbourhood construction in the proof of
-\cite[Theorem~3.4.3, p.~69]{Steffens_Representability_Elliptic_Moduli}.
-The inverse limit of the resulting domains is $U$ in convenient
-manifolds.
-
-The derivative is independent of the auxiliary variable $a$, since
-$\iota$ is linear. At the chosen section it has the form $D+\iota$.
-The restriction is needed because the derivative in the section variable
-changes with $u$.
-
-\section{Testing submersiveness on smooth families}
-
-We now verify the family condition from the preceding chapter. At each
-Sobolev level, the implicit function theorem gives a finite-dimensional
-pullback. Nonlinear regularity identifies its points with smooth
-solutions, and linear regularity identifies its smooth structure.
-
-\begin{proposition}[Submersiveness of the augmented operator]
-\label[proposition]{prop:Augmented_Operator_Submersive}
-For every ordinary manifold $Z$ and smooth map
-$h\colon Z\to\Gamma(N;E)$, the pullback
-$Z\times^{\mathrm{Sm}}_{j_{\mathrm{Con}}\Gamma(N;E)}j_{\mathrm{Con}}U$
-is represented by a finite-dimensional manifold, submersive over $Z$.
-Hence $j_{\mathrm{Con}}G\colon j_{\mathrm{Con}}U\to
-j_{\mathrm{Con}}\Gamma(N;E)$ is submersive.
+\begin{proposition}[Local vector-bundle reduction]
+  \label[proposition]{prop:Local_Vector_Bundle_Reduction}
+  The coordinates $e_Y$ and $e_X$ identify
+  $\Sol(\widetilde P;0)$ with an open neighborhood of $u_0$ in
+  $\Sol(P;b)$.
 \end{proposition}
 
-This is claim~$(*)$ in the proof of
-\cite[Theorem~3.4.3]{Steffens_Representability_Elliptic_Moduli}.
-The rest of this section is its proof.
+\begin{proof}
+  Apply \Cref{lem:Open_Restriction_Cospan} to the diagram
+  \[
+    \begin{tikzcd}
+      Q \rar["\widetilde P"] \dar["e_Y"']
+        & \Sec_N(V_E) \dar["e_X"] & * \lar["0"'] \dar[equal] \\
+      \Sec_N(Y) \rar["P"'] & \Sec_N(X) & * \lar["b"] .
+    \end{tikzcd}
+  \]
+  For a family $v$ in $Q(T)$, truncating $j^kv$ to order zero
+  shows that $v$ takes values in $V_F$. Hence $Q$ is contained in
+  $\Sec_N(V_F)$ and is open there as well. Both vertical
+  coordinate maps are open by \Cref{lem:Open_Sections_Compact_Domain}.
 
-Let $Z$ be an ordinary finite-dimensional manifold and let
-$h\colon Z\to\Gamma(N;E)$ be smooth.
-At Sobolev level $\ell$, consider
-\begin{equation}\label{eq:Sobolev_Test_Family}
- W_\ell
- =\{(z,u,a)\in Z\times U_\ell:
-       \widetilde P_\ell(u)+\iota(a)=h(z)\}.
-\end{equation}
-The Banach implicit function theorem makes $W_\ell$ a finite-dimensional
-manifold with a submersion $W_\ell\to Z$. It is Hausdorff and second
-countable, as a subspace of $Z\times H^{k+\ell}(N;F)\times V$; the
-Sobolev spaces are separable.
-The dimension of a fibre is the Fredholm index of $G_\ell$, namely
-$\operatorname{ind}D+\dim V$.
+  To check commutativity on $T$-families, observe that
+  \[
+    j^k(e_Y\circ v)=J_N^k(e_Y)\circ j^kv
+  \]
+  on $T\times N$. Indeed, pulling a section back to the infinitesimal
+  neighborhood of the diagonal commutes with applying $e_Y$, and
+  the adjunction in \eqref{eq:Jets_Weil_Restriction} is natural.
+  Now use the definition of $\widetilde p$.
 
-It remains to identify these manifolds with the smooth-stack pullback.
+  In the top row we can enlarge the middle object to $\Sec_N(E)$
+  without changing the pullback, since $\Sec_N(V_E)\to\Sec_N(E)$
+  is a monomorphism. This gives $\Sol(\widetilde P;0)$, and its
+  zero solution maps to $u_0$.
+\end{proof}
 
-At a point of $W_\ell$ the equation reads
+\section{Matching two outputs}
+
+When both sides of our equation vary, we have to measure their
+displacements from the common output in the same coordinates.
+We can already see how the reduction works in a problem with no
+derivatives at all.
+
+\begin{example}[Two curves on the sphere]
+  \label[example]{ex:Matching_Curves_Sphere}
+  Let $N$ be a point and consider two curves through the north
+  pole of $S^2$. Suppose that in a coordinate chart centered at
+  the north pole the curves are given by
+  \[
+    r\longmapsto(r,0),\qquad s\longmapsto(s,s^2).
+  \]
+  Using this one chart for both curves allows us to express the
+  condition that they meet by subtracting their coordinates.
+  The equations become
+  \[
+    r-s=0,\qquad -s^2=0.
+  \]
+  The first equation cuts out the diagonal transversely. Taking
+  its fiber first therefore leaves the derived zero locus of
+  $-s^2$ on the ordinary diagonal, the double point of
+  \Cref{fig:Two_Intersections}.
+
+  We can also see this elimination on the tangent complex.
+  The linearized matching operator at the origin is
+  \[
+    \R^2\longrightarrow\R^2,\qquad (v_1,v_2)\longmapsto(v_1-v_2,0).
+  \]
+  In the coordinates $(v_1-v_2,v_2)$ the first component gives
+  a contractible summand $[\R\xrightarrow{1}\R]$. What remains is
+  $[\R\xrightarrow{0}\R]$, the tangent complex of the double point.
+\end{example}
+
+Now fix a solution $(u_1,u_2)$ of the general matching problem
+with $P_1(u_1)=P_2(u_2)=w$ and put
 \[
- \widetilde P_\ell(u)=h(z)-\iota(a).
+  F_i=u_i^*T_{Y_i/N},\qquad E=w^*T_{X/N}.
 \]
-For $\ell$ sufficiently large in terms of $\dim N$ and $k$, the
-nonlinear elliptic estimate gives a gain of one derivative. A solution
-$u\in H^{k+\ell}$ belongs to $H^{k+\ell+1}$ whenever the right-hand
-side lies in $H^{\ell+1}$ \cite[Theorem~1.2.D]{Taylor_Pseudodifferential_Nonlinear_PDE}.
-Here $h(z)-\iota(a)$ is smooth on $N$, so we can iterate the estimate.
-It follows that $u$ is smooth, as in
-\cite[Lemma~3.4.6]{Steffens_Representability_Elliptic_Moduli}.
-The common smooth trace of the $U_\ell$ then shows that all
-sufficiently high $W_\ell$ have the same underlying set.
-Their transition maps are bijections.
-
-This only compares points. A bijective smooth map between manifolds
-need not be a diffeomorphism, so one further step is necessary.
-
-At a smooth solution $(z,u,a)$, the tangent space along the fibre
-of $W_\ell\to Z$ is
+Use the \emph{same} chart $e_X\colon V_E\to X$ around $w$ in
+both applications of \eqref{eq:Locally_Reduced_Operator}. We get
+open jet domains $W_i\subseteq J_N^k(F_i)$, open sets of sections
+$Q_i$ and a diagram
 \[
- \ker\bigl(T_u\widetilde P_\ell+\iota\bigr).
+  \begin{tikzcd}
+    Q_1 \rar["\widetilde P_1"] \dar["e_{Y_1}"']
+      & \Sec_N(V_E) \dar["e_X"]
+      & Q_2 \lar["\widetilde P_2"'] \dar["e_{Y_2}"] \\
+    \Sec_N(Y_1) \rar["P_1"'] & \Sec_N(X) & \Sec_N(Y_2) \lar["P_2"] .
+  \end{tikzcd}
 \]
-If $(v,b)$ lies in this kernel, then
-$T_u\widetilde P_\ell(v)=-\iota(b)$ is smooth.
-Linear elliptic regularity makes $v$ smooth.
-It follows that the inclusions between Sobolev levels induce
-isomorphisms on these vertical tangent spaces.
+By \Cref{lem:Open_Restriction_Cospan} the pullback of the top
+row is open in the solution stack. Since $\Sec_N(V_E)$ is an
+open substack of $A=\Sec_N(E)$, we may compute the pullback over
+$A$ without changing it. It is important to make this enlargement
+before subtracting, since even the difference of two vectors in
+a small ball can lie outside that ball.
 
-Each $W_\ell\to Z$ is a submersion, and the transition maps are over $Z$.
-The short exact sequences of tangent spaces therefore show that
-$W_{\ell+1}\to W_\ell$ induces an isomorphism on the full tangent space.
-The finite-dimensional inverse function theorem makes it a local
-diffeomorphism. Combined with bijectivity, this makes it a diffeomorphism.
-
-Thus the tower is eventually constant as a tower of manifolds.
-Write $W$ for its limiting manifold; $W\to Z$ is a submersion.
-
-The Sobolev tower for smooth sections is a limit in convenient manifolds,
-and $j_{\mathrm{Con}}$ preserves such limits in smooth stacks.
-Since limits commute with pullbacks, the preceding identification gives
+In $A$ the diagonal is the derived zero locus of subtraction.
+Indeed, the square
 \[
- j_{\mathrm{Con}}W
- \cong Z\times_{j_{\mathrm{Con}}\Gamma(N;E)}^{\mathrm{Sm}}
-                 j_{\mathrm{Con}}U.
+  \begin{tikzcd}
+    A \rar["\mathrm{diag}"] \dar \drar[pullback]
+      & A\times A \dar["{(x,y)\mapsto x-y}"]\\
+    * \rar["0"'] & A
+  \end{tikzcd}
 \]
-This identifies the entire smooth family functor, including its
-smooth dependence on parameters.
-
-The manifold $Z$ and the map $h$ were arbitrary, so $j_{\mathrm{Con}}G$
-is submersive. This proves
-\Cref{prop:Augmented_Operator_Submersive}. The comparison theorem of
-\Cref{chap:Elliptic_Representability_Smooth_Derived_Bridge} then makes
-it submersive in derived stacks too.
-
-\section{The derived chart and its tangent complex}
-
-The derived zero fibre of $G$ is now an ordinary finite-dimensional
-manifold $Z_U$. Its projection onto $V$ gives
-$\kappa\colon Z_U\to V$, and the augmentation identity identifies
+is a pullback since the automorphism $(x,y)\mapsto(x,x-y)$
+takes the diagonal to $A\times\{0\}$. Pulling back along
+$(\widetilde P_1,\widetilde P_2)$ gives
 \[
- Z_U\times_V^{\mathrm{der}}\{0\}
+  Q_1\times_A Q_2\cong
+  (Q_1\times Q_2)\times_A^{\mathrm{der}}\{0\},
 \]
-with an open part of $\Sol(\widetilde P)$.
+where $Q_1\times Q_2\to A$ is given by
+$\widetilde P(v_1,v_2)=\widetilde P_1(v_1)-\widetilde P_2(v_2)$.
+On families the path matching the two outputs becomes a path
+from their difference to zero.
 
-The tangent calculation also follows directly from the augmentation.
-At a zero $(u,0)$, put
+We may regard this as an equation on $F=F_1\oplus F_2$, since the
+jet of a pair of sections is just the pair of their jets. In
+particular $W=W_1\times_N W_2$ is open in $J_N^k(F)$ and cuts out
+$Q=Q_1\times Q_2$ in $\Sec_N(F)$. The linearization at zero is
 \[
- K=\ker(T_u\widetilde P+\iota)=T_{(u,0)}Z_U.
+  D_0\widetilde P(v_1,v_2)=D_{u_1}P_1(v_1)-D_{u_2}P_2(v_2).
 \]
-The derivative of $\kappa$ is projection $K\to V$.
-There is a chain map
+We recognize the linearized matching operator of
+\eqref{eq:Tangent_Complex_Solution_Stack}. In particular the
+ellipticity hypothesis of
+\Cref{def:Elliptic_Differential_Moduli_Problem} is exactly the one
+needed to apply \Cref{thm:Elliptic_Vector_Bundle_Charts} at zero.
+Neither of the two operators needs to be elliptic individually.
+For example, on the circle the operators $u\mapsto(u',0)$ and
+$v\mapsto(0,v')$ each have a one-dimensional source and a
+two-dimensional target in the symbol, but their matching operator
+$(u,v)\mapsto(u',-v')$ has invertible symbol at every nonzero
+covector.
+
+\section{Coordinates for nearby parameters}
+
+Let us now allow the parameter $s$ to vary in a manifold $S$.
+We are given a solution over $s_0$, and we would like to write
+the equation on the same vector bundles for all nearby $s$.
+In the preceding construction we used the solution to choose
+the origins of our coordinates. We may well have no solutions
+at all over nearby parameters, but we can still extend the
+chosen sections to these parameters and use the extensions as
+origins.
+
+\begin{example}[Varying the one-form on the circle]
+  \label[example]{ex:Varying_Circle_One_Form}
+  Fix a solution $u_0$ of $-iu_0^{-1}du_0=b$ as in
+  \Cref{ex:Maps_To_Circle_Coordinates}. If we replace $b$ by
+  $b+s\,dx$, we can continue to use $u=u_0\exp(iv)$ for all
+  $s\in\R$. In these coordinates the equation becomes
+  \[
+    b+dv=b+s\,dx,\qquad\text{or equivalently}\qquad v'=s.
+  \]
+  Integrating around the circle shows that the only parameter
+  admitting a solution in this chart is $s=0$. Nevertheless,
+  $v=0$ gives us a perfectly good origin for every $s$.
+
+  In the augmented equation $v'-s+a=0$ we can absorb the parameter
+  $s$ into the auxiliary variable by setting $a'=a-s$. We are left
+  with the equation $v'+a'=0$ of
+  \Cref{ex:Augmented_Circle_Derivative}, with $s$ a free parameter.
+  That calculation identifies the augmented solution stack on all
+  derived families by $a'=0$ and $v=c$ constant. In our chart $c\in
+  I=(-\pi,\pi)$, and since $a=a'+s$ we obtain
+  \[
+    Z=\R\times I,\qquad \kappa(s,c)=s.
+  \]
+  Because $\kappa$ is a submersion, the total zero locus in this
+  chart is an ordinary interval. Its map to the parameter line,
+  however, is constant with value $0$, so that its derived fiber
+  there is
+  \[
+    I\times\bigl(*\times_\R^{\mathrm{der}}*\bigr).
+  \]
+  The direction in which we varied $b$ is precisely the one
+  missing from the image of differentiation. Allowing $s$ to
+  vary makes the total space smooth, and fixing $s=0$ in the
+  derived sense recovers the one-dimensional obstruction space
+  of $v'=0$.
+\end{example}
+
+In this example the domain and target were fixed, so the same
+map $u_0$ served as a reference map throughout the family. For
+a general family even the domain $M_s$ of a section may vary
+with $s$. Here the properness assumption enters. By Ehresmann's
+theorem the proper submersion $M\to S$ admits a trivialization
 \[
- [K\longrightarrow V]\longrightarrow
- [\Gamma(N;F)\xrightarrow{T_u\widetilde P}\Gamma(N;E)]
+  M|_{S_0}\cong S_0\times N,\qquad N=M_{s_0},
 \]
-given by projection onto $\Gamma(N;F)$ in degree zero and $-\iota$
-in degree minus one. It is a chain map because
-$T_u\widetilde P(v)=-\iota(a)$ for $(v,a)\in K$.
-Surjectivity of the augmented derivative makes this a
-quasi-isomorphism: its degree-zero homology is the original kernel,
-and its degree-minus-one homology is the original cokernel.
+over a coordinate ball $S_0$ around $s_0$, with $N$ compact.
 
-Thus the finite-dimensional derived tangent complex is represented
-by the linearized elliptic equation. Its virtual dimension is
+It remains to transport the coordinates in the two sources and
+the common target. Consider one of these submersions
+$Y\to S_0\times N$ and a section $u_0$ over $\{s_0\}\times N$.
+We have exponential coordinates
 \[
- \dim Z_U-\dim V=\operatorname{ind}(T_u\widetilde P).
+  e_Y\colon V_F\to Y_{s_0},\qquad F=u_0^*T_{Y_{s_0}/N}.
 \]
-At the centre $t$, our choice $V=\operatorname{coker}D$ implies
-$K\cong\ker D$ and $d\kappa=0$.
+For each $x\in N$ we would like to carry a neighborhood of
+$u_0(x)$ in the fiber over $(s_0,x)$ into the fiber over $(s,x)$.
 
-\section{Relative charts and completion of the proof}
-
-To finish the theorem, we carry out the same analytic construction
-with parameters and apply the local representability results. The
-relative chart is the analytic output; gluing uses the solution stack
-already defined before making any coordinate choices.
-
-For a manifold base, the locally reduced operator is
+Choose a horizontal distribution for $Y\to S_0\times N$, that is,
+a smoothly varying complement to the vertical tangent spaces.
+Every tangent vector to the base then has a unique horizontal
+lift at any point above it. Starting at $e_Y(v_x)$ we follow
+these lifts of the velocity vector of the path
 \[
- (s,u)\longmapsto(s,\widetilde P_s(u)).
+  r\longmapsto\bigl(s_0+r(s-s_0),x\bigr),\qquad 0\le r\le 1,
 \]
-At a chosen solution $t=(s_0,u_0)$, use the cokernel of the vertical
-operator $T_{u_0}\widetilde P_{s_0}$.
-It is also the cokernel of the total derivative: the total derivative
-has the block form
+as in \Cref{fig:Horizontal_Transport_Chart}. The endpoint of
+the lifted path will be the point with coordinate $v_x$ in the
+new fiber.
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[>=stealth]
+    \draw[->] (-.7,0)--(6.7,0) node[right] {$S_0\times N$};
+    \draw[very thick,blue,->] (0,0)--(5.95,0);
+    \foreach \t in {0,6} {
+      \draw[gray,dashed,->] (\t,1.05)--(\t,.15);
+      \draw[gray] (\t,1.05)--(\t,4.35);
+      \fill (\t,0) circle (1.7pt);
+    }
+    \node[below] at (0,0) {$(s_0,x)$};
+    \node[below] at (6,0) {$(s,x)$};
+    \node[above] at (0,4.35) {$Y_{(s_0,x)}$};
+    \node[above] at (6,4.35) {$Y_{(s,x)}$};
+    \draw[very thick,blue!45] (0,1.4)--(0,3.3);
+    \draw[very thick,blue!45] (6,2.1)--(6,4);
+    \foreach \h in {1.4,3.3} {
+      \draw[dashed,blue] (0,\h) .. controls (2,{\h-.5})
+        and (4,{\h+1.2}) .. (6,{\h+.7});
+    }
+    \draw[blue,thick,->] (0,2.35) .. controls (2,1.85)
+      and (4,3.55) .. (6,3.05);
+    \draw[thick,->] (0,2.98) .. controls (2,2.48)
+      and (4,4.18) .. (6,3.68);
+    \fill[blue] (0,2.35) circle (1.8pt) node[left] {$u_0(x)$};
+    \fill[blue] (6,3.05) circle (1.8pt) node[right] {$u_s(x)$};
+    \fill (0,2.98) circle (1.8pt) node[left] {$e_Y(v_x)$};
+    \fill (6,3.68) circle (1.8pt) node[right] {$e_{Y,s}(v_x)$};
+  \end{tikzpicture}
+  \caption{Horizontal lifts of the same path transport the origin
+    and its coordinate neighborhood. We keep $x$ fixed as the
+    parameter moves from $s_0$ to $s$.}
+  \label[figure]{fig:Horizontal_Transport_Chart}
+\end{figure}
+
+For $s=s_0$ the lift is constant. By smooth dependence for
+ordinary differential equations, the lift exists up to time
+one and its endpoint depends smoothly on $(s,v_x)$ on an open
+neighborhood of $\{s_0\}\times 0(N)$ in $S_0\times F$. To use
+these coordinates for whole sections we need a neighborhood of
+product form. We record the compactness argument, since we will
+use it again for the jets.
+
+\begin{lemma}[A common neighborhood]
+  \label[lemma]{lem:Common_Neighborhood_Compact_Fiber}
+  Let $K$ be a compact subset of a space $A$. Any open subset of
+  $S_0\times A$ containing $\{s_0\}\times K$ contains a product
+  $B\times D$ of open neighborhoods of $s_0$ and $K$.
+\end{lemma}
+
+\begin{proof}
+  Cover $\{s_0\}\times K$ by finitely many open rectangles
+  $B_a\times D_a$ in the given open subset, each with $s_0\in B_a$.
+  Then $B=\bigcap_a B_a$ and $D=\bigcup_a D_a$ have the desired
+  property.
+\end{proof}
+
+Applying the lemma to the zero section of $F$, we may shrink
+$S_0$ and $V_F$ so that the endpoint $e_{Y,s}(v_x)$ is defined
+on all of $S_0\times V_F$. Lifting the reverse path and applying
+$e_Y^{-1}$ gives a smooth inverse on an open set by uniqueness
+and smooth dependence of lifts. Thus we obtain an open embedding
+$S_0\times V_F\to Y$ over $S_0\times N$ extending $e_Y$, as in
+\cite[Lemma~3.2.20]{Steffens_Representability_Elliptic_Moduli}.
+The sections $u_s(x)=e_{Y,s}(0_x)$ now give the desired origins.
+Their construction used only the submersion and the original
+section $u_0$, so it makes sense independently of the equation.
+
+The corresponding open in the relative section stack is
 \[
- (\dot s,v)\longmapsto
- \bigl(\dot s,\partial_s\widetilde P(\dot s)
-                    +T_{u_0}\widetilde P_{s_0}(v)\bigr),
+  \Sec_{(S_0\times N)/S_0}(S_0\times V_F)
+  \cong S_0\times\Sec_N(V_F).
 \]
-and subtracting the parameter term in the target identifies its
-kernel and cokernel with those of the vertical operator.
+Indeed, over a given $T\to S_0$ both sides ask for a map
+$T\times N\to V_F$ over $N$. Openness follows by the same
+projection argument as in \Cref{lem:Open_Sections_Compact_Domain}.
+See \cite[Lemma~3.2.21]{Steffens_Representability_Elliptic_Moduli}.
 
-Choose smooth representatives $\iota$ at this solution and repeat the
-Sobolev construction on $S\times Q\times V$.
-A smooth family parametrized by a manifold $Z$ is now a map
-$Z\to S\times\Gamma(N;E)$, written $(s(z),h(z))$.
-Its equation is
+We now have coordinates on fixed bundles $F_1,F_2,E$ for both
+sources and the common target. To apply the vector-bundle theorem
+we still have to choose a common domain for the operators in
+these coordinates. Relative jets differentiate only along $N$
+and commute with restriction to opens and smooth base change
+\cite[Proposition~3.3.9]{Steffens_Representability_Elliptic_Moduli}.
+Thus for each $i$ the jets for which the source coordinates are
+defined and the output lies in the target chart form an open
+subset
 \[
- \widetilde P_{s(z),\ell}(u)+\iota(a)=h(z).
+  \mathcal W_i\subseteq S_0\times J_N^k(F_i).
 \]
-At each $z$ the nonlinear estimate applies to the fixed operator
-$\widetilde P_{s(z)}$ with the same threshold, since $k$ and $\dim N$
-are fixed. The vertical tangent calculation likewise holds at fixed
-$z$. Together with the Banach submersion over $Z$, this gives the same
-identification of smooth families and proves the required submersiveness.
+Since the two zero sections give the chosen solution at $s_0$,
+this open contains $\{s_0\}\times j^k0(N)$. Applying
+\Cref{lem:Common_Neighborhood_Compact_Fiber} to the compact set
+$j^k0(N)$ and shrinking $S_0$ for both operators, we obtain
+open neighborhoods $W_i$ of $j^k0(N)$ with
+$S_0\times W_i\subseteq\mathcal W_i$.
 
-\Cref{chap:Elliptic_Representability_Smooth_Derived_Bridge} therefore
-produces relative Kuranishi charts: around every solution, an open
-substack of the solution stack is a quasi-smooth derived scheme over
-the base. This is exactly the input assumed in
-\Cref{sec:Open_Covers_Parameter_Families}, where these charts are
-glued by the open atlas criterion and the case of a smooth stack base is
-reduced to manifold bases. This completes the proof of
-\Cref{thm:Relative_Elliptic_Representability}, subject to the analytic
-and geometric input theorems explicitly quoted above.
-
-\section{The running example as a double point}
-\label[section]{sec:Running_Example_Double_Point}
-
-Return to $P(u)=\Delta u+u^2$ on closed connected $N$.
-At zero, the cokernel of $\Delta$ is represented by constants.
-Take $V=\R$ and $\iota(a)=a$. The augmented equation is
+As over a point, $W=W_1\times_N W_2$ defines a single open
+$Q\subseteq\Sec_N(F_1\oplus F_2)$. Subtraction in each fiber gives
+a smooth jet map $S_0\times W\to E$ and hence an operator
 \[
- \Delta u+u^2+a=0.
+  S_0\times Q\longrightarrow S_0\times\Sec_N(E),\qquad
+  (s,v)\longmapsto(s,\widetilde P_s(v)).
 \]
-Its derivative at $(0,0)$ is $(v,b)\mapsto\Delta v+b$, which is
-surjective.
+Naturality of jet prolongation applies just as before, now on
+$T\times N$ for any $T\to S_0$. We can therefore use
+\Cref{lem:Open_Restriction_Cospan} and the pullback square for
+subtraction with all products taken over $S_0$. Thus the relative
+zero locus is open in $\Sol(\mathcal E)|_{S_0}$ and contains our
+solution. We have $\widetilde P_{s_0}(0)=0$ and the required
+elliptic vertical derivative there. As in the circle example,
+$\widetilde P_s(0)$ may well be nonzero.
 
-Write $u=c+w$, where $c$ is constant and $w$ has mean zero.
-Let $\langle g\rangle$ denote the average of a function over $N$.
-The mean-zero part of the augmented equation is
+\section{Open covers and parameter families}
+\label[section]{sec:Open_Covers_Parameter_Families}
+
+We have constructed the local coordinates we need around a
+solution over a manifold of parameters. In passing from this
+calculation to the full representability theorem we will use
+locality twice, in the two ways discussed in
+\Cref{chap:Coherence_Descent_Local_Representability}.
+
+Over a manifold $S$, the charts around individual solutions will
+give an open cover of $\Sol(\mathcal E)$. When $S$ is a smooth
+stack, we first cover the parameter stack itself by manifolds
+$B$ and solve the problem over each $B$. The maps $B\to S$ need
+only admit local lifts collectively. For a family over $BG$, for example, we can use $*\to BG$, since we can trivialize a torsor
+locally on its base (\Cref{ex:Finite_Quotient_Relative}).
+
+\begin{proof}[Proof of \Cref{thm:Relative_Elliptic_Representability}]
+  Suppose first that $S$ is a manifold. For each real solution
+  $t$ over $s_0\in S$ apply \Cref{thm:Elliptic_Vector_Bundle_Charts}
+  to the operator just constructed at $(s_0,0)$. We obtain an
+  open neighborhood of $t$
+  \[
+    \Sol(\mathcal E)_t\cong Z_t\times_{V_t}^{\mathrm{der}}\{0\}
+  \]
+  with $Z_t$ submersive over an open $S_0\subseteq S$. This is
+  precisely the local model for a quasi-smooth map in
+  \cite[Definition~2.1.53(3)]{Steffens_Representability_Elliptic_Moduli}.
+  The calculation at the end of the proof of
+  \Cref{thm:Elliptic_Vector_Bundle_Charts} gives the same conclusion
+  in our terminology. The relative cotangent complex is perfect
+  of amplitude $[0,1]$, also after base change. Each chart is
+  locally of finite presentation.
+
+  In identifying each chart with an open substack we had to
+  compare families over arbitrary derived manifolds. To see that
+  these opens cover it suffices to look at real points. Indeed,
+  given a family $T\to\Sol(\mathcal E)$, the inverse images of
+  the charts are open in $T$. Every point of $T$ determines a
+  real solution $t$ and hence belongs to the inverse image of
+  the chart centered at $t$. This is precisely the argument of
+  \Cref{cor:Open_Atlas_Real_Points}.
+
+  We have thus constructed an open atlas. By
+  \Cref{thm:Open_Local_Representability} we obtain a derived
+  scheme representing $\Sol(\mathcal E)$. Local finite presentation
+  and quasi-smoothness over $S$ hold on the charts and hence
+  globally. Pulling this scheme back along any derived manifold
+  $T\to S$ gives the required scheme over $T$.
+
+  Finally let $S$ be a smooth stack. As explained in
+  \Cref{sec:Smooth_Stacks_As_Derived_Stacks}, the maps $B\to S$
+  from ordinary manifolds jointly give an effective epimorphism
+  in derived stacks, where we read $S$ as $j_!S$. For each such
+  map we have
+  \[
+    \Sol(\mathcal E)\times_S B\cong\Sol(\mathcal E_B)
+  \]
+  by \eqref{eq:Relative_Sections_Base_Change} and base change
+  for jets. The family $M_B\to B$ is proper, and the operators
+  on its fibers are the original fiber operators, so the manifold
+  case applies.
+
+  To see how this gives the assertion over an arbitrary $T\to S$,
+  choose an open cover of $T$ by $T_a$ on which the parameter
+  lifts to some $B_a$. Over $T_a$ we have
+  \[
+    \bigl(\Sol(\mathcal E)\times_S T\bigr)\times_T T_a
+      \cong \Sol(\mathcal E_{B_a})\times_{B_a}T_a.
+  \]
+  On the right we have a derived scheme locally of finite
+  presentation and quasi-smooth over $T_a$. On the left we
+  recognize the restriction of the desired solution stack to
+  an open subset of $T$. The conclusion now follows from
+  \Cref{cor:Local_Representability_Relative}, since local finite
+  presentation can also be checked on an open cover.
+\end{proof}
+
+Let us return to the difficulty of comparing charts that we
+encountered in \Cref{sec:Local_Zero_Loci_Not_Enough}. Suppose
+that over a manifold of parameters we made different choices of
+coordinates, Sobolev levels and error directions around two
+solutions. Write
 \[
- \Delta w+2cw+w^2-\langle w^2\rangle=0.
+  X_i=Z_i\times_{V_i}^{\mathrm{der}}\{0\},\qquad i=1,2,
 \]
-On mean-zero functions, $\Delta$ is an isomorphism between the relevant
-Sobolev spaces. The implicit function theorem, with parameter $c$,
-gives a unique small solution $w=w(c)$.
-Since $w=0$ solves the equation for every $c$, uniqueness implies
-$w(c)=0$.
-
-The remaining average equation is $a=-c^2$.
-Hence near zero the augmented solution manifold is the curve
+for the resulting charts. We can write down their overlap
+without knowing how to compare $Z_1$ with $Z_2$ or even whether
+$V_1$ and $V_2$ have the same dimension. Each chart comes with
+an open inclusion into the same solution stack, so we form
 \[
- c\longmapsto(u=c,\ a=-c^2).
+  \begin{tikzcd}
+    X_{12} \rar[hook] \dar[hook] \drar[pullback] & X_2 \dar[hook]\\
+    X_1 \rar[hook] & \Sol(\mathcal E).
+  \end{tikzcd}
 \]
-Its Kuranishi map is $\kappa(c)=-c^2$.
-Multiplying the target by $-1$ identifies its derived zero locus
-with that of $c^2$.
+Both projections are open inclusions by base change. A family in
+$X_{12}$ consists of a description in each chart together with an
+identification of the two resulting families of solutions. Thus
+the pullback gives us both the open subsets on which we should
+compare the charts and the isomorphism between them.
 
-The local function ring is therefore
+For three charts the same construction gives
 \[
- \Cinfty(\R)/(c^2)\cong\R[c]/(c^2).
+  X_{123}=X_1\times_{\Sol(\mathcal E)}X_2
+                 \times_{\Sol(\mathcal E)}X_3.
 \]
-The real solution set is one point, but it has a nontrivial infinitesimal
-direction. Its tangent complex is $[\R\xrightarrow0\R]$ in degrees
-$0,-1$, agreeing with the kernel and cokernel of $\Delta$.
-This is the finite-dimensional singularity encoded by the original
-infinite-dimensional equation.
+Forgetting any one of the three descriptions maps this triple
+overlap to the corresponding double overlap. These are the first
+terms and face maps of the \v{C}ech nerve of the atlas, and
+continuing in this way supplies all the higher compatibilities
+of \Cref{sec:Gluing_An_Open_Atlas}. This is where we benefit from
+having defined the entire solution stack before constructing any
+of its charts.
 
-\section{Further remarks and exercises}
+We can also recover the infinitesimal description of the moduli
+problem from any one of these charts.
 
-The construction used auxiliary sections and Sobolev completions.
-We explain how these choices affect the presentations, and distinguish
-the representability theorem from the further compactness questions
-needed for enumerative applications.
+\begin{corollary}[The deformation-obstruction complex]
+  \label[corollary]{cor:Relative_Matching_Tangent_Complex}
+  In \Cref{thm:Relative_Elliptic_Representability}, let
+  $t=(u_1,u_2)$ be a solution over $s$ with common output $w$.
+  Then the relative tangent complex at $t$ is quasi-isomorphic to
+  \[
+    \bigl[\Gamma(N;F_1\oplus F_2)
+    \xrightarrow{D}\Gamma(N;E)\bigr]
+    \qquad\text{in degrees }0,-1,
+  \]
+  where $N=M_s$, $F_i=u_i^*T_{Y_{i,s}/N}$ and $E=w^*T_{X_s/N}$.
+  Here $D$ is the linearized matching operator
+  \eqref{eq:Tangent_Complex_Solution_Stack}. In particular the
+  relative virtual dimension at $t$ is $\operatorname{ind}D$.
+\end{corollary}
 
-The auxiliary space is not unique. Any finite-dimensional collection
-of smooth sections surjecting onto the cokernel can be used.
-Adding unnecessary representatives increases the dimension of the
-augmented zero manifold and the number of auxiliary equations together.
-The resulting presentations still describe open parts of the same
-intrinsic solution stack.
+\begin{proof}
+  Compute the relative tangent complex in the fiber over $s$.
+  Our chart identifies the vertical derivative at the origin
+  with $D$, so \Cref{prop:Elliptic_Chart_Tangent_Complex} applies.
+\end{proof}
 
-A change of Sobolev exponent is also auxiliary. The regularity argument
-identifies the resulting finite-dimensional manifolds at sufficiently
-high levels and compares their universal smooth families.
-This is stronger than observing that their real solution sets agree.
-It explains why the theorem belongs to the original smooth equation,
-rather than to a chosen Banach completion.
+\section{The global solution space for maps to the circle}
+\label[section]{sec:Global_Circle_Solutions}
 
-The analytic input proves representability and quasi-smoothness.
-Compactness of the domain $N$ does not imply compactness of its
-solution moduli object. Compactifying that object and constructing
-enumerative invariants require further geometric arguments.
+We have seen how to construct a chart around a single solution
+of the equation on the circle. In this example we can identify
+the space obtained by gluing all the charts. As in
+\Cref{ex:Varying_Circle_One_Form}, fix a real one-form $b$ on
+$N=\R/\Z$ and a solution $u_0$ of $-iu_0^{-1}du_0=b$. Write
+$\mathcal X\to\R$ for the derived solution stack of the family
+\[
+  -iu^{-1}du=b+s\,dx,\qquad u\colon N\to S^1.
+\]
+Our chart around $u_0$ contained solutions only over $s=0$.
+In choosing that chart we required $u/u_0$ to admit an argument
+with values in $(-\pi,\pi)$, thereby excluding all maps of
+winding number different from that of $u_0$.
 
-\begin{exercise}
-For a Fredholm map $D$ and a cokernel splitting $\iota$, verify directly
-that $\ker(D+\iota)\cong\ker D$.
-Then replace $V$ by a larger auxiliary space and calculate the change
-in the kernel dimension.
+To find the other solutions, put $q=u/u_0$. An ordinary solution
+satisfies $-iq^{-1}dq=s\,dx$, so on the universal cover of the
+circle we have
+\[
+  q(x)=\lambda e^{isx},\qquad \lambda\in S^1.
+\]
+This descends to the circle precisely when $s=2\pi m$ for some
+$m\in\Z$. The integer $m$ is the winding number of $q$, or
+equivalently the difference between the winding numbers of $u$
+and $u_0$.
+
+\begin{proposition}[The circles of solutions]
+  \label[proposition]{prop:Global_Circle_Solutions}
+  The smooth families $u_{m,\lambda}(x)=\lambda u_0(x)e^{2\pi imx}$
+  induce an isomorphism of derived stacks over $\R$
+  \[
+    \coprod_{m\in\Z}S^1\xrightarrow{\ \cong\ }\mathcal X,
+    \qquad (m,\lambda)\longmapsto (2\pi m,u_{m,\lambda}).
+  \]
+\end{proposition}
+
+\begin{proof}
+  We have accounted for all real solutions. To identify the
+  families near $(2\pi m,u_{m,\lambda})$, take $u_{m,\lambda}$
+  as the reference map and write $u=u_{m,\lambda}\exp(iv)$
+  with $v$ taking values in $I=(-\pi,\pi)$. Our equation becomes
+  \[
+    v'=s-2\pi m.
+  \]
+  By \Cref{ex:Varying_Circle_One_Form}, with the parameter
+  translated by $2\pi m$, the entire derived chart is the
+  ordinary interval $I$ over $s=2\pi m$, parametrized by the
+  constant $v=c$. The displayed map on the corresponding open
+  arc of the $m$th circle is exactly this chart, via
+  $c\mapsto\lambda e^{ic}$.
+
+  These arcs cover the source, and the charts cover the target
+  by \Cref{cor:Open_Atlas_Real_Points}. The inverse on each chart
+  reads off the phase $u(0)/u_0(0)$ in the $m$th circle. Since
+  the charts are ordinary intervals, their overlaps are ordinary
+  open subsets on which these inverse maps agree. They therefore
+  glue to the desired inverse.
+\end{proof}
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[>=stealth]
+    \draw[->] (-5.85,0)--(5.85,0) node[right] {$s$};
+    \foreach \t/\val in {-4.6/{-4\pi},-2.3/{-2\pi},0/0,2.3/{2\pi},4.6/{4\pi}} {
+      \draw[very thick,blue] (\t,1.65) circle (.63);
+      \draw[->,dashed] (\t,.95)--(\t,.12);
+      \fill (\t,0) circle (1.8pt) node[below] {$\val$};
+    }
+    \node at (-5.83,1.65) {$\cdots$};
+    \node at (5.83,1.65) {$\cdots$};
+  \end{tikzpicture}
+  \caption{Each circle of solutions maps to a single parameter.
+    Moving one circle to the right increases the winding number
+    of the map by one.}
+  \label[figure]{fig:Circles_Over_Parameter_Line}
+\end{figure}
+
+The total space in \Cref{fig:Circles_Over_Parameter_Line} is an
+ordinary one-dimensional manifold. To recover the solutions for a
+\emph{fixed} one-form we must take a derived fiber of its map to
+the parameter line. Away from the points $2\pi m$ the fiber is
+empty. Over $2\pi m$ the map on the corresponding circle factors
+through the point $\{2\pi m\}$, so after translation we get
+\[
+  \mathcal X\times_{\R}^{\mathrm{der}}\{2\pi m\}
+    \cong S^1\times\bigl(*\times_\R^{\mathrm{der}}*\bigr).
+\]
+Thus the free choice of phase contributes a tangent line and the
+periodicity condition contributes an obstruction line. The
+relative virtual dimension is zero, in agreement with the index
+of differentiation on the circle.
+
+\section{Exercises}
+
+\begin{exercise}[Differentiating a change of angle]
+  In \Cref{ex:Maps_To_Circle_Coordinates}, compute $d_Nu_v$ for
+  $u_v=u_0\exp(iv)$. For a real function $h$ on $N$, differentiate
+  $d_Nu_{v+th}$ at $t=0$. Identify the coefficient of $d_Nh$ with
+  the derivative of $r\mapsto u_0(x)\exp(ir)$ at $r=v(x)$. How
+  does this coefficient cancel when we vary $-iu_v^{-1}d_Nu_v$?
 \end{exercise}
 
-\begin{exercise}
-In the running example, replace $u^2$ by $u^3$.
-Use the mean-zero equation to compute the local Kuranishi map.
-Compare the resulting classical function ring and tangent complex.
+\begin{exercise}[The derivative of the exponential coordinates]
+  For a section $u_0$ of a submersion $Y\to N$ and a vertical
+  vector $v_x$ at $u_0(x)$, compute the velocity at zero of
+  $t\mapsto\exp_{u_0(x)}(tv_x)$. Deduce that two choices of
+  fiberwise metric give a change of coordinates whose vertical
+  derivative at the zero section is the identity.
 \end{exercise}
 
-The detailed analytic construction is
-\cite[Lemmas~3.4.5--3.4.6 and the proof of Theorem~3.4.3,
-pp.~67--70]{Steffens_Representability_Elliptic_Moduli}.
-The distinction between limits in smooth stacks and derived stacks
-is discussed in its Remark 3.4.7.
+\begin{exercise}[Openness and compactness]
+  For compact $N$ and open $W\subseteq J_N^k(F)$, describe the
+  open set of parameters $t$ for which $j^ku_t$ lies in $W$.
+  Now take $N=\R$ and $k=0$. Which functions $u_t(x)=1-tx$ avoid
+  zero? Deduce that the inclusion of nowhere vanishing sections
+  of the trivial line bundle is not open.
+\end{exercise}
+
+\begin{exercise}[Changing the common target chart]
+  In \Cref{ex:Matching_Curves_Sphere}, change the target
+  coordinates by $(x,y)\mapsto(x,y+x^2)$ for both curves.
+  Recover the same derived zero locus by eliminating the first
+  equation. What goes wrong if we make this change for just
+  the first curve and then subtract the two coordinate pairs?
+\end{exercise}
+
+\begin{exercise}[A common jet domain]
+  Consider $P_s(u)=\exp(i(u'+su))$ on $\R/\Z$. For $|s|<1$
+  find a single open neighborhood of the zero section in the
+  first jet bundle on which all the outputs avoid $-1$.
+  Show that no such neighborhood works for all $s\in\R$.
+\end{exercise}
+
+\begin{exercise}[The relative tangent complex of the circles]
+  Compute the relative tangent complex of the map in
+  \Cref{fig:Circles_Over_Parameter_Line} using the derivative of
+  the projection to $\R$. Compare with the complex of
+  differentiation on periodic functions by using evaluation
+  at zero in degree zero and integration in degree $-1$.
+\end{exercise}
+
+\begin{exercise}[A family over a quotient stack]
+  Let a finite group $G$ act on the target circle by rotations.
+  For a $G$-torsor $P\to T$ consider maps from the circles in
+  $T\times N$ to the corresponding fibers of $P\times_G S^1$.
+  Explain why the equation $-iu^{-1}du=b$, differentiated along
+  $N$, is independent of a local trivialization of $P$.
+  Use \Cref{ex:Finite_Quotient_Relative,prop:Global_Circle_Solutions}
+  to describe the derived stack of solutions over $BG$ and its
+  pullback along $*\to BG$.
+\end{exercise}

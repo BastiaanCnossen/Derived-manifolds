@@ -1,8 +1,10 @@
 % !TEX root = ../main.tex
 
 % Give the second heading its own PDF destination, then resume the
-% section and theorem counters where the first half of Talk 4 ended.
+% counters shared by the two halves of Talk 4.
+\edef\talkfourlastfigure{\arabic{figure}}
 \edef\talkfourlastsection{\arabic{section}}
+\edef\talkfourlastequation{\arabic{equation}}
 \edef\talkfourlasttheorem{\arabic{theorem}}
 \addtocounter{chapter}{-1}
 \let\talkfourHchapter\theHchapter
@@ -11,227 +13,210 @@
 \chapter{Derived manifolds}
 \label[chapter]{chap:From_Smooth_Algebra_To_Derived_Manifolds}
 \renewcommand{\thechapter}{\arabic{chapter}}
+\setcounter{figure}{\talkfourlastfigure}
 \setcounter{section}{\talkfourlastsection}
+\setcounter{equation}{\talkfourlastequation}
 \setcounter{theorem}{\talkfourlasttheorem}
 
-Consider again the origin $0\colon *\to\R$. We saw in
-\Cref{chap:Ordinary_Finite_Limit_Completion_Manifolds} that its
-self-intersection in the ordinary finite-limit completion is the point.
-Could a different enlargement give a better answer? In any ordinary
-category in which $*$ is terminal, the universal property forces
+In an ordinary category with finite limits the self-intersection
+of a point is always a point. Indeed, given any map $p\colon *\to X$
+from the terminal object, the square
 \[
-  *\times_{\R}*\cong *.
+  \begin{tikzcd}
+    * \rar[equal] \dar[equal] \drar[pullback] & * \dar["p"]\\
+    * \rar["p"'] & X
+  \end{tikzcd}
 \]
-Indeed, for each object $T$ there is exactly one pair of maps $T\to *$,
-and their composites with $0$ agree. Thus the point itself represents
-the pullback. This argument works for a point in any ambient manifold.
+is a pullback, since for every test object $T$ there is a unique
+pair of maps $T\to *$ and their composites with $p$ agree.
 
-The intersection of two points in a line has expected dimension
-$0+0-1=-1$. Moving one copy of the origin slightly gives an empty
-transverse intersection, so the intersection class vanishes. The ordinary
-self-pullback, however, is a single point of dimension zero. A single
-point represents a nonzero class in unoriented bordism, since the
-boundary of a compact one-manifold has an even number of points.
-Spivak uses this example to show that no ordinary category can satisfy
-his general cup-product formula in cobordism
-\cite[Definition~1.7 and Proposition~1.10]{Spivak_Derived_Smooth_Manifolds}.
-We return to bordism in \Cref{thm:Spivak_Derived_Bordism_Comparison}.
+Let us look a little more closely at what it means for these
+composites to agree when $p$ is the origin of the real line.
+To give a map from $T$ to the self-intersection
+\[
+  P=*\times_{\R}*
+\]
+we have to check that the zero map $T\to\R$ is equal to itself.
+Suppose that we were asked instead to \emph{choose an
+identification} of the zero map with itself. Even when there is
+only one map to consider, there might be many ways of making
+this choice.
 
-The ordinary argument turns on what it means for the two composites
-to agree. Suppose we could specify an identification between them
-as part of a point of the pullback. The two maps to $*$ would still
-be unique, but their common composite could have several
-self-identifications. We first introduce the language for such a
-pullback, then calculate the self-intersection of the origin and
-formulate the universal property of derived manifolds.
+A familiar situation in which we keep track of identifications
+arises in topology. If we identify two points of a space by
+choosing a path between them, there may be many such choices
+even up to homotopy. For instance, a path on the circle from
+a point to itself can wind around the circle any number of times.
+In our application the two things we wish to identify are maps,
+so the relevant paths will live in a space of maps. In particular,
+to understand the self-intersection of the origin we will need
+to describe the space of maps to the line when the source $T$
+is itself a derived intersection.
 
-\section{Pullbacks with higher identifications}
+We will see that allowing such identifications in the universal
+property of \Cref{chap:Ordinary_Finite_Limit_Completion_Manifolds}
+leads to the theory of derived manifolds. Using the description
+of their rings of functions due to Carchedi and Steffens, we will
+calculate $P$ and find a test object $T$ that distinguishes it
+from the point.
+
+On a first reading one can take
+\Cref{thm:Universal_Property_Derived_Manifolds_Cinfty_Rings}
+for granted and follow the calculation in
+\Cref{sec:Derived_Self_Intersection_Origin}. The proof, beginning
+in \Cref{sec:Animated_Regular_Zero_Loci}, explains why transverse
+intersections remain unchanged and how to extend functors from
+manifolds to derived manifolds.
+
+\section{Pullbacks and identifications}
 \label[section]{sec:Equality_As_Structure}
 
-For sets, asking whether two elements are equal is a yes-or-no
-question. For points of a space, one can instead ask for a path between
-them, and then for a homotopy between two such paths. Animae give us
-a language for these successive identifications.
+If we use paths to identify points, we can in turn use homotopies
+to identify paths, homotopies between homotopies to identify
+these, and so on. We will use the following language for the
+resulting structure, independently of whether it comes to us
+in the guise of a topological space.
 
 \begin{definition}[Anima, informal description]
-\label[definition]{def:Anima_Conceptual}
-An \emph{anima} behaves like a set in which the identifications between
-any two elements themselves form an anima. Identifications can be composed
-and inverted, with the usual identities holding through coherent higher
-identifications.
+  \label[definition]{def:Anima_Conceptual}
+  An \emph{anima} is a homotopy type. We think of it as having
+  elements, identifications between elements, identifications between
+  identifications, and so on. Identifications can be composed and
+  inverted, with the usual laws holding up to coherent higher
+  identifications.
 \end{definition}
 
-We write $\An$ for the category of animae, understood in the higher
-categorical sense described below. A set determines a discrete anima, a groupoid determines one whose
-identifications are its isomorphisms, and a topological space $X$
-determines its homotopy type $\Pi_\infty(X)$. In the last example,
-paths give identifications and homotopies of paths give identifications
-between them. For instance, the pullback of the base point of
-$\Pi_\infty(S^1)$ along itself is its based loop anima. This is
-equivalent to the discrete anima $\Z$ because each winding-number
-component of the loop space is contractible.
+We write $\An$ for the $\infty$-category of animae. For instance,
+a groupoid gives an anima in which the identifications are the
+isomorphisms in the groupoid, and a set gives a discrete anima
+in which the only identifications are identities. For a topological
+space $X$ we denote its homotopy type by $\Pi_\infty(X)$.
 
-In an $\infty$-category, the morphisms between two objects form an
-anima. Composition is associative and unital with coherent higher
-identifications. Ordinary categories are examples in which all the
-hom animae are discrete. To form a pullback, we now apply the
-universal property to these hom animae.
-Let
+Consider a diagram of animae $X\xrightarrow{f}Z\xleftarrow{g}Y$.
+An element of the pullback $X\times_ZY$ is a triple
 \[
-  X\xrightarrow{f}Z\xleftarrow{g}Y
+  x\in X,\qquad y\in Y,\qquad \alpha\colon f(x)\cong g(y).
 \]
-be a diagram in an $\infty$-category $C$. Its pullback is characterized by
-natural equivalences of animae
+In the picture of \Cref{fig:Path_In_Pullback} we could have
+chosen a path passing below the hole in $Z$. This would give
+another element over the same pair $(x,y)$, and there is no
+homotopy between these two paths keeping their endpoints fixed.
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[>=stealth]
+    \filldraw[fill=blue!5,draw=blue!65!black]
+      (-3.75,0) ellipse (.95 and .78);
+    \filldraw[fill=blue!5,draw=blue!65!black]
+      (3.75,0) ellipse (.95 and .78);
+    \filldraw[even odd rule,fill=blue!5,draw=blue!65!black]
+      (0,0) ellipse (2.34 and 1.14) (0,0) circle (.32);
+    \node at (-3.75,1.15) {$X$};
+    \node at (3.75,1.15) {$Y$};
+    \node at (0,1.49) {$Z$};
+    \draw[->,thick] (-3.46,0)--(-1.22,0) node[pos=.32,above] {$f$};
+    \draw[->,thick] (3.46,0)--(1.22,0) node[pos=.32,above] {$g$};
+    \draw[red,very thick] (-1.12,0) .. controls (-.56,.84) and
+      (.56,.84) .. (1.12,0) node[midway,above] {$\alpha$};
+    \draw[gray,dashed] (-1.12,0) .. controls (-.56,-.84) and
+      (.56,-.84) .. (1.12,0);
+    \fill (-3.46,0) circle (1.7pt) node[left] {$x$};
+    \fill (3.46,0) circle (1.7pt) node[right] {$y$};
+    \fill (-1.12,0) circle (1.7pt) node[below left] {$f(x)$};
+    \fill (1.12,0) circle (1.7pt) node[below right] {$g(y)$};
+  \end{tikzpicture}
+  \caption{A point of the pullback includes a choice of path from $f(x)$ to $g(y)$.}
+  \label[figure]{fig:Path_In_Pullback}
+\end{figure}
+
+More generally, to identify two triples we must identify the
+two $x$'s and the two $y$'s and give a homotopy making the
+resulting square in $Z$ commute. When $Z$ is a set, an
+identification $\alpha$ exists precisely when $f(x)=g(y)$
+and is then unique, so we recover the usual matching condition.
+
+In the special case where $X=Y=*$ and both maps select $z\in Z$,
+the only datum left to specify is a loop at $z$. The pullback
+is therefore the anima $\Omega_z Z$ of based loops in $Z$.
+For the circle this gives
+\[
+  *\times_{\Pi_\infty(S^1)} *\simeq\Z.
+\]
+Indeed, if we take the base point to be the image of $0$ under
+the covering $\R\to\R/\Z\cong S^1$, lifting a loop starting
+at zero gives a path from zero to an integer. For each integer
+the anima of such paths is contractible by straight-line
+interpolation.
+
+In an $\infty$-category $C$ the morphisms from $T$ to $X$ form an
+anima $\Hom_C(T,X)$. Composition is associative and unital up to
+coherent higher identifications. Ordinary categories are the special
+case where all these animae are discrete. The usual universal property
+of a pullback now reads
 \[
   \Hom_C(T,X\times_ZY)
   \simeq
-  \Hom_C(T,X)
-  \times_{\Hom_C(T,Z)}
-  \Hom_C(T,Y)
+  \Hom_C(T,X)\times_{\Hom_C(T,Z)}\Hom_C(T,Y)
 \]
-for all $T\in C$.
+naturally in $T$. Thus a $T$-point consists of maps $a\colon T\to X$
+and $b\colon T\to Y$ together with an identification of $fa$ and
+$gb$. The right side also specifies how to identify such triples.
 
-Informally, a generalized $T$-point consists of
-\[
-  a\colon T\to X,
-  \qquad
-  b\colon T\to Y,
-  \qquad
-  \alpha\colon f\circ a\cong g\circ b.
-\]
-The identification $\alpha$ is part of the datum. Equalities between choices of
-$\alpha$, and all subsequent coherence, are contained in the pullback of hom
-animae. In particular, a map from $T$ to the self-intersection of a
-point $*\to X$ now amounts to a loop in $\Hom_C(T,X)$ based at the
-composite $T\to *\to X$.
-
-For a derived intersection the ambient $\infty$-category is the
-opposite of a category of rings. We now describe its hom animae and
-compute the self-intersection in that category.
-
-\section{Animated \texorpdfstring{$\Cinfty$}{C-infinity}-rings and compact objects}
-\label[section]{sec:Animated_Finite_Limit_Envelope}
-
-The definition of a $\Cinfty$-ring object extends to any $\infty$-category
-$C$ with finite products by taking $\operatorname{Alg}_{\Cinfty}(C)
-=\Fun^\times(\mathrm{Euc},C)$. We apply it first to $C=\An$.
-
-\begin{definition}[Animated $\Cinfty$-ring]
-  \label[definition]{def:Animated_Cinfty_Ring}
-  An \emph{animated $\Cinfty$-ring} is a finite-product-preserving functor
-  \[
-    A\colon\mathrm{Euc}\longrightarrow\An.
-  \]
-  We denote their $\infty$-category by
-  \[
-    \operatorname{Alg}_{\Cinfty}(\An)
-    =
-    \Fun^\times(\mathrm{Euc},\An).
-  \]
-\end{definition}
-
-An ordinary $\Cinfty$-ring is the special case in which every value $A(\R^n)$
-is a set, regarded as a $0$-truncated anima. Animated rings allow the smooth
-operations themselves to interact with higher equality data.
-
-Write $A\otimes^{\mathbb L}_{\infty,B}C$ for a pushout of animated
-$\Cinfty$-rings.
-For an animated ring $D$, the components of $D(\R)$ form its ordinary
-ring $\pi_0D$. Based loops at zero up to homotopy give $\pi_1D$,
-and the higher homotopy groups at zero give $\pi_iD$.
-
-There is a useful calculation rule. For ordinary $\Cinfty$-rings
-$A\leftarrow B\to C$, if one of the maps out of $B$ is surjective, then
-\[
-  \pi_i(A\otimes^{\mathbb L}_{\infty,B} C)
-  \cong \operatorname{Tor}^{B}_i(A,C).
-\]
-On the right we take a free resolution of $A$ over the underlying
-ordinary ring $B$ and tensor it over $B$ with $C$.
-
-\begin{example}[The derived self-intersection of the origin]
-\label[example]{ex:Animated_Self_Intersection_Origin}
-For the diagram $*\to\R\leftarrow *$, the corresponding diagram of
-rings is $\R\leftarrow B\to\R$, where $B=\Cinfty(\R)$ and both maps
-are evaluation at zero. Multiplication by $x$ gives
-a free resolution $0\to B\xrightarrow{x}B\to\R\to0$. Indeed, the ideal of
-functions vanishing at zero is $(x)$ by Hadamard's lemma, and a smooth
-function annihilated by $x$ vanishes on a dense open set. Tensoring
-this resolution over $B$ with $\R$ gives the zero differential.
-Thus the self-intersection has $\pi_0=\R$, $\pi_1=\R$, and all higher
-groups vanish. For the derived zero locus of $t\mapsto t^2$,
-tensoring the same resolution along $x\mapsto t^2$ gives multiplication
-by $t^2$, which is injective. Here the infinitesimal information is
-the nilpotent class of $t$ in $\pi_0=\Cinfty(\R)/(t^2)$.
-\end{example}
-
-The surjectivity hypothesis enters in passing to Tor. For a pushout
-of animated rings along a map surjective on $\pi_0$, forgetting the
-smooth operations gives a pushout of simplicial commutative
-$\R$-algebras. This is the effective epimorphism case of
-\citet[Theorem~3.32, Lemma~4.6 and Corollary~4.7]{Carchedi_Steffens_Universal_Derived_Manifolds}.
-For ordinary inputs, the Tor spectral sequence for that pushout has
-only its internal-degree-zero row, giving the formula above
-\cite[Remark~4.2]{Carchedi_Steffens_Universal_Derived_Manifolds}.
-
-\paragraph{Finite presentation for animated rings.}
-For ordinary $\Cinfty$-rings, \Cref{prop:Filtered_Colimit_Criterion} expresses
-finite presentation by preservation of filtered colimits. We use the same
-criterion here, applied to the whole mapping anima.
-
-\begin{definition}[Homotopical finite presentation]
-  \label[definition]{def:Homotopically_Finitely_Presented_Cinfty_Ring}
-  An animated $\Cinfty$-ring $A$ is \emph{homotopically finitely presented} if
-  it is compact in $\operatorname{Alg}_{\Cinfty}(\An)$, meaning that the functor
-  \[
-    \Hom_{\operatorname{Alg}_{\Cinfty}(\An)}(A,-)
-    \colon
-    \operatorname{Alg}_{\Cinfty}(\An)
-    \longrightarrow
-    \An
-  \]
-  preserves filtered colimits.
-\end{definition}
-
-The free ring on $n$ generators is the discrete algebra $\Cinfty(\R^n)$.
-Indeed its hom anima into $B$ is $B(\R^n)$ by Yoneda. Finite products of
-animae commute with sifted colimits, so sifted colimits of algebras
-are computed by evaluation. In particular these free rings are compact.
-
-Write $\mathcal A=\operatorname{Alg}_{\Cinfty}(\An)$ and let
-$\mathcal A_{\mathrm{fp}}$ denote its full subcategory of compact
-objects. The category $\mathcal A$ is the sifted-colimit completion of
-$\mathrm{Euc}\catop$. Its compact objects are precisely the retracts of
-finite colimits of finitely generated free rings
-\cite[Theorems~3.10--3.11 and Lemma~3.21]{Carchedi_Steffens_Universal_Derived_Manifolds}.
-Indeed, finite colimits of compact objects are compact since filtered
-colimits of animae commute with finite limits. Conversely, a presentation
-of $A$ as a colimit of free rings expresses it as a filtered colimit of
-colimits over finite simplicial subsets of the indexing simplicial set.
-If $A$ is compact, its identity factors through one of these finite
-colimits, exhibiting $A$ as a retract.
-
-\begin{warning}
-  \label[warning]{warn:Ordinary_Fp_Not_Necessarily_Animated_Fp}
-  An ordinary finitely presented $\Cinfty$-ring need not remain compact when it
-  is regarded as a discrete animated $\Cinfty$-ring. Thus the ordinary
-  envelope is not simply a full subcategory of the animated envelope obtained
-  by declaring every ordinary object discrete.
-\end{warning}
-
-The analogous warning for an arbitrary algebraic theory is recorded in
-\citet[Warning~3.28]{Carchedi_Steffens_Universal_Derived_Manifolds}.
-The truncation functor $\pi_0$ does send homotopically finitely presented
-animated rings to finitely presented ordinary rings, but the reverse passage
-can require retaining higher relation data.
+For the self-intersection $P$ of the origin the anima in
+which we must choose a path is $\Hom_C(T,\R)$. Since
+$\Hom_C(T,*)$ is contractible, the same calculation as for
+based loops gives
+\begin{equation}\label{eq:Origin_Self_Intersection_Loops}
+  \Hom_C(T,P)\simeq\Omega_0\Hom_C(T,\R).
+\end{equation}
+One might wonder how this could help us, given that the real
+line is contractible. The distinction here is that $\R$ denotes
+the smooth line in our as yet unspecified category $C$.
+For instance, if we want the inclusion of manifolds into $C$
+to be fully faithful, then $\Hom_C(*,\R)$ must be the
+\emph{discrete} anima of real numbers. More generally, for
+every manifold $T$ we must get the discrete anima of smooth
+functions on $T$, so only a new test object can detect
+nontrivial loops in \eqref{eq:Origin_Self_Intersection_Loops}.
 
 \section{The universal property of derived manifolds}
 \label[section]{sec:Derived_Manifolds_Universal_Pair}
 
-The self-intersection has supplied the missing excess direction in
-degree one. We now return to the question of
-\Cref{chap:Ordinary_Finite_Limit_Completion_Manifolds} and allow the
-target of a functor on manifolds to be an $\infty$-category.
+We would like to repeat the construction of
+\Cref{chap:Ordinary_Finite_Limit_Completion_Manifolds}, now
+allowing $\infty$-categories as targets. There is one further
+point to consider. In recovering a manifold from an open tubular
+neighborhood $U$ we used the inclusion $i\colon M\to U$ and the
+retraction $r\colon U\to M$.
+Starting with $U$ and the idempotent $e=i\circ r$ alone, we
+would like to be able to recover the object $M$ through which
+$e$ factors with $ri=\operatorname{id}_M$.
+
+In an ordinary category with finite limits this is automatic.
+For any idempotent $e\colon X\to X$ take the equalizer
+$s\colon Y\to X$ of $e$ and $\operatorname{id}_X$. Since
+$e^2=e$, the map $e$ factors as $sr$ for some $r\colon X\to Y$.
+Then $srs=es=s$ gives $rs=\operatorname{id}_Y$ since $s$ is
+monic. We say that $s$ and $r$ \emph{split} the idempotent.
+
+\begin{example}[The equalizer of the identity with itself]
+  \label[example]{ex:Equalizer_Identity_Loops}
+  Let us try this construction in $\An$, even for the identity
+  of an anima $X$. To split the identity we can of course take
+  $Y=X$ and $r=s=\operatorname{id}_X$. The equalizer, however,
+  has as its elements pairs consisting of a point $x\in X$
+  and an identification of $x$ with itself. Its projection to
+  $X$ therefore has fiber $\Omega_x X$ over $x$. For
+  $X=\Pi_\infty(S^1)$ we just saw that this fiber is $\Z$,
+  so the projection is far from an equivalence.
+\end{example}
+
+Thus the ordinary argument for splitting idempotents breaks
+down for the very reason that self-intersections have become
+interesting. We will ask separately that coherent idempotents
+split, a property called \emph{idempotent completeness}.
+We spell out the coherence involved in
+\Cref{sec:From_Smooth_Algebra_Summary_Supplementary_Materials}.
 
 \begin{definition}[Universal property of derived manifolds]
   \label[definition]{def:Universal_Infinity_Category_Derived_Manifolds}
@@ -248,9 +233,100 @@ target of a functor on manifolds to be an $\infty$-category.
   terminal object. For such a pair we write $\mathrm{DMfd}$ for $D$.
 \end{definition}
 
-Here idempotent completeness means that coherent idempotents split,
-as explained in \Cref{sec:From_Smooth_Algebra_Summary_Supplementary_Materials}.
-The following theorem constructs a pair with this universal property.
+As in \Cref{thm:Ordinary_Finite_Limit_Completion_Manifolds},
+the universal property determines what the extension $\widehat F$
+of a functor $F$ must do to every intersection. In particular,
+if $F$ preserves the point and transverse pullbacks, then
+\[
+  \widehat F(P)\simeq *\times_{F(\R)}* .
+\]
+For an ordinary target category this is always the point, whereas
+for $C=\An$ we obtain the loop anima of $F(\R)$ based at $F(0)$.
+We will find an example of such an $F$ with nontrivial loops in
+\Cref{sec:Derived_Self_Intersection_Origin}.
+
+\section{Animated \texorpdfstring{$\Cinfty$}{C-infinity}-rings and derived manifolds}
+\label[section]{sec:Animated_Finite_Limit_Envelope}
+
+In \Cref{sec:Ordinary_Finite_Limit_Envelope} we saw that
+restricting $F$ to Euclidean spaces gives a $\Cinfty$-ring
+object in the target category. Taking $\An$ as our target thus
+suggests looking for a line whose elements can have interesting
+identifications and on which we can still perform all smooth
+operations.
+
+\begin{definition}[Animated $\Cinfty$-ring]
+  \label[definition]{def:Animated_Cinfty_Ring}
+  An \emph{animated $\Cinfty$-ring} is a finite-product-preserving functor
+  \[
+    A\colon\mathrm{Euc}\longrightarrow\An.
+  \]
+  We denote their $\infty$-category by
+  \[
+    \operatorname{Alg}_{\Cinfty}(\An)
+    =
+    \Fun^\times(\mathrm{Euc},\An).
+  \]
+\end{definition}
+
+Write $\mathcal A=\operatorname{Alg}_{\Cinfty}(\An)$. We call
+$A(\R)$ the underlying anima of $A$. For instance, a smooth function
+$f\colon\R^n\to\R$ gives an operation $A(\R)^n\to A(\R)$ acting
+also on identifications. Taking components gives an ordinary
+$\Cinfty$-ring $\pi_0 A$. For $k>0$ we write $\pi_k A$ for the
+$k$th homotopy group of $A(\R)$ at zero.
+
+An ordinary $\Cinfty$-ring defines an animated $\Cinfty$-ring with discrete
+values. In particular $\Cinfty(\R^n)$ still represents the functor
+taking $A$ to its anima of $n$-tuples. By Yoneda,
+\[
+  \Hom_{\mathcal A}(\Cinfty(\R^n),A)\simeq A(\R^n)\simeq A(\R)^n.
+\]
+In particular the free ring on one generator represents the
+underlying anima, just as in ordinary smooth algebra it represented
+the underlying set.
+
+To specify which rings should correspond to derived manifolds
+we also need an analogue of finite presentation. Here we can
+use \Cref{prop:Filtered_Colimit_Criterion} almost verbatim.
+The only change is that we must keep track of the entire anima
+of solutions as we pass to a filtered colimit.
+
+\begin{definition}[Homotopical finite presentation]
+  \label[definition]{def:Homotopically_Finitely_Presented_Cinfty_Ring}
+  An animated $\Cinfty$-ring $A$ is \emph{homotopically finitely presented} if
+  it is compact in $\operatorname{Alg}_{\Cinfty}(\An)$, meaning that the functor
+  \[
+    \Hom_{\operatorname{Alg}_{\Cinfty}(\An)}(A,-)
+    \colon
+    \operatorname{Alg}_{\Cinfty}(\An)
+    \longrightarrow
+    \An
+  \]
+  preserves filtered colimits.
+\end{definition}
+
+We write $\mathcal A_{\mathrm{fp}}$ for the full subcategory of
+these rings. From now on, finite presentation for an animated
+ring always means compactness in $\mathcal A$. For a discrete
+ring we will specify the category when the distinction matters
+(\Cref{warn:Ordinary_Fp_Not_Necessarily_Animated_Fp}).
+
+The category $\mathcal A$ admits all small colimits
+\cite[Proposition~3.6]{Carchedi_Steffens_Universal_Derived_Manifolds}.
+Since finite products of animae commute with filtered colimits,
+we can compute filtered colimits of animated rings by evaluation
+on each Euclidean space. The formula above for maps out of a
+free ring therefore shows that the free rings on finitely many
+generators are compact.
+
+Starting with these free rings we can form further compact rings
+by taking finite colimits, since filtered colimits of animae
+commute with finite limits. We can also take retracts. In
+\Cref{sec:Animated_Envelope_Proof} we will see that this accounts
+for every compact animated ring. The geometric significance of
+the category so obtained is the content of the following theorem
+of \citet[Definition~2.1, Theorem~5.3 and Corollary~5.4]{Carchedi_Steffens_Universal_Derived_Manifolds}.
 
 \begin{theorem}[Derived manifolds from animated $\Cinfty$-rings]
   \label[theorem]{thm:Universal_Property_Derived_Manifolds_Cinfty_Rings}
@@ -269,86 +345,185 @@ The following theorem constructs a pair with this universal property.
   \]
 \end{corollary}
 
-The corollary follows from uniqueness of the universal pair. For the
-theorem we must answer two questions. Algebraically, why do compact
-animated rings give the finite limits generated by Euclidean spaces?
-Geometrically, why does a transverse pullback still give the correct
-pushout after animation? Applying $\pi_0$ to an animated pushout gives
-the ordinary pushout, since $\pi_0$ is left adjoint to the inclusion of
-discrete rings. Thus \Cref{thm:Transverse_Pullbacks_Pushouts} already
-identifies $\pi_0$. We will calculate the higher homotopy groups for a regular
-zero locus, then reduce an arbitrary transverse pullback to that case.
-The universal property follows by extending functors from Euclidean
-spaces to manifolds
-\cite[Definition~2.1, Theorem~5.3 and Corollary~5.4]{Carchedi_Steffens_Universal_Derived_Manifolds}.
+Indeed, the universal property gives a functor in each direction
+extending the given functor on manifolds. Both composites extend
+the same functor as the identity, so are naturally isomorphic to it.
 
-\section{The animated finite-limit envelope}
-\label[section]{sec:Animated_Envelope_Proof}
+For a derived manifold $X$ write $\mathcal O(X)$ for its animated
+ring of functions. If $T$ has ring $A$, the formula for the free
+ring on one generator reads
+\[
+  \Hom_{\mathrm{DMfd}}(T,\R)\simeq A(\R).
+\]
+Thus we have found the anima whose loops occur in
+\eqref{eq:Origin_Self_Intersection_Loops}. We will use the theorem
+to compute an example before proving it.
 
-Let $j^{\mathrm{fp}}\colon\mathrm{Euc}\to(\mathcal A_{\mathrm{fp}})\catop$
-be the inclusion of the free rings, with variance reversed. We will
-extend a functor on Euclidean spaces by first allowing it to take
-values in presheaves and then using compactness to show that these
-presheaves are representable.
+\section{The derived self-intersection of the origin}
+\label[section]{sec:Derived_Self_Intersection_Origin}
 
-\begin{theorem}[Animated finite-limit envelope]
-  \label[theorem]{thm:Animated_Cinfty_Finite_Limit_Envelope}
-  For every idempotent-complete $\infty$-category $C$ with finite
-  limits, restriction along $j^{\mathrm{fp}}$ gives an equivalence
+Write $A_P=\mathcal O(P)$. Since a pullback of derived manifolds
+corresponds to a pushout of animated rings, we have the two squares
+\[
+  \begin{tikzcd}
+    P \rar \dar \drar[pullback] & * \dar["0"] \\
+    * \rar["0"'] & \R
+  \end{tikzcd}
+  \qquad
+  \begin{tikzcd}
+    \Cinfty(\R) \rar["0^*"] \dar["0^*"'] \drar[pushout]
+      & \R \dar \\
+    \R \rar & A_P .
+  \end{tikzcd}
+\]
+Taking $\pi_0$ gives the ordinary pushout of
+\Cref{prop:Ordinary_Self_Intersections_Collapse}. Indeed, maps from an
+animated ring to a discrete ring factor uniquely through its ring
+of components, so $\pi_0$ is left adjoint to the inclusion of
+ordinary rings. In particular $\pi_0A_P=\R$. To tell $A_P$ apart from
+$\R$ we must calculate its higher homotopy groups.
+
+We write $A\otimes^{\mathbb L}_{\infty,B}C$ for the pushout of
+$A\leftarrow B\to C$ in $\mathcal A$. For the calculation we need the
+following comparison with ordinary commutative algebra.
+
+\begin{fact}[Computing an animated pushout by Tor]
+  \label[fact]{fact:Animated_Pushout_Tor}
+  Let $A\leftarrow B\to C$ be ordinary $\Cinfty$-rings. If at least
+  one of the maps out of $B$ is surjective, then
   \[
-    \Fun^{\mathrm{lex}}\bigl((\mathcal A_{\mathrm{fp}})\catop,C\bigr)
-    \simeq\Fun^\times(\mathrm{Euc},C).
+    \pi_k(A\otimes^{\mathbb L}_{\infty,B}C)
+      \cong\operatorname{Tor}^{B}_k(A,C).
   \]
-\end{theorem}
+  On the right we use the underlying commutative rings. We may
+  resolve either $A$ or $C$ by free $B$-modules, tensor over $B$
+  with the other module and take homology in degree $k$.
+\end{fact}
 
-\begin{proof}
-  Let $F\colon\mathrm{Euc}\to C$ preserve finite products. For $c\in C$
-  the functor $B_c(T)=\Hom_C(c,F(T))$ is an animated $\Cinfty$-ring.
-  To each $A\in\mathcal A$ assign the presheaf on $C$ given by
+We use this fact without proof. A map of animated $\Cinfty$-rings
+is an effective epimorphism precisely when it is surjective on
+$\pi_0$. For pushouts along such a map we may forget the smooth
+operations and compute the pushout in simplicial commutative
+$\R$-algebras
+\cite[Theorem~3.9, Remark~3.18 and Corollary~4.7]{Carchedi_Steffens_Universal_Derived_Manifolds}.
+For ordinary inputs, the Tor spectral sequence for that pushout has
+only its internal-degree-zero row, giving the formula above
+\cite[Remark~4.2]{Carchedi_Steffens_Universal_Derived_Manifolds}.
+
+Without the surjectivity hypothesis even the degree-zero formula
+can fail. For example, the ordinary tensor product over $\R$ of two
+copies of $\Cinfty(\R)$ misses the function $e^{xy}$ on the plane,
+as we saw in \Cref{sec:Coproducts_Impose_Equations}.
+
+The surjection we need in our example is evaluation at the
+origin. Writing $B=\Cinfty(\R)$ with coordinate $x$, we have
+a free resolution of $\R$ over $B$ given by
+\[
+  0\longrightarrow B\xrightarrow{x}B\xrightarrow{0^*}\R
+  \longrightarrow 0.
+\]
+Indeed, the kernel of evaluation is $(x)$ by Hadamard's lemma,
+and multiplication by $x$ is injective since a function killed
+by $x$ vanishes on a dense open set.
+
+This one resolution suffices to compare all three intersections
+from \Cref{chap:Why_Derived_Manifolds}. In each case we take
+the fiber over zero of a map $h\colon M\to\R$. Tensoring the
+resolution with $\Cinfty(M)$ along $h^*$ replaces multiplication
+by $x$ by multiplication by $h$, so the groups $\pi_1$ and
+$\pi_0$ of the resulting ring are the kernel and cokernel of
+this multiplication. All higher groups vanish.
+
+\begin{example}[The derived self-intersection of the origin]
+  \label[example]{ex:Animated_Self_Intersection_Origin}
+  For the two pictures in \Cref{fig:Two_Intersections} we can
+  restrict the equation of the vertical axis or of the parabola
+  to the horizontal axis, taking $h(x)=x$ or $h(x)=x^2$ up to
+  sign. For the self-intersection of the origin we take $M=*$
+  and $h=0$. Thus we obtain
   \[
-    \widetilde F(A)(c)=\Hom_{\mathcal A}(A,B_c).
+    \begin{array}{lccc}
+      \toprule
+      \text{Intersection} & \text{Complex in degrees }1,0
+        & \pi_0 & \pi_1 \\
+      \midrule
+      \text{Two axes}
+        & B\xrightarrow{x}B & \R & 0 \\[3pt]
+      \text{Line and parabola}
+        & B\xrightarrow{x^2}B & B/(x^2) & 0 \\[3pt]
+      \text{Origin with itself}
+        & \R\xrightarrow{0}\R & \R & \R \\
+      \bottomrule
+    \end{array}
   \]
-  This assignment takes colimits in $A$ to limits of presheaves. On
-  $A=\Cinfty(T)$ its value at $c$ is $B_c(T)=\Hom_C(c,F(T))$ by Yoneda,
-  so it extends the composite of $F$ with the Yoneda embedding $y$.
-  More precisely, consider the category of finitely generated free rings
-  over $A$. It has finite coproducts, formed by taking the coproduct of
-  the free rings with its induced map to $A$, so it is sifted.
-  By Yoneda density, the colimit of this diagram of representables is
-  the presheaf $A$. Sifted colimits of animated $\Cinfty$-rings are
-  computed pointwise, so this is also a colimit in $\mathcal A$.
-  Mapping it into $B_c$ gives the limit over the opposite indexing
-  category, exactly the pointwise right Kan extension formula for $yF$.
+  Multiplication by $x^2$ is just as injective as multiplication
+  by $x$, so the tangency, although nontransverse, gives the
+  ordinary double point. In the last row $x$ already vanishes
+  on the first copy of the point. Imposing its vanishing a
+  second time gives a class in degree one.
+\end{example}
 
-  When $A$ is compact, it is a retract of a finite colimit of free rings.
-  Hence $\widetilde F(A)$ is a retract of a finite limit of representables.
-  The image of $y$ is closed under both operations since $C$ has finite
-  limits and is idempotent-complete. The formula therefore defines a
-  functor $\widehat F\colon(\mathcal A_{\mathrm{fp}})\catop\to C$,
-  left exact because $y$ detects limits. It is the right Kan extension
-  of $F$ along $j^{\mathrm{fp}}$ since the pointwise limits just computed
-  in presheaves are represented in $C$.
+We can now exhibit a test object that distinguishes $P$ from
+the point. For any derived manifold $T$ with ring $A$,
+\eqref{eq:Origin_Self_Intersection_Loops} reads
+\[
+  \Hom_{\mathrm{DMfd}}(T,P)\simeq\Omega_0 A(\R).
+\]
+As long as $A$ is discrete, even if it contains nilpotents,
+the right side is contractible. We need a ring with nonzero
+$\pi_1$, and the last row of the calculation has just supplied
+one. Taking \emph{$P$ itself} as our test object gives
+\[
+  \pi_0\Hom_{\mathrm{DMfd}}(P,P)\cong\pi_1A_P\cong\R.
+\]
+In particular the identity and the constant map through the
+point lie in different components, since they act on $\pi_1A_P$
+by the identity and zero, respectively. Thus the functor
+$F=\Hom_{\mathrm{DMfd}}(P,i(-))$ gives the promised example in
+\Cref{sec:Derived_Manifolds_Universal_Pair}.
 
-  For a left-exact $G$ on $(\mathcal A_{\mathrm{fp}})\catop$, the unit
-  $G\to\widehat{G j^{\mathrm{fp}}}$ is an equivalence on free rings by
-  full faithfulness of $j^{\mathrm{fp}}$. Both functors preserve finite
-  limits and retracts, so it is an equivalence everywhere. The counit
-  is evaluation on free rings, already identified by Yoneda. These
-  natural maps give the asserted equivalence of functor categories.
-\end{proof}
-
-This is \citet[Theorem~3.22]{Carchedi_Steffens_Universal_Derived_Manifolds}.
-To use it for manifolds we must show that their function rings are
-compact and identify the effect of the functor on transverse pullbacks.
+It remains to prove
+\Cref{thm:Universal_Property_Derived_Manifolds_Cinfty_Rings}.
+The first row of the calculation suggests how to begin. We
+will show that for every transverse intersection the positive
+homotopy groups vanish, and then return to the description
+of solution objects in \eqref{eq:Ordinary_Solution_Object} to
+prove the universal property.
 
 \section{Regular zero loci and compactness of function rings}
 \label[section]{sec:Animated_Regular_Zero_Loci}
 
-Let $g=(g_1,\ldots,g_q)\colon M\to\R^q$ be smooth and write $Z=g^{-1}(0)$.
-When $0$ is a regular value, \Cref{cor:Function_Ring_Regular_Zero_Locus}
-identifies $\Cinfty(Z)$ with the quotient by $(g_1,\ldots,g_q)$.
-We now compute the positive homotopy groups of the same pushout in
-animated rings.
+For a single equation $g=0$ on $M$ we computed the homotopy
+groups of the ring of the derived zero locus using the complex
+$A\xrightarrow{g}A$, where $A=\Cinfty(M)$. To impose two
+equations $g_1=g_2=0$ we will tensor the corresponding two
+complexes over $A$. This gives the \emph{Koszul complex}
+\[
+  0\longrightarrow A
+  \xrightarrow{\binom{-g_2}{g_1}} A^2
+  \xrightarrow{(g_1\;\;g_2)} A\longrightarrow 0
+\]
+with the rightmost copy of $A$ in degree zero. A cycle in
+degree one is a relation $a_1g_1+a_2g_2=0$ between the two
+equations. Whatever $g_1$ and $g_2$ may be, there is always
+the relation $-g_2g_1+g_1g_2=0$ coming from commutativity.
+The first differential makes this relation and all its
+multiples boundaries.
+
+For instance, take $g_1=x$ and $g_2=y$ on the plane. If
+$a_1x+a_2y=0$, then $a_2$ vanishes on the vertical axis by
+continuity, so $a_2=bx$ by Hadamard's lemma. Substituting
+and canceling $x$ gives $a_1=-by$. Thus every relation in
+this example is a boundary. This calculation also applies in
+local coordinates near any common zero at which $g_1$ and
+$g_2$ have independent differentials.
+
+More generally, let $g=(g_1,\ldots,g_q)\colon M\to\R^q$ be
+smooth and write $Z=g^{-1}(0)$. When $0$ is a regular value,
+\Cref{cor:Function_Ring_Regular_Zero_Locus} identifies the
+quotient by $(g_1,\ldots,g_q)$ with $\Cinfty(Z)$. We will
+show that the Koszul complex on these equations has no homology
+in positive degrees.
 
 \begin{proposition}[Derived transverse zero locus]
   \label[proposition]{prop:Animated_Regular_Zero_Locus}
@@ -362,33 +537,46 @@ animated rings.
 
 \begin{proof}
   Write $B=\Cinfty(\R^q)$. The evaluation $B\to\R$ is surjective,
-  so we may compute the homotopy groups by Tor. The coordinates
+  so \Cref{fact:Animated_Pushout_Tor} applies. The coordinates
   $x_1,\ldots,x_q$ form a regular sequence in $B$. Indeed, quotienting
   by the first $j$ coordinates gives the functions on the corresponding
   coordinate subspace by Hadamard's lemma, and multiplication by the
-  next coordinate is injective there. At each step, adjoining the next
-  two-term Koszul factor takes the mapping cone of multiplication by
-  that coordinate. The long exact homology sequence gives only the
-  next quotient in degree zero. Thus the Koszul complex on all $q$
-  coordinates is a finite free resolution of $\R$ over $B$.
+  next coordinate is injective there by the same density argument
+  as for the origin. To resolve $\R$, tensor the complexes
+  \[
+    B\xrightarrow{x_j}B,\qquad 1\leq j\leq q,
+  \]
+  over $B$, each in degrees one and zero. To see the effect
+  of adjoining the next factor, suppose inductively that the
+  complex on $x_1,\ldots,x_j$ has homology only in degree zero,
+  where it is $B/(x_1,\ldots,x_j)$. Tensoring with the next
+  factor forms the mapping cone of multiplication by $x_{j+1}$.
+  By the long exact sequence of the cone, the only possible
+  homology groups are the kernel and cokernel of multiplication
+  by $x_{j+1}$ on this quotient, in degrees one and zero
+  respectively. Since the kernel vanishes and the cokernel is
+  the next quotient, we obtain by induction a finite free
+  resolution of $\R$ over $B$.
   Tensoring it with $\Cinfty(M)$ replaces $x_j$ by $g_j$. Its degree
   $p$ term is $\Cinfty(M)\otimes_{\R}\Lambda^p((\R^q)^\vee)$, with
   differential contraction by $g$. Write $e_j$ for the $j$th coordinate
   covector, so that $d(e_j)=g_j$.
 
-  To compute its homology, take the same complex of sheaves on $M$.
-  Near a point of $Z$, the submersion theorem gives coordinates in
-  which $g_1,\ldots,g_q$ are the first $q$ coordinates. The coordinate
-  calculation identifies the homology there with smooth functions on
-  $Z$ in degree zero. Off $Z$, some $g_j$ is locally invertible and
-  exterior multiplication by $e_j/g_j$ contracts the complex.
-  These local identifications use restriction to $Z$ as augmentation.
-  Global sections are exact on sheaves of smooth-function modules on
-  $M$ since local lifts of a section can be multiplied by a subordinate
-  partition of unity and summed to give a global lift. The global
-  complex therefore has homology $\Cinfty(Z)$ in degree zero and zero
-  in positive degrees. This proves that the comparison is an
-  equivalence.
+  We can compute the homology locally on $M$ by replacing
+  $\Cinfty(M)$ with the sheaf of smooth functions in each term. The
+  reason is that global sections are exact on sheaves of
+  smooth-function modules on $M$. Given local lifts of a section, a
+  subordinate partition of unity allows us to average them to a
+  global lift.
+
+  Near a point of $Z$ the submersion theorem supplies coordinates
+  in which $g_1,\ldots,g_q$ are the first $q$ coordinates. By the
+  coordinate calculation, restriction to $Z$ identifies the
+  homology there with smooth functions on $Z$ in degree zero. Off
+  $Z$ some $g_j$ is locally invertible, so exterior multiplication
+  by $e_j/g_j$ contracts the complex. Taking global sections we
+  conclude that the restriction to $\Cinfty(Z)$ induces an
+  isomorphism on homology, as required.
 \end{proof}
 
 This module calculation is \citet[Lemma~4.5]{Carchedi_Steffens_Universal_Derived_Manifolds}.
@@ -409,23 +597,34 @@ a differential graded $\Cinfty$-algebra presenting the pushout itself.
   \Cref{prop:Animated_Regular_Zero_Locus} presents $\Cinfty(U)$ as
   a pushout of three free rings, $\Cinfty(\R^{d+1})$, $\Cinfty(\R)$
   and $\R$. Thus it is compact. For general $M$, take a proper embedding
-  in Euclidean space. The retraction of an open tubular neighbourhood
+  in Euclidean space. The retraction of an open tubular neighborhood
   onto $M$ makes $\Cinfty(M)$ a retract of a compact object.
 \end{proof}
 
-We use this same geometric presentation below
-\cite[Proposition~4.9 and Corollary~4.10]{Carchedi_Steffens_Universal_Derived_Manifolds}.
-In particular the functor $i$ in the main theorem is now defined on all
-manifolds. It is fully faithful since ordinary rings embed fully faithfully
-as discrete animated rings and \Cref{cor:Recovering_Manifolds} identifies
-maps between manifold function rings.
+This is the argument of
+\citet[Proposition~4.9 and Corollary~4.10]{Carchedi_Steffens_Universal_Derived_Manifolds}.\footnote{The equation in Proposition~4.9
+is scalar, as in its proof. The statement prints $\R^n$ as the
+target.}
+
+Compactness of the rings $\Cinfty(M)$ means that the functor $i$ of
+the main theorem is defined on all manifolds. Its full faithfulness
+follows from \Cref{cor:Recovering_Manifolds} and the fully faithful
+inclusion of ordinary $\Cinfty$-rings as discrete animated rings.
 
 \section{Derived transversality}
 \label[section]{sec:Derived_Transversality}
 
-We next pass from a regular zero locus to a transverse intersection
-$P=M\times_LN$. The product case is needed first, because the difference
-of two maps to $\R^d$ is defined on $M\times N$.
+Recall how we passed from regular equations to transverse
+pullbacks in \Cref{sec:Fiber_Products_And_The_Boundary_Of_Transversality}.
+For two maps to the circle, for example, we could allow one
+of the maps to vary in the radial direction and thereby obtain
+a regular equation in the plane. The original square was a
+retract of the new one, as in \Cref{ex:Thickening_The_Circle}.
+All of this took place in manifolds, before applying any
+functor. We can therefore use exactly the same reduction for
+animated rings. By \Cref{lem:Transverse_Pullbacks_From_Regular_Zero_Loci}
+the only hypothesis left to verify is preservation of finite
+products.
 
 \begin{lemma}
   \label[lemma]{lem:Animated_Manifold_Products}
@@ -433,20 +632,26 @@ of two maps to $\R^d$ is defined on $M\times N$.
 \end{lemma}
 
 \begin{proof}
-  The point goes to the initial ring $\R$ in $\mathcal A$. For
-  Euclidean spaces this follows because the coproduct
+  The point goes to the initial ring $\R$ in $\mathcal A$, and
+  products of Euclidean spaces go to coproducts since the coproduct
   of the free rings on $m$ and $n$ generators is free on $m+n$.
   For Euclidean opens $U$ and $V$, use the scalar equations
   $h_U=0$ and $h_V=0$ from the preceding proof. The two equations on
   the product of the ambient Euclidean spaces have independent
   differentials along $U\times V$, since they use disjoint variables.
-  Taking the coproduct of the two pushout presentations gives the
-  pushout for $(h_U,h_V)$, since the coproducts of the three respective
-  pairs of free rings are the free rings for the product ambient
-  space, $\R^2$, and the point. By
+  If $U\subseteq\R^m$ and $V\subseteq\R^n$, taking the coproduct
+  of their two pushout squares gives the pushout
+  \[
+    \begin{tikzcd}
+      \Cinfty(\R^2) \rar["{(h_U,h_V)^*}"] \dar["0^*"'] \drar[pushout]
+        & \Cinfty(\R^{m+n+2}) \dar \\
+      \R \rar & \Cinfty(U)\otimes^{\mathbb L}_{\infty,\R}\Cinfty(V) .
+    \end{tikzcd}
+  \]
+  Here we used the Euclidean case at three corners. By
   \Cref{prop:Animated_Regular_Zero_Locus} this presents
   $\Cinfty(U\times V)$, with structure maps given by the projections.
-  Finally, for $M$ and $N$ choose tubular neighbourhoods $U$ and $V$
+  Finally, for $M$ and $N$ choose tubular neighborhoods $U$ and $V$
   retracting onto them. By naturality, the product comparison for
   $M,N$ is a retract of the comparison for $U,V$, hence an equivalence.
 \end{proof}
@@ -462,77 +667,168 @@ of two maps to $\R^d$ is defined on $M\times N$.
 \end{theorem}
 
 \begin{proof}
-  We prove that $i$ carries the transverse square to a pullback, in
-  three steps according to the target $L$.
-
-  \emph{Euclidean target.}
-  Suppose $L=\R^d$. The difference $h(m,n)=f(m)-g(n)$ has zero locus
-  $P$, and $dh$ is surjective there by transversality. By
-  \Cref{prop:Animated_Regular_Zero_Locus}, $i(P)$ is the zero fibre of
-  $i(h)$. To identify this fibre with the required pullback, observe
-  that on $\R^d\times\R^d$ the automorphism $(v,w)\mapsto(v-w,w)$
-  carries the diagonal to $\{0\}\times\R^d$. By
-  \Cref{lem:Animated_Manifold_Products} the same automorphism identifies
-  the pullback of the diagonal along $(i(f),i(g))$ with the zero fibre
-  of $i(h)$ on $i(M)\times i(N)$.
-
-  \emph{Open Euclidean target.}
-  Let $U\subseteq\R^d$ be open. Applying the first step to the open
-  inclusion twice gives
-  $i(U)\simeq i(U)\times_{i(\R^d)}i(U)$ via the diagonal. Thus
-  $i(U)\to i(\R^d)$ is a monomorphism. For maps landing in $i(U)$
-  we may consequently compute their pullback over $i(\R^d)$.
-  Transversality of maps into $U$ is unchanged by the open inclusion,
-  so the first step proves the assertion over $U$.
-
-  \emph{Manifold target.}
-  Embed $L$ in $\R^d$ and let $e\colon L\to U$ and $r\colon U\to L$
-  be the zero section and projection of an open tubular neighbourhood.
-  Since $r$ is a submersion, the ordinary manifold $N'=N\times_L U$
-  exists. Write $g'\colon N'\to U$ for its second projection. Consider
-  the squares
-  \[
-  \begin{tikzcd}
-    P \rar \dar & N \dar["g"] \\
-    M \rar["f"'] & L
-  \end{tikzcd}
-  \qquad\qquad
-  \begin{tikzcd}
-    P \rar \dar & N' \dar["g'"] \\
-    M \rar["ef"'] & U .
-  \end{tikzcd}
-  \]
-  The square on the right is a transverse pullback. Indeed, over
-  $e(l)$ the differential of $g'$ supplies all directions in
-  $\ker d r_{e(l)}$, and its projection to $T_lL$ has image
-  $\operatorname{im}dg$. Together with $d(ef)$ this spans $T_{e(l)}U$
-  by the original transversality. A point in the new pullback has
-  the form $(m,(n,e(f(m))))$ with $f(m)=g(n)$, and this identification
-  and its inverse are smooth.
-
-  The left square is a retract of the right square as a diagram of
-  manifolds. On the bottom right use $e$ and $r$, on the top right use
-  $n\mapsto(n,e(g(n)))$ and projection to $N$, and on $M$ and $P$ use
-  the identities. Applying $i$ preserves this retraction. The square
-  over $i(U)$ is cartesian by the second step, so its retract is
-  cartesian as well, since its comparison to the pullback is a retract of
-  an equivalence.
+  Apply \Cref{lem:Transverse_Pullbacks_From_Regular_Zero_Loci} to
+  $i$ viewed as a functor into $\mathcal A\catop$. It preserves finite
+  products by \Cref{lem:Animated_Manifold_Products} and carries regular
+  zero loci to fibers over the origin by
+  \Cref{prop:Animated_Regular_Zero_Locus}. Thus it carries the given
+  transverse square to a pullback in $\mathcal A\catop$, which is the
+  desired pushout in $\mathcal A$.
 \end{proof}
 
 The product lemma is \citet[Lemma~4.11]{Carchedi_Steffens_Universal_Derived_Manifolds},
 and the theorem is their Theorem~4.52. Their proof uses completeness of
 the higher homotopy groups as modules over $\pi_0$ to pass from local
-calculations to global sections (Theorem~4.44). The proof here uses
-the tubular retraction of squares for this passage. The manifold $N'$
-in the proof is formed in $\mathrm{Mfd}$ before applying $i$.
+calculations to global sections (Theorem~4.44). Here we use the tubular
+neighborhood argument of \Cref{lem:Transverse_Pullbacks_From_Regular_Zero_Loci}
+to reduce the theorem to the case of regular equations.
+
+\section{Extending functors to compact animated rings}
+\label[section]{sec:Animated_Envelope_Proof}
+
+We have constructed the functor $i$ and checked that it
+preserves the point and transverse pullbacks. To see what
+remains to be proved, fix an idempotent-complete
+$\infty$-category $C$ with finite limits and consider the
+triangle of restriction functors
+\begin{equation}\label{eq:Restriction_Triangle_Derived}
+  \begin{tikzcd}[column sep=small]
+    \Fun^{\mathrm{lex}}\bigl((\mathcal A_{\mathrm{fp}})\catop,C\bigr)
+      \ar[rr,"i^*"] \ar[dr,"(j^{\mathrm{fp}})^*"']
+    && \Fun^{\pitchfork}(\mathrm{Mfd},C) \ar[dl,"q^*"] \\
+    & \Fun^\times(\mathrm{Euc},C).
+  \end{tikzcd}
+\end{equation}
+Here $q$ is the inclusion of Euclidean spaces into manifolds,
+and $j^{\mathrm{fp}}=i q$ takes a Euclidean space $T$ to the
+free ring $\Cinfty(T)$. We want to show that restriction along
+$i$ is an equivalence. As in the ordinary case, we will do so
+by showing that every product-preserving functor on Euclidean
+spaces extends essentially uniquely in both directions, with
+the indicated preservation properties.
+
+We begin with the left diagonal. In
+\Cref{sec:Ordinary_Finite_Limit_Envelope} we could write
+every finitely presented ring as a pushout of three free rings
+by choosing generators and relations. The following replacement
+for such a presentation explains why we asked for idempotent
+completeness as well as finite limits.
+
+\begin{lemma}[{\cite[Lemma~3.21]{Carchedi_Steffens_Universal_Derived_Manifolds}}]
+  \label[lemma]{lem:Compact_Animated_Rings_By_Free_Rings}
+  The compact objects of $\mathcal A$ are precisely the retracts of
+  finite colimits of finitely generated free rings.
+\end{lemma}
+
+\begin{proof}[Sketch of proof]
+  We have seen that these retracts are compact. For the converse
+  we use the fact that every animated ring $A$ is a colimit of
+  finitely generated free rings.
+  Explicitly, take the diagram of all maps $\Cinfty(T)\to A$ with
+  $T$ Euclidean. As a functor on $\mathrm{Euc}$, $A$ is the colimit
+  of these representables by Yoneda density. This also computes the
+  colimit in the full subcategory $\mathcal A$, since the result
+  already preserves finite products.
+
+  Write this colimit as the filtered colimit of its finite parts.
+  More precisely, for a diagram indexed by a simplicial set $K$ take
+  the colimits over its finite simplicial subsets $K_0\subseteq K$.
+  These form a filtered system under inclusion, since a union of
+  two finite subsets is finite. Their colimit is the original one
+  since compatible cones on all the restrictions give a cone on $K$.
+  If $A$ is compact, $\operatorname{id}_A$ therefore factors up to
+  homotopy through one of these finite colimits, as required.
+\end{proof}
+
+\begin{warning}
+  \label[warning]{warn:Ordinary_Fp_Not_Necessarily_Animated_Fp}
+  Applying $\pi_0$ to such a presentation gives an ordinary finitely
+  presented ring, since $\pi_0$ preserves colimits and retracts.
+  In the other direction, interpreting a finite list of generators and
+  relations in animated rings produces a compact ring with the
+  prescribed $\pi_0$. This alone says nothing about compactness of
+  the \emph{discrete} ring with that presentation. Even imposing
+  $x=0$ twice produces higher homotopy, as we saw in
+  \Cref{ex:Animated_Self_Intersection_Origin}. For the general
+  distinction see \citet[Warning~3.28]{Carchedi_Steffens_Universal_Derived_Manifolds}.
+\end{warning}
+
+We can now prove the analogue of
+\Cref{thm:Ordinary_Cinfty_Finite_Limit_Envelope} for animated
+rings, due to
+\citet[Theorem~3.22]{Carchedi_Steffens_Universal_Derived_Manifolds}.
+
+\begin{theorem}[Animated finite-limit envelope]
+  \label[theorem]{thm:Animated_Cinfty_Finite_Limit_Envelope}
+  For every idempotent-complete $\infty$-category $C$ with finite
+  limits, restriction along $j^{\mathrm{fp}}$ gives an equivalence
+  \[
+    \Fun^{\mathrm{lex}}\bigl((\mathcal A_{\mathrm{fp}})\catop,C\bigr)
+    \simeq\Fun^\times(\mathrm{Euc},C).
+  \]
+\end{theorem}
+
+\begin{proof}
+  Let $F\colon\mathrm{Euc}\to C$ preserve finite products.
+  Recall that in \eqref{eq:Ordinary_Solution_Object} we described
+  the $c$-points of the solution object by solving the equations
+  in the ring of maps from $c$ to the line. In the present
+  setting these maps form the underlying anima of the animated
+  ring $B_c(T)=\Hom_C(c,F(T))$. We would therefore like to
+  define $\widehat F(A)$ by the same formula
+  \begin{equation}\label{eq:Animated_Solution_Object}
+    \Hom_C(c,\widehat F(A))\simeq\Hom_{\mathcal A}(A,B_c)
+  \end{equation}
+  naturally in $c$. For example, when $A=A_P$ the right side
+  is the anima of loops at zero in $B_c(\R)$, just as we found
+  in \eqref{eq:Origin_Self_Intersection_Loops}. For a general
+  compact $A$ we must show that this presheaf of solutions is
+  representable.
+
+  For $A=\Cinfty(T)$, Yoneda identifies the right side with
+  $B_c(T)=\Hom_C(c,F(T))$. Since the right side takes colimits in
+  $A$ to limits of presheaves,
+  \Cref{lem:Compact_Animated_Rings_By_Free_Rings} exhibits our
+  presheaf as a retract of a finite limit of representables. We can
+  now see the role of both hypotheses on $C$. The finite limit is
+  represented by the corresponding limit in $C$, and idempotent
+  completeness allows us to split off the desired retract in $C$ as
+  well.
+
+  By full faithfulness of the Yoneda embedding the representing
+  objects form a functor $\widehat F$ depending functorially on $F$.
+  It preserves finite limits by \eqref{eq:Animated_Solution_Object},
+  and its restriction to Euclidean spaces recovers $F$.
+
+  Conversely, let $G$ preserve finite limits and put $F=Gj^{\mathrm{fp}}$.
+  To construct a natural map $G(A)\to\widehat F(A)$, we proceed as
+  in the ordinary case and interpret $u\colon c\to G(A)$ as an
+  evaluation map $A\to B_c$ of animated rings. On $T$ it is the
+  composite
+  \[
+    A(T)\simeq
+    \Hom_{(\mathcal A_{\mathrm{fp}})\catop}(A,j^{\mathrm{fp}}(T))
+    \xrightarrow{G}\Hom_C(G(A),F(T))
+    \xrightarrow{u^*}\Hom_C(c,F(T)).
+  \]
+  Since this construction uses only the action of $G$ on mapping
+  animae and composition, it is natural in $T,c,A$ and $G$. By
+  \eqref{eq:Animated_Solution_Object} and Yoneda it therefore
+  defines the promised natural transformation $G\to\widehat F$. It
+  is an isomorphism on free rings by construction and hence on all
+  compact rings by \Cref{lem:Compact_Animated_Rings_By_Free_Rings},
+  as both functors preserve finite limits and retracts.
+\end{proof}
 
 \section{Extension from Euclidean spaces to manifolds}
 \label[section]{sec:Universal_Property_Derived_Manifolds}
 
-Let $q\colon\mathrm{Euc}\to\mathrm{Mfd}$ be the inclusion, so that
-$i q=j^{\mathrm{fp}}$. The algebraic envelope gives an extension
-$\widehat F$ of any product-preserving $F$ on $\mathrm{Euc}$. Derived
-transversality now lets us restrict that extension to manifolds.
+We turn to the right diagonal in
+\eqref{eq:Restriction_Triangle_Derived}. Given a product-preserving
+functor $F$ on Euclidean spaces, the route up the left diagonal
+and across the top gives us an extension $\widehat F i$ to
+manifolds. If we started with a functor $G$ on manifolds and
+took $F=Gq$, we have to show that this procedure recovers $G$.
 
 \begin{proposition}[Geometric extension]
   \label[proposition]{prop:Geometric_Extension_From_Euclidean_Spaces}
@@ -546,45 +842,47 @@ transversality now lets us restrict that extension to manifolds.
 
 \begin{proof}
   Restriction is well defined since products of manifolds are transverse
-  pullbacks over the point. The composite $\widehat F\circ i$ preserves
-  transverse pullbacks and the terminal object by left exactness of
-  $\widehat F$, \Cref{thm:Animated_Transverse_Pullbacks} and
-  \Cref{lem:Animated_Manifold_Products}. It is the pointwise right Kan
-  extension of $F$ along $q$. Indeed, at $M$ the indexing category for
-  this extension consists of maps $M\to q(T)$, for $T$ Euclidean.
-  Full faithfulness of $i$ identifies it with the indexing category
-  of maps $i(M)\to j^{\mathrm{fp}}(T)$ computing $\widehat F(i(M))$.
+  pullbacks over the point. In the other direction, $\widehat F i$
+  preserves the point and transverse pullbacks by
+  \Cref{lem:Animated_Manifold_Products,thm:Animated_Transverse_Pullbacks}
+  and left exactness of $\widehat F$. Its restriction is $F$.
 
-  The counit on Euclidean spaces is an equivalence since $q$ is fully
-  faithful. For $G\in\Fun^{\pitchfork}(\mathrm{Mfd},C)$ consider the
-  unit $G\to\operatorname{Ran}_q(Gq)$. It is an equivalence on
-  Euclidean spaces. Each Euclidean open is a transverse pullback of
-  Euclidean spaces by its presentation $a(x)y=1$, and both functors
-  preserve that pullback. Thus the unit is an equivalence on Euclidean
-  opens, and then on every manifold by the tubular retraction. This
-  proves the equivalence on functor categories
-  \cite[Lemma~5.1 and Corollary~5.2]{Carchedi_Steffens_Universal_Derived_Manifolds}.
+  Now start with $G\in\Fun^{\pitchfork}(\mathrm{Mfd},C)$ and put
+  $F=Gq$. Just as in the ordinary proof, evaluation on smooth functions
+  gives a natural comparison $G(M)\to\widehat F(i(M))$. In detail,
+  a map $u\colon c\to G(M)$ induces the map of animated rings
+  $\Cinfty(M)\to B_c$ whose value on $T\in\mathrm{Euc}$ is
+  \[
+    \Hom_{\mathrm{Mfd}}(M,q(T))\longrightarrow\Hom_C(c,F(T)),
+    \qquad h\longmapsto G(h)u.
+  \]
+  By \eqref{eq:Animated_Solution_Object} this gives the comparison,
+  natural in $M$ and $G$. It is an isomorphism on Euclidean spaces.
+
+  An open subset of Euclidean space is the regular zero locus of
+  $a(x)y-1$ for a suitable $a$. Both functors preserve this transverse
+  pullback, so the comparison is an isomorphism on Euclidean opens.
+  Every manifold is a retract of such an open, and the result follows.
 \end{proof}
+
+In the language of Kan extensions, $\widehat F i$ is the right Kan
+extension of $F$ along $q$
+\cite[Lemma~5.1 and Corollary~5.2]{Carchedi_Steffens_Universal_Derived_Manifolds}.
+Indeed, a map $\Cinfty(M)\to B_c$ amounts to a compatible family
+of maps $c\to F(T)$ indexed by the smooth maps $M\to q(T)$, with
+all their higher compatibilities. Thus \eqref{eq:Animated_Solution_Object}
+expresses $\widehat F(i(M))$ as the limit of this diagram.
 
 \begin{proof}[Proof of \Cref{thm:Universal_Property_Derived_Manifolds_Cinfty_Rings}]
   The compact algebras are closed under finite colimits and retracts,
   so their opposite has finite limits and is idempotent-complete.
   The functor $i$ is fully faithful, preserves the terminal object,
   and preserves transverse pullbacks, as proved above. For every
-  idempotent-complete $C$ with finite limits, restriction along $i$ fits
-  into the triangle
-  \[
-  \begin{tikzcd}[column sep=small]
-    \Fun^{\mathrm{lex}}\bigl((\mathcal A_{\mathrm{fp}})\catop,C\bigr)
-      \ar[rr,"i^*"] \ar[dr,"(j^{\mathrm{fp}})^*"']
-    && \Fun^{\pitchfork}(\mathrm{Mfd},C) \ar[dl,"q^*"] \\
-    & \Fun^\times(\mathrm{Euc},C).
-  \end{tikzcd}
-  \]
-  The triangle commutes since $i q=j^{\mathrm{fp}}$. Its diagonal maps
-  are equivalences by \Cref{thm:Animated_Cinfty_Finite_Limit_Envelope,prop:Geometric_Extension_From_Euclidean_Spaces}.
-  Hence $i^*$ is an equivalence. This constructs the universal pair
-  of \Cref{def:Universal_Infinity_Category_Derived_Manifolds}.
+  idempotent-complete $C$ with finite limits, the two diagonal
+  arrows in \eqref{eq:Restriction_Triangle_Derived} are equivalences
+  by \Cref{thm:Animated_Cinfty_Finite_Limit_Envelope,prop:Geometric_Extension_From_Euclidean_Spaces}.
+  Since the triangle commutes, restriction along $i$ is an
+  equivalence as well.
 \end{proof}
 
 In particular, for an arbitrary smooth map $f\colon M\to\R^q$, the
@@ -593,49 +891,63 @@ $\Cinfty(M)\otimes^{\mathbb L}_{\infty,\Cinfty(\R^q)}\R$.
 The next chapter gives a multiplicative model for this ring and uses
 it to compare singular intersections and their families.
 
-\section{Further details on retracts and coherence}
+\section{Splitting coherent idempotents}
 \label[section]{sec:From_Smooth_Algebra_Summary_Supplementary_Materials}
 
-The universal property of derived manifolds requires idempotent-complete targets.
-We explain more precisely what this means in an $\infty$-category and
-why finite limits alone do not supply it. The exercises revisit this
-point and the self-pullback example.
-
-Informally, an idempotent looks like a morphism $e\colon X\to X$ together with
-a homotopy from $e\circ e$ to $e$. Formally, an idempotent in an
-$\infty$-category is a coherent idempotent diagram: the displayed homotopy is
-part of the data, together with its higher compatibilities. Splitting it means
-finding an object $Y$ and maps
+In the proof of \Cref{thm:Animated_Cinfty_Finite_Limit_Envelope}
+we obtained the presheaf of solutions as a retract of a
+representable presheaf. Writing $H$ for the presheaf of
+solutions, we have maps
 \[
-  Y\xrightarrow{i}X\xrightarrow{r}Y
+  H\xrightarrow{u}\Hom_C(-,X)\xrightarrow{v}H
+  \qquad\text{with}\qquad vu\simeq\operatorname{id}_H.
 \]
-together with coherent identifications of $r\circ i$ with
-$\operatorname{id}_Y$ and of $i\circ r$ with the given idempotent. In an
-ordinary category with finite limits the equalizer construction in
-\Cref{sec:Ordinary_Finite_Limit_Envelope} supplies a splitting. For $\infty$-categories
-this is not forced by finite limits alone. The compact algebraic objects are
-closed under retracts, so their opposite category is naturally
-idempotent-complete. The universal property of derived manifolds must record
-this closure explicitly.
+By Yoneda we can regard the idempotent $uv$ as an endomorphism
+of $X$. Splitting it in $C$ then gives an object representing
+$H$.
 
-\begin{exercise}
-Describe the equalizer splitting for an idempotent on an object of
-$\operatorname{Aff}_{\Cinfty}^{\mathrm{fp}}$. Compare it with the
-explicit finite presentation for a retract ring
-in \Cref{chap:Manifolds_As_Cinfty_Rings}.
+For this argument we have to specify what data we transport
+across the Yoneda embedding. As we saw in
+\Cref{ex:Equalizer_Identity_Loops}, even for the identity
+endomorphism it would be a mistake simply to take an equalizer.
+
+Let $I$ be the ordinary category with one object and two
+endomorphisms $1,e$ subject to $e^2=e$. A \emph{coherent idempotent}
+in $C$ is a functor $I\to C$. Besides an endomorphism of an object
+$X$ and an identification of its square with itself, it supplies the
+higher compatibilities for iterated composition. A splitting extends
+this diagram to the category obtained by adjoining an object $Y$
+and arrows
+\[
+  Y\xrightarrow{s}X\xrightarrow{r}Y,\qquad
+  rs=\operatorname{id}_Y,\quad sr=e .
+\]
+An $\infty$-category is idempotent-complete if every coherent
+idempotent admits such a splitting. In our application the
+coherence data are already present because the idempotent
+comes from an actual retraction of presheaves. Full faithfulness
+of Yoneda allows us to lift the entire diagram indexed by $I$
+to $C$.
+
+\section{Exercises}
+
+\begin{exercise}[Splitting an idempotent in smooth algebra]
+  Describe the equalizer splitting for an idempotent on an object of
+  $\operatorname{Aff}_{\Cinfty}^{\mathrm{fp}}$. Compare it with the
+  explicit presentation in \Cref{lem:Retracts_Finitely_Presented_Cinfty_Rings}.
 \end{exercise}
 
-\begin{exercise}
-Use the universal property of a pullback to identify
-$*\times_{BG}*$ with a discrete group $G$, where $BG$ is its
-classifying anima and both maps select the base point.
-Compare this with the self-pullback over a set.
+\begin{exercise}[Loops in a classifying anima]
+  Use the universal property of a pullback to identify
+  $*\times_{BG}*$ with a discrete group $G$, where $BG$ is its
+  classifying anima and both maps select the base point.
+  Compare this with the self-pullback over a set.
 \end{exercise}
 
-The primary source is
-\cite[Definition~2.1, Theorem~3.22, Remark~3.26,
-and Section~5]{Carchedi_Steffens_Universal_Derived_Manifolds}.
-It treats both universal properties, their geometric comparison, and
-the relation with Spivak's construction.
+\begin{exercise}[Two copies of the derived self-intersection]
+  For $P=*\times_{\R}*$ in $\mathrm{DMfd}$, compute the anima
+  $\Hom_{\mathrm{DMfd}}(P,P\times P)$. How do the projections and
+  the diagonal act on components?
+\end{exercise}
 
 \let\theHchapter\talkfourHchapter

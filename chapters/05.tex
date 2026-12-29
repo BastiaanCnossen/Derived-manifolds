@@ -3,459 +3,880 @@
 \chapter{Calculating derived intersections}
 \label[chapter]{chap:Derived_Zero_Loci_And_Tangent_Complexes}
 
-A smooth map $f\colon U\to\R^r$ determines a derived manifold
+There are many ways of writing down equations for the horizontal
+axis in the plane. The most economical is of course to take the
+single equation $y=0$, but following
+\citet[Example~2.7]{Spivak_Derived_Smooth_Manifolds} we could
+also take the zero locus of the map
 \[
-Z^{\mathrm{der}}(f)=U\times_{\R^r}\{0\}.
+  f\colon\R^2\longrightarrow\R^5,\qquad
+  (x,y)\longmapsto(y,2y,3y,y^2,0).
 \]
-The preceding chapter guarantees that this pullback exists. We now ask
-what its functions remember about the equations defining it. To calculate
-them, we need an algebraic presentation of the pullback.
-The resulting algebra has one generator for each equation, together with a
-differential recording that equation. Products of the generators keep track
-of relations among the equations.
+Once $y$ vanishes, so do $2y$, $3y$ and $y^2$, and the last
+component of $f$ vanishes identically. Even the ideal generated
+by the five functions is simply $(y)$.
 
-Write $f=(f_1,\ldots,f_r)$. Under the
-contravariant description of derived manifolds by animated $\Cinfty$-rings,
-the defining pullback becomes the pushout
+For the derived zero locus, however, we have good reason to
+keep track of all five components. In
+\Cref{ex:Animated_Self_Intersection_Origin} we saw that imposing
+the same equation twice gave rise to a class in degree one in
+the ring of functions. Here we might expect to find four such
+classes, one for each redundant equation, including the equation
+$0=0$. We can then ask whether the product of all four gives a
+nonzero class in degree four.
+
+More generally, let $f=(f_1,\ldots,f_r)\colon U\to\R^r$ be a
+smooth map from a manifold $U$. The derived zero locus of $f$ and
+its ring of functions fit into the squares
 \[
-\begin{tikzcd}
- \Cinfty(\R^r) \rar["f^*"] \dar["0^*"'] \drar[pushout]
-   & \Cinfty(U) \dar\\
- \R \rar & \mathcal O(Z^{\mathrm{der}}(f)).
-\end{tikzcd}
+  \begin{tikzcd}
+    Z^{\mathrm{der}}(f) \rar \dar \drar[pullback] & * \dar["0"]\\
+    U \rar["f"'] & \R^r
+  \end{tikzcd}
+  \qquad
+  \begin{tikzcd}
+    \Cinfty(\R^r) \rar["f^*"] \dar["0^*"'] \drar[pushout]
+      & \Cinfty(U) \dar\\
+    \R \rar & \mathcal O(Z^{\mathrm{der}}(f)).
+  \end{tikzcd}
 \]
-Thus
+By \Cref{cor:Derived_Manifolds_Animated_Cinfty_Rings} the pullback on
+the left corresponds to the pushout of animated $\Cinfty$-rings on
+the right. In the notation of \Cref{sec:Derived_Self_Intersection_Origin},
 \begin{equation}\label{eq:Derived_Zero_Locus_Animated_Pushout}
  \mathcal O(Z^{\mathrm{der}}(f))
  \cong \Cinfty(U)\mathbin{\otimes^{\mathbb L}_{\infty,\Cinfty(\R^r)}}\R.
 \end{equation}
-Here the tensor notation denotes a pushout of animated $\Cinfty$-rings.
-The corresponding ordinary pushout is
-$\Cinfty(U)/(f_1,\ldots,f_r)$. Computing that quotient first would discard
-the higher homotopy of the animated pushout.
 
-There are already two different classical objects in this discussion.
-The ring $\Cinfty(U)/(f_1,\ldots,f_r)$ records the equations, whereas the
-set $f^{-1}(0)$ only records their common real solutions. For example,
-$x$ and $x^2$ have the same zero set but give different quotients.
-The derived construction adds a third level: homotopy groups beyond
-$\pi_0$.
+In \Cref{sec:Animated_Regular_Zero_Loci} we computed the homotopy
+groups of such a pushout by resolving $\R$ as a module over
+$\Cinfty(\R^r)$. To calculate products we will equip the same
+resolution with a multiplication. Substituting the functions
+$f_i$ for the coordinates on $\R^r$ then gives a differential
+graded algebra over $\Cinfty(U)$ with one generator $e_i$ in
+degree one for each equation and differential
+\[
+  d e_i=f_i.
+\]
+In the example of the horizontal axis the generator $e_5$
+corresponding to the zero function is therefore already a cycle.
+The relation between the first two components gives us another
+cycle $e_2-2e_1$, since $d(e_2-2e_1)=2y-2y=0$.
 
-\Cref{chap:From_Smooth_Algebra_To_Derived_Manifolds} computed the homotopy
-groups for a regular zero locus and for the self-intersection of the
-origin. Here we construct a differential graded algebra that presents
-the pushout for any $f$, including its multiplication and smooth structure.
-We first introduce differential graded $\Cinfty$-algebras as a tool for
-computing animated $\Cinfty$-rings, then construct the Koszul model of a
-zero locus. Comparing a transverse equation, a multiple zero, and a
-repeated equation will make these three levels visible. The same
-construction will then apply to families and to sections of vector bundles.
+We will see that this \emph{Koszul algebra} gives a model for
+the animated ring \eqref{eq:Derived_Zero_Locus_Animated_Pushout}
+itself. Having such a model will also allow us to follow the
+solutions of a family of equations as we vary a parameter, even
+when an equation disappears altogether at a special parameter
+value. Finally we will extend the construction to equations
+given by a section of a vector bundle.
 
 \section{Differential graded \texorpdfstring{$\Cinfty$}{C-infinity}-algebras}
 \label[section]{sec:Smooth_Dold_Kan_Bridge}
 
-Differential graded $\Cinfty$-algebras make the higher homotopy of an
-animated $\Cinfty$-ring accessible through homology. We use homological
-grading, as in Steffens: the differential lowers degree by one. Our
-connective dg-algebra models are concentrated in nonnegative degrees.
-After describing their smooth structure, we state the comparison theorem
-that justifies using them to compute derived pushouts.
+Let us return to the Koszul complex of two equations from
+\Cref{sec:Animated_Regular_Zero_Loci}. Writing $A=\Cinfty(U)$
+and naming the two basis elements in degree one $e_1$ and $e_2$,
+we have the complex
+\[
+  A \xrightarrow{\binom{-f_2}{f_1}} A e_1\oplus A e_2
+    \xrightarrow{(f_1\;\;f_2)} A .
+\]
+Suppose we want to multiply elements of this complex in such a
+way that the differential satisfies the graded Leibniz rule.
+Since $d e_i=f_i$, we would necessarily have
+\[
+  d(e_1e_2)=(d e_1)e_2-e_1(d e_2)=f_1e_2-f_2e_1.
+\]
+But this is precisely the image of $1$ under the first arrow!
+We can therefore try taking $e_1e_2$ as the basis element of
+the copy of $A$ in degree two. To make this precise, let us
+first spell out what sort of algebra we are looking for.
 
 \begin{definition}[$\Cinfty$-dg-algebra]
-\label[definition]{def:Smooth_Dg_Algebra}
-A \emph{connective $\Cinfty$-dg-algebra} is a commutative differential
-graded $\R$-algebra
-\[
- \cdots\longrightarrow A_2\xrightarrow{d}A_1
- \xrightarrow{d}A_0
-\]
-together with a $\Cinfty$-ring structure on $A_0$ whose underlying
-$\R$-algebra structure is the given one. A morphism preserves the differential,
-the multiplication, and the smooth operations on degree zero.
+  \label[definition]{def:Smooth_Dg_Algebra}
+  A \emph{connective $\Cinfty$-dg-algebra} is a commutative
+  differential graded $\R$-algebra
+  \[
+    \cdots\longrightarrow A_2\xrightarrow{d}A_1\xrightarrow{d}A_0
+  \]
+  concentrated in nonnegative degrees, together with a $\Cinfty$-ring
+  structure on $A_0$ inducing its given $\R$-algebra structure.
+  A morphism is a morphism of dg-algebras preserving the smooth
+  operations in degree zero.
 \end{definition}
 
-For homogeneous elements, commutativity and the differential rule mean
+We use the homological grading of
+\citet[Definition~3.3.1]{Steffens_Derived_Cinfty_Geometry_I}.
+The differential lowers degree by one. For homogeneous elements
+$a,b$ the sign conventions are
 \[
- ab=(-1)^{|a||b|}ba,\qquad
- d(ab)=d(a)b+(-1)^{|a|}a\,d(b).
+  ab=(-1)^{|a||b|}ba,\qquad
+  d(ab)=d(a)b+(-1)^{|a|}a\,d(b).
 \]
-In particular, an odd-degree generator has square zero over $\R$.
-The smooth operations are supplied in degree zero. There is no operation
-$f(a_1,\ldots,a_n)$ for arbitrary nonhomogeneous elements in this definition.
+In particular, $a^2=0$ if $|a|$ is odd, since $2$ is invertible.
+The smooth operations are defined on elements of degree zero,
+where $d$ vanishes.
 
-This is the convention of the foundations paper \cite[Definition~3.3.1]
-{Steffens_Derived_Cinfty_Geometry_I}. Because $d$ vanishes on $A_0$, there
-is no additional chain-rule condition to impose on its degree-zero elements.
-
-\begin{example}
-An ordinary $\Cinfty$-ring is a $\Cinfty$-dg-algebra concentrated in degree
-zero. More generally, for an ordinary $\Cinfty$-ring $A$ and elements
-$f_1,\ldots,f_r\in A$, form
-\[
- A[e_1,\ldots,e_r],
- \qquad |e_i|=1,\qquad de_i=f_i.
-\]
-The notation denotes a free graded-commutative extension: as a graded
-$A$-module it is $A\otimes_\R\Lambda^\bullet(\R^r)$, with
-$\Lambda^q$ placed in degree $q$. Its differential is determined by the
-displayed equations and the Leibniz rule. In particular,
-\[
- d(e_ie_j)
- =f_ie_j-f_je_i.
-\]
-The equality $d^2=0$ follows on generators and hence on the whole algebra.
+\begin{example}[The Koszul algebra of two elements]
+  Let $A$ be any ordinary $\Cinfty$-ring and $f_1,f_2\in A$.
+  If we freely adjoin two generators $e_1,e_2$ of degree one
+  to $A$ as a graded-commutative algebra, the relations
+  $e_1^2=e_2^2=0$ and $e_2e_1=-e_1e_2$ leave us with the
+  $A$-basis
+  \[
+    1,\qquad e_1,\qquad e_2,\qquad e_1e_2 .
+  \]
+  Extending $d e_i=f_i$ by the Leibniz rule gives exactly the
+  complex above, with $e_1e_2$ as our proposed generator in
+  degree two. In particular $d^2(e_1e_2)=f_1f_2-f_2f_1=0$.
+  Thus the multiplication accounts for the relation coming
+  from commutativity that we encountered in the Koszul complex.
 \end{example}
 
-The image of $d\colon A_1\to A_0$ is an ideal: for $a\in A_0$ and
-$b\in A_1$, $a\,d(b)=d(ab)$. Therefore $H_0(A)$ is an ordinary
-$\Cinfty$-ring. To see that all smooth operations descend, apply Hadamard's
-lemma to a smooth function $\varphi\colon\R^n\to\R$:
+For any connective $\Cinfty$-dg-algebra $A$, the image of
+$d\colon A_1\to A_0$ is an ideal, since $a\,d(b)=d(ab)$ for
+$a\in A_0$ and $b\in A_1$. Hence
 \[
- \varphi(x)-\varphi(y)=\sum_i(x_i-y_i)\psi_i(x,y).
+  H_0(A)=A_0/d(A_1)
 \]
-Replacing each $x_i$ by an element congruent to $y_i$ modulo the ideal
-changes the output by an element of the same ideal. The groups $H_i(A)$
-are modules over $H_0(A)$, and their products form a graded algebra.
-
-The passage from dg-algebras to animated $\Cinfty$-rings inverts
-quasi-isomorphisms.
+inherits all smooth operations by \Cref{prop:Quotient_Cinfty_Rings}.
+The Leibniz rule makes the product of a cycle with a boundary a
+boundary. Thus $H_*(A)$ is a graded-commutative algebra over $H_0(A)$.
 
 \begin{definition}
-\label[definition]{def:Smooth_Dga_Quasi_Isomorphism}
-A morphism of $\Cinfty$-dg-algebras is a \emph{quasi-isomorphism} if it induces
-an isomorphism on every homology group.
+  \label[definition]{def:Smooth_Dga_Quasi_Isomorphism}
+  A morphism of $\Cinfty$-dg-algebras is a \emph{quasi-isomorphism}
+  if it induces an isomorphism on every homology group.
 \end{definition}
 
 \begin{theorem}[Smooth Dold--Kan correspondence]
-\label[theorem]{fact:Smooth_Dold_Kan_Comparison}
-The localization of connective $\Cinfty$-dg-algebras at quasi-isomorphisms,
-taken as an $\infty$-categorical localization, is equivalent to the
-$\infty$-category of animated $\Cinfty$-rings. If $A_{\mathrm{an}}$
-corresponds to a dg-algebra $A$, then
-\[
- \pi_i(A_{\mathrm{an}})\cong H_i(A),\qquad i\geq0.
-\]
+  \label[theorem]{fact:Smooth_Dold_Kan_Comparison}
+  Let $D$ be the $\infty$-category obtained from connective
+  $\Cinfty$-dg-algebras by inverting the quasi-isomorphisms. There is
+  an equivalence
+  \[
+    D\simeq\operatorname{Alg}_{\Cinfty}(\An).
+  \]
+  If $A_{\mathrm{an}}$ corresponds to $A$, then
+  $\pi_i(A_{\mathrm{an}})\cong H_i(A)$ for $i\geq 0$, compatibly with
+  products and with the smooth operations in degree zero.
 \end{theorem}
 
-We use this as a comparison theorem
-\cite[Theorem~3.3.12]{Steffens_Derived_Cinfty_Geometry_I}.
-It includes multiplicative and smooth structure. The ordinary Dold--Kan
-correspondence for vector spaces alone does not supply that structure.
+We use this theorem of
+\citet[Theorem~3.3.12]{Steffens_Derived_Cinfty_Geometry_I}
+without proof. The ordinary Dold--Kan correspondence for
+vector spaces compares simplicial vector spaces and chain
+complexes. Here the comparison must also account for the
+multiplication and the smooth operations.
 
-One way to describe the animated object attached to $A$ is through its
-values on free $\Cinfty$-rings. In the localized category $D$ of
-$\Cinfty$-dg-algebras, set
+To see how a dg-algebra $A$ gives rise to an animated ring,
+recall that the free $\Cinfty$-ring on $n$ generators represents
+the functor of $n$-tuples. Under the equivalence this gives
 \[
- A_{\mathrm{an}}(\R^n)=\Hom_D(\Cinfty(\R^n),A).
+  A_{\mathrm{an}}(\R^n)\simeq\Hom_D(\Cinfty(\R^n),A),
 \]
-The functor is covariant in Euclidean spaces because smooth functions are
-contravariant. Free $\Cinfty$-rings turn finite products of Euclidean spaces
-into coproducts, so this functor preserves finite products. It is therefore
-an animated $\Cinfty$-ring. The mapping objects in this formula are animae;
-using only strict dg-algebra maps would lose the higher homotopies.
+with a smooth function $\varphi\colon\R^n\to\R$ acting by
+precomposition with $\varphi^*\colon\Cinfty(\R)\to\Cinfty(\R^n)$.
 
-The theorem allows computations using dg-algebras provided we compute
-their \emph{derived} pushouts. An arbitrary strict pushout of dg-algebras
-need not have the required universal property. In the zero-locus
-calculation, we will replace evaluation at the origin by a free resolution
-before taking the strict pushout.
+It is important here that we take maps in $D$. A strict map of
+dg-algebras $\Cinfty(\R)\to A$ is determined by the image of
+the coordinate, which can be any element of $A_0$. By contrast,
+two elements of $A_0$ give maps in the same component of
+$\Hom_D(\Cinfty(\R),A)$ precisely when their difference is a
+boundary, since
+\[
+  \pi_0\Hom_D(\Cinfty(\R),A)\cong H_0(A)=A_0/d(A_1).
+\]
+For instance, in the Koszul algebra above the maps sending the
+coordinate to $f_1$ and to $0$ lie in the same component, with
+$d e_1=f_1$ accounting for the identification. The higher
+homotopy groups of this mapping anima at zero are the higher
+homology groups of $A$.
+
+The distinction also matters when forming pushouts. The strict
+pushout of the two evaluations $\Cinfty(\R)\to\R$ at zero is
+just $\R$ in degree zero, whereas by
+\Cref{ex:Animated_Self_Intersection_Origin} the pushout in $D$
+has a nonzero homotopy group in degree one. We will see how to
+recover it by resolving one of the two evaluations.
 
 \section{The Koszul model of a zero locus}
 \label[section]{sec:Koszul_Presentation_Derived_Zero_Locus}
 
-We compute the pushout in
-\Cref{eq:Derived_Zero_Locus_Animated_Pushout} in two stages. First we
-resolve evaluation at the origin of $\R^r$. We then substitute the
-functions defining our zero locus into this resolution.
-
-Start with one coordinate $t$ and put $B=\Cinfty(\R)$. Consider the map
+Consider first the self-intersection of the origin. Writing
+$B=\Cinfty(\R)$ with coordinate $t$, factor evaluation at zero as
 \[
- B[e]\longrightarrow\R,\qquad
- |e|=1,\quad de=t,
+  B\longrightarrow B[e]\xrightarrow{\epsilon}\R,
+  \qquad |e|=1,\quad de=t,\quad \epsilon(t)=\epsilon(e)=0.
 \]
-sending $t$ and $e$ to zero. Its underlying complex is
-\[
- B\xrightarrow{\ t\ }B
-\]
-in degrees $1,0$. Multiplication by $t$ is injective: a smooth function
-annihilated by $t$ vanishes away from the origin, hence everywhere.
-Its cokernel is $\R$, since a smooth function vanishing at zero is divisible
-by $t$. Thus this map is a quasi-isomorphism.
+The underlying complex of $B[e]$ is $B\xrightarrow{t}B$.
+Multiplication by $t$ is injective by density of the punctured
+line, and its cokernel is $\R$ by Hadamard's lemma. Hence
+$\epsilon$ is a quasi-isomorphism, so we may replace one copy
+of $\R$ by $B[e]$ without changing the pushout in $D$.
 
-For $B=\Cinfty(\R^r)$, the same construction gives
+If we now form the strict pushout we obtain
 \[
- K_B(t_1,\ldots,t_r)
- =\bigl(B[e_1,\ldots,e_r],
-          de_i=t_i\bigr)\longrightarrow\R.
+  \begin{tikzcd}
+    B \rar["0^*"] \dar \drar[pushout] & \R \dar \\
+    B[e] \rar & \R[e].
+  \end{tikzcd}
 \]
-The underlying complex is the free resolution of $\R$ from the proof of
-\Cref{prop:Animated_Regular_Zero_Locus}, so the augmentation is a
-quasi-isomorphism.
+The generator $e$ is still present, but its differential has
+become zero since we have set $t=0$. This gives exactly the
+homology groups we found in
+\Cref{ex:Animated_Self_Intersection_Origin}. To conclude that
+$\R[e]$ actually presents the desired animated ring, we must
+show that the displayed square is a pushout in $D$ as well.
+We will prove this for any number of equations and for an
+arbitrary substitution in place of $t\mapsto0$.
 
-Now base change along $f^*\colon B\to A=\Cinfty(U)$. Each $t_i$ becomes
-$f_i$, so the pushout is
+For any ordinary $\Cinfty$-ring $A$ and tuple $f=(f_1,\ldots,f_r)$
+in $A$, put
 \begin{equation}\label{eq:Koszul_Algebra_Function}
- K_A(f)=\bigl(A[e_1,\ldots,e_r],
-               de_i=f_i\bigr).
+  K_A(f)=\bigl(A[e_1,\ldots,e_r],\quad |e_i|=1,\quad d e_i=f_i\bigr).
 \end{equation}
+The underlying graded algebra is the exterior algebra on the free
+$A$-module with basis $e_1,\ldots,e_r$. The Leibniz rule determines
+$d$, and $d^2=0$ since this holds on the generators. We call $K_A(f)$
+the \emph{Koszul algebra} of $f$.
 
 \begin{theorem}[Koszul model]
-\label[theorem]{thm:Koszul_Presentation_Derived_Zero_Locus}
-The $\Cinfty$-dg-algebra $K_A(f)$ presents the animated function ring of
-$Z^{\mathrm{der}}(f)$. Consequently,
-\[
- \pi_i\mathcal O(Z^{\mathrm{der}}(f))\cong H_i(K_A(f)).
-\]
+  \label[theorem]{thm:Koszul_Presentation_Derived_Zero_Locus}
+  For a smooth map $f\colon U\to\R^r$, the $\Cinfty$-dg-algebra
+  $K_{\Cinfty(U)}(f)$ presents the animated function ring of
+  $Z^{\mathrm{der}}(f)$. In particular,
+  \[
+    \pi_*\mathcal O(Z^{\mathrm{der}}(f))\cong H_*(K_{\Cinfty(U)}(f))
+  \]
+  as graded algebras.
 \end{theorem}
 
+Write $A=\Cinfty(U)$, $B=\Cinfty(\R^r)$ and let
+$t_1,\ldots,t_r$ be the coordinates on $\R^r$. As in the
+one-variable example, we factor evaluation at the origin as
+\[
+  B\longrightarrow K_B(t)\xrightarrow{\epsilon}\R,
+  \qquad \epsilon(t_i)=\epsilon(e_i)=0 .
+\]
+The underlying complex of $K_B(t)$ is the free resolution in
+the proof of \Cref{prop:Animated_Regular_Zero_Locus}, so again
+$\epsilon$ is a quasi-isomorphism. The following lemma will
+allow us to make the substitution $t_i\mapsto f_i$ by forming
+a strict pushout, regardless of any relations among the $f_i$.
+
+\begin{lemma}[Base change for Koszul algebras]
+  \label[lemma]{lem:Koszul_Base_Change}
+  Let $u\colon B\to A$ be a homomorphism of ordinary $\Cinfty$-rings
+  and $b=(b_1,\ldots,b_r)$ a tuple in $B$. The square
+  \[
+    \begin{tikzcd}
+      B \rar["u"] \dar \drar[pushout] & A \dar \\
+      K_B(b) \rar & K_A(u(b))
+    \end{tikzcd}
+  \]
+  is a pushout both in $\Cinfty$-dg-algebras and in $D$.
+\end{lemma}
+
 \begin{proof}
-Replace evaluation $B\to\R$ in \eqref{eq:Derived_Zero_Locus_Animated_Pushout}
-by $B\to K_B(t)$. This map is the identity in degree zero and induces
-the surjection $B\to\R$ on $H_0$. Adjoining the degree-one generators
-with their prescribed differentials makes it a relative cell extension,
-hence a cofibration of underlying commutative dg-algebras. By
-\citet[Corollary~3.3.15 and Example~3.3.16]{Steffens_Derived_Cinfty_Geometry_I},
-its strict pushout along $B\to A$ therefore computes the derived pushout.%
-\footnote{Condition (iii) of the corollary is printed with degree-zero
-subscripts. Its proof uses a cofibration of the underlying dg-algebras,
-as do Examples~3.3.16 and~3.3.17.}
-Substituting $t_i\mapsto f_i$ gives \eqref{eq:Koszul_Algebra_Function},
-and the smooth Dold--Kan correspondence identifies its homology with
-the asserted homotopy groups.
+  In the strict pushout we adjoin to $A$ the same generators
+  $e_i$, now with $d e_i=u(b_i)$. This gives the indicated square
+  even if we forget the smooth operations, since the degree-zero
+  algebra on the bottom right is just $A$.
+
+  To check that this square is a derived pushout we use the
+  criterion of
+  \citet[Lemma~3.3.14]{Steffens_Derived_Cinfty_Geometry_I}.
+  It suffices that the left arrow be surjective on $H_0$ and that
+  the underlying square of commutative dg-algebras compute a derived
+  pushout. On $H_0$ the left arrow is the quotient
+  $B\to B/(b_1,\ldots,b_r)$, so the first condition holds.
+
+  For the second condition we can work entirely with ordinary
+  commutative dg-algebras. Recall that to compute a derived
+  pushout over $B$ we may take a \emph{semifree resolution} of
+  each algebra over $B$ and form their ordinary tensor product
+  over $B$. Here a semifree resolution of $A$ is a
+  quasi-isomorphism $P\to A$ over $B$, where $P$ is built from
+  $B$ by successively adjoining free graded generators whose
+  differentials lie in the preceding stage.
+
+  In our case $K_B(b)$ is already semifree over $B$, since the
+  differentials of all its generators belong to $B$ itself.
+  Choosing a semifree resolution $P\to A$, we are thus reduced
+  to showing that the comparison
+  \[
+    P\otimes_B K_B(b)\longrightarrow A\otimes_B K_B(b)=K_A(u(b))
+  \]
+  is a quasi-isomorphism.
+
+  On either side let $F_p$ consist of sums of monomials
+  containing at most $p$ of the Koszul generators $e_i$, with
+  coefficients in $P$ or $A$ respectively. Differentiating a
+  coefficient leaves this number unchanged, while differentiating
+  an $e_i$ lowers it by one. Thus $F_p$ is a subcomplex, and on
+  $F_p/F_{p-1}$ only the differential on the coefficients
+  remains. For each monomial $e_{i_1}\cdots e_{i_p}$ with
+  $i_1<\cdots<i_p$ the comparison on this quotient is just a
+  copy of $P\to A$ shifted by $p$ degrees. Starting with
+  $F_0=P$ on the left and $F_0=A$ on the right, the long exact
+  sequences in homology now give the result by induction up to
+  $F_r$.
 \end{proof}
 
-The construction resolves the coordinates on $\R^r$, which are a regular
-sequence, before substituting the possibly singular functions $f_i$.
-No regular-sequence assumption on the $f_i$ is needed. The
-positive-degree homology can retain additional relations among them.
+\begin{proof}[Proof of \Cref{thm:Koszul_Presentation_Derived_Zero_Locus}]
+  After replacing $B\to\R$ by $B\to K_B(t)$ in
+  \eqref{eq:Derived_Zero_Locus_Animated_Pushout}, we are in the
+  situation of \Cref{lem:Koszul_Base_Change} with $u=f^*$ and
+  $b=t$. The pushout is therefore modeled by $K_A(f)$ since
+  $f^*(t_i)=f_i$, and the result follows from
+  \Cref{fact:Smooth_Dold_Kan_Comparison}.
+\end{proof}
 
-In particular,
+This is the calculation of
+\citet[Example~3.3.16]{Steffens_Derived_Cinfty_Geometry_I}
+with an arbitrary manifold as source. Regularity of the coordinate
+equations was used to prove that $K_B(t)$ resolves $\R$. We made
+no regularity assumption on $f$. If $f$ is transverse to zero,
+\Cref{prop:Animated_Regular_Zero_Locus} identifies the augmentation
 \[
- H_0(K_A(f))=A/(f_1,\ldots,f_r).
+  K_A(f)\longrightarrow\Cinfty(f^{-1}(0)),\qquad
+  a\longmapsto a|_{f^{-1}(0)},\quad e_i\longmapsto 0,
 \]
-In degree $1$, a cycle $\sum_i a_ie_i$ is a relation
-$\sum_i a_if_i=0$. Boundaries include the relations
-$f_ie_j-f_je_i$. Thus higher homology measures
-relations that survive after these elementary ones have been identified.
-The algebra also retains the multiplication between such classes.
+as a quasi-isomorphism.
 
-\section{Equations with the same zero set}
+\section{Redundant equations and higher homology}
+\label[section]{sec:Redundant_Equations}
 
-The preceding chapters computed ordinary quotient rings. We now return
-to those equations to ask what survives in the positive degrees of the
-Koszul model. In particular, a multiple zero need not have higher
-homotopy of functions, whereas an excess equation can produce it.
-
-\begin{example}[A transverse equation]
-For $f(x)=x$, the model is
+Let us return to the five equations for the horizontal axis.
+We would like to know whether the cycle $e_2-2e_1$ we found
+at the beginning of the chapter survives in homology. For an
+arbitrary tuple $f$ in $A$, the differential $d e_i=f_i$ gives
 \[
- \Cinfty(\R)[e],\qquad de=x.
+  H_0(K_A(f))=A/(f_1,\ldots,f_r).
 \]
-The resolution calculation shows that it is quasi-isomorphic to $\R$.
-Thus the derived zero locus is the ordinary point.
+In degree one a cycle is a relation between the equations, and the
+boundaries are generated by the differentials of the basis elements
+$e_i e_j$ for $i<j$. In other words,
+\[
+  H_1(K_A(f))=
+  \frac{\{\sum_i a_i e_i\mid \sum_i a_i f_i=0\}}
+       {\langle f_i e_j-f_j e_i\mid i<j\rangle_A}.
+\]
 
-More generally, if $f\colon U\to\R^r$ is transverse to zero, the Koszul
-model has no positive homology and $H_0(K_A(f))\cong\Cinfty(f^{-1}(0))$.
-This is the regular-zero calculation of \Cref{prop:Animated_Regular_Zero_Locus}.
+In our example every coefficient of a boundary is divisible
+by $y$, so the cycle $e_2-2e_1$ cannot be a boundary. To
+understand its products with the other classes, we can use
+the fact that the coefficient of $e_2$ is $1$ to take this
+cycle as a new generator in place of $e_2$. The same idea
+applies whenever one of our functions belongs to the ideal
+generated by the others.
+
+\begin{proposition}[Adjoining a redundant equation]
+  \label[proposition]{prop:Adjoining_Redundant_Equation}
+  Let $f_1,\ldots,f_r\in A$ and suppose $g=\sum_i a_i f_i$
+  with $a_i\in A$. There is an isomorphism of $\Cinfty$-dg-algebras
+  \[
+    K_A(f_1,\ldots,f_r,g)
+      \cong K_A(f_1,\ldots,f_r)\otimes_\R\Lambda_\R(\eta),
+      \qquad |\eta|=1,\quad d\eta=0 .
+  \]
+\end{proposition}
+
+\begin{proof}
+  Keep the first $r$ generators and replace the last one by
+  \[
+    \eta=e_{r+1}-\sum_i a_i e_i .
+  \]
+  This change of generators is invertible, and the relation
+  expressing $g$ in terms of the $f_i$ says precisely that
+  $d\eta=0$.
+\end{proof}
+
+In particular the new homology is
+\[
+  H_*(K_A(f,g))\cong H_*(K_A(f))\otimes_\R\Lambda_\R(\eta).
+\]
+Indeed, as a complex the new algebra is the direct sum of two
+copies of the old one, with the second shifted by one degree.
+Multiplication by $\eta$ takes the first copy to the second.
+
+\begin{example}[Five equations for a line]
+  \label[example]{ex:Five_Equations_For_A_Line}
+  For $A=\Cinfty(\R^2)$ and $f=(y,2y,3y,y^2,0)$ each of the
+  last four functions is a multiple of the first. Applying
+  \Cref{prop:Adjoining_Redundant_Equation} four times amounts
+  to keeping $e_1$ and introducing the generators
+  \[
+    \eta_2=e_2-2e_1,\quad \eta_3=e_3-3e_1,\quad
+    \eta_4=e_4-y e_1,\quad \eta_5=e_5 .
+  \]
+  After this invertible change of basis over $A$ we have $d e_1=y$,
+  while all four $\eta_i$ are cycles. Hence
+  \[
+    K_A(f)\cong K_A(y)\otimes_\R\Lambda_\R(\eta_2,\eta_3,\eta_4,\eta_5).
+  \]
+  Since $y$ is a regular equation, restriction to the axis and
+  $e_1\mapsto 0$ define a quasi-isomorphism $K_A(y)\to\Cinfty(\R)$.
+  Tensoring over $\R$ with the exterior algebra preserves this
+  quasi-isomorphism, so
+  \[
+    \pi_*\mathcal O(Z^{\mathrm{der}}(f))
+      \cong\Cinfty(\R)\otimes_\R\Lambda_\R(\eta_2,\eta_3,\eta_4,\eta_5).
+  \]
+  In particular the four classes we anticipated freely generate
+  an exterior algebra over the functions on the line. Their
+  product $\eta_2\eta_3\eta_4\eta_5$ generates a free module
+  of rank one in degree four.
 \end{example}
 
-\begin{example}[A multiple zero]
-For $f(x)=x^2$, multiplication by $x^2$ is still injective on $\Cinfty(\R)$.
-Hence the Koszul algebra has no positive homology, but
+At the other extreme, the Koszul algebra may have no positive
+homology at all. For a single equation the complex reduces to
+$A\xrightarrow{f}A$, so that
 \[
- H_0(K(x^2))=\Cinfty(\R)/(x^2)\cong\R[\varepsilon]/(\varepsilon^2).
+  H_0=A/(f),\qquad H_1=\{a\in A\mid af=0\}.
 \]
-The last identification follows from Taylor's formula:
-\[
- g(x)=g(0)+xg'(0)+x^2r(x),
-\]
-with $r$ smooth. The smooth operations on the quotient are given by the
-first-order Taylor formula. For instance,
-$\varphi(a+b\varepsilon)=\varphi(a)+\varphi'(a)b\varepsilon$.
+Thus it suffices that multiplication by $f$ be injective.
+For several equations we can impose the analogous condition
+one equation at a time.
 
-Thus $Z^{\mathrm{der}}(x^2)$ is not the ordinary point, even though its
-animated ring is discrete. Nilpotents in $\pi_0$ can already distinguish
-it. The same argument gives
-$\Cinfty(\R)/(x^m)\cong\R[t]/(t^m)$ for $m\geq1$.
+\begin{proposition}[Regular sequences]
+  \label[proposition]{prop:Koszul_Regular_Sequence}
+  Suppose that for each $i$ multiplication by $f_i$ is injective
+  on $A/(f_1,\ldots,f_{i-1})$. Then the augmentation
+  \[
+    K_A(f_1,\ldots,f_r)\longrightarrow A/(f_1,\ldots,f_r)
+  \]
+  sending the $e_i$ to zero is a quasi-isomorphism.
+\end{proposition}
+
+\begin{proof}
+  As in the proof of \Cref{prop:Animated_Regular_Zero_Locus},
+  adjoining $e_i$ forms the cone of multiplication by $f_i$ on
+  the preceding Koszul complex. By induction the homology of
+  that complex is concentrated in degree zero, where it is
+  $A/(f_1,\ldots,f_{i-1})$. Since multiplication by $f_i$ on
+  this quotient has zero kernel, the cone has only its
+  cokernel $A/(f_1,\ldots,f_i)$ in degree zero.
+\end{proof}
+
+When the ideal generated by the $f_i$ is proper, the hypothesis
+of this proposition is the condition that they form a
+\emph{regular sequence}. It is worth distinguishing this use
+of the word regular from the one in differential topology.
+
+\begin{example}[A simple and a multiple zero]
+  \label[example]{ex:Koszul_Multiple_Zero}
+  For $A=\Cinfty(\R)$ and $m\geq1$, multiplication by $x^m$
+  is injective since the punctured line is dense. By the
+  proposition and Taylor expansion we have
+  \[
+    K_A(x^m)\xrightarrow{\sim}A/(x^m)\cong\R[t]/(t^m).
+  \]
+  Thus $x^m$ is a regular sequence of length one for every
+  $m$, although $0$ is a regular value of $x\mapsto x^m$
+  only for $m=1$. For $m=2$ we recover the dual numbers of
+  \Cref{ex:Dual_Number_Calculus}.
 \end{example}
 
-\begin{example}[A zero equation]
-For the zero function on $\R$, the differential vanishes:
+We can now refine the comparison in
+\Cref{ex:Animated_Self_Intersection_Origin}. With $A=\Cinfty(\R)$
+as above, the following maps give models with zero differential.
+In the last two rows the generators $\eta$ and $e$ have degree
+one, so their squares vanish.
 \[
- K(0)=\Cinfty(\R)[e],\qquad de=0.
+  \begin{array}{lll}
+    \toprule
+    \text{Equations} & \text{Quasi-isomorphism} &
+      \text{Images of the generators}\\
+    \midrule
+    x=0 & K_A(x)\longrightarrow\R & e\mapsto0\\
+    x^2=0 & K_A(x^2)\longrightarrow\R[t]/(t^2) & e\mapsto0\\
+    x=0,\ x=0 & K_A(x,x)\longrightarrow\Lambda_\R(\eta)
+      & e_1\mapsto0,\ e_2\mapsto\eta\\
+    0=0 & K_A(0)\longrightarrow A[e] & e\mapsto e\\
+    \bottomrule
+  \end{array}
 \]
-Its degree-zero homology is $\Cinfty(\R)$, and its degree $1$
-homology is another copy of $\Cinfty(\R)$. The classical truncation is
-the line, while the derived object remembers that an equation was imposed
-which vanishes identically.
+On coefficients we evaluate at zero in the first and third
+rows, take $x$ to $t$ in the second and use the identity in
+the last.
 
-Similarly, the self-intersection of $\{0\}\subset\R$ has function algebra
-$\R[e]$ with $de=0$. Its underlying topological space
-is a point and its classical function ring is $\R$, but $\pi_1=\R$.
-This gives a multiplicative model for the calculation in
-\Cref{ex:Animated_Self_Intersection_Origin}. It is a local instance
-of the excess-intersection phenomena in
-\citet[Example~2.7]{Spivak_Derived_Smooth_Manifolds}.
+For the third row, \Cref{prop:Adjoining_Redundant_Equation}
+gives $\eta=e_2-e_1$ and splits off the factor $K_A(x)$,
+which we can replace by $\R$. We thus obtain the Koszul
+algebra of the zero map $*\to\R$, as claimed at the beginning
+of the chapter. In the last row we instead impose the
+identically zero equation on the whole line, so the class
+$e$ can be multiplied by any smooth function on the line.
+
+\begin{example}[An equation vanishing on a half-line]
+  \label[example]{ex:Koszul_Half_Line}
+  In \Cref{ex:Flat_Equation_And_Zero_Equation} we considered
+  the function $e^{-1/x^2}$ extended by zero at the origin.
+  Since it is flat there, we can also set it equal to zero
+  on the entire negative half-line and still obtain a smooth
+  function
+  \[
+    f(x)=
+    \begin{cases}
+      e^{-1/x^2} & x>0,\\
+      0 & x\leq0 .
+    \end{cases}
+  \]
+  Now $af=0$ holds precisely when $a$ vanishes on the positive
+  half-line. Thus $H_1(K_A(f))$ consists of the classes $ae$
+  for all smooth functions $a$ supported in $(-\infty,0]$.
+  For instance, $f(-x)e$ is a nonzero class. In contrast,
+  multiplication by the original function was injective,
+  although the two functions have identical Taylor series at
+  the origin.
 \end{example}
-
-\begin{example}[A repeated equation]
-The maps $x\mapsto x$ and $x\mapsto(x,x)$ have the same zero set and
-the same ordinary quotient ring. For the second map the Koszul algebra is
-\[
- \Cinfty(\R)[e_1,e_2],
- \qquad de_1=de_2=x.
-\]
-Set $\eta=e_2-e_1$. Then $d\eta=0$, and the algebra
-becomes $K(x)\otimes_\R\Lambda(\eta)$. It is quasi-isomorphic to
-$\R[\eta]$ with zero differential. The repeated equation produces a
-nonzero $\pi_1$.
-\end{example}
-
-These examples separate three comparisons. A point and a multiple point
-differ in their classical function rings. An ordinary point and a derived
-self-intersection differ in higher homotopy. Different lists generating
-the same ordinary ideal can define different derived zero loci, because
-the derived construction remembers the chosen map to the space of equations.
 
 \section{Families of equations}
+\label[section]{sec:Families_Of_Equations}
 
-The model also lets us follow an equation as its parameters vary.
-Even when the total zero locus is a manifold, its fibres can acquire
-multiplicity or higher homotopy.
+In \Cref{chap:Why_Derived_Manifolds} we encountered two ways
+in which the solutions of an equation could change as we vary
+a parameter. In the family $x^2=s$ two solutions come together
+at $s=0$, whereas in the family $tu=0$ the equation places
+no restriction at all on $u$ when $t=0$. In both cases the
+ring of functions on the total zero locus is discrete. We
+will see that this still leaves room for higher homotopy
+groups in the ring of a fiber.
 
-Let $S$ be a parameter manifold and let
-$f\colon S\times U\to\R^r$ be smooth. The relative equation defines a
-derived object over $S$:
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[>=stealth]
+    \foreach \offsetx/\paramname/\varname in {-3.15/s/x,3.15/t/u}{
+      \begin{scope}[xshift=\offsetx cm]
+        \draw[gray,->] (-2.15,0)--(2.24,0) node[right,black] {$\paramname$};
+        \draw[gray,->] (0,-1.62)--(0,1.8) node[above,black] {$\varname$};
+        \draw[red!75!black,dashed] (1.21,-1.53)--(1.21,1.53);
+        \draw[red!75!black,dashed] (-1.21,-1.53)--(-1.21,1.53);
+      \end{scope}
+    }
+    \begin{scope}[xshift=-3.15cm]
+      \draw[very thick,blue,domain=-1.38:1.38,samples=81]
+        plot ({\x*\x},\x);
+      \draw[red,thick] (0,-1.53)--(0,1.53);
+      \fill[red!75!black] (1.21,1.1) circle (2pt) (1.21,-1.1) circle (2pt);
+      \fill[red] (0,0) circle (2.5pt);
+      \node at (0,-2.03) {$x^2=s$};
+    \end{scope}
+    \begin{scope}[xshift=3.15cm]
+      \draw[blue,very thick] (-2.05,0)--(2.05,0);
+      \draw[blue,line width=3pt] (0,-1.53)--(0,1.53);
+      \draw[red,thick] (0,-1.53)--(0,1.53);
+      \fill[red!75!black] (-1.21,0) circle (2pt) (1.21,0) circle (2pt);
+      \node at (0,-2.03) {$tu=0$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Vertical slices of the two zero sets. At parameter
+    zero the red line meets the parabola tangentially and is
+    itself a component of the crossing.}
+  \label[figure]{fig:Two_Families_Derived_Fibers}
+\end{figure}
+
+To describe the vertical slices in
+\Cref{fig:Two_Families_Derived_Fibers} as derived intersections,
+let $S$ be a parameter manifold, $f\colon S\times U\to\R^r$ a
+smooth map and $X=Z^{\mathrm{der}}(f)$. We can exhibit the
+projection $X\to S$ by writing the defining pullback in two
+stages,
 \[
- X=(S\times U)\times_{S\times\R^r}(S\times\{0\}).
+  \begin{tikzcd}
+    X \rar \dar \drar[pullback] & S \rar \dar["{(\operatorname{id},0)}"] \drar[pullback]
+      & * \dar["0"] \\
+    S\times U \rar["{(\operatorname{pr}_S,f)}"'] &
+      S\times\R^r \rar["\operatorname{pr}_2"'] & \R^r .
+  \end{tikzcd}
 \]
-Its Koszul model has coefficients in $\Cinfty(S\times U)$ and
-differential $de_i=f_i(s,x)$.
+The right square is a pullback since products of manifolds are
+preserved in $\mathrm{DMfd}$. As the outer rectangle is a
+pullback by definition of $X$, the left square is a pullback
+as well. The ring of functions on $X$ has the model
+\[
+  \Cinfty(S\times U)[e_1,\ldots,e_r],\qquad d e_i=f_i(s,x).
+\]
 
-For a smooth map $g\colon T\to S$, pullback gives the same construction
-with $f(g(t),x)$. This follows by pasting the defining pullback squares.
-In particular, the fibre at $s\in S$ is the derived zero locus of $f_s$.
-The fibre is a derived pullback even when the total object is an ordinary
-manifold.
+The advantage of the left square is that all four objects now
+come with maps to $S$. Pulling it back along a smooth map
+$g\colon T\to S$ replaces $S\times U$ by $T\times U$ and
+$S\times\R^r$ by $T\times\R^r$. Indeed, both projections are
+submersions, so the ordinary products compute these derived
+pullbacks. It follows that
+\[
+  T\times_S X\simeq Z^{\mathrm{der}}\bigl((t,x)\mapsto f(g(t),x)\bigr).
+\]
+In particular, to find the derived fiber over a point $s\in S$
+we may substitute $s$ into the Koszul differential. In the
+two examples below it will be important that we can make this
+substitution before taking homology.
 
-For example, consider $f(s,x)=x^2-s$. The total zero locus is the ordinary
-parabola $s=x^2$, since the derivative in the $s$-direction is $-1$.
-Over $s>0$ its fibre consists of two points; over $s<0$ it is empty.
-The derived fibre at $s=0$ has function ring $\R[\varepsilon]/(\varepsilon^2)$.
-The parameter map from the parabola to $S$ has a critical point there.
+\begin{example}[Two zeros come together]
+  \label[example]{ex:Parabola_Derived_Fibers}
+  Let $S=U=\R$ and $f(s,x)=x^2-s$. The derivative in the
+  $s$-direction is $-1$, so by \Cref{prop:Animated_Regular_Zero_Locus}
+  the total zero locus is the ordinary parabola $s=x^2$.
+  The projection to $S$ has two points in its fiber for $s>0$
+  and none for $s<0$. At $s=0$ we obtain the complex
+  \[
+    \Cinfty(\R)\xrightarrow{x^2}\Cinfty(\R).
+  \]
+  Since multiplication by $x^2$ is injective, the fiber still
+  has a discrete function ring. The two simple zeros have
+  coalesced into a double point, with the multiplicity recorded
+  by the nilpotent coordinate in $\pi_0=\Cinfty(\R)/(x^2)$.
+\end{example}
 
-A second family, $f(s,x)=sx$, illustrates the appearance of higher
-homotopy in a fibre. For $s\neq0$, the fibre is an ordinary point.
-For $s=0$, its Koszul model is
-$\Cinfty(\R)[e]$ with zero differential. Although multiplication
-by $sx$ on $\Cinfty(\R^2)$ is injective, substitution $s=0$ destroys
-injectivity. Derived base change retains this change in the equation.
+\begin{example}[An equation disappears]
+  \label[example]{ex:Crossing_Derived_Fibers}
+  Take the family $tu=0$ over the $t$-line from
+  \Cref{ex:Family_With_Jumping_Kernels}. Multiplication by $tu$
+  is injective on $\Cinfty(\R^2)$ since the complement of the
+  axes is dense. Thus the total function ring is discrete, with
+  $\pi_0=\Cinfty(\R^2)/(tu)$.
+
+  For $t\ne0$ the fiber is an ordinary point, whereas at $t=0$ we
+  obtain the complex
+  \[
+    \Cinfty(\R)\xrightarrow{0}\Cinfty(\R).
+  \]
+  Both $\pi_0$ and $\pi_1$ of the function ring of this fiber are
+  therefore $\Cinfty(\R)$. Had we simply set $t=0$ in the ordinary
+  quotient we would have found only
+  $\Cinfty(\R^2)/(tu,t)\cong\Cinfty(\R)$, missing the kernel that
+  appears when we specialize the differential.
+\end{example}
+
+We can also see exactly where this new class comes from by
+considering the total ring $B=\Cinfty(\R^2)/(tu)$ as a ring
+over the parameter line. The derived fiber over zero is the
+derived zero locus of $t$ on the crossing. By
+\Cref{fact:Animated_Pushout_Tor}, resolving evaluation at zero
+on the parameter line gives the complex
+\[
+  B\xrightarrow{t}B .
+\]
+The class of $u$ lies in its kernel. In fact, if $ta$ is a
+multiple of $tu$ in $\Cinfty(\R^2)$, we can cancel $t$ there
+to see that $a$ is a multiple of $u$. Thus the kernel is the
+ideal $(u)$ in $B$, and multiplication by $u$ identifies
+$\Cinfty(\R)$ with this ideal by $h\mapsto u h(u)$.
+Indeed, modulo $tu$ we have $u a(t,u)=u a(0,u)$ by Hadamard's
+lemma, and restriction to the $u$-axis proves injectivity.
+
+To compare the two calculations directly, impose both $tu=0$
+and $t=0$ on the plane. In the resulting Koszul algebra
+\[
+  \Cinfty(\R^2)[e,h],\qquad de=tu,\quad dh=t,
+\]
+the relation between the two equations gives the cycle $e-uh$
+of \Cref{prop:Adjoining_Redundant_Equation}. If we first
+resolve the equation $t=0$, we may set $t=h=0$ and this cycle
+becomes the generator $e$ of the special fiber. If we first
+resolve $tu=0$, we may instead set $tu=e=0$ and obtain $-uh$,
+corresponding to $-u$ in the kernel of multiplication by $t$
+on $B$. Both simplifications are quasi-isomorphisms since
+multiplication by either $t$ or $tu$ is injective on
+$\Cinfty(\R^2)$ and adjoining the remaining Koszul generator preserves
+quasi-isomorphisms by the filtration argument in
+\Cref{lem:Koszul_Base_Change}.
 
 \section{Zero loci of vector bundle sections}
 \label[section]{sec:Supplement_Vector_Bundle_Koszul_Formula}
 
-The same model works without a chosen list of global equations. Let
-$p\colon E\to U$ be a vector bundle of rank $r$, and let $s$ be a section.
-Its derived zero locus is the pullback of $s$ and the zero section as maps
-from $U$ to $E$. Define a sheaf of $\Cinfty$-dg-algebras on $U$ by
-\[
- \mathcal K(s)_q
-   =\Gamma(-,\Lambda^qE^\vee),\qquad d=\iota_s.
-\]
-Here $\iota_s$ contracts an alternating form with $s$. In a local frame,
-this is the Koszul algebra already calculated. Changes of frame respect
-contraction, so the local algebras glue.
+So far we have specified our equations by a list of globally
+defined functions. Often we can write down such a list only
+after choosing a local frame for a vector bundle. For instance,
+to find the zeros of a vector field on a surface we can set
+its two components in a coordinate chart equal to zero, but
+the two functions that occur in these equations change when
+we change coordinates.
 
-\begin{proposition}
-\label[proposition]{prop:Vector_Bundle_Koszul_Presentation}
-The $\Cinfty$-dg-algebra of global sections
+Let $p\colon E\to U$ be a vector bundle of rank $r$ with zero
+section $z$, and let $s$ be another section. We want to compute
+the functions on
 \[
- K(s)=\bigl(\Gamma(U;\Lambda^\bullet E^\vee),\ d=\iota_s\bigr)
+  Z^{\mathrm{der}}(s)=U\mathbin{\times_{s,E,z}}U.
 \]
-presents the animated function ring of the derived zero locus of $s$.
-In particular, for the zero section the differential vanishes, and
-$\pi_q\mathcal O(Z^{\mathrm{der}}(0))\cong\Gamma(U;\Lambda^qE^\vee)$.
+Over an open set $V$ with a frame $v_1,\ldots,v_r$ we can write
+$s=\sum_i f_i v_i$. In this trivialization we are in the
+situation of \Cref{sec:Families_Of_Equations}, with $V$ as
+parameter space and the point as the space of unknowns. Thus
+the local model is the Koszul algebra with $de_i=f_i$.
+
+Suppose we change to the frame $v'_j=\sum_i v_i G_{ij}$ for
+a smooth invertible matrix $G$ on $V$. Since the column of
+components changes by $f'=G^{-1}f$, we can identify the two
+Koszul algebras by sending
+\[
+  e'_j\longmapsto\sum_i(G^{-1})_{ji}e_i .
+\]
+Indeed, applying $d$ to the right side gives exactly $f'_j$.
+This is also the change of basis formula for the dual frame,
+so we can interpret $e_i$ as the covector dual to $v_i$.
+The prescription $de_i=f_i$ now says that $d\lambda=\lambda(s)$
+for every section $\lambda$ of $E^\vee$. Extending by the
+Leibniz rule gives contraction by $s$ on alternating forms.
+
+\begin{proposition}[The Koszul algebra of a section]
+  \label[proposition]{prop:Vector_Bundle_Koszul_Presentation}
+  The $\Cinfty$-dg-algebra
+  \[
+    K(s)=\bigl(\Gamma(U;\Lambda^\bullet E^\vee),\ d=\iota_s\bigr)
+  \]
+  presents the animated function ring of $Z^{\mathrm{der}}(s)$.
+  In particular,
+  \[
+    \pi_0\mathcal O(Z^{\mathrm{der}}(s))\cong
+    \Cinfty(U)\big/\{\lambda(s)\mid\lambda\in\Gamma(U;E^\vee)\}.
+  \]
 \end{proposition}
 
+The change of frame explains how to write down the algebra
+globally. To show that its global sections give the required
+pushout, we will use a bundle retraction as in
+\citet[Example~3.3.17]{Steffens_Derived_Cinfty_Geometry_I}.
+The role of the coordinate functions $t_1,\ldots,t_r$ in
+\Cref{sec:Koszul_Presentation_Derived_Zero_Locus} will be
+played by a single section over the total space of $E$.
+
 \begin{proof}
-The derived zero locus is the pullback of $s$ along the zero section, so
-its function ring is the derived pushout of
-$s^*,0^*\colon\Cinfty(E)\to\Cinfty(U)$. Factor $0^*$ as
-\[
- \Cinfty(E)\longrightarrow
- \Cinfty(E)\otimes_{\Cinfty(U)}\Gamma(U;\Lambda^\bullet E^\vee)
- \longrightarrow\Cinfty(U),
-\]
-where the differential contracts with the tautological section of $p^*E$.
-The augmentation restricts functions to the zero section and sends forms
-of positive degree to zero.
+  Over $E$ the pullback bundle $p^*E$ has a tautological section
+  $\tau$ whose value at $v\in E_x$ is $v$ itself. Consider
+  \[
+    \begin{tikzcd}
+      \Cinfty(E) \rar["s^*"] \dar & \Cinfty(U) \dar\\
+      K(\tau) \rar["s^*"'] & K(s) .
+    \end{tikzcd}
+  \]
+  The bottom arrow is pullback of forms along $s$. It commutes with
+  the differentials since $s^*\tau=s$. The zero section gives an
+  augmentation $K(\tau)\to\Cinfty(U)$ by restricting functions to
+  the zero section and killing all elements of positive degree.
+  Its composite with the left arrow is $z^*$.
 
-Choose a complementary bundle $E'$ over $U$ such that $E\oplus E'$ is
-trivial. Pullback along a bundle map over $U$ commutes with contraction
-by the tautological vectors, because it sends each fibre covector to
-its composite with the fibre map. Thus the inclusion and projection
-exhibit the whole factorization for $E$ as a retract of the one for
-$E\oplus E'$. For the trivial bundle the first map adjoins one
-degree-one generator for each fibre coordinate, and the augmentation
-is a quasi-isomorphism by the regular-zero calculation in those
-coordinates. Taking retracts shows that the first map for $E$ is a
-cofibration of underlying commutative dg-algebras and the augmentation
-is a quasi-isomorphism.
+  We claim that the augmentation is a quasi-isomorphism and the
+  square is a pushout in $D$. For $E=U\times\R^r$ the section $\tau$
+  has components the fiber coordinates $t_1,\ldots,t_r$. Their
+  common zero locus is the zero section and they are transverse to
+  zero. Hence the augmentation is a quasi-isomorphism by
+  \Cref{prop:Animated_Regular_Zero_Locus,thm:Koszul_Presentation_Derived_Zero_Locus}.
+  The square is the pushout of \Cref{lem:Koszul_Base_Change} for
+  $s^*$ and the tuple of fiber coordinates.
 
-The first map is the identity in degree zero. On $H_0$ it identifies
-with the surjection $0^*\colon\Cinfty(E)\to\Cinfty(U)$, which has
-section $p^*$. Thus \citet[Corollary~3.3.15]{Steffens_Derived_Cinfty_Geometry_I}
-applies. In the strict pushout along $s^*$, the tautological vector at
-$s(x)$ is $s(x)$ itself, so the differential becomes $\iota_s$.
-This gives the asserted algebra $K(s)$.
+  For general $E$, embed its total space smoothly in $\R^N$.
+  At each $z(x)$ the derivative restricts to an injection on the
+  vertical tangent space, canonically identified with $E_x$.
+  These injections give a bundle embedding into $F=U\times\R^N$.
+  Orthogonal projection onto its image gives a retraction, so we have
+  \[
+    E\xrightarrow{j}F\xrightarrow{p_E}E,\qquad
+    p_E j=\operatorname{id}_E .
+  \]
+  Equip $F$ with the section $js$. Both $j$ and $p_E$ carry the
+  chosen sections to one another. A bundle map $\ell\colon E\to F$
+  pulls a covector on $F_x$ back by precomposition with $\ell_x$.
+  Evaluating this pullback at $v\in E_x$ is the same as evaluating
+  the original covector at $\ell_x(v)$. Thus pullback commutes with
+  contraction by the tautological sections. It also commutes with
+  the augmentations and, for maps preserving the chosen sections,
+  with the horizontal arrows in the square.
+
+  Consequently the square and augmentation for $E$ are retracts of
+  those for $F$. Both claims follow, since pushout squares and
+  quasi-isomorphisms are closed under retracts. Replacing $K(\tau)$
+  by $\Cinfty(U)$ via the augmentation now identifies $K(s)$ with
+  the pushout of $s^*$ and $z^*$ in $D$. The formula for $\pi_0$
+  follows by taking the image of the differential in degree one.
 \end{proof}
 
-This is \cite[Example~3.3.17]{Steffens_Derived_Cinfty_Geometry_I}.
-The construction sheafifies: $\mathcal K(s)$ is a sheaf of
-$\Cinfty$-dg-algebras on $U$, and on the complement of the zero set it is
-contractible, by the homotopy given by exterior multiplication with a
-local form $\lambda\in E^\vee$ satisfying $\lambda(s)=1$.
-It explains how the local excess directions of a self-intersection fit
-into a vector bundle rather than a fixed vector space.
+The same construction on open subsets gives the sheaf of
+$\Cinfty$-dg-algebras $\mathcal K(s)$ with
+$\mathcal K(s)(V)=K(s|_V)$. Wherever $s$ is nonzero we can locally
+choose a covector field $\lambda$ with $\lambda(s)=1$. Then
+\[
+  d(\lambda\wedge\omega)+\lambda\wedge d\omega=\omega,
+\]
+so the underlying complex is contractible there.
 
-\section{Further remarks and exercises}
+\begin{example}[Self-intersection of the zero section]
+  \label[example]{ex:Koszul_Zero_Section}
+  If we take $s=z$, contraction by $s$ vanishes everywhere,
+  so we can read off the homotopy groups and their products
+  directly from the exterior algebra
+  \[
+    \pi_q\mathcal O(U\times_E U)\cong
+    \Gamma(U;\Lambda^q E^\vee).
+  \]
+  Taking $U=*$ and $E=\R$ recovers the degree-one class of
+  the self-intersection of the origin.
 
-The following observations explain the role of regular sequences in the
-examples and the effect of allowing generators in higher degrees.
-The exercises give further comparisons between presentations of zero loci.
+  For a line bundle we still have a single generator in degree
+  one on each trivializing open set. On an overlap, however,
+  the generators are related by the transition function of
+  the dual line bundle. For instance, for the M\"obius line
+  over the circle a generator changes sign after one turn,
+  so we cannot choose a single generator globally. We will
+  return to this example in
+  \Cref{ex:Mobius_Obstruction_Line,ex:Mobius_Line_Derived_Self_Intersection}.
+\end{example}
 
-A regular sequence $f_1,\ldots,f_r$ in an ordinary
-$\Cinfty$-ring has Koszul homology concentrated in degree zero. One proves
-this inductively: adjoining the last generator forms the cone of
-multiplication by $f_r$ on the preceding Koszul complex. If the preceding
-homology is $A/(f_1,\ldots,f_{r-1})$ and $f_r$ is a non-zero-divisor
-there, the cone has only the desired quotient as its degree-zero
-homology. This explains both the transverse case and the multiple-zero
-example. Concentration in degree zero is weaker than smoothness of the
-resulting ordinary ring.
+\section{Exercises}
 
-The $\Cinfty$-dg-algebra model also permits generators in degrees above $1$.
-For example, a free generator $z$ in degree $2$ with $dz=0$ gives
-$\R[z]$. Since $z$ has even degree, its powers need not vanish:
-$H_{2j}(\R[z])=\R z^j$ for every $j\geq0$.
-A finite list of dg-generators therefore does not imply that the
-function algebra has only finitely many nonzero homotopy groups.
-The boundedness of a tangent complex is a separate issue, treated next.
-
-\begin{exercise}
-Compute the Koszul homology of $(x,0)\colon\R\to\R^2$ and compare it
-with the repeated-equation example.
+\begin{exercise}[A repeated equation and a zero equation]
+  Compute the Koszul homology of $(x,0)\colon\R\to\R^2$ and
+  compare it with the calculation for $(x,x)$. Identify the
+  degree-one class corresponding to the second generator of
+  $K_{\Cinfty(\R)}(x,0)$ under the change of generators in
+  \Cref{prop:Adjoining_Redundant_Equation}.
 \end{exercise}
 
-\begin{exercise}
-For $f=(x_1,\ldots,x_q,0,\ldots,0)\colon\R^n\to\R^r$, show that the
-Koszul algebra is quasi-isomorphic to
-$\Cinfty(\R^{n-q})[\eta_1,\ldots,\eta_{r-q}]$ with zero differential.
-Interpret the surviving generators as excess equations.
+\begin{exercise}[Excess equations]
+  For $f=(x_1,\ldots,x_q,0,\ldots,0)\colon\R^n\to\R^r$, show
+  that the Koszul algebra is quasi-isomorphic to
+  $\Cinfty(\R^{n-q})[\eta_1,\ldots,\eta_{r-q}]$ with zero
+  differential. Interpret the surviving generators as excess
+  equations.
 \end{exercise}
 
-\begin{exercise}
-Show directly that adjoining a new coordinate $y$ and the equation $y=0$
-does not change the derived zero locus. Compare this with adjoining the
-identically zero equation.
+\begin{exercise}[An extra variable]
+  Show directly that adjoining a new coordinate $y$ and the
+  equation $y=0$ leaves the derived zero locus unchanged.
+  Compare this with adjoining the identically zero equation.
+\end{exercise}
+
+\begin{exercise}[Changing the parameter]
+  Pull the family $x^2=s$ back along $s=t^2$. Identify the
+  total zero set and compute the rings of the derived fibers
+  over $t=0$ and $t\ne0$. After the change of coordinates
+  $a=x-t$, $b=x+t$, the total equation becomes $ab=0$.
+  Compare the fiber over $t=0$ with the fiber over $a=0$
+  for the projection of the same crossing to the $a$-axis.
+\end{exercise}
+
+\begin{exercise}[A section of a direct sum]
+  Let $s$ be a section of $E\to U$ transverse to the zero
+  section, with zero locus $Z$. For a second vector bundle
+  $F\to U$ consider the section $(s,0)$ of $E\oplus F$.
+  Show that restriction to $Z$ followed by projection onto
+  the exterior algebra of $F^\vee|_Z$ gives a quasi-isomorphism
+  \[
+    K(s,0)\longrightarrow
+      \bigl(\Gamma(Z;\Lambda^\bullet(F^\vee|_Z)),0\bigr).
+  \]
+  Work first in local frames and use a partition of unity to
+  pass to global sections.
+\end{exercise}
+
+\begin{exercise}[The degree of a generator]
+  Explain why a Koszul algebra on $r$ generators has no
+  homology above degree $r$. Compare this with the free
+  graded-commutative algebra $\R[z]$ on a generator of
+  degree two with $dz=0$. Compute its homology in every
+  degree. We will calculate its tangent complex in
+  \Cref{ex:Degree_Two_Tangent}.
 \end{exercise}

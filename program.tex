@@ -71,7 +71,7 @@ Each talk lasts 90 minutes, including questions from the audience.
 End with giving a brief idea of moduli spaces of elliptic equations. Discuss the local finite-dimensional reduction of an
 elliptic equation, which allows one to present such moduli spaces locally as non-transverse intersections. Formulate the nonuniqueness and coherence problem for the resulting local presentations, again motivating derived manifolds.}
 {\textcite[Section~1]{Spivak_Derived_Smooth_Manifolds};
-\textcite[Chapter~1, especially Section~1.0.1]{Steffens_Derived_Differential_Geometry};
+\textcite[Chapter~1, especially Fact~1.0.0.1]{Steffens_Derived_Differential_Geometry};
 \textcite[Sections~1--2]{Pardon_Representability_Elliptic_Fredholm}.}
 
 \Talk{2}{20 October}{Introduction to \Cinfty-rings}
@@ -142,38 +142,37 @@ on a closed connected Riemannian manifold.}
 	Definitions~3.4.1--3.4.2]{Steffens_Representability_Elliptic_Moduli};
 	\textcite[Section~4]{Pardon_Representability_Elliptic_Fredholm}.}
 
-\Talk{11}{12 January}{Elliptic representability I: local reductions}
-{Reduce the representability problem to section stacks of vector bundles}
-{State the seminar's main theorem: Steffens's relative elliptic representability theorem \cite[Theorem~3.4.3]{Steffens_Representability_Elliptic_Moduli}. For most of the talk, fix $S = \mathrm{pt}$ and consider a moduli problem of the form $P(u) = b$ for a finite-order elliptic differential operator $P$ and a section $b$. Use relative exponential maps and Lemma 3.4.4 to identify its solution stack locally around a solution $u_0$ with the solution stack of a moduli problem of the form $\widetilde{P}(u) = 0$ for $\widetilde{P}\colon Q \to \operatorname{Map}_N(N,E)$, where $E,F \to N$ are vector bundles and $Q \subseteq \operatorname{Map}_N(N,F)$ is an open substack. Explain how varying the chosen solution gives an effective open cover, so that local representability implies representability. Next, explain how the same coordinate construction reduces a moduli problem $P_1(u_1) = P_2(u_2)$ to this form. Finally, explain what changes when the base $S$ is a general manifold or a smooth stack.}
-{\textcite[Theorem~3.4.3, Proposition~3.2.19, Lemmas~3.2.20--3.2.21,
-	Proposition~3.3.9, and Lemma~3.4.4]{Steffens_Representability_Elliptic_Moduli};
+\Talk{11}{12 January}{Elliptic representability I: formal thickening and Kuranishi charts}
+{Construct local Kuranishi charts for elliptic equations between sections of vector bundles, assuming the analytic input of Talk~12.}
+{Let $E,F\to N$ be vector bundles on a closed manifold. State the local representability theorem for a possibly nonlinear differential operator $\widetilde P$ from an open set of sections of $F$ to sections of $E$. Near a solution at which the linearization is elliptic, the derived solution stack of $\widetilde P(u)=0$ admits a Kuranishi chart.
+
+For a finite-dimensional vector space $V$ and a linear map $\iota\colon V\to\Gamma(N;E)$, introduce the augmented operator $\overline P(u,a)=\widetilde P(u)+\iota(a)$. Show that projection to $V$ identifies the original solution stack with the derived pullback
+\[
+  \operatorname{Sol}(\widetilde P)\simeq\operatorname{Sol}(\overline P)\times_V^{\mathrm{der}}\{0\}.
+\]
+Illustrate this with $x^2+a=0$. Regard the Fr\'echet space of smooth sections as a smooth stack and compare it with the derived section stack. Explain why passage to derived stacks preserves pullbacks along submersive maps. Take as a black box that one can choose $V$ and $\iota$ so that $\overline P$ is submersive as a map of smooth stacks near the chosen solution. Deduce that the augmented solution stack is locally an ordinary finite-dimensional manifold and that its projection to $V$ is the Kuranishi map. Explain the relative version over a manifold $S$.}
+{\textcite[Propositions~2.2.17--2.2.18 and Corollary~2.2.19,
+	Propositions~3.1.7 and~3.1.9, Lemma~3.2.11, and the pullback argument following claim~$(*)$ in the proof of Theorem~3.4.3]{Steffens_Representability_Elliptic_Moduli}.}
+
+\Talk{12}{19 January}{Elliptic representability II: Fredholm analysis}
+{Use elliptic Fredholm theory to construct the augmentation required in Talk~11.}
+{Start with $S=\mathrm{pt}$. Introduce the Sobolev spaces of sections $H^\ell(N;E)$ and explain how a differential operator of order $k$ extends to compatible maps
+\[
+  \widetilde P_\ell\colon Q_{k+\ell}\longrightarrow H^\ell(N;E)
+\]
+for sufficiently large $\ell$. Define Fredholm operators and state the Fredholm theorem for linear elliptic operators on closed manifolds. At a solution $t$, choose smooth representatives of a basis of the cokernel of the linearization. Use them to make the augmented derivative surjective near $(t,0)$.
+
+For an ordinary manifold $Z$ and a smooth family $h\colon Z\to\Gamma(N;E)$, apply the Banach implicit function theorem to $\widetilde P(u)+\iota(a)=h(z)$. Use nonlinear and linear elliptic regularity to show that the resulting solution manifold represents the pullback of smooth stacks and projects submersively to $Z$. Deduce submersiveness of the augmented operator and explain how to include parameters in $S$. This completes the proof for vector bundles. Compute the Kuranishi map for $P(u)=\Delta u+u^2$ near $u=0$.}
+{\textcite[Lemmas~3.4.5--3.4.6 and the proof of claim~$(*)$ in Theorem~3.4.3]{Steffens_Representability_Elliptic_Moduli}.}
+
+\Talk{13}{26 January}{Elliptic representability III: the general theorem}
+{Deduce Steffens's relative elliptic representability theorem from the vector-bundle case.}
+{Recall the solution stack of Talk~10 and the local Kuranishi charts constructed in Talks~11 and~12. State Steffens's Theorem~3.4.3. First take $S=\mathrm{pt}$ and consider $P(u)=b$. Use relative exponential maps and Lemma~3.4.4 to identify an open neighborhood of a solution $u_0$ with the solution stack of an equation $\widetilde P(v)=0$ between sections of fixed vector bundles. Explain why this change of coordinates preserves ellipticity. For a matching problem $P_1(u_1)=P_2(u_2)$, choose coordinates around the common output and subtract the two operators.
+
+Explain how to make these choices in families over a manifold $S$. Apply the vector-bundle theorem at each solution and show that the resulting charts form an effective open cover. Use the local representability criterion of Talk~9 and descent over a smooth stack $S$ to finish the proof.}
+{\textcite[Proposition~2.1.48, Corollary~2.1.49, Proposition~3.2.19, Lemmas~3.2.20--3.2.21,
+	Proposition~3.3.9, Theorem~3.4.3, and Lemma~3.4.4]{Steffens_Representability_Elliptic_Moduli};
 	\textcite[Introduction and the beginning of Section~5]{Pardon_Representability_Elliptic_Fredholm}.}
-
-\Talk{12}{19 January}{Elliptic representability II: the local Kuranishi criterion}
-{Explain the formal thickening argument that produces Kuranishi charts.}
-{Continue with $\widetilde{P}(u) = 0$ over $S = \mathrm{pt}$. For a finite-dimensional vector space \(V\) and a linear map \(\iota\colon V\to\Gamma(N;E)\), introduce the augmented operator $\overline{P}(u,v) := \widetilde{P}(u) + \iota(v)$. Show that projection to \(V\) identifies the original solution stack with the derived pullback
-\[
-\operatorname{Sol}(\widetilde P) \; \simeq \; \operatorname{Sol}(\overline P)\times_V^{\mathrm{der}}\{0\}.
-\]
-Deduce that this gives a local Kuranishi presentation whenever the augmented solution stack is represented by a finite-dimensional manifold near the chosen solution.
-
-Regard the Fr\'echet space of smooth sections as a smooth stack, and compare it to the derived section stack. Introduce submersive maps of stacks, and show that passing from smooth to derived stacks preserves pullbacks. Deduce that the augmented solution stack is a finite-dimensional manifold whenever the augmented operator is submersive on a suitable neighbourhood. Explain the relative version over $S$.}
-{\textcite[Propositions~2.2.17--2.2.18 and Corollary~2.2.19;
-	Propositions~3.1.7 and~3.1.9 and Lemma~3.2.11;
-	the final pullback argument following the proof of claim~$(*)$ in Theorem~3.4.3;
-	Proposition~2.1.48 and Corollary~2.1.49]{Steffens_Representability_Elliptic_Moduli}.}
-
-\Talk{13}{26 January}{Elliptic representability III: the analytic input}
-{Use nonlinear elliptic Fredholm analysis to make the augmented operator into a submersive map of smooth stacks}
-{Start with $S = \mathrm{pt}$. Introduce the Sobolev spaces of sections $H^{\ell}(E;N)$ and explain how a differential operator of order $k$ extends to compatible maps
-\[
-	\widetilde{P}_\ell\colon Q_{k+\ell}\longrightarrow H^\ell(E;N)
-\]
-for sufficiently large $\ell$. Define Fredholm operators, and state as an analytic black-box that the Sobolev extensions of a linear elliptic operator on a compact manifold are Fredholm. Given a solution $t$ of $\widetilde P$, use Fredholmness to choose a finite-dimensional augmentation whose derivative is surjective near $(t,0)$.
-
-For an ordinary manifold $Z$ and a smooth family $h\colon Z\to\Gamma(N;E)$, apply the Banach implicit function theorem to the augmented equation $\widetilde P(u)+\iota(a)=h(z)$. Use linear and nonlinear elliptic regularity to show that the resulting solution manifold represents the pullback of smooth stacks and projects submersively to $Z$, and conclude the submersiveness of the augmented operator as required by the previous talk. Explain the relative version over $S$, and conclude the representability theorem. Illustrate the argument with $P(u)=\Delta u+u^2$ near $u=0$.}
-{\textcite[Lemmas~3.4.5--3.4.6, the analytic part of the proof of
-	Theorem~3.4.3]{Steffens_Representability_Elliptic_Moduli}}
 
 \Talk{14}{2 February}{Pseudo-holomorphic curves as a derived moduli problem}
 {Apply the representability theorem to a key geometric application.}

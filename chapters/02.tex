@@ -3,57 +3,67 @@
 \chapter{Introduction to \texorpdfstring{$\Cinfty$}{C-infinity}-rings}
 \label[chapter]{chap:Smooth_Geometry_Through_Cinfty_Rings}
 
-A smooth equation contains information that its zero set alone does not
-record. For example, $t=0$ and $t^2=0$ have the same solutions in $\R$, but
-their linearizations at the origin are different. Algebraic geometry suggests
-how to retain this distinction: associate to each equation the ring of
-functions modulo that equation. In these two cases, this gives
+If the square of a real-valued function on a set vanishes, then
+so does the function itself. To allow for a nonzero function $t$
+on the double point satisfying $t^2=0$, we will therefore have
+to reconsider what we mean by a function on a space.
+
+Here we can borrow an idea from algebraic geometry. Associated to
+a smooth manifold $M$ is its ring $\Cinfty(M)$ of smooth real-valued
+functions, and a smooth map $u\colon M\to N$ induces a homomorphism
+in the opposite direction,
 \[
-  \Cinfty(\R)/(t)
-  \qquad\text{and}\qquad
-  \Cinfty(\R)/(t^2).
+  u^*\colon\Cinfty(N)\longrightarrow\Cinfty(M),
+  \qquad h\longmapsto h\circ u.
 \]
-In the first quotient, the coordinate $t$ vanishes; in the second, it survives
-as a nonzero element whose square is zero.
+If we can recover manifolds and smooth maps from their rings of
+functions and the homomorphisms between them, we can try to go
+further and give a geometric interpretation to rings which do
+not arise from manifolds. For instance, we can take the quotient
+$\Cinfty(\R)/(t^2)$ as the ring of functions on the double point
+$D$ and interpret a homomorphism $\Cinfty(M)\to\Cinfty(\R)/(t^2)$
+as a map $D\to M$.
 
-To develop this approach in smooth geometry, we first identify the algebraic
-structure carried by smooth functions. The ring $\Cinfty(M)$ of a manifold
-$M$ admits much more than addition and multiplication: every smooth map
-$f\colon\R^n\to\R$ defines an operation on $n$-tuples of smooth functions
-by pointwise evaluation,
+One way to obtain such a homomorphism is to start with a curve
+$\gamma\colon\R\to M$ and compose $\gamma^*$ with the quotient
+map. For each smooth function $f$ on $M$ we then know the class
+of $f\circ\gamma$ modulo $t^2$. By Taylor's formula,
 \[
-  (a_1,\ldots,a_n)
-  \longmapsto
-  f(a_1,\ldots,a_n),
-  \qquad
-  f(a_1,\ldots,a_n)(x)
-  =f(a_1(x),\ldots,a_n(x)).
+  f(\gamma(t))\equiv f(\gamma(0))+
+  D_{\gamma(0)}f\bigl(\gamma'(0)\bigr)t\pmod{t^2}.
 \]
-Addition and multiplication are the special cases $f(x,y)=x+y$ and
-$f(x,y)=xy$; smooth functional calculus also allows operations such as
-$a\mapsto\sin(a)$ and $a\mapsto\exp(a)$.
+Thus the restriction of the curve to $D$ depends only on its
+position and velocity at time zero. We will see that every map
+$D\to M$ arises in this way and determines both the point and
+the tangent vector uniquely.
 
-A $\Cinfty$-ring abstracts this structure: it is a set equipped with an
-operation for every smooth map $\R^n\to\R$, compatible with projections
-and composition. As we will see using Hadamard's lemma, these operations
-descend to quotients by arbitrary ideals. Thus the quotient rings above
-retain both the smooth functional calculus and the distinction between the
-two equations.
-
-Both the operations formulation and the functor formulation below are
-given in \citet[Chapter~I, Section~1]{Moerdijk_Reyes_Smooth_Infinitesimal_Analysis};
-a modern account of both is
-\citet[Sections~2.1--2.2]{Joyce_Introduction_Cinfty_Schemes}.
+Our first task is to decide what algebraic structure we want to
+retain on $\Cinfty(M)$ and hence which homomorphisms to consider.
+We follow \cite[Chapter~I, Section~1]{Moerdijk_Reyes_Smooth_Infinitesimal_Analysis}.
+For a modern account of smooth rings and their spectra see
+\cite[Sections~2--3]{Joyce_Introduction_Cinfty_Schemes}.
 
 \section{Rings with smooth operations}
 \label[section]{sec:Smooth_Functional_Calculus}
 
-We give two formulations of the definition: one in terms of operations
-and their identities, and one in terms of functors on Euclidean spaces.
-The first makes the algebra explicit; the second will be useful when we
-pass to animated $\Cinfty$-rings.
+Given two smooth functions $a,b$ on a manifold $M$, we can form
+their sum and product, but we can just as well form the functions
+\[
+  e^{a+b},\qquad \sin(a)\cos(b),\qquad \frac{1}{1+a^2+b^2}.
+\]
+All three constructions are compatible with pullback. For
+instance, if $u\colon M'\to M$ is smooth, then
+$u^*(e^{a+b})=e^{u^*a+u^*b}$. The reason is that we obtain each
+of these functions by composing $(a,b)\colon M\to\R^2$ with a
+smooth function on $\R^2$.
 
-\Needspace{15\baselineskip}
+In the same way, every smooth function on $\R^n$ gives an
+$n$-ary operation on $\Cinfty(M)$. If we first apply several
+such operations and then substitute the results into another,
+we could equally well have composed the smooth functions before
+applying them to our inputs. This compatibility is the main
+requirement in the following definition.
+
 \begin{definition}[$\Cinfty$-ring]
   \label[definition]{def:Cinfty_Ring_Operations}
   A \emph{$\Cinfty$-ring} is a set $A$ equipped, for every $n\geq 0$ and every
@@ -75,16 +85,20 @@ pass to animated $\Cinfty$-rings.
   \end{enumerate}
 \end{definition}
 
-The case $n=0$ supplies an element of $A$ for every constant in $\R$. The
-second axiom says that evaluating a composite smooth function gives the same
-answer as evaluating its pieces successively.
+Taking $n=0$ gives us a constant for every real number. Moreover,
+any identity between smooth functions of $n$ variables holds
+after substituting arbitrary elements of $A$ for the variables.
+For example, the composition axiom identifies
+$\sin^2(a)+\cos^2(a)$ with the result of applying the constant
+function $1$ to $a$, which is $1$ for every $a\in A$.
 
 \begin{example}[Smooth functions]
   \label[example]{ex:Smooth_Functions_Cinfty_Ring}
-  For every manifold $M$, the set $\Cinfty(M)$ is a $\Cinfty$-ring under
-  pointwise smooth functional calculus. More generally, the same construction
-  works whenever a notion of smooth real-valued function has been specified
-  and is closed under smooth substitution.
+  On a manifold $M$ the operation associated to $f\colon\R^n\to\R$ is
+  \[
+    \Phi_f(a_1,\ldots,a_n)(p)=f(a_1(p),\ldots,a_n(p))
+  \]
+  for $a_i\in\Cinfty(M)$ and $p\in M$. Both axioms hold pointwise.
 \end{example}
 
 \begin{definition}[$\Cinfty$-homomorphism]
@@ -98,14 +112,8 @@ answer as evaluating its pieces successively.
   $(a_1,\ldots,a_n)\in A^n$.
 \end{definition}
 
-If $u\colon M\to N$ is smooth, then pullback gives a homomorphism
-\[
-  u^*\colon\Cinfty(N)\longrightarrow\Cinfty(M),
-  \qquad
-  h\longmapsto h\circ u.
-\]
-Thus smooth geometry enters the algebra contravariantly. This reversal of
-arrows will remain in force throughout the next several chapters.
+For instance, the map $u^*$ above preserves every smooth operation
+by associativity of composition.
 
 \begin{observation}[The underlying commutative algebra]
   \label[observation]{obs:Underlying_Commutative_Algebra}
@@ -116,22 +124,33 @@ arrows will remain in force throughout the next several chapters.
   $\R$-algebras.
 \end{observation}
 
-Not every commutative $\R$-algebra admits such smooth operations.
-They impose algebraic conditions. For example, in every $\Cinfty$-ring and for every $a\in A$, the
-element $1+a^2$ is invertible. Its inverse is
+In particular, we can speak of ideals in a $\Cinfty$-ring.
+The example of the reciprocal above already places a restriction
+on the underlying algebra. Taking $b=0$, we see that $1+a^2$
+must be invertible for every $a\in A$, since the smooth function
+$g(x)=1/(1+x^2)$ satisfies $(1+x^2)g(x)=1$ and hence
 \[
-  \Phi_g(a),
-  \qquad
-  g(x)=\frac{1}{1+x^2},
+  (1+a^2)\Phi_g(a)=1.
 \]
-because the identity $(1+x^2)g(x)=1$ is an identity of smooth functions.
-Therefore the commutative $\R$-algebra $\R[t]$ cannot underlie a
-$\Cinfty$-ring: its element $1+t^2$ has no inverse.
+This rules out the polynomial ring $\R[t]$ with its usual algebra
+structure.
 
-There is a compact categorical formulation of the same definition. Let
-$\mathrm{Euc}$ be the category whose objects are the Euclidean spaces
-$\R^n$, for $n\geq 0$, and whose morphisms are smooth maps. Its finite
-products are the usual products of Euclidean spaces.
+We can collect all the operations and the identities between them
+into a single functor. The point is that we can regard an
+$n$-tuple of smooth functions on $M$ as a single map $M\to\R^n$.
+Applying an operation $\Phi_f$ amounts to composing this map
+with $f$, and applying several operations to the same inputs
+amounts to composing it with a map $\R^n\to\R^m$.
+
+Let $\mathrm{Euc}$ be the category of Euclidean spaces and smooth
+maps. The functor
+\[
+  \mathrm{Euc}\longrightarrow\mathrm{Set},\qquad
+  \R^n\longmapsto\Hom_{\mathrm{Mfd}}(M,\R^n)
+\]
+preserves finite products, since giving a map into a product
+amounts to giving its components. This property allows us to
+recover the whole smooth functional calculus from the functor.
 
 \begin{proposition}[Functor formulation]
   \label[proposition]{prop:Cinfty_Ring_Functor_Formulation}
@@ -154,35 +173,42 @@ products are the usual products of Euclidean spaces.
   The projection and composition axioms say precisely that this is a functor,
   and the construction visibly preserves finite products.
 
-  Conversely, let $A\colon\mathrm{Euc}\to\mathrm{Set}$ preserve finite
-  products and put $A=A(\R)$. The product comparison identifies
-  $A(\R^n)$ with $A^n$. For a smooth map $f\colon\R^n\to\R$, the map $A(f)$
-  then defines $\Phi_f\colon A^n\to A$. Functoriality gives the two axioms in
-  \Cref{def:Cinfty_Ring_Operations}.
+  Conversely, if $F\colon\mathrm{Euc}\to\mathrm{Set}$ preserves
+  finite products, the projections identify $F(\R^n)$ with $A^n$
+  for $A=F(\R)$. We can therefore read $F(f)$ for
+  $f\colon\R^n\to\R$ as an operation $\Phi_f$ on $A$, and both
+  axioms follow from functoriality.
+  A natural transformation is determined by its component at $\R$,
+  since its component at $\R^n$ must be the $n$-fold product of that
+  map. Naturality for all $f\colon\R^n\to\R$ then says precisely that
+  the map preserves the operations.
 \end{proof}
 
-The category $\mathrm{Euc}$, viewed as a category of operations, is an
-example of a Lawvere theory. The functor formulation will later allow us
-to replace sets by animae.
+The two directions of functoriality come from the two variables
+of $\Hom_{\mathrm{Mfd}}(M,\R^n)$. A map $M'\to M$ acts by
+precomposition, which is how we pull back functions, whereas a
+smooth map $\R^n\to\R^m$ acts by postcomposition. It is the
+second variable that we use in describing a $\Cinfty$-ring as a
+covariant functor on $\mathrm{Euc}$. This description as a model
+of a \emph{Lawvere theory} will allow us to replace sets by animae
+in \Cref{chap:From_Smooth_Algebra_To_Derived_Manifolds}. For the
+two formulations see
+\cite[Definitions~2.1 and~2.3]{Joyce_Introduction_Cinfty_Schemes}.
 
 \section{Generators and relations}
 \label[section]{sec:Free_Smooth_Algebras_And_Singular_Equations}
 
-To describe smooth equations algebraically, we need rings of functions in
-freely chosen variables and a way to impose relations among them. Smooth
-functions on $\R^n$ supply the free rings. Hadamard's lemma then shows that
-every ideal defines a quotient $\Cinfty$-ring. Together, these constructions
-give presentations and colimits in the category of $\Cinfty$-rings.
-
-Let $x_1,\ldots,x_n\in\Cinfty(\R^n)$ be the coordinate functions. Every
-smooth function $f\in\Cinfty(\R^n)$ is obtained by applying the operation
-$\Phi_f$ to these coordinates:
+In the presence of all smooth operations the analogue of the
+polynomial ring in $n$ variables is $\Cinfty(\R^n)$. Indeed, if we
+denote the coordinate functions by $x_1,\ldots,x_n$, every smooth
+function $f$ on $\R^n$ is already a smooth expression in them,
 \[
   f=\Phi_f(x_1,\ldots,x_n).
 \]
-This tautological identity is the key to the universal property.
+Thus we know what any homomorphism out of $\Cinfty(\R^n)$ must do
+to $f$ once we know where it sends the coordinates.
 
-\begin{theorem}[Free $\Cinfty$-rings]
+\begin{theorem}[Free $\Cinfty$-rings, {\cite[Chapter~I, Proposition~1.1]{Moerdijk_Reyes_Smooth_Infinitesimal_Analysis}}]
   \label[theorem]{thm:Free_Cinfty_Rings}
   For every $\Cinfty$-ring $A$, evaluation on the coordinate functions induces
   a bijection
@@ -197,8 +223,6 @@ This tautological identity is the key to the universal property.
   Thus $\Cinfty(\R^n)$ is the free $\Cinfty$-ring on
   $x_1,\ldots,x_n$.
 \end{theorem}
-
-This is \citet[Chapter~I, Proposition~1.1]{Moerdijk_Reyes_Smooth_Infinitesimal_Analysis}.
 
 \begin{proof}
   Given $(a_1,\ldots,a_n)\in A^n$, define
@@ -223,14 +247,29 @@ This is \citet[Chapter~I, Proposition~1.1]{Moerdijk_Reyes_Smooth_Infinitesimal_A
   functions, and the two constructions are inverse.
 \end{proof}
 
-Smooth functions on $\R^n$ therefore play the role that polynomials in $n$
-variables play in ordinary commutative algebra. Here the allowed operations
-include every smooth map $\R^n\to\R$, so the coordinate generators produce
-all smooth functions through smooth substitution.
+From the point of view of \Cref{prop:Cinfty_Ring_Functor_Formulation}
+this is an instance of the Yoneda lemma. The ring $\Cinfty(\R^n)$
+corresponds to the representable functor
+$\Hom_{\mathrm{Euc}}(\R^n,-)$. By Yoneda, evaluating a natural
+transformation from this functor to $A$ at the identity of $\R^n$
+identifies such transformations with elements of
+$A(\R^n)\cong A(\R)^n$. Since the components of the identity are
+the coordinate functions $x_1,\ldots,x_n$, this is precisely the
+bijection in the theorem.
 
-To use quotient rings, we must show that an ordinary ideal is respected by all
-smooth operations. The required fact is a multivariable form of the
-fundamental theorem of calculus.
+For $A=\Cinfty(M)$ we have already recovered all smooth maps
+$M\to\R^n$ from homomorphisms of rings. Indeed, the $n$ functions
+on $M$ that we choose as images of the coordinates are the
+components of a smooth map $M\to\R^n$, and the formula in the
+proof identifies the homomorphism with pullback along this map.
+
+To describe the double point we still need to impose the relation
+$t^2=0$. We would like to take the ordinary quotient by the ideal
+$(t^2)$ and evaluate smooth operations on representatives. Even
+for the sine function this requires a little justification. If
+$a-b$ belongs to an ideal $I$, why should $\sin(a)-\sin(b)$ also
+belong to $I$? The fundamental theorem of calculus gives a
+divisibility statement that works for every smooth operation.
 
 \begin{lemma}[Hadamard's lemma]
   \label[lemma]{lem:Hadamard}
@@ -258,7 +297,7 @@ fundamental theorem of calculus.
   \]
 \end{proof}
 
-\begin{proposition}[Quotient $\Cinfty$-rings]
+\begin{proposition}[Quotient $\Cinfty$-rings, {\cite[Chapter~I, Proposition~1.2]{Moerdijk_Reyes_Smooth_Infinitesimal_Analysis}}]
   \label[proposition]{prop:Quotient_Cinfty_Rings}
   Let $A$ be a $\Cinfty$-ring, and let $I\subseteq A$ be an ideal in its
   underlying commutative algebra. There is a unique $\Cinfty$-ring structure
@@ -266,33 +305,58 @@ fundamental theorem of calculus.
   $\Cinfty$-homomorphism.
 \end{proposition}
 
-This is \citet[Chapter~I, Proposition~1.2]{Moerdijk_Reyes_Smooth_Infinitesimal_Analysis}.
-
 \begin{proof}
-  The only possible definition is
+  For the quotient map to preserve every smooth operation we must
+  set
   \[
     \Phi_f(\overline{a}_1,\ldots,\overline{a}_n)
     =\overline{\Phi_f(a_1,\ldots,a_n)}.
   \]
-  We check that it is independent of the representatives. Suppose that
-  $b_i-a_i\in I$ for every $i$. Apply \Cref{lem:Hadamard} inside $A$ to obtain
+  To see that the right side is independent of the representatives,
+  suppose that $b_i-a_i\in I$ for every $i$. Inside $A$,
+  \Cref{lem:Hadamard} gives
   \[
     \Phi_f(b_1,\ldots,b_n)-\Phi_f(a_1,\ldots,a_n)
     =\sum_{i=1}^n(b_i-a_i)
       \Phi_{g_i}(a_1,\ldots,a_n,b_1,\ldots,b_n).
   \]
-  The right-hand side lies in $I$. Thus the operations are well defined. Their
-  projection and composition axioms descend from those in $A$. Uniqueness is
-  forced by the requirement that the quotient map preserve every operation.
+  Since each summand belongs to $I$, the operations are well
+  defined, and the projection and composition axioms descend from
+  those in $A$.
 \end{proof}
 
-This result is special to smooth functional calculus. It says that every
-ordinary ideal in the underlying algebra is already compatible with all the
-smooth operations.
+We can now solve a system of smooth equations in any
+$\Cinfty$-ring $B$. For example, a solution of $t^2=0$ in $B$
+amounts to a choice of image for the coordinate $t$ under a
+homomorphism $\Cinfty(\R)/(t^2)\to B$. Thus a single ring, the
+ring of functions on the double point, describes the solutions
+for every choice of $B$.
 
-We can now express finiteness in terms of generators and relations.
-The generators are allowed to enter arbitrary smooth operations, rather
-than just polynomial expressions.
+\begin{corollary}[Solutions of smooth equations]
+  \label[corollary]{cor:Solutions_Of_Smooth_Equations}
+  Let $I\subseteq\Cinfty(\R^n)$ be an ideal. For every
+  $\Cinfty$-ring $B$, taking the images of the coordinates gives
+  a bijection
+  \begin{equation}\label{eq:Smooth_Equations_Over_A_Ring}
+    \Hom_{\Cinfty\text{-}\mathrm{Ring}}(\Cinfty(\R^n)/I,B)
+    \cong\{b\in B^n\mid \Phi_f(b)=0\text{ for all }f\in I\}
+  \end{equation}
+  natural in $B$. It suffices to check these equations on any
+  set of generators of $I$.
+\end{corollary}
+
+\begin{proof}
+  By freeness a tuple $b\in B^n$ determines the homomorphism
+  $f\mapsto\Phi_f(b)$. It factors through the quotient precisely
+  when it kills $I$, which we can test on generators. The induced
+  map on the quotient preserves smooth operations by the formula
+  in the proof of \Cref{prop:Quotient_Cinfty_Rings}. Applying a
+  homomorphism $B\to B'$ to the coordinates of a solution amounts
+  to composing the corresponding homomorphism with $B\to B'$.
+\end{proof}
+
+In this description we can ask separately whether the number of
+variables and the number of equations can be taken to be finite.
 
 \begin{definition}[Finite generation and finite presentation]
   \label[definition]{def:Cinfty_Finiteness}
@@ -316,94 +380,54 @@ than just polynomial expressions.
   If $a_1,\ldots,a_n$ generate $A$, the universal property in
   \Cref{thm:Free_Cinfty_Rings} gives a homomorphism
   $\Cinfty(\R^n)\to A$ sending $x_i$ to $a_i$. Its image is a
-  $\Cinfty$-subring containing the generators, so it is surjective. By
-  \Cref{prop:Quotient_Cinfty_Rings}, the induced isomorphism of commutative
-  algebras $\Cinfty(\R^n)/I\to A$ is an isomorphism of $\Cinfty$-rings. The
-  converse follows because the images of the coordinate functions generate
-  every such quotient.
+  $\Cinfty$-subring containing the generators, so the map is
+  surjective. Let $I$ be its kernel. By \Cref{prop:Quotient_Cinfty_Rings},
+  the induced isomorphism $\Cinfty(\R^n)/I\to A$ preserves the smooth
+  operations. Conversely, the images of the coordinate functions
+  generate every such quotient.
 \end{proof}
 
-Finite generation here means generation under every smooth operation. It does
-not imply that the underlying commutative $\R$-algebra is finitely generated.
-Likewise, finite presentation is a genuine additional condition: smooth
-function rings are not Noetherian. The next chapter will return to finite
-presentation for manifolds.
+For example, the single coordinate $t$ generates $\Cinfty(\R)$ as a
+$\Cinfty$-ring. If we only allow polynomial operations on $t$, we
+obtain the much smaller subalgebra $\R[t]$.
 
-Limits of $\Cinfty$-rings are computed on underlying sets, with each
-smooth operation acting componentwise. For example, the product ring
-$A\times B$ has
-$\Phi_f((a_1,b_1),\ldots,(a_n,b_n))
-=(\Phi_f(a_1,\ldots,a_n),\Phi_f(b_1,\ldots,b_n))$.
-The one-element ring is terminal, and $\R=\Cinfty(\R^0)$ is initial.
+\begin{remark}[Limits and colimits of smooth rings]
+  \label[remark]{rem:Limits_Colimits_Smooth_Rings}
+  In \Cref{chap:Manifolds_As_Cinfty_Rings} we will combine two
+  systems of equations by taking a pushout of their rings.
+  The description by generators and relations in fact gives us
+  all small colimits.
 
-There is a free $\Cinfty$-ring on any set $I$ of generators. Its elements
-are smooth expressions in finitely many of those generators, with
-expressions identified when they define the same smooth function
-after adding unused variables. Equivalently, it is the filtered
-colimit of $\Cinfty(\R^J)$ over finite subsets $J\subseteq I$.
-The finite-generator case is \Cref{thm:Free_Cinfty_Rings}.
+  To allow an arbitrary set of generators, observe that each
+  smooth expression involves only finitely many of them. We can
+  therefore form the free ring as the union of the free rings on
+  finite subsets, identifying a function with its pullback along
+  a projection that forgets unused variables. By
+  \Cref{thm:Free_Cinfty_Rings} an assignment of values to the
+  generators extends uniquely to this union.
 
-By \Cref{prop:Quotient_Cinfty_Rings}, quotients by arbitrary ideals
-carry smooth operations. Combining free objects and quotients constructs
-all colimits: introduce generators for the elements of the rings in
-a diagram, and impose their operation relations and the identifications
-specified by the diagram. Thus the category of $\Cinfty$-rings is
-complete and cocomplete. \Cref{chap:Manifolds_As_Cinfty_Rings} calculates its coproducts more
-explicitly.
+  Given a diagram of rings, take one generator $[a]$ for each
+  element of each ring, keeping the copies separate. Impose
+  the relations
+  \[
+    [\Phi_f(a_1,\ldots,a_n)]=\Phi_f([a_1],\ldots,[a_n])
+    \qquad\text{and}\qquad
+    [a]=[\varphi(a)]
+  \]
+  for the operations in each ring and the arrows $\varphi$ in
+  the diagram. A map out of this quotient is precisely a compatible
+  family of homomorphisms out of the given rings, as required for
+  the colimit. Limits are simpler, since we can take the limit of
+  the underlying sets and apply the smooth operations componentwise.
+\end{remark}
 
-\section{Taylor expansions and infinitesimal information}
+\section{Real points and tangent vectors}
 \label[section]{sec:Taylor_Expansions_And_Infinitesimal_Information}
 
-We return to the quotient rings from the chapter opening. Taylor's formula
-will identify the information retained by $t^2=0$ and show why real points
-do not determine a $\Cinfty$-ring.
-
-\begin{example}[A point and a double point]
-We can now compute the two quotients from the opening. In one variable,
-\Cref{lem:Hadamard} gives
-\[
-  f(t)=f(0)+t g(t)
-\]
-for some smooth $g$. Evaluation at the origin therefore induces an
-isomorphism
-\[
-  \Cinfty(\R)/(t)\cong\R.
-\]
-
-For the second quotient, Taylor's formula with smooth remainder gives
-\[
-  f(t)=f(0)+f'(0)t+t^2h(t).
-\]
-Consequently, the map
-\[
-  \Cinfty(\R)\longrightarrow\R[\varepsilon]/(\varepsilon^2),
-  \qquad
-  f\longmapsto f(0)+f'(0)\varepsilon
-\]
-is a surjective homomorphism of commutative $\R$-algebras with kernel $(t^2)$.
-It identifies
-\[
-  \Cinfty(\R)/(t^2)
-  \cong
-  \R[\varepsilon]/(\varepsilon^2).
-\]
-The ring on the right is called the ring of \emph{dual numbers}. Its
-$\Cinfty$-structure is not additional arbitrary data. It is the quotient
-structure from \Cref{prop:Quotient_Cinfty_Rings}, and its operations are given
-by the first-order Taylor formula
-\[
-  f(a+b\varepsilon)=f(a)+b f'(a)\varepsilon.
-\]
-\end{example}
-
-The double point $\Spec\R[\varepsilon]/(\varepsilon^2)$ will recur
-throughout the seminar. Maps out of it detect tangent vectors, for
-instance to spaces of sections (\Cref{ex:Section_Stack_Tangent_Vectors}).
-It is also the derived solution stack of the running elliptic example
-near its unique solution (\Cref{sec:Running_Example_Double_Point}).
-
-To compare these quotients with their ordinary solution sets, we isolate the
-appropriate notion of point.
+The geometric meaning of \Cref{cor:Solutions_Of_Smooth_Equations}
+depends on the ring in which we solve the equations. We begin
+with $B=\R$, and then allow the unknowns to vary to first order
+by adjoining an element $\varepsilon$ with $\varepsilon^2=0$.
 
 \begin{definition}[Real point]
   \label[definition]{def:Real_Point}
@@ -424,49 +448,172 @@ appropriate notion of point.
 \end{proposition}
 
 \begin{proof}
-  By \Cref{thm:Free_Cinfty_Rings}, every homomorphism
-  $\Cinfty(\R^n)\to\R$ is evaluation at a unique point
-  $p=(p_1,\ldots,p_n)$. It factors through the quotient precisely when every
-  element of $I$ vanishes at $p$.
+  Take $B=\R$ in \eqref{eq:Smooth_Equations_Over_A_Ring}. The
+  operation $\Phi_f$ on $\R$ is just $f$.
 \end{proof}
 
-Both $\Cinfty(\R)/(t)$ and $\Cinfty(\R)/(t^2)$ therefore have exactly one real
-point. They are nevertheless not isomorphic: the class of $t$ is zero in the
-first and is a nonzero square-zero element in the second. The quotient by
-$(t^2)$ remembers first-order information which the zero set forgets.
+Write $Z(I)$ for the set on the right. The ideals $(t)$ and
+$(t^2)$ in $\Cinfty(\R)$ both give $Z(I)=\{0\}$. To see what
+additional information the second quotient carries, we can now
+justify the Taylor calculation at the beginning of the chapter.
 
-These are ordinary $\Cinfty$-rings. They retain infinitesimal equations
-through nilpotents. Animated $\Cinfty$-rings will additionally retain
-higher homotopy, which is needed for the pullbacks in \Cref{chap:Derived_Zero_Loci_And_Tangent_Complexes}.
+\begin{example}[A point and a double point]
+  \label[example]{ex:Dual_Number_Calculus}
+  By \Cref{lem:Hadamard} every smooth function vanishing at zero is
+  a multiple of $t$, so $\Cinfty(\R)/(t)\cong\R$. If we apply the
+  lemma a second time we find
+  \[
+    f(t)=f(0)+t g(t)=f(0)+t f'(0)+t^2h(t),
+  \]
+  since $g(0)=f'(0)$. Modulo $t^2$ the two coefficients are unique,
+  as we see by evaluating the function and its derivative at zero.
+  The product rule therefore gives an isomorphism of $\R$-algebras
+  \[
+    \Cinfty(\R)/(t^2)\longrightarrow
+    \R[\varepsilon]/(\varepsilon^2),\qquad
+    [f]\longmapsto f(0)+f'(0)\varepsilon.
+  \]
+  We call the ring on the right the \emph{dual numbers} and denote
+  it by $B$. The isomorphism equips $B$ with the smooth operations
+  of the quotient. To evaluate $f\colon\R^n\to\R$ on
+  $p+\varepsilon v\in B^n$, lift the inputs to the functions
+  $p_i+tv_i$. Taking the value and derivative of $t\mapsto f(p+tv)$
+  at zero gives
+  \[
+    \Phi_f(p+\varepsilon v)=f(p)+\varepsilon D_pf(v).
+  \]
+\end{example}
+
+We can thus read off the derivative of a smooth function from
+the way it acts on points with values in the dual numbers. For
+a map between Euclidean spaces we can do this for all its
+components at once.
+
+\begin{proposition}[The tangent functor on Euclidean spaces]
+  \label[proposition]{prop:Double_Point_Euclidean_Tangent_Functor}
+  A map $D\to\R^n$, defined as a homomorphism
+  $\Cinfty(\R^n)\to B$, is given by a unique pair
+  $(p,v)\in T\R^n$ via the formula
+  \[
+    f\longmapsto f(p)+\varepsilon D_pf(v).
+  \]
+  Under this correspondence, composition with a smooth map
+  $g\colon\R^n\to\R^m$ induces the tangent map
+  \[
+    Tg\colon T\R^n\longrightarrow T\R^m,\qquad
+    (p,v)\longmapsto(g(p),D_pg(v)).
+  \]
+\end{proposition}
+
+\begin{proof}
+  By freeness we can send the coordinates to arbitrary elements
+  $p_i+\varepsilon v_i$ of $B$, and \Cref{ex:Dual_Number_Calculus}
+  gives the formula for the resulting homomorphism. Composing it
+  with $g^*\colon\Cinfty(\R^m)\to\Cinfty(\R^n)$ amounts to
+  evaluating this formula on the components of $g$.
+\end{proof}
+
+Setting $\varepsilon=0$ recovers the base point $p$, so the maps
+$D\to\R^n$ over $p$ correspond to vectors in $T_p\R^n$. Since
+composition of maps is associative, we have
+$T(h\circ g)=Th\circ Tg$ for any further smooth map
+$h\colon\R^m\to\R^k$. In the second component this is exactly
+the chain rule.
+
+If we also impose equations,
+\eqref{eq:Smooth_Equations_Over_A_Ring} identifies a homomorphism
+$\Cinfty(\R^n)/I\to B$ with a pair $(p,v)$ satisfying
+\[
+  p\in Z(I),\qquad D_pf(v)=0\quad\text{for all }f\in I.
+\]
+We have recovered the linearized equations of
+\Cref{chap:Why_Derived_Manifolds} by changing the ring in which we
+solve the original equations.
+
+\begin{example}[Infinitesimal motion at a crossing]
+  \label[example]{ex:Crossing_Infinitesimal_Motion}
+  At the origin every vector $(a,b)$ solves the linearization of
+  $xy=0$, since $(\varepsilon a)(\varepsilon b)=0$ in $B$.
+  The two coordinate vectors are velocities of curves in the
+  crossing, but their sum $(1,1)$ cannot be realized in this way.
+  Indeed, a curve with this velocity would have $x(t)=t+O(t^2)$
+  and $y(t)=t+O(t^2)$, so that $x(t)y(t)=t^2+O(t^3)$. The
+  obstruction already appears at second order, just as it did
+  for the parabola in \Cref{ex:Tangent_Line_And_Parabola}.
+\end{example}
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[scale=1.12,>=stealth]
+    \begin{scope}[xshift=-2.5cm]
+      \draw[very thick,blue] (-1.6,0)--(1.6,0);
+      \draw[very thick,red] (0,-1.15)--(0,1.4);
+      \fill (0,0) circle (1.7pt);
+      \node at (0,-1.55) {$xy=0$};
+    \end{scope}
+    \begin{scope}[xshift=2.5cm]
+      \draw[gray!45] (-1.6,0)--(1.6,0) (0,-1.15)--(0,1.4);
+      \draw[densely dashed,gray] (1,0)--(1,1)--(0,1);
+      \draw[->,very thick,blue] (0,0)--(1,0) node[below] {$(1,0)$};
+      \draw[->,very thick,red] (0,0)--(0,1) node[left] {$(0,1)$};
+      \draw[->,very thick] (0,0)--(1,1) node[above right] {$(1,1)$};
+      \fill (0,0) circle (1.7pt);
+      \node at (0,-1.55) {Tangent space at the origin};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Both coordinate vectors are velocities of curves in the
+  crossing. Their sum gives a map from the double point which
+  does not extend to a smooth curve in the crossing.}
+  \label[figure]{fig:Crossing_Tangent_Velocities}
+\end{figure}
 
 \section{Recovering geometry from function rings}
 \label[section]{sec:Recovering_Smooth_Spaces_From_Functions}
 
-Different $\Cinfty$-rings can have the same real points, as the dual numbers
-illustrate. In the other direction, passing from a manifold to its function
-ring loses no information: every homomorphism between such rings comes
-from a unique smooth map. We prove this first for closed subsets of
-Euclidean spaces, then deduce the manifold case using a proper embedding.
+For the double point, passing to the set of real solutions
+forgets the derivative of every function. We can describe this
+loss of information by the homomorphism
+\[
+  \Cinfty(\R)/(t^2)\longrightarrow\Cinfty(\{0\}),\qquad
+  [f]\longmapsto f(0).
+\]
+More generally, every element of an ideal $I\subseteq\Cinfty(\R^n)$
+vanishes on the set $Z(I)$ of real solutions. Restricting functions
+to this set should therefore give a comparison map
+\[
+  \Cinfty(\R^n)/I\longrightarrow\Cinfty(Z(I)).
+\]
+To understand what this map remembers we first have to decide
+what we mean by a smooth function on a possibly singular subset
+of Euclidean space, such as the crossing in
+\Cref{fig:Crossing_Tangent_Velocities}.
 
-Let $X\subseteq\R^n$ be an arbitrary subset. It need not be a
-manifold, so we specify what smoothness means in this setting, following
-\citet[Chapter~I, Section~1]{Moerdijk_Reyes_Smooth_Infinitesimal_Analysis}.
-Our main interest is in closed subsets.
+Working with subsets of Euclidean space will also help us recover
+abstract manifolds from their rings of functions. By Whitney's
+embedding theorem we can realize any manifold as a closed
+submanifold of some $\R^n$. The advantage of such a realization
+is that we can try to recover a map into the manifold one
+coordinate at a time, just as we did for maps into $\R^n$.
 
 \begin{definition}[Smooth functions and maps on subsets]
   \label[definition]{def:Smooth_Functions_On_Subsets}
-  A function $a\colon X\to\R$ is \emph{smooth} if it extends to a smooth
-  function on an open neighborhood of $X$ in $\R^n$. We write $\Cinfty(X)$
-  for the resulting $\Cinfty$-ring.
+  Let $X\subseteq\R^n$ be any subset. A function $a\colon X\to\R$
+  is \emph{smooth} if it extends to a smooth function on an open
+  neighborhood of $X$ in $\R^n$. We write $\Cinfty(X)$ for the
+  resulting $\Cinfty$-ring.
 
   A map $u\colon X\to Y\subseteq\R^m$ is \emph{smooth} if its component
   functions are smooth on $X$. Equivalently, it extends to a smooth map into
   $\R^m$ on an open neighborhood of $X$.
 \end{definition}
 
-The equivalence in the second paragraph uses only that there are finitely many
-component functions: intersect their extension neighborhoods and combine the
-extensions.
+For the last statement, intersect the finitely many neighborhoods on
+which the components extend. We only require the extension to take
+values in $Y$ along $X$. To compose $u$ with a smooth map $v$ on $Y$,
+choose extensions $\widetilde u$ and $\widetilde v$ of the two maps.
+The inverse image under $\widetilde u$ of the domain of $\widetilde v$
+is an open neighborhood of $X$ on which the composite is defined.
+In particular, pullback gives $u^*\colon\Cinfty(Y)\to\Cinfty(X)$.
 
 \begin{lemma}[Smooth extension from a closed subset]
   \label[lemma]{lem:Smooth_Extension_Closed_Subset}
@@ -494,23 +641,42 @@ extensions.
   smooth function on all of $\R^n$. Its restriction to $X$ is $a$.
 \end{proof}
 
-Let
+For a closed subset $X\subseteq\R^n$, write
 \[
-  \mathfrak m_X
-  =\{h\in\Cinfty(\R^n)\mid h|_X=0\}.
+  \mathfrak m_X=\{h\in\Cinfty(\R^n)\mid h|_X=0\}.
 \]
-The restriction homomorphism is surjective by
-\Cref{lem:Smooth_Extension_Closed_Subset}, with kernel $\mathfrak m_X$.
-Hence
-\[
-  \Cinfty(X)\cong\Cinfty(\R^n)/\mathfrak m_X.
-\]
-In particular, $\Cinfty(X)$ is a finitely generated $\Cinfty$-ring, even when
-$X$ is singular or has complicated topology.
+The extension lemma identifies restriction with the quotient
+$\Cinfty(\R^n)\to\Cinfty(\R^n)/\mathfrak m_X\cong\Cinfty(X)$.
+In particular, the restricted coordinates generate $\Cinfty(X)$.
 
-The restricted coordinate functions generate $\Cinfty(X)$. Their images
-under a homomorphism therefore determine a candidate smooth map. The
-relations in $\mathfrak m_X$ will force that map to land in $X$.
+Returning to $X=Z(I)$, which is always closed, we see that the
+comparison map is the surjection
+\[
+  \Cinfty(\R^n)/I\longrightarrow
+  \Cinfty(\R^n)/\mathfrak m_{Z(I)}\cong\Cinfty(Z(I))
+\]
+induced by the inclusion $I\subseteq\mathfrak m_{Z(I)}$.
+Its kernel measures exactly the difference between the ideal
+generated by our equations and the ideal of all smooth functions
+vanishing on their common zero set. For the double point this
+difference is accounted for by a single copy of $\R$, since
+$\mathfrak m_{\{0\}}=(t)$ and $(t)/(t^2)=\R\varepsilon$.
+
+One might suspect that a singularity of the zero set is responsible
+for a discrepancy between the two ideals. In fact the double point
+has a perfectly smooth set of real points, whereas for the crossing
+$xy=0$ the ideal $(xy)$ already contains every smooth function
+vanishing on the two axes (\Cref{ex:Crossing_Vanishing_Ideal}).
+In \Cref{thm:Regular_Equations} we will give a sufficient condition
+on the \emph{equations} for the comparison map to be an isomorphism.
+
+We are now ready to recover smooth maps from their action on
+functions. For a closed subset $X\subseteq\R^n$ we know that the
+restricted coordinates generate $\Cinfty(X)$, so their images
+under a homomorphism $\Cinfty(X)\to\Cinfty(Y)$ determine a
+candidate map $Y\to\R^n$. To see that it takes values in $X$
+we will use the fact that smooth functions on $\R^n$ separate
+each point outside $X$ from the whole of $X$.
 
 \begin{theorem}[Full faithfulness for closed subsets]
   \label[theorem]{thm:Full_Faithfulness_Closed_Subsets}
@@ -562,32 +728,27 @@ relations in $\mathfrak m_X$ will force that map to land in $X$.
   \]
   a contradiction.
 
-  It remains to identify $\Psi$. Given $a\in\Cinfty(X)$, choose a global
-  smooth extension $h\in\Cinfty(\R^n)$ using
+  To identify $\Psi$ on an arbitrary $a\in\Cinfty(X)$, choose a
+  global smooth extension $h\in\Cinfty(\R^n)$ by
   \Cref{lem:Smooth_Extension_Closed_Subset}. Then
   \[
     \Psi(a)=\Psi(h|_X)=h\circ g=a\circ g.
   \]
-  Thus $\Psi=g^*$. The map $g$ is unique because its component functions are
-  the images of the restricted coordinates.
+  In particular $\Psi=g^*$, with $g$ uniquely determined by the
+  images of the restricted coordinates.
 
   Conversely, pullback along a smooth map $g\colon Y\to X$ preserves every
   smooth operation pointwise, and hence defines a $\Cinfty$-homomorphism. The
   two constructions are inverse.
 \end{proof}
 
-The corresponding result for all locally closed subsets is
-\citet[Chapter~I, Proposition~1.5]{Moerdijk_Reyes_Smooth_Infinitesimal_Analysis}.
-
-By Whitney's embedding theorem, every smooth $n$-manifold $M$ admits
-a proper smooth embedding into $\R^{2n+1}$
-\cite[Theorem~10.11]{lee2000smooth}. Its image is closed. The intrinsic smooth
-functions and smooth maps agree with those in
-\Cref{def:Smooth_Functions_On_Subsets}: restrictions of ambient smooth
-functions are intrinsically smooth, and conversely every intrinsically
-smooth function extends to a neighbourhood of the embedded manifold by
-composing with the retraction of a tubular neighbourhood. We therefore obtain the case which
-will be used later.
+Taking $Y$ to be a point recovers the underlying set of $X$ as
+the set of real points of $\Cinfty(X)$. More generally, even if
+we forget how $X$ sits inside Euclidean space, its ring
+of functions determines $X$ up to diffeomorphism, since an
+isomorphism of function rings and its inverse give mutually
+inverse smooth maps. We can now apply this to the closed
+embeddings of manifolds mentioned at the beginning of the section.
 
 \begin{corollary}[Recovering manifolds]
   \label[corollary]{cor:Recovering_Manifolds}
@@ -601,20 +762,90 @@ will be used later.
   is fully faithful.
 \end{corollary}
 
-The conclusion is stronger than a reconstruction of points. The entire smooth
-map $Y\to X$ is recovered from the homomorphism on function rings by looking
-at the images of finitely many ambient coordinate functions.
+\begin{proof}
+  By Whitney's embedding theorem every smooth $n$-manifold admits a
+  proper embedding into $\R^{2n+1}$ \cite[Chapter~10]{lee2000smooth}.
+  Its image is closed. The smooth functions of
+  \Cref{def:Smooth_Functions_On_Subsets} on this image are precisely
+  the intrinsic smooth functions. Indeed, restrictions are smooth,
+  and composing an intrinsic function with a tubular neighborhood
+  retraction extends it to a neighborhood. Smoothness of a map into
+  an embedded submanifold can be checked in the ambient space.
+  The result follows from \Cref{thm:Full_Faithfulness_Closed_Subsets}.
+\end{proof}
 
+Having recovered maps between manifolds from the corresponding
+homomorphisms, let us return to the maps $D\to M$ with which
+we began. For a closed embedding $M\hookrightarrow\R^n$ we can
+already describe the composite $D\to M\to\R^n$ by
+\Cref{prop:Double_Point_Euclidean_Tangent_Functor}. It remains to
+see which of the resulting tangent vectors lie along $M$.
 
-\section{Further material: locally closed subsets}
+\begin{proposition}[Maps from the double point]
+  \label[proposition]{prop:Double_Point_Tangent_Vectors}
+  For a manifold $M$, maps $D\to M$, defined as homomorphisms
+  $\Cinfty(M)\to \R[\varepsilon]/(\varepsilon^2)$, correspond
+  bijectively to pairs $(p,v)$ with $p\in M$ and $v\in T_pM$.
+  The corresponding homomorphism sends $f$ to
+  $f(p)+\varepsilon D_pf(v)$.
+\end{proposition}
+
+\begin{proof}
+  Embed $M$ as a closed submanifold of $\R^n$. By
+  \Cref{sec:Taylor_Expansions_And_Infinitesimal_Information} a map
+  from $D$ gives a point $p\in M$ and a vector $v\in T_p\R^n$
+  annihilated by $D_ph$ for every $h\in\mathfrak m_M$.
+  Every tangent vector to $M$ has this property. Conversely, in
+  submanifold coordinates near $p$, the last $\operatorname{codim} M$ coordinates
+  cut out $M$ and their differentials cut out $T_pM$. Multiplying these
+  coordinate functions by a bump function supported in the chart
+  and equal to one near $p$ gives, after extension by zero, elements
+  of $\mathfrak m_M$ with the same differentials at $p$. Hence
+  $v\in T_pM$. Applying the formula for Euclidean space to a smooth
+  extension of $f$ gives the stated intrinsic formula.
+\end{proof}
+
+For each $(p,v)$ we can choose a curve $\gamma\colon\R\to M$
+with $\gamma(0)=p$ and $\gamma'(0)=v$. For instance, in coordinates
+centered at $p$ we can take $t\mapsto\chi(t)tv$, where $\chi$
+is a bump function equal to one near zero and supported in a
+sufficiently small interval. The Taylor calculation in the
+introduction shows that the restriction of $\gamma$ to $D$ gives
+exactly the homomorphism in the proposition. Thus every map
+$D\to M$ extends to a curve, and two curves agree on $D$ precisely
+when they pass through the same point at time zero with the same
+velocity. In \Cref{ex:Section_Stack_Tangent_Vectors} we will use
+the same test to differentiate families of sections.
+
+\section{Open subsets as closed hypersurfaces}
 \label[section]{sec:Supplement_Locally_Closed_Subsets}
 
-Full faithfulness extends from closed subsets to locally closed ones.
-The additional geometric step realizes an open subset as a closed
-hypersurface in one higher-dimensional Euclidean space.
-This is the construction in
-\cite[Chapter~I, Lemma~1.4 and Proposition~1.5]
-{Moerdijk_Reyes_Smooth_Infinitesimal_Analysis}.
+On an open subset of Euclidean space the ambient coordinates need
+no longer generate the ring of smooth functions. For instance,
+$1/x$ on $\R\setminus\{0\}$ does not extend smoothly to the whole
+line. There is a rather simple remedy if we allow ourselves one
+more coordinate. The map
+\[
+  x\longmapsto(x,1/x)
+\]
+identifies the punctured line with the closed hyperbola $xy=1$.
+By the extension lemma every smooth function on the punctured line
+can therefore be written as $h(x,1/x)$ for some $h\in\Cinfty(\R^2)$.
+
+Here it makes a difference that we can apply arbitrary smooth
+operations to the generators. If we adjoin $1/x$ to $\Cinfty(\R)$
+as an ordinary commutative algebra, we obtain the functions
+$g(x)/x^k$ for $g$ smooth on $\R$ and $k\geq0$. The function
+$e^{1/x}$ on the punctured line is a smooth expression in $1/x$,
+but it cannot be written in this form, since $x^k e^{1/x}$ is
+unbounded as $x$ approaches zero from the right for every $k$.
+
+For an arbitrary open subset $U\subseteq\R^n$ we can still
+generate $\Cinfty(U)$ from the coordinate functions by adjoining
+the reciprocal of a single smooth function. To adapt the
+hyperbola construction we first have to find a function on
+$\R^n$ which vanishes precisely on the complement of $U$
+\cite[Chapter~I, Lemma~1.4 and Proposition~1.5]{Moerdijk_Reyes_Smooth_Infinitesimal_Analysis}.
 
 \begin{lemma}[Open subsets are smooth cozero loci]
   \label[lemma]{lem:Open_Subset_Cozero_Locus}
@@ -626,9 +857,10 @@ This is the construction in
 \end{lemma}
 
 \begin{proof}
-  Choose a countable collection of open balls $B_k$ which covers $U$ and whose
-  closures lie in $U$. For each $k$, choose a nonnegative smooth function
-  $\rho_k$ with compact support in $U$ and strictly positive on $B_k$. Choose constants
+  For $U=\varnothing$ take $f=0$. Otherwise cover $U$ by a countable
+  collection of open balls $B_k$ whose closures lie in $U$. For each
+  $k$, choose a nonnegative smooth function $\rho_k$ with compact
+  support in $U$ that is strictly positive on $B_k$. Choose
   $\varepsilon_k>0$ so small that
   \[
     \varepsilon_k
@@ -639,40 +871,33 @@ This is the construction in
   \[
     f=\sum_{k\geq1}\varepsilon_k\rho_k
   \]
-  converges together with all its derivatives and hence defines a smooth
-  function. It vanishes outside $U$. At every point of $U$, at least one
-  $\rho_k$ is positive, so $f$ is positive there.
+  converges uniformly, as does each series of derivatives. Indeed, for
+  any fixed $\alpha$ the bound applies to all but finitely many terms.
+  The sum is smooth and vanishes outside $U$. At each point of $U$,
+  at least one $\rho_k$ is positive, so $f$ is positive there.
 \end{proof}
+
+For such a function $f$, the graph of $1/f$ over $U$ is
+\[
+  H_f=\{(x,y)\in\R^n\times\R\mid yf(x)-1=0\}.
+\]
+It is closed in $\R^{n+1}$, and the derivative of the defining
+function in the $y$-direction is $f(x)$, which is nonzero everywhere
+on $H_f$. Thus $H_f$ is a \emph{regular} zero locus. Projection onto
+the first factor gives a diffeomorphism $H_f\to U$ with inverse
+$x\mapsto(x,1/f(x))$.
 
 \begin{proposition}[Closed realization]
   \label[proposition]{prop:Locally_Closed_Closed_Realization}
-  Every locally closed subset $X\subseteq\R^n$ is diffeomorphic, in the sense
-  of \Cref{def:Smooth_Functions_On_Subsets}, to a closed subset of
-  $\R^{n+1}$.
+  Every locally closed subset $X\subseteq\R^n$ is diffeomorphic, in
+  the sense of \Cref{def:Smooth_Functions_On_Subsets}, to a closed
+  subset of $\R^{n+1}$.
 \end{proposition}
 
 \begin{proof}
-  First let $U\subseteq\R^n$ be open, and choose $f$ as in
-  \Cref{lem:Open_Subset_Cozero_Locus}. The graph
-  \[
-    H_f
-    =\{(x,y)\in\R^n\times\R\mid y f(x)=1\}
-  \]
-  is closed, since it is the zero locus of the continuous function
-  $(x,y)\mapsto y f(x)-1$. The map
-  \[
-    U\longrightarrow H_f,
-    \qquad
-    x\longmapsto\bigl(x,1/f(x)\bigr)
-  \]
-  is a diffeomorphism with inverse the first projection.
-
-  Now write the locally closed subset as $X=F\cap U$, with $F$ closed in
-  $\R^n$ and $U$ open. Under the displayed diffeomorphism, $X$ corresponds to
-  \[
-    H_f\cap(F\times\R),
-  \]
-  which is closed in $\R^{n+1}$.
+  Write $X=F\cap U$ with $F$ closed and $U$ open in $\R^n$.
+  Under the diffeomorphism above, $X$ corresponds to
+  $H_f\cap(F\times\R)$, which is closed in $\R^{n+1}$.
 \end{proof}
 
 \begin{corollary}[Moerdijk--Reyes]
@@ -682,21 +907,54 @@ This is the construction in
 \end{corollary}
 
 \begin{proof}
-  Replace the source and target by the closed realizations from
-  \Cref{prop:Locally_Closed_Closed_Realization}, and apply
-  \Cref{thm:Full_Faithfulness_Closed_Subsets}. Their function rings are
-  finitely generated because each closed realization is a quotient of a free
-  $\Cinfty$-ring.
+  Apply \Cref{thm:Full_Faithfulness_Closed_Subsets} to the closed
+  realizations of the source and target. The restricted coordinates
+  on each realization generate its function ring.
 \end{proof}
 
-\section{Further material: infinite jets and Borel's theorem}
+For the open set $U$ this means that every smooth function on
+$U$, however it behaves near the boundary, can be written as
+\[
+  x\longmapsto h\bigl(x,1/f(x)\bigr)
+  \qquad\text{for some }h\in\Cinfty(\R^{n+1}).
+\]
+Thus we have $n+1$ generators for $\Cinfty(U)$ and one evident
+relation $yf(x)=1$. In \Cref{chap:Manifolds_As_Cinfty_Rings} we
+will use the regularity of this equation to prove that it
+generates all relations among these functions.
+
+\section{Infinite jets and Borel's theorem}
 \label[section]{sec:How_Large_Smooth_Algebra_Can_Be}
 
-This optional section extends the dual-number calculation to infinite
-Taylor expansions. It is not needed for the later chapters. For infinite jets,
-smooth functions have a striking flexibility: every formal Taylor series
-occurs. Let
-$\mathfrak m_0^\infty\subseteq\Cinfty(\R^n)$ be the ideal of functions
+In passing from the ordinary point to the double point we
+retained one more Taylor coefficient of each smooth function.
+Continuing in this way gives a sequence of quotient rings
+\[
+  \Cinfty(\R)/(t)
+  \longleftarrow \Cinfty(\R)/(t^2)
+  \longleftarrow \Cinfty(\R)/(t^3)
+  \longleftarrow \cdots.
+\]
+By repeated application of \Cref{lem:Hadamard}, every class
+modulo $t^{k+1}$ has a unique polynomial representative of degree
+at most $k$, namely the Taylor polynomial of order $k$ at zero.
+We call this class the \emph{$k$-jet} of the function at zero.
+
+Each arrow forgets the highest coefficient. A compatible family
+of such jets, or an \emph{infinite jet}, therefore amounts to a
+formal power series, giving an isomorphism of $\R$-algebras
+\[
+  \varprojlim_{k\geq0}\Cinfty(\R)/(t^{k+1})\cong\R[[t]].
+\]
+For each finite jet we could choose the Taylor polynomial itself
+as a smooth representative. It is much less clear that we can
+find a single smooth function representing all the jets in a
+compatible family. For instance, the series $\sum_{k\geq0}k!\,t^k$
+diverges at every $t\ne0$. Borel's theorem says that even this
+series occurs as the Taylor series of a smooth function, and
+the result holds in any finite number of variables.
+
+Let $\mathfrak m_0^\infty\subseteq\Cinfty(\R^n)$ be the ideal of functions
 \emph{flat at the origin}, meaning that every partial derivative of every
 order vanishes at the origin. The Taylor homomorphism is
 \[
@@ -720,83 +978,89 @@ order vanishes at the origin. The Taylor homomorphism is
   structure from the quotient on the left.
 \end{theorem}
 
-This is the form of Borel's theorem recorded in
+This is the case without parameters of
 \citet[Chapter~I, Theorem~1.3]{Moerdijk_Reyes_Smooth_Infinitesimal_Analysis}.
 
 \begin{proof}
-The assertion about the kernel follows from the definition.
-Write a prescribed formal series as $\sum_{k\geq0}P_k(x)$, with $P_k$
-homogeneous of degree $k$. Choose $\chi\in\Cinfty_c(\R^n)$ equal to
-one near zero. We will construct
-\[
- f(x)=\sum_{k\geq0}P_k(x)\chi(\lambda_kx).
-\]
-For a multi-index $\alpha$, homogeneity gives
-\[
- \sup_x\left|D^\alpha(P_k(x)\chi(\lambda x))\right|
- =\lambda^{|\alpha|-k}
-   \sup_y|D^\alpha(P_k(y)\chi(y))|.
-\]
-For each $k\geq1$, choose $\lambda_k$ sufficiently large that this
-quantity is at most $2^{-k}$ for every $|\alpha|<k$.
-Choose $\lambda_0$ arbitrarily positive.
+  The kernel is immediate from the definition. Write a prescribed
+  formal series as $\sum_{k\geq0}P_k(x)$ with $P_k$ homogeneous of
+  degree $k$. We can change each $P_k$ away from the origin without
+  affecting its Taylor coefficients. The idea is to shrink its support
+  until its derivatives of orders less than $k$ are uniformly small.
 
-For each fixed derivative order, the resulting derivative series has
-a uniformly summable tail; only finitely many initial terms are excluded
-from the estimate. It therefore converges to a smooth function and may
-be differentiated termwise to every order.
-The Taylor series at zero of the $k$th summand is exactly $P_k$,
-because its cutoff is constant near zero. Termwise evaluation of
-derivatives shows that $f$ has the prescribed Taylor series.
+  Choose $\chi\in\Cinfty_c(\R^n)$ equal to one near zero. We seek
+  positive numbers $\lambda_k$ for which the series
+  \[
+    f(x)=\sum_{k\geq0}P_k(x)\chi(\lambda_kx)
+  \]
+  converges together with all its derivatives. Homogeneity gives
+  \[
+    \sup_x|D^\alpha(P_k(x)\chi(\lambda x))|
+    =\lambda^{|\alpha|-k}\sup_y|D^\alpha(P_k(y)\chi(y))|.
+  \]
+  For $|\alpha|<k$ the right-hand side tends to zero as
+  $\lambda\to\infty$. Take $\lambda_0=1$ and for each $k\geq1$
+  choose $\lambda_k$ large enough to make this bound at most
+  $2^{-k}$ for all the finitely many $\alpha$ with $|\alpha|<k$.
+
+  For each fixed derivative the estimate applies to all but finitely
+  many summands, just as in \Cref{lem:Open_Subset_Cozero_Locus}.
+  Thus $f$ is smooth and we may differentiate termwise. Since each
+  summand agrees with $P_k$ near zero, only the term $k=|\alpha|$
+  contributes to $D^\alpha f(0)$. Hence $f$ has the prescribed
+  Taylor series.
 \end{proof}
 
-The quotient in \Cref{thm:Borel} is generated as a $\Cinfty$-ring by the
-images of $x_1,\ldots,x_n$, but its underlying commutative algebra contains
-arbitrary formal power series. Generation under smooth operations allows every one of these formal
-series to be obtained from the coordinate generators. It is different
-from generation of the underlying commutative algebra.
+Thus the variables $x_1,\ldots,x_n$ generate even the entire
+formal power series ring as a $\Cinfty$-ring. The kernel of
+$T_0$ is equally important for geometry. Two smooth equations
+can agree on every infinitesimal neighborhood of the origin and
+still have different solutions arbitrarily close to it.
 
-Surjectivity of the Taylor map does not make Taylor series a complete
-description of smooth geometry. Its kernel has geometric consequences.
 \begin{example}[An equation invisible to all Taylor coefficients]
-\label[example]{ex:Flat_Equation_And_Zero_Equation}
-Define
-\[
- f(x)=
- \begin{cases}
-  e^{-1/x^2},&x\neq0,\\
-  0,&x=0.
- \end{cases}
-\]
-Every derivative away from zero is a polynomial in $1/x$ times
-$e^{-1/x^2}$ and tends to zero as $x\to0$. Successive differentiation
-therefore shows that $f$ is smooth and flat at zero.
-The equations $f(x)=0$ and $0=0$ have identical Taylor series at the
-origin, but their zero sets in every neighbourhood of the origin are
-respectively a singleton and the entire neighbourhood.
+  \label[example]{ex:Flat_Equation_And_Zero_Equation}
+  Define
+  \[
+    f(x)=
+    \begin{cases}
+      e^{-1/x^2},&x\neq0,\\
+      0,&x=0.
+    \end{cases}
+  \]
+  Every derivative away from zero is a polynomial in $1/x$ times
+  $e^{-1/x^2}$ and tends to zero as $x\to0$. Successive
+  differentiation therefore shows that $f$ is smooth and flat
+  at zero. In each of the rings $\Cinfty(\R)/(x^{k+1})$ the
+  equation $f(x)=0$ reduces to $0=0$, although on the real line
+  only the origin solves $f(x)=0$.
 \end{example}
 
-Borel's theorem says that every formal series occurs; this example
-shows what passage to that series can forget. Smooth function rings
-retain the flat functions as well as all finite and infinite Taylor data.
-The use of $\Cinfty$-rings in the seminar consequently retains more than
-the formal infinitesimal behaviour of an equation at one point.
+This is one reason why, in comparing the elliptic equation
+$\Delta u+u^2=0$ with $c^2=0$, we will have to go beyond the
+comparison of their solutions over truncated polynomial rings.
 
-\begin{exercise}
-Verify the formula $f(a+b\varepsilon)=f(a)+bf'(a)\varepsilon$ for the
-$\Cinfty$-structure on $\R[\varepsilon]/(\varepsilon^2)$ directly from
-\Cref{prop:Quotient_Cinfty_Rings}. Find the analogous formula for
-$\Cinfty(\R)/(t^3)\cong\R[\varepsilon]/(\varepsilon^3)$.
+\section{Exercises}
+\label[section]{sec:Exercises_Smooth_Rings}
+
+\begin{exercise}[The vanishing ideal of a crossing]
+  \label[exercise]{ex:Crossing_Vanishing_Ideal}
+  Let $X\subseteq\R^2$ be the union of the two coordinate axes.
+  Show that $\mathfrak m_X=(xy)$ by using Hadamard's lemma twice.
+  Explain why every vector at the origin gives a map $D\to X$ even
+  when we use the full vanishing ideal of $X$.
 \end{exercise}
 
-\begin{exercise}
-For $p\in\R^n$, let $\mathfrak m_p\subseteq\Cinfty(\R^n)$ be the ideal of
-functions vanishing at $p$. Use \Cref{lem:Hadamard} to show that
-$\Cinfty(\R^n)/\mathfrak m_p\cong\R$ and that
-$\mathfrak m_p/\mathfrak m_p^2\cong T_p^*\R^n$ via $f\mapsto d_pf$.
+\begin{exercise}[Lifting a tangent vector to second order]
+  Determine the smooth operations on $\Cinfty(\R)/(t^3)$ by
+  computing $f(a+b\varepsilon+c\varepsilon^2)$ modulo
+  $\varepsilon^3$. For the crossing $xy=0$, which infinitesimal
+  motions at the origin lift from the dual numbers to this ring?
+  Compare your answer with \Cref{fig:Crossing_Tangent_Velocities}.
 \end{exercise}
 
-The principal reference is
-\cite[Chapter~I, Section~1]{Moerdijk_Reyes_Smooth_Infinitesimal_Analysis}.
-For a modern account of $\Cinfty$-rings and their spectra, see
-\cite[Sections~2--3]{Joyce_Introduction_Cinfty_Schemes}.
+\begin{exercise}[The cotangent space at a point]
+  For $p\in\R^n$, let $\mathfrak m_p\subseteq\Cinfty(\R^n)$ be
+  the ideal of functions vanishing at $p$. Use \Cref{lem:Hadamard}
+  to show that $\Cinfty(\R^n)/\mathfrak m_p\cong\R$ and that
+  $\mathfrak m_p/\mathfrak m_p^2\cong T_p^*\R^n$ via $f\mapsto d_pf$.
+\end{exercise}

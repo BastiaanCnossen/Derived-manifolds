@@ -7,15 +7,45 @@
 \label[chapter]{chap:Ordinary_Finite_Limit_Completion_Manifolds}
 \renewcommand{\thechapter}{\arabic{chapter}}
 
-\emph{Seminar note. This chapter and \Cref{chap:From_Smooth_Algebra_To_Derived_Manifolds}
-were covered together in Talk~4.}
+\emph{This chapter and \Cref{chap:From_Smooth_Algebra_To_Derived_Manifolds}
+accompany Talk~4.}
 
-In \Cref{thm:Manifolds_Inside_Smooth_Algebra} we embedded manifolds in
-the opposite category of finitely presented $\Cinfty$-rings. There
-every pair of maps to a common target has a pullback, and transverse
-maps of manifolds have the pullback we already know from differential
-geometry. Could we have arrived at this category by asking for just
-these properties?
+Suppose we would like to enlarge the category of smooth manifolds
+in such a way that we can form arbitrary intersections. If two
+submanifolds already meet transversely, we would of course like
+their intersection in the larger category to agree with their
+usual intersection as manifolds. More precisely, we seek a category
+$C$ with finite limits and a fully faithful functor
+\[
+  \mathrm{Mfd}\longrightarrow C
+\]
+preserving the point and transverse pullbacks.
+
+Smooth algebra provides us with one such enlargement. Let us
+write $\operatorname{Aff}_{\Cinfty}^{\mathrm{fp}}$ for the
+opposite of the category of finitely presented $\Cinfty$-rings.
+By \Cref{thm:Manifolds_Inside_Smooth_Algebra} we have a fully
+faithful functor
+\[
+  i_0\colon\mathrm{Mfd}\longrightarrow\operatorname{Aff}_{\Cinfty}^{\mathrm{fp}},
+  \qquad M\longmapsto\Cinfty(M).
+\]
+It preserves transverse pullbacks and takes the point to a
+terminal object, since $\Cinfty(*)=\R$ is the initial
+$\Cinfty$-ring. In particular it preserves products, which we can
+form by taking pullbacks over the point.
+
+To see that the larger category has all finite limits, it suffices
+to check that finitely presented rings are closed under finite
+colimits. For a coproduct we simply combine the generators and
+relations of the two presentations, and to coequalize two maps
+we need only equate the images of the finitely many generators
+of their source.
+
+We arrived at $\Cinfty$-rings by studying the algebraic structure
+of smooth functions. It is rather remarkable that we can recover
+the very same category $\operatorname{Aff}_{\Cinfty}^{\mathrm{fp}}$
+by asking a purely geometric question.
 
 \begin{question}
   \label[question]{question:Universal_Finite_Limit_Completion}
@@ -23,14 +53,10 @@ these properties?
   manifolds while preserving the point and transverse pullbacks?
 \end{question}
 
-Write $\operatorname{Aff}_{\Cinfty}^{\mathrm{fp}}$ for the opposite
-category of finitely presented $\Cinfty$-rings and
-$i_0\colon\mathrm{Mfd}\to\operatorname{Aff}_{\Cinfty}^{\mathrm{fp}}$
-for the functor taking $M$ to $\Cinfty(M)$. This category has finite
-limits because finitely presented rings are closed under finite colimits.
-Concretely, a coproduct combines the generators and relations in two
-presentations, and a coequalizer imposes equality on the images of
-each of the finitely many generators of its source.
+As we will see in \Cref{chap:From_Smooth_Algebra_To_Derived_Manifolds},
+the answer depends on what we mean by a category. If we work
+with ordinary categories, the functor $i_0$ already has the desired
+universal property.
 
 \begin{theorem}[The ordinary finite-limit completion of manifolds]
   \label[theorem]{thm:Ordinary_Finite_Limit_Completion_Manifolds}
@@ -44,17 +70,52 @@ each of the finitely many generators of its source.
   are the functors preserving the point and transverse pullbacks.
 \end{theorem}
 
-We will construct the extension of a functor on manifolds by solving
-finite systems of smooth equations in $C$. We then ask what these
-equations tell us about a tangency and about a self-intersection.
+Suppose we are given a functor $F\colon\mathrm{Mfd}\to C$
+preserving the point and transverse pullbacks. In order to extend
+$F$ to a functor preserving finite limits we have no choice about
+the value to assign to the double point. We must take the
+intersection in $C$ of the images under $F$ of the horizontal
+axis and the parabola. The theorem asserts that we can do this
+consistently for \emph{all} intersections, however many ways
+there may be to present the same object as an intersection.
+Moreover, every natural transformation between two such functors
+extends uniquely once we have chosen their extensions.
 
-\section{Extending functors by generators and relations}
+The proof rests on the possibility of solving smooth equations in
+$C$. Readers interested primarily in what the universal property
+implies for intersection theory can continue with
+\Cref{sec:What_Ordinary_Envelope_Forgets}.
+
+\section{Solving smooth equations in a category}
 \label[section]{sec:Ordinary_Finite_Limit_Envelope}
 
-A functor on manifolds preserving the point and transverse pullbacks
-preserves products, since a product is a transverse pullback over the
-point. Its restriction to the Euclidean spaces therefore has the
-following structure.
+Let $F\colon\mathrm{Mfd}\to C$ preserve the point and transverse
+pullbacks. We may think of $L=F(\R)$ as a line in $C$. Since $F$
+preserves products, every smooth map $f\colon\R^n\to\R$ induces
+an operation $L^n\to L$. In particular we can square elements
+of $L$ and speak of the origin $0\colon *\to L$, even if $C$
+has no underlying notion of smoothness.
+
+We can therefore give another description of the value our
+extension must assign to the double point. Applying $F$ to
+the parametrizations of the horizontal axis and the parabola
+gives the maps $x\mapsto(x,0)$ and $x\mapsto(x,x^2)$ into
+$L\times L$. Their pullback is the object $D_L$ of solutions
+of $x^2=0$ in $L$, given by the square
+\[
+  \begin{tikzcd}
+    D_L \rar \dar \drar[pullback] & * \dar["0"] \\
+    L \rar["{x\mapsto x^2}"'] & L .
+  \end{tikzcd}
+\]
+Indeed, for any $c\in C$, a pair of maps $x,y\colon c\to L$
+with $(x,0)=(y,y^2)$ is determined by $x$, subject only to
+the condition $x^2=0$.
+
+So far we have used only the restriction of $F$ to Euclidean
+spaces and the fact that this restriction preserves finite
+products. We encountered precisely such functors with values
+in sets in \Cref{chap:Smooth_Geometry_Through_Cinfty_Rings}.
 
 \begin{definition}[$\Cinfty$-ring object]
   \label[definition]{def:Internal_Cinfty_Ring}
@@ -67,8 +128,42 @@ following structure.
   $\Cinfty$-ring objects in $C$.
 \end{definition}
 
-Let $j\colon\mathrm{Euc}\to\operatorname{Aff}_{\Cinfty}^{\mathrm{fp}}$
-be the restriction of $i_0$, taking $\R^n$ to the free ring on $n$ generators.
+\begin{example}[Solving $x^2=0$ in the dual numbers]
+  Take $C$ to be the category of sets and choose the
+  $\Cinfty$-ring object with underlying set
+  $L=\R[\varepsilon]/(\varepsilon^2)$. Since
+  \[
+    (a+b\varepsilon)^2=a^2+2ab\varepsilon,
+  \]
+  the set $D_L$ consists of all $b\varepsilon$ with $b\in\R$.
+  If we had taken $L=\R$ we would have found only the zero
+  solution.
+\end{example}
+
+In this example we could equally well have solved the two
+equations $y=x^2$ and $y=0$ in $L^2$. Eliminating $y$ gives
+a bijection with $D_L$. For two arbitrary presentations of the
+same $\Cinfty$-ring it may be much less clear how to pass from
+the solutions of one system to those of the other.
+
+The way out is to recall how we solved this problem for sets in
+\Cref{cor:Solutions_Of_Smooth_Equations}. If the equations
+present a ring $A$, a solution in a $\Cinfty$-ring $B$ amounts
+to a homomorphism $A\to B$. To use this observation in $C$,
+we can take for $B$ the ring of maps from any given test
+object $c$ to our line.
+
+We first carry this out for an arbitrary $\Cinfty$-ring object
+and then check that, if we started with a functor on manifolds,
+we recover its values on all manifolds. Write $q$ for the
+inclusion of Euclidean spaces and $j=i_0q$, so that
+\[
+  \begin{tikzcd}
+    \mathrm{Euc} \rar["q"] \drar["j"'] &
+    \mathrm{Mfd} \dar["i_0"] \\
+    & \operatorname{Aff}_{\Cinfty}^{\mathrm{fp}} .
+  \end{tikzcd}
+\]
 
 \begin{theorem}[Ordinary finite-limit envelope]
   \label[theorem]{thm:Ordinary_Cinfty_Finite_Limit_Envelope}
@@ -84,47 +179,69 @@ be the restriction of $i_0$, taking $\R^n$ to the free ring on $n$ generators.
 \end{theorem}
 
 \begin{proof}
-  Let $R\colon\mathrm{Euc}\to C$ preserve finite products. Given a
-  presentation $A=\Cinfty(\R^n)/(f_1,\ldots,f_q)$, assemble the
-  equations into $f\colon\R^n\to\R^q$. Define $\widehat R(A)$ by the pullback
+  Let $R\colon\mathrm{Euc}\to C$ preserve finite products and
+  present $A$ as $\Cinfty(\R^n)/(f_1,\ldots,f_r)$. Collecting the
+  equations into a single map $f\colon\R^n\to\R^r$ exhibits $A$ as
+  the pullback on the left in the opposite category of rings, so
+  that any extension preserving finite limits must give the
+  pullback on the right.
   \[
-  \begin{tikzcd}
-    \widehat R(A) \rar \dar & R(\R^n) \dar["R(f)"] \\
-    R(*) \rar["R(0)"'] & R(\R^q).
-  \end{tikzcd}
+    \begin{tikzcd}
+      A \rar \dar \drar[pullback] & j(*) \dar["j(0)"]\\
+      j(\R^n) \rar["j(f)"'] & j(\R^r)
+    \end{tikzcd}
+    \qquad
+    \begin{tikzcd}
+      \widehat R(A) \rar \dar \drar[pullback] & R(*) \dar["R(0)"]\\
+      R(\R^n) \rar["R(f)"'] & R(\R^r).
+    \end{tikzcd}
   \]
-  Here $0$ denotes the origin and $R(*)$ is terminal. When $A$ is free
-  there are no equations, so this construction returns $R(\R^n)$.
-
-  To see why the presentation can be chosen freely, fix $c\in C$.
-  The sets $B_c(T)=\Hom_C(c,R(T))$ form an ordinary $\Cinfty$-ring
-  as $T$ ranges over Euclidean spaces. A map $c\to\widehat R(A)$
-  amounts to an $n$-tuple in $B_c(\R)$ solving the equations $f=0$,
-  or equivalently a map of $\Cinfty$-rings $A\to B_c$. Thus
+  To identify the solutions independently of the presentation,
+  fix $c\in C$ and form the $\Cinfty$-ring
   \[
-    \Hom_C(c,\widehat R(A))\cong
-    \Hom_{\Cinfty\text{-}\mathrm{Ring}}(A,B_c)
+    B_c(T)=\Hom_C(c,R(T)),\qquad T\in\mathrm{Euc}.
   \]
-  naturally in $c$. The right side depends only on $A$ and is
-  contravariantly functorial in $A$. By Yoneda this identifies
-  the objects obtained from different presentations and defines all
-  maps of the extension. It also proves left exactness, since mapping
-  a colimit of rings into $B_c$ gives a limit of sets.
+  Indeed, both functors in this composite preserve finite products.
+  The pullback on the right identifies a map $c\to\widehat R(A)$
+  with an $n$-tuple in $B_c(\R)$ satisfying $f_1=\cdots=f_r=0$.
+  Interpreting such tuples as homomorphisms gives, naturally in $c$,
+  \begin{equation}\label{eq:Ordinary_Solution_Object}
+    \Hom_C(c,\widehat R(A))
+    \cong \Hom_{\Cinfty\text{-}\mathrm{Ring}}(A,B_c).
+  \end{equation}
+  Since the right side depends only on $A$, Yoneda identifies
+  the objects obtained from any two presentations of $A$.
+  Moreover, the right side is contravariant in $A$ and covariant
+  in $R$, so the representing objects form a functor $\widehat R$
+  depending functorially on $R$. This functor preserves finite
+  limits since mapping a colimit of rings into $B_c$ gives a
+  limit of sets for every $c$.
 
-  A natural transformation $R\to R'$ acts on these solution objects
-  by the universal property of the displayed pullback. Conversely,
-  every finitely presented $A$, viewed in the opposite category, is
-  itself the displayed zero fibre for $j$. A left-exact extension is
-  therefore determined on objects by its restriction to Euclidean
-  spaces. For a map of presented rings, choose smooth representatives
-  for the images of the generators. Applying $R$ to this tuple induces
-  the map on solution objects, uniquely determined by substitution on
-  solutions. The same pullback determines natural
-  transformations from their restrictions. This proves the equivalence.
+  On free rings we recover $R$ by taking no equations. Conversely, if
+  $G$ preserves finite limits and $R=Gj$, applying $G$ to the left
+  square identifies $G(A)$ with $\widehat R(A)$. To see naturality,
+  represent the images of the generators under a homomorphism
+  $A\to A'$ by smooth functions in the generators of $A'$. Both
+  maps $G(A')\to G(A)$ and $\widehat R(A')\to\widehat R(A)$ act
+  on solutions by substituting this tuple of functions. The
+  identifications are also natural in $G$ by the universal property
+  of the pullback. This gives the two inverse equivalences.
 \end{proof}
 
 For the ordinary envelope of an algebraic theory see also
 \citet[Remark~3.26]{Carchedi_Steffens_Universal_Derived_Manifolds}.
+
+It remains to explain why restricting our original functor $F$
+to Euclidean spaces lost no information. For instance, its value
+on the circle is already determined by its values on the line
+and the plane. Since $x^2+y^2=1$ cuts out the circle regularly,
+$F(S^1)$ must be the object of solutions of this equation in
+$L^2$. We cannot count on having such a description of an
+arbitrary manifold, but we do have one for every open subset of
+Euclidean space. As in \Cref{sec:Finite_Presentation_And_Products},
+we will use a tubular neighborhood to pass from there to all
+manifolds. For this last step it is important to construct the
+comparison naturally in the manifold.
 
 \begin{proof}[Proof of \Cref{thm:Ordinary_Finite_Limit_Completion_Manifolds}]
   Restriction along $i_0$ is well defined by
@@ -133,84 +250,141 @@ For the ordinary envelope of an algebraic theory see also
   restriction to Euclidean spaces and form $\widehat R$ as above.
   We must identify $F(M)$ with $\widehat R(\Cinfty(M))$ naturally in $M$.
 
-  There is a comparison map before we choose any presentation of $M$.
-  For $u\colon c\to F(M)$, send a smooth function $h\colon M\to\R$ to
-  $F(h)u\in B_c(\R)$. This assignment respects every smooth operation
-  since $F$ preserves products. It defines a ring map $\Cinfty(M)\to B_c$,
-  hence a map $c\to\widehat R(\Cinfty(M))$. By Yoneda we obtain the
-  desired comparison, natural in $M$ and $F$. On Euclidean spaces it
+  We may think of a generalized point $u\colon c\to F(M)$ as a way
+  to evaluate functions on $M$. Sending $h\colon M\to\R$ to
+  $F(h)u\in B_c(\R)$ respects every smooth operation since $F$
+  preserves products. By \eqref{eq:Ordinary_Solution_Object} the
+  resulting ring map $\Cinfty(M)\to B_c$ corresponds to a map
+  $c\to\widehat R(\Cinfty(M))$. As $c$ varies, Yoneda supplies a
+  map
+  \[
+    F(M)\longrightarrow\widehat R(\Cinfty(M))
+  \]
+  natural in $M$ and $F$. On Euclidean spaces it
   is an isomorphism by construction.
 
   For an open $U\subseteq\R^d$, \Cref{prop:Open_Subset_One_Relation}
   presents $U$ as the regular zero locus of $a(x)y-1$ in $\R^{d+1}$.
   Both functors preserve this transverse pullback, so the comparison
   is an isomorphism on $U$. Every manifold is a retract of an open
-  tubular neighbourhood in Euclidean space. By naturality, the
+  tubular neighborhood in Euclidean space. By naturality, the
   comparison on a manifold is a retract of an isomorphism and hence
   an isomorphism. In the other direction, extending the restriction
   of a left-exact functor recovers that functor by
   \Cref{thm:Ordinary_Cinfty_Finite_Limit_Envelope}.
 \end{proof}
 
-Ordinary categories with finite limits also split idempotents. Indeed,
-if $e\colon X\to X$ satisfies $e^2=e$, take the equalizer
-$i\colon Y\to X$ of $e$ and $\operatorname{id}_X$. Then $e=ir$ for
-a unique $r\colon X\to Y$, and $iri=ei=i$ implies $ri=\operatorname{id}_Y$
-since $i$ is monic.
-
-\section{Two nontransverse intersections}
+\section{Tangencies and self-intersections}
 \label[section]{sec:What_Ordinary_Envelope_Forgets}
 
-For a smooth map $f\colon M\to\R^q$, the zero locus in the ordinary
-envelope thus has ring $\Cinfty(M)/(f_1,\ldots,f_q)$.
+In \Cref{ex:Two_Intersections_Pushouts} we computed two
+intersections by choosing coordinates in the plane and adding
+the ideals of the two curves. We can now say what these
+calculations mean for every functor $F\colon\mathrm{Mfd}\to C$
+preserving the point and transverse pullbacks.
 
-\begin{example}[A transverse zero]
+\begin{example}[The two intersections in the plane]
   \label[example]{ex:Ordinary_Envelope_Transverse_Zero}
-  The quotient $\Cinfty(\R)/(x)\cong\R$ says that the formal zero locus
-  of $x$ is the ordinary point, as required by transverse compatibility.
-\end{example}
-
-\begin{example}[A singular zero]
   \label[example]{ex:Ordinary_Envelope_Singular_Zero}
-  The dual-number quotient $\Cinfty(\R)/(x^2)$ from the preceding
-  chapters is the formal zero locus of $x^2$. Thus the ordinary envelope
-  already retains its nilpotent thickening.
+  The two axes intersect in the ordinary point, so their images
+  under $F$ intersect in the terminal object of $C$. The
+  horizontal axis and the parabola intersect in the double
+  point, so their images intersect in the object $D_L$ of
+  square-zero elements of $L=F(\R)$. In the first case this
+  follows directly from transversality. In the second it is the
+  extension of $F$ to the ordinary finite-limit completion that
+  allows us to use the calculation.
+
+  In particular, taking $F(M)=\Hom(\Cinfty(M),B)$ for a
+  $\Cinfty$-ring $B$ gives a unique solution for the two axes
+  and a choice of $b\in B$ with $b^2=0$ for the tangency.
+  This functor preserves the required pullbacks by
+  \Cref{thm:Manifolds_Inside_Smooth_Algebra}. Taking $B$ to be
+  the dual numbers recovers the family of common tangent vectors
+  parametrized by $\R$.
 \end{example}
 
-Now consider the self-intersection of a closed subobject. Let $A$ be a
-$\Cinfty$-ring, let $I\subseteq A$ be an ideal, and put
-\[
-  B=A/I.
-\]
-The self-intersection of the corresponding formal closed subobject is computed
-by
-\[
-  B\amalg_A B.
-\]
+In the case of a self-intersection the two copies of the
+submanifold impose exactly the same conditions. For a closed
+embedding this observation has a particularly simple algebraic
+form.
 
 \begin{proposition}[Ordinary self-intersections]
   \label[proposition]{prop:Ordinary_Self_Intersections_Collapse}
-  There is a natural isomorphism
+  For any $\Cinfty$-ring $A$ and ideal $I\subseteq A$, the square
   \[
-    (A/I)\amalg_A(A/I)
-    \cong
-    A/I.
+    \begin{tikzcd}
+      A \rar \dar \drar[pushout] & A/I \dar[equal] \\
+      A/I \rar[equal] & A/I
+    \end{tikzcd}
   \]
+  is a pushout.
 \end{proposition}
 
 \begin{proof}
-  Apply the quotient pushout formula:
-  \[
-    (A/I)\amalg_A(A/I)
-    \cong
-    A/(I+I)
-    =A/I.
-  \]
+  Two homomorphisms from $A/I$ that agree on $A$ are equal since
+  $A\to A/I$ is surjective.
 \end{proof}
 
-In particular, taking $A=\Cinfty(\R)$ and $I=(x)$ shows that the
-ordinary self-intersection of the origin has ring $\R$. The two
-nontransverse examples give different answers. In the tangency, the
-class of $x$ survives and has square zero. In the self-intersection,
-the pullback is again the point. Where did the excess direction from
-\Cref{ex:Excess_Self_Intersection} go?
+In particular, for $A=\Cinfty(\R)$ and $I=(x)$ the origin
+meets itself in an ordinary point. In fact we can see directly
+why every ordinary category gives this answer. As in
+\Cref{ex:Excess_Self_Intersection}, given a point $p\colon *\to X$
+and a test object $T$, there is just one pair of maps from $T$
+to $*$ and their composites with $p$ agree. Thus
+$*\times_X *\cong *$ as soon as $*$ is terminal.
+
+To see the difficulty this poses for intersection theory, consider
+a point $p$ on the circle. We would like to compute the square
+of its unoriented bordism class over $S^1$. Recall that two
+closed manifolds mapping to $S^1$ are bordant over $S^1$ if
+together they form the boundary of a compact manifold carrying
+an extension of the two maps. In particular, any path from $p$
+to a nearby point $q$ gives a bordism between them, with the
+interval as the bordism and the path as its map to the circle.
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[>=stealth]
+    \foreach \offsetx in {-3,3}{
+      \begin{scope}[xshift=\offsetx cm]
+        \draw[thick] (0,0) circle (1.12);
+        \fill[blue] (35:1.12) circle (2.6pt);
+        \node at (35:1.45) {$p$};
+      \end{scope}
+    }
+    \begin{scope}[xshift=-3cm]
+      \draw[red,very thick] (35:1.12) circle (4.4pt);
+      \node at (0,-1.56) {Two copies of $p$};
+    \end{scope}
+    \begin{scope}[xshift=3cm]
+      \draw[red,very thick,->] (41:1.12) arc (41:107:1.12);
+      \fill[red] (113:1.12) circle (2.6pt);
+      \node at (113:1.45) {$q$};
+      \node at (0,-1.56) {Moving one copy to $q$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{The red arc gives a bordism over $S^1$ from $p$ to $q$.}
+  \label[figure]{fig:Moving_Point_On_Circle}
+\end{figure}
+
+To multiply two bordism classes over the circle, we choose
+transverse representatives and take their fiber product over
+the circle. In computing the square of the class of $p$ we may
+therefore use $q$ for the second factor, as in
+\Cref{fig:Moving_Point_On_Circle}. Since $p$ and $q$ are disjoint,
+they intersect transversely in the empty manifold, in accordance
+with the expected dimension $0+0-1=-1$. Thus the square vanishes.
+
+If we could compute the same product by taking the ordinary
+pullback of $p$ with itself, we would obtain a single point
+of dimension zero. Even if we ignore the discrepancy in dimension
+and forget the map to $S^1$, a single point cannot be bordant to
+the empty manifold, since the boundary of a compact one-manifold
+has an even number of points.
+
+This is Spivak's obstruction to a general intersection formula in
+an ordinary category
+\cite[Definition~1.7 and Proposition~1.10]{Spivak_Derived_Smooth_Manifolds},
+here with the circle as ambient manifold. We will prove the derived
+intersection formula in \Cref{thm:General_Cup_Product_Derived_Intersection}.

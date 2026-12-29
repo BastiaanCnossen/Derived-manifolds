@@ -3,596 +3,1201 @@
 \chapter{Section stacks and derived solution stacks}
 \label[chapter]{chap:Section_Stacks_Jets_Solution_Stacks}
 
-A differential operator assigns to a function, section, or map an expression
-in its derivatives. Its solutions often describe a geometric condition:
-harmonicity, stationarity of an energy, or compatibility with a complex
-structure. The equation can be defined for smooth families of unknowns.
-The resulting functor of solutions is a stack, whose geometric
-representability is a separate question.
-
-Our running example is the nonlinear elliptic equation
+Consider once more the differential equation
 \[
- P(u)=\Delta u+u^2=0
+  \Delta u+u^2=0
 \]
-on a closed connected Riemannian manifold. Its ordinary solution set is
-a single point, but its infinitesimal solutions and obstructions are
-both nontrivial. The eventual conclusion is concrete: near zero, its
-derived solution object is the multiple point defined by $c^2=0$.
-\Cref{chap:Elliptic_Representability_Derived_Charts} will prove this by
-eliminating the mean-zero part of $u$, leaving its constant part $c$
-as the remaining variable.
+on a closed connected Riemannian manifold $N$. We saw in
+\Cref{sec:Elliptic_Moduli} that its only real solution is the
+zero function, but that it admits a whole line of infinitesimal
+solutions, given by the constant functions $\varepsilon a$ with
+$\varepsilon^2=0$. Moreover, the obstruction to extending such a
+solution to second order is precisely $a^2$.
 
-This chapter sets up the functor that the later analytic argument will
-represent. Geometric examples lead to section stacks and their derived
-fibres. Jets then express the finite-order condition, and linearization
-gives the definition of ellipticity. Each construction is formulated
-for families, so it can be used over a parameter stack.
+The equation $c^2=0$ on the real line has precisely the same
+infinitesimal solutions and the same second-order obstruction.
+This suggests that the two equations might even define isomorphic
+derived spaces of solutions. Following the approach of
+\Cref{chap:Coherence_Descent_Local_Representability}, we would
+then have to compare their families of solutions over arbitrary
+derived manifolds $T$, naturally in $T$.
 
-\section{Differential equations from geometry}
+For $c^2=0$ we already know how to do this. A family consists of
+a map $c\colon T\to\R$ together with a path from $c^2$ to zero.
+For the differential equation we would like to start with a
+function $u\colon T\times N\to\R$ and form its Laplacian.
 
-The examples below identify the unknowns, their equations, and the
-bundles in which the equations take values. We begin with scalar
-functions and then consider maps, where the output bundle depends
-on the unknown.
+When $T$ is an ordinary manifold, there is little difficulty in
+interpreting this operation. For each fixed $t\in T$ we apply
+the Laplacian to the function $x\mapsto u(t,x)$. In particular,
+we never have to differentiate in the $T$-direction. It is this
+last observation that will allow us to make sense of the equation
+even when the parameter $T$ is derived.
+
+We will use section stacks to describe how the unknown $u$ varies
+with the parameter and jets to take its derivatives on $N$. By
+the end of the chapter we will be able to compare the two equations
+over every truncated polynomial ring $\R[\varepsilon]/(\varepsilon^{r+1})$.
+The comparison over \emph{all} derived parameters will have to
+wait until \Cref{sec:Running_Example_Double_Point}.
+
+\section{Unknowns and equations in geometry}
+
+In writing down the operator
+\[
+  P\colon\Cinfty(N)\longrightarrow\Cinfty(N),\qquad
+  u\longmapsto\Delta u+u^2,
+\]
+we have used the same space of functions twice. Even for a
+differential operator as familiar as the exterior derivative
+\[
+  d\colon\Cinfty(N)\longrightarrow\Omega^1(N)
+\]
+we need two different spaces, since the unknown is a function
+and its differential is a one-form. We can describe both as
+sections, the first of the trivial line bundle and the second
+of the cotangent bundle.
+
+Following \citet[Section~3.4]{Steffens_Representability_Elliptic_Moduli},
+we write $Y\to N$ for the bundle of unknowns and $X\to N$ for
+the bundle in which the equation takes values. Let us see what
+these bundles look like in a few examples.
 
 \begin{example}[Harmonic functions]
-For a Riemannian manifold $N$, the Laplacian is an operator
-\[
- \Delta\colon\Cinfty(N)\longrightarrow\Cinfty(N).
-\]
-We use the nonnegative convention $\Delta=d^*d$.
-The equation $\Delta u=0$ says that $u$ is harmonic.
-It occurs in potential theory and in extending boundary data into a domain.
-On a closed connected manifold, integration by parts shows that harmonic
-functions are constant:
-\[
- 0=\int_Nu\Delta u=\int_N|du|^2.
-\]
-Boundary-value problems require additional analytic hypotheses; the
-representability theorem considered here concerns closed fibres.
-
-Both source and target are sections of the trivial real line bundle
-$N\times\R\to N$. The operator takes an entire section as its input
-and returns another section.
+  Take $Y=X=N\times\R$. With the convention $\Delta=d^*d$ the
+  Laplacian gives an operator
+  \[
+    \Delta\colon\Cinfty(N)\longrightarrow\Cinfty(N).
+  \]
+  On a closed connected Riemannian manifold the solutions of
+  $\Delta u=0$ are the constants. Indeed, integration by parts gives
+  \[
+    0=\int_N u\Delta u\,d\mathrm{vol}=\int_N|du|^2\,d\mathrm{vol}.
+  \]
+  We work with closed manifolds to avoid the need for boundary
+  conditions in the elliptic theory.
 \end{example}
 
-\begin{example}[Critical points of energies]
-Let $N$ be a closed Riemannian manifold and let $V\colon\R\to\R$ be smooth. Consider
-\[
- \mathcal E(u)=\int_N\left(\tfrac12|du|^2+V(u)\right)\,d\mathrm{vol}.
-\]
-Differentiating in the direction $v$ and integrating by parts gives
-\[
- d\mathcal E_u(v)=\int_N\bigl(\Delta u+V'(u)\bigr)v\,d\mathrm{vol}.
-\]
-Therefore the critical points are the solutions of
-$P(u)=0$, where
-\[
- P\colon\Cinfty(N)\longrightarrow\Cinfty(N),\qquad
- P(u)=\Delta u+V'(u).
-\]
-The energy is a real-valued functional; its Euler--Lagrange operator $P$
-has a function as its output. The metric and volume form identify the
-first variation with this function.
-
-Taking $V(u)=u^3/3$ gives the running example $P(u)=\Delta u+u^2$.
+\begin{example}[Critical points of an energy]
+  Equations such as $\Delta u+u^2=0$ arise naturally in the
+  calculus of variations. For a smooth function $V\colon\R\to\R$
+  consider the energy
+  \[
+    \mathcal E(u)=\int_N\left(\tfrac12|du|^2+V(u)\right)\,d\mathrm{vol}.
+  \]
+  Differentiating in the direction $v$ and integrating by parts gives
+  \[
+    d\mathcal E_u(v)
+    =\int_N\bigl(\langle du,dv\rangle+V'(u)v\bigr)\,d\mathrm{vol}
+    =\int_N\bigl(\Delta u+V'(u)\bigr)v\,d\mathrm{vol}.
+  \]
+  Thus, although the energy takes values in $\R$, the expression
+  we want to set equal to zero is itself a function on $N$.
+  Indeed, taking $v=\Delta u+V'(u)$ shows that the first variation
+  vanishes for every $v$ precisely when $u$ solves the
+  Euler--Lagrange equation $\Delta u+V'(u)=0$. Taking $V(u)=u^3/3$
+  recovers our original equation.
 \end{example}
 
 \begin{example}[Pseudo-holomorphic maps]
-Let $(\Sigma,j)$ be a fixed Riemann surface and $(Z,J)$ an almost complex manifold.
-A smooth map $u\colon\Sigma\to Z$ is pseudo-holomorphic when
-\[
- \bar\partial_Ju=\tfrac12(du+J(u)\circ du\circ j)=0.
-\]
-The unknown is a section of $\Sigma\times Z\to\Sigma$.
-Its output lies in
-\[
- \Gamma\bigl(\Sigma;
- \operatorname{Hom}^{0,1}_{\R}(T\Sigma,u^*TZ)\bigr),
-\]
-where the superscript denotes complex-antilinear real linear maps.
-The output bundle depends on $u$.
+  \label[example]{ex:Moving_Output_Bundle}
+  For a closed Riemann surface $(\Sigma,j)$ and an almost complex
+  manifold $(Z,J)$, we may regard a smooth map $u\colon\Sigma\to Z$
+  as a section of $Y=\Sigma\times Z\to\Sigma$. The condition that
+  $u$ be pseudo-holomorphic is
+  \[
+    \bar\partial_Ju=\tfrac12(du+J(u)\circ du\circ j)=0.
+  \]
+  At $x\in\Sigma$ the left-hand side is a complex-antilinear map
+  $T_x\Sigma\to T_{u(x)}Z$. As $u$ varies, even the vector
+  space in which we want to set this expression equal to zero
+  changes.
 
-Globally, this is a section of a bundle over the space of maps.
-Near a fixed map, exponential coordinates on $Z$ and identifications
-of nearby output bundles turn it into an operator
-\[
- Q\subseteq\Gamma(\Sigma;F)\longrightarrow\Gamma(\Sigma;E)
-\]
-for fixed finite-rank bundles $F,E$.
-\Cref{chap:Elliptic_Equations_Kuranishi_Models} explains the coordinate principle, and \Cref{chap:Pseudo_Holomorphic_Curves_Derived_Moduli} carries out
-the Cauchy--Riemann application. Keeping track of these source and target
-bundles is necessary before applying an ellipticity theorem.
+  To keep track of these spaces, form the vector bundle $X$ over
+  $Y=\Sigma\times Z$ with fibers
+  \[
+    X_{(x,z)}=\operatorname{Hom}^{0,1}_{\R}(T_x\Sigma,T_zZ).
+  \]
+  The left-hand side of the equation gives a lift of the section
+  determined by $u$ through the sequence of projections
+  \[
+    \begin{tikzcd}[row sep=large,column sep=large]
+      & X \dar\\
+      \Sigma \rar["{(\mathrm{id},u)}"'] \urar["{(u,\bar\partial_Ju)}"]
+        \drar[equal] & Y=\Sigma\times Z \dar\\
+      & \Sigma .
+    \end{tikzcd}
+  \]
+  Although the composite $X\to\Sigma$ is still a submersion,
+  its fibers need no longer be vector spaces. A section of this
+  composite is a pair $(u,\eta)$ consisting of a map and an
+  antilinear form along it. In particular, even to specify a
+  zero form along a map we have to say which map we mean.
+  We can therefore express our equation by comparing two operators
+  \[
+    u\longmapsto (u,\bar\partial_Ju),
+    \qquad v\longmapsto(v,0)
+  \]
+  with this common target. Equating their outputs imposes both
+  $u=v$ and $\bar\partial_Ju=0$. We will come back to the difference
+  in order between these two equations when we discuss ellipticity.
 \end{example}
 
-\section{Section stacks}
+\section{Families of sections}
 
-To apply the functor-of-points viewpoint, we retain smooth families of
-sections and their pullbacks. We first fix the domain manifold, then
-allow it to vary over a base.
-
-We name bundles as in \citet[Section~3.4]{Steffens_Representability_Elliptic_Moduli}:
-the unknowns of an equation are sections of submersions denoted $Y$,
-and the equation takes values in sections of a submersion denoted $X$.
-
-For a submersion $p\colon Y\to N$, the ordinary section set is
+We would like to treat $\Cinfty(N)$ as a geometric object.
+One way of doing so is to equip it with the structure of an
+infinite-dimensional manifold, a point of view we will take up in
+\Cref{chap:Elliptic_Representability_Smooth_Derived_Bridge}.
+For the moment we can say what a smooth family of functions on $N$
+is without choosing any topology on the space of functions.
+For an ordinary manifold $T$ we require the function
 \[
- \Gamma(N;Y)=\{u\colon N\to Y:\ p\circ u=\operatorname{id}_N\}.
+  T\times N\longrightarrow\R,\qquad (t,x)\longmapsto u(t,x)
 \]
-If $Y$ is a vector bundle, this is a vector space.
-A family parametrized by an ordinary manifold $T$ is a smooth map
-$T\times N\to Y$ over $N$. Smoothness is joint smoothness in the
-parameter and in the point of $N$.
+to be \emph{jointly} smooth in $t$ and $x$.
 
-The same formula makes sense when the parameter $T$ is a derived
-manifold. It then uses maps of derived stacks, and so retains
-infinitesimal and higher data in the parameter.
+More generally, let $Y\to N$ be a submersion and write
+$\Gamma(N;Y)$ for its set of smooth sections. A $T$-family of
+sections is a smooth map $u\colon T\times N\to Y$ over $N$,
+which we can pull back along $a\colon R\to T$ by composing with
+$a\times\mathrm{id}_N$. Both the definition and the pullback
+formula make sense for derived manifolds.
 
 \begin{definition}[Section stack]
-\label[definition]{def:Section_Stack}
-The section stack of $Y\to N$ is the stack on derived manifolds given by
-\[
- \Sec_N(Y)(T)=\Hom_{/N}(T\times N,Y).
-\]
+  \label[definition]{def:Section_Stack}
+  The \emph{section stack} of $Y\to N$ is given by
+  \[
+    \Sec_N(Y)(T)=\Hom_{/N}(T\times N,Y).
+  \]
+  Here and below we identify a manifold with its functor of points.
 \end{definition}
 
-This is the mapping stack often written $\operatorname{Map}_N(N,Y)$.
-The notation $\Gamma(N;Y)$ will be reserved for ordinary smooth
-sections, and, for a vector bundle on compact $N$, their Fr\'echet
-manifold. Two computations show what the section stack records on
-derived manifolds.
+Indeed, a cover $\{T_i\to T\}$ gives a cover $\{T_i\times N\to
+T\times N\}$ with the corresponding multiple intersections.
+Maps into $Y$ and into $N$ satisfy descent by
+\Cref{prop:Scheme_Functor_Of_Points}. Taking the fiber over the
+projection to $N$ commutes with the descent limit. This proves
+that $\Sec_N(Y)$ is a stack.
+
+In describing sections in a coordinate chart $U\subseteq Y$ we need
+the condition $u(x)\in U$ to hold simultaneously for all $x\in N$.
+Although this is a possibly infinite intersection of open
+conditions, compactness of $N$ makes it open, as in
+\cite[Proposition~3.2.19(1)]{Steffens_Representability_Elliptic_Moduli}.
+
+\begin{lemma}[Open sets of sections]
+  \label[lemma]{lem:Open_Sections_Compact_Domain}
+  Let $N$ be compact and $U$ an open subset of a submersion
+  $Y\to N$. Then $\Sec_N(U)\to\Sec_N(Y)$ is an open inclusion.
+\end{lemma}
+
+\begin{proof}
+  A map $T\to\Sec_N(Y)$ from a derived manifold amounts to a map
+  $u\colon T\times N\to Y$ over $N$. The set of parameters for
+  which the whole section lies in $U$ is
+  \[
+    |T|\setminus
+    \operatorname{pr}_1\bigl(|u|^{-1}(Y\setminus U)\bigr).
+  \]
+  Compactness of $N$ makes the projection $|T|\times N\to|T|$
+  closed, so this set is open. The corresponding open in $T$
+  represents the pullback of $\Sec_N(U)$. Indeed, a map $R\to T$
+  factors through this open precisely when the family on
+  $R\times N$ takes values in $U$, since factorization through
+  an open is detected on underlying spaces.
+\end{proof}
+
+\begin{example}[A noncompact domain]
+  Consider the family of functions $u(t,x)=tx$ on the real line
+  and the open strip $U=\R\times(-1,1)$ in the trivial line
+  bundle. For each fixed $x$, the point $(x,tx)$ stays in the
+  strip for all sufficiently small $t$. How small we have to
+  take $t$ depends on $x$.
+
+  \begin{center}
+    \begin{tikzpicture}[>=stealth]
+      \fill[blue!7] (-4.65,-1) rectangle (4.65,1);
+      \foreach \y in {-1,1}{
+        \draw[blue,dashed] (-4.65,\y)--(4.65,\y);
+        \node[blue,left] at (-4.65,\y) {$\y$};
+      }
+      \draw[->] (-4.8,0)--(4.95,0) node[right] {$x$};
+      \draw[->] (0,-1.78)--(0,1.8) node[above] {$y$};
+      \draw[blue,very thick] (-4.65,0)--(4.65,0);
+      \draw[red!75!black,thick] (-4.5,-1.5)--(4.5,1.5)
+        node[right] {$t=\tfrac13$};
+      \draw[red!75!black,thick] (-2.4,-1.6)--(2.4,1.6)
+        node[above] {$t=\tfrac23$};
+      \foreach \x in {1.5,3}
+        \draw[red!75!black,fill=white] (\x,1) circle (1.7pt);
+    \end{tikzpicture}
+  \end{center}
+
+  For any $t\neq0$ the graph eventually leaves the strip, so
+  the inverse image of $\Sec_\R(U)$ under this family is the
+  singleton $\{0\}$. Thus the openness assertion fails for this
+  noncompact domain.
+\end{example}
 
 \begin{example}[Sections with coefficients]
-\label[example]{ex:Sections_With_Coefficients}
-Let $Y=N\times\R^n$ be a trivial bundle and let $T=\Spec A$ be a derived
-manifold. Then $T\times N=\Spec(A\otimes_\infty\Cinfty(N))$, and a map
-$T\times N\to\R^n$ is a map of animated $\Cinfty$-rings
-$\Cinfty(\R^n)\to A\otimes_\infty\Cinfty(N)$. Since $\Cinfty(\R^n)$ is
-free on $n$ generators,
-\[
- \Sec_N(N\times\R^n)(\Spec A)\simeq\bigl(A\otimes_\infty\Cinfty(N)\bigr)^n,
-\]
-the $n$-fold product of the underlying anima. A family over $\Spec A$ is
-thus an $n$-tuple of functions on $N$ with coefficients in $A$
-\cite[proof of Lemma~3.2.11]{Steffens_Representability_Elliptic_Moduli}.
-For $A=\Cinfty(T)$ with $T$ ordinary, this recovers the jointly smooth
-families $\Cinfty(T\times N)^n$.
+  \label[example]{ex:Sections_With_Coefficients}
+  Let $T=\Spec A$ and $Y=N\times\R^n$. The ring of functions
+  on $T\times N$ is the coproduct of $A$ and $\Cinfty(N)$ in
+  animated rings. Write $\otimes^{\mathbb L}_\infty$ for this
+  pushout over $\R$, as in \Cref{sec:Derived_Self_Intersection_Origin}.
+  Then
+  \[
+    \begin{aligned}
+      \Sec_N(N\times\R^n)(T)
+      &\cong\Hom(T\times N,\R^n)\\
+      &\cong\Hom\bigl(\Cinfty(\R^n),A\otimes^{\mathbb L}_\infty\Cinfty(N)\bigr)\\
+      &\cong\bigl(A\otimes^{\mathbb L}_\infty\Cinfty(N)\bigr)^n .
+    \end{aligned}
+  \]
+  In the second line we take maps of animated $\Cinfty$-rings.
+  In the third we use freeness on $n$ generators, so the power
+  denotes a product of underlying animae. We can think of the
+  result as $n$ functions on $N$ with coefficients in $A$
+  \cite[proof of Lemma~3.2.11]{Steffens_Representability_Elliptic_Moduli}.
+  For ordinary $T$, \Cref{lem:Animated_Manifold_Products} recovers
+  $\Cinfty(T\times N)^n$.
 \end{example}
 
 \begin{example}[Tangent vectors]
-\label[example]{ex:Section_Stack_Tangent_Vectors}
-Let $D=\Spec(\R[\varepsilon]/(\varepsilon^2))$. As in
-\Cref{thm:Koszul_Presentation_Derived_Zero_Locus}, $D$ is the derived
-zero locus of $t^2$ on $\R$. Indeed, multiplication by $t^2$ is
-injective on $\Cinfty(\R)$, so the two-term Koszul complex has homology
-only in degree zero, where it is $\Cinfty(\R)/(t^2)$.
-Taking the product with $N$ gives the derived zero locus of $t^2$ on
-$N\times\R$. The same calculation applies: a smooth function annihilated
-by $t^2$ vanishes on the dense open $N\times(\R\setminus\{0\})$.
-Thus the animated coproduct is discrete, and Taylor expansion in $t$
-with smooth remainder gives
-\[
- \R[\varepsilon]/(\varepsilon^2)\otimes_\infty\Cinfty(N)
- \simeq \Cinfty(N\times\R)/(t^2)
- \simeq \Cinfty(N)[\varepsilon]/(\varepsilon^2).
-\]
-The last map sends $[h]$ to $h(-,0)+\varepsilon\,\partial_t h(-,0)$.
-The chain rule shows that it respects the smooth operations.
+  \label[example]{ex:Section_Stack_Tangent_Vectors}
+  For the double point $D=\Spec(\R[\varepsilon]/(\varepsilon^2))$
+  we can describe a family of sections quite explicitly. By
+  \Cref{ex:Koszul_Multiple_Zero}, $D$ is the derived zero locus of
+  $t^2$ on $\R$, so $D\times N$ is the derived zero locus of the
+  same equation on $N\times\R$. Multiplication by $t^2$ is still
+  injective since $t\ne0$ on a dense open. The Koszul calculation
+  and Taylor expansion therefore give
+  \[
+    \R[\varepsilon]/(\varepsilon^2)\otimes^{\mathbb L}_\infty\Cinfty(N)
+    \cong\Cinfty(N\times\R)/(t^2)
+    \cong\Cinfty(N)[\varepsilon]/(\varepsilon^2).
+  \]
+  The last map sends $[h]$ to $h(-,0)+\varepsilon\,\partial_t h(-,0)$.
+  The chain rule shows that it respects the smooth operations.
 
-For the trivial bundle $N\times\R^n$, a family over $D$ is therefore
-$u+\varepsilon v$ with $u,v\in\Cinfty(N)^n$. For a submersion
-$Y\to N$, use submersion charts along a section $u$. Under a change of
-chart the coefficient $v$ transforms by the derivative in the fibre
-direction. Families restricting to $u$ at $\varepsilon=0$ therefore
-identify the tangent space of $\Sec_N(Y)$ at $u$ with $\Gamma(N;u^*T_{Y/N})$.
+  A family of functions over $D$ is therefore $u+\varepsilon v$.
+  For a general submersion use coordinates $(x,y)$ in which the
+  projection is $(x,y)\mapsto x$. Under a change of fiber coordinate
+  $y'=\phi(x,y)$ we have
+  \[
+    \phi(x,u(x)+\varepsilon v(x))
+    =\phi(x,u(x))+\varepsilon\,D_y\phi(x,u(x))v(x).
+  \]
+  The coefficients $v$ thus glue to a section of the vertical
+  tangent bundle along $u$. Conversely, any such section gives
+  a $D$-family. As in \Cref{prop:Double_Point_Tangent_Vectors},
+  the fiber of restriction to the reduced point is the tangent space
+  \[
+    T_u\Sec_N(Y)=\Gamma(N;u^*T_{Y/N}),\qquad
+    T_{Y/N}=\ker(TY\to TN).
+  \]
+  In this way we recover the usual tangent space of the space of
+  sections simply by evaluating its stack on the double point.
+  The whole anima $\Sec_N(Y)(D)$ is a set, since maps of animated
+  rings into the discrete ring of functions on $D\times N$ form
+  a set.
 \end{example}
 
-To let the domain vary, we use families over a smooth stack.
+\section{The stack of solutions}
+
+In \Cref{ex:Stack_Families_Of_Zeros} we described families of
+solutions of $f=0$ by mapping into a pullback. Now suppose we
+have an operator $P$ taking sections of $Y$ to sections of $X$,
+and we want to solve $P(u)=b$ for a given section $b$ of $X$.
+The two pullback diagrams we have in mind are
+\[
+  \begin{tikzcd}
+    Z^{\mathrm{der}}(f)\rar\dar\drar[pullback]& U\dar["f"]\\
+    *\rar["0"']& \R^r
+  \end{tikzcd}
+  \qquad\qquad
+  \begin{tikzcd}
+    \Sol(P;b)\rar\dar\drar[pullback]& \Sec_N(Y)\dar["P"]\\
+    *\rar["b"']& \Sec_N(X).
+  \end{tikzcd}
+\]
+To draw the second diagram we must first know how to apply $P$
+to families over every derived manifold, compatibly with pullback.
+Let us suppose for the moment that we have such a map of stacks.
+The section $b$ gives a map $*\to\Sec_N(X)$ and hence a constant
+family $b_T$ over every $T$.
+
+\begin{definition}[Solutions with prescribed right-hand side]
+  The \emph{solution stack} of $P(u)=b$ is the pullback
+  \begin{equation}\label{eq:Solution_Stack_Inhomogeneous}
+    \Sol(P;b)=\Sec_N(Y)\times_{\Sec_N(X)}^{\mathrm{der}}*,
+  \end{equation}
+  where the second map classifies $b$.
+\end{definition}
+
+The superscript emphasizes that we take the pullback in derived
+stacks, just as in \eqref{eq:Derived_Zero_Locus_Prestack}.
+Evaluating it on $T$ gives pairs
+\[
+  (u,\gamma),\qquad u\in\Sec_N(Y)(T),\quad
+  \gamma\colon P(u)\simeq b_T\text{ in }\Sec_N(X)(T).
+\]
+On ordinary manifolds and on $D$ the path simply amounts to an
+equality, since the target is a set. On general derived parameters
+the path is part of the solution.
+
+Once we have constructed the operator on derived families,
+forming its solution stack is therefore immediate. Proving that
+this stack is locally represented by finite-dimensional derived
+manifolds will occupy much of the next three chapters. In fact
+the construction of a map of section stacks is possible even for
+operators that depend on the values of $u$ on the entire domain.
+
+\begin{example}[Averaging]
+  \label[example]{ex:Averaging_Section_Stack}
+  Let $N$ be a nonempty closed Riemannian manifold. The mean
+  \[
+    m(u)=\frac{1}{\operatorname{vol}(N)}\int_N u\,d\mathrm{vol}
+  \]
+  defines a smooth linear map $\Cinfty(N)\to\R$. For an ordinary
+  family we integrate in the $N$-variable to obtain a smooth
+  function on $T$. Thus we have a map of smooth stacks.
+
+  To extend this map to derived parameters we use a theorem of
+  \citet[Lemma~3.2.11]{Steffens_Representability_Elliptic_Moduli}.
+  For a finite-rank vector bundle $E\to N$ the canonical map
+  \[
+    j_!j^*\Sec_N(E)\longrightarrow\Sec_N(E)
+  \]
+  is an isomorphism. The exponential law identifies the restriction
+  $j^*\Sec_N(E)$ with the smooth stack of the Fr\'echet space
+  $\Gamma(N;E)$. We return to these identifications in
+  \eqref{eq:Section_Stack_Convenient_Comparison}. By full
+  faithfulness of $j_!$ a smooth map between such section spaces
+  extends uniquely to a map of derived section stacks.
+
+  In particular we can take the mean and then regard the result as
+  a constant function on $N$. When $\dim N>0$, changing $u$ away
+  from $x$ can change this output at $x$ while leaving every
+  derivative of $u$ at $x$ fixed. The Laplacian, on the other hand,
+  only uses derivatives through order two at $x$. We will use this
+  locality to construct its map on derived families directly.
+\end{example}
+
+\begin{example}[Derived families of harmonic functions]
+  \label[example]{ex:Harmonic_Solution_Retract}
+  On a closed connected Riemannian manifold we know that the
+  ordinary solutions of $\Delta u=0$ form a line of constant
+  functions. The mean allows us to see some of the additional
+  structure in the derived solution stack.
+
+  Write $\mathcal A=\Sec_N(N\times\R)$ and let
+  $i\colon\R\to\mathcal A$ include the constants. Since the
+  Laplacian kills constants and its image has mean zero, we have
+  a commutative diagram
+  \[
+    \begin{tikzcd}
+      \R \rar["i"]\dar["0"'] & \mathcal A \rar["m"]\dar["\Delta"] &
+      \R \dar["0"]\\
+      \R \rar["i"'] & \mathcal A \rar["m"'] & \R .
+    \end{tikzcd}
+  \]
+  Both horizontal composites are the identity. We can check the
+  whole diagram on ordinary smooth families by the comparison in
+  \Cref{ex:Averaging_Section_Stack}, applied also to the trivial
+  line over a point.
+
+  Taking derived fibers over zero exhibits the derived zero locus
+  of the zero function $\R\to\R$ as a retract of $\Sol(\Delta;0)$.
+  That zero locus is the product of the line with
+  $*\times_\R^{\mathrm{der}}*$, since the zero function factors
+  through the origin. Thus even among families of harmonic functions
+  with the same underlying function, different choices of the path
+  to zero can give distinct solutions. We will make this explicit
+  in the exercises.
+\end{example}
+
+\section{Varying the domain}
+
+Even if we keep the underlying manifold $N$ fixed, the operator
+in our equation may vary with a parameter. For instance, a smooth
+family of Riemannian metrics $g_s$ on $N$, parametrized by a
+manifold $S$, gives a family of Laplacians $\Delta_{g_s}$.
+An ordinary family of solutions over a map $\sigma\colon T\to S$
+is then a smooth function $u$ on $T\times N$ satisfying
+\[
+  \Delta_{g_{\sigma(t)}}u(t,-)+u(t,-)^2=0
+  \qquad\text{for every }t\in T.
+\]
+Here $S$ parametrizes the problems we want to solve, while the
+map $\sigma$ specifies which problem each member of our family
+is to solve. In particular we can study a whole family of
+solutions of a single problem by taking $\sigma$ to be constant.
+
+For pseudo-holomorphic maps we may also want to let the Riemann
+surface itself vary. If $q\colon M\to S$ is our family of domains,
+the unknown over $t$ is now a section on $M_{\sigma(t)}$. These
+domains together form the pullback on the left in the diagram
+\[
+  \begin{tikzcd}
+    T\times_S M\rar\dar\drar[pullback]&M\dar["q"]\\
+    T\rar["\sigma"']&S .
+  \end{tikzcd}
+\]
+For the family of metrics we had $M=S\times N$ and the pullback
+was simply $T\times N$. To allow for symmetries of the domains,
+we will also permit the base $S$ to be a smooth stack.
 
 \begin{definition}[Families over a smooth stack]
-\label[definition]{def:Family_Of_Manifolds_Over_Stack}
-Let $S$ be a smooth stack. A \emph{family of manifolds} over $S$ is a map
-$q\colon M\to S$ of smooth stacks whose pullback along every map
-$T\to S$ from an ordinary manifold is a submersion $M\times_ST\to T$ of
-ordinary manifolds. It is \emph{proper} if each such pullback is proper.
-A map $Y\to M$ over $S$ is a \emph{family of submersions} if
-$M\to S$ is a family of manifolds and each pullback
-$Y\times_ST\to M\times_ST$ is a submersion of ordinary manifolds.
+  \label[definition]{def:Family_Of_Manifolds_Over_Stack}
+  Let $S$ be a smooth stack. A \emph{family of manifolds} over $S$
+  is a map $q\colon M\to S$ of smooth stacks such that for every
+  ordinary manifold $B$ and map $B\to S$ the pullback
+  $M_B=M\times_S B\to B$ is a submersion of manifolds.
+  The family is \emph{proper} if each of these submersions is proper.
+  A map $Y\to M$ of smooth stacks over $S$ is a \emph{family of
+  submersions} if $M\to S$ is a family of manifolds and each
+  $Y_B\to M_B$ is a submersion of manifolds.
 \end{definition}
 
-For a manifold base these are the usual submersions and proper
-submersions. Steffens phrases these conditions using submersive maps of
-smooth stacks \cite[Definition~2.1.60]{Steffens_Representability_Elliptic_Moduli}.
-Suppose $q\colon M\to S$ is a family of manifolds and $Y\to M$ is a
-family of submersions.
+For a manifold base it suffices to take $B=S$ and the identity map.
+We use
+\cite[Definition~2.1.60]{Steffens_Representability_Elliptic_Moduli}
+with one restriction. The spaces $M_B$ and $Y_B$ must be ordinary
+manifolds in the sense of our conventions, in particular Hausdorff
+and second countable. We will use this when we trivialize proper
+submersions and choose Riemannian metrics.
+
+As in \Cref{sec:Smooth_Stacks_As_Derived_Stacks}, we use the same
+letters for smooth stacks and their images under $j_!$. For
+families this convention is justified by
+\Cref{thm:Smooth_Derived_Submersion_Comparison}, which allows even
+more general submersions. Since $M\to S$ is submersive, for any map
+$B\to S$ from a manifold we have
+\[
+  j_!M_B\cong j_!M\times_{j_!S}j_!B .
+\]
+The same argument applies to $Y_B$ by pulling the submersion $Y\to
+M$ back along $M_B\to M$. The latter map need not itself be
+submersive. We may thus pull the family back to $B$ either before
+or after passing to derived stacks.
+
+We now know what a family of sections over $T\to S$ should be.
+Just as for a fixed domain, the unknown is a section of the
+pullback of $Y$ to the family of domains, or equivalently a map
+$T\times_S M\to Y$ over $M$. To collect all such families in a
+single stack over $S$ we need a right adjoint to the operation
+$T\mapsto T\times_S M$. This right adjoint is called \emph{Weil
+restriction}.
 
 \begin{definition}[Relative section stack]
-\label[definition]{def:Relative_Section_Stack}
-The relative section stack $\Sec_{M/S}(Y)\to S$ is characterized by
-\[
- \Hom_{/S}(T,\Sec_{M/S}(Y))
- \cong\Hom_{/M}(T\times_S M,Y).
-\]
-It is the Weil restriction $\operatorname{Res}_{M/S}(Y)$.
+  \label[definition]{def:Relative_Section_Stack}
+  The \emph{relative section stack}
+  $\Sec_{M/S}(Y)=\operatorname{Res}_{M/S}(Y)$ is the Weil restriction
+  of $Y$ along $q$. It is the stack over $S$ characterized by
+  \[
+    \Hom_{/S}(T,\Sec_{M/S}(Y))
+    \cong\Hom_{/M}(T\times_S M,Y)
+  \]
+  naturally in stacks $T\to S$.
 \end{definition}
 
-The terminology describes the right adjoint to pullback along $M\to S$
+The right adjoint exists because the $\infty$-topos of stacks
+is locally cartesian closed
 \cite[Definition~3.2.1]{Steffens_Representability_Elliptic_Moduli}.
-It exists because the $\infty$-category of stacks is an $\infty$-topos,
-and hence locally cartesian closed.
-The formula also proves base-change compatibility:
+Taking $T=\Sec_{M/S}(Y)$ and applying the adjunction to the
+identity gives the universal evaluation map
 \[
- \Sec_{M/S}(Y)\times_S T
- \cong\Sec_{M_T/T}(Y_T),
- \qquad M_T=M\times_S T.
+  \Sec_{M/S}(Y)\times_S M\longrightarrow Y .
 \]
-Over $s\in S$, its fibre is the section stack on $M_s$.
+Over a real point $s\colon *\to S$ this evaluates a section of
+$Y_s$ at a point of $M_s$.
 
-\section{Solution stacks as derived fibres}
-
-Let $P\colon\Sec_N(Y)\to\Sec_N(X)$ be any morphism of stacks, and let
-$b$ be a section of $X$. Define
-\begin{equation}\label{eq:Solution_Stack_Inhomogeneous}
- \Sol(P;b)=\Sec_N(Y)\times_{\Sec_N(X)}^{\mathrm{der}}*,
+In fact for any $S'\to S$ we have
+\begin{equation}\label{eq:Relative_Sections_Base_Change}
+  \Sec_{M/S}(Y)\times_S S'\cong\Sec_{M_{S'}/S'}(Y_{S'}).
 \end{equation}
-where the second map classifies $b$.
-The adjective derived emphasizes the category in which the pullback is
-taken; all pullbacks in derived stacks are already homotopy pullbacks.
-As a limit of stacks, $\Sol(P;b)$ is again a stack.
+Indeed, for $T\to S'$ both sides classify maps $T\times_S M\to Y$
+over $M$, since $T\times_{S'}M_{S'}\cong T\times_S M$. Here
+$M_{S'}$ and $Y_{S'}$ denote the pullbacks to $S'$.
 
-Over a derived manifold $T$, a solution is a family $u$ together with a
-homotopy from $P(u)$ to the constant family $b_T$.
-Thus a solution stack can be defined without any finite-order assumption.
-One does need a morphism of stacks, not merely a map between sets
-of smooth sections.
-
-When $Y$ and $X$ are vector bundles, a smooth map between the Fr\'echet
-spaces $\Gamma(N;Y)$ and $\Gamma(N;X)$ supplies such a morphism.
-A smooth map between open subsets gives a morphism between the
-corresponding open substacks. By the exponential law, the smooth stack of
-$\Gamma(N;Y)$ is the restriction of $\Sec_N(Y)$ to ordinary manifolds.
-Conversely, the derived section stack is recovered from this restriction
-by the functor $j_!$ of \Cref{sec:Smooth_Stacks_As_Derived_Stacks}
-\cite[Lemma~3.2.11]{Steffens_Representability_Elliptic_Moduli}. As $j_!$
-is fully faithful, maps of smooth stacks between section spaces extend
-uniquely to maps of derived section stacks; see
-\eqref{eq:Section_Stack_Convenient_Comparison} in
-\Cref{chap:Elliptic_Representability_Smooth_Derived_Bridge}. This is a
-genuine theorem rather than a formality: restriction to ordinary
-manifolds can lose information, as the double point of
-\Cref{sec:Smooth_Stacks_As_Derived_Stacks} shows. For example, on $S^1$
-the map
+For a map $P\colon\Sec_{M/S}(Y)\to\Sec_{M/S}(X)$ over $S$ the
+right-hand side of the equation is now a section
+$b\colon S\to\Sec_{M/S}(X)$. By adjunction this is just a section
+of $X\to M$. The solution stack
 \[
- u\longmapsto\left(x\longmapsto\int_{S^1}u\,d\theta\right)
+  \Sol(P;b)=\Sec_{M/S}(Y)\times_{\Sec_{M/S}(X)}S
 \]
-is a smooth linear map of section manifolds and defines a solution stack.
-It is not a finite-order differential operator: changing $u$ away from
-$x$ can change the output at $x$ while leaving every derivative there fixed.
+also commutes with base change. In particular its fiber at $s$ is
+$\Sol(P_s;b_s)$ on $M_s$.
 
-For an operator $P\colon\Sec_{M/S}(Y)\to\Sec_{M/S}(X)$ over $S$, a
-right-hand side is a section $b\colon S\to\Sec_{M/S}(X)$. The solution
-stack over $S$ is the pullback
+\begin{example}[A family with symmetries]
+  Let a finite group $G$ act by isometries on a closed Riemannian
+  manifold $N$. The map $[N/G]\to BG$ is a family of manifolds.
+  As in \Cref{ex:Finite_Quotient_Relative}, pulling back along a
+  map $B\to BG$ classifying a right torsor $P\to B$ gives the
+  bundle $P\times^G N\to B$. For an ordinary manifold $B$ a family
+  of real-valued functions over this parameter is therefore a
+  smooth function on $P\times^G N$. In a local trivialization we
+  can apply $\Delta u+u^2$ on each copy of $N$. Since the changes
+  of trivialization are isometries, the resulting functions agree
+  on overlaps. We next explain how to carry out
+  this construction for derived parameters.
+\end{example}
+
+\section{Taking derivatives along the fibers}
+
+To apply the Laplacian to a family $u$ on $T\times N$ we need
+the first and second derivatives of $u$ on $N$. For an ordinary
+parameter we could fix $t$ and differentiate $u(t,-)$, but doing
+this for all real points of a derived $T$ would lose the very
+information we are interested in. For example, the functions
+$u+\varepsilon v$ over the double point all restrict to $u$ at
+its unique real point, regardless of $v$.
+
+Recall from \Cref{sec:Taylor_Expansions_And_Infinitesimal_Information}
+how to read off derivatives by restricting a function to an
+infinitesimal neighborhood. For a smooth function $u$ of one real
+variable, consider the map
 \[
- \Sol(P;b)=\Sec_{M/S}(Y)\times_{\Sec_{M/S}(X)}S
+  \Spec\bigl(\R[h]/(h^{k+1})\bigr)\longrightarrow\R
 \]
-along $b$.
-All these constructions commute with base change.
-The finite-order differential condition introduced next provides a
-geometric way to define $P$ and the analytic structure needed for
-representability.
+sending the coordinate on the line to $x+h$, for a fixed $x\in\R$.
+Pulling $u$ back along this map gives
+\[
+  u(x+h)=u(x)+h\,u'(x)+\cdots+\frac{h^k}{k!}u^{(k)}(x)
+  \pmod{h^{k+1}}.
+\]
+In particular this restriction records precisely the value and
+the first $k$ derivatives of $u$ at $x$, together called its
+\emph{$k$-jet} at $x$. To perform the same operation on a family
+we can take the product of the displayed map with the identity
+of $T$, leaving the parameter untouched.
 
-\section{Jets and finite-order operators}
-
-Jets encode the dependence of an operator on finitely many derivatives.
-Their relative construction also makes the induced map of section
-stacks available for families over derived manifolds.
-
-A $k$-jet of a local section of $Y\to N$ at $x\in N$ records its value
-and its derivatives through order $k$ at $x$.
-Two sections define the same jet when those derivatives agree in local
-coordinates. The chain rule makes this independent of the coordinates.
-These jets form the bundle $J_N^k(Y)\to N$.
-
-For example, for $Y=N\times\R$, a first jet records a scalar and a covector.
-A second jet records the second derivatives as well; a connection
-identifies that last datum with a symmetric tensor.
-The jet prolongation sends a section $u$ to $j^ku$.
+For a submersion $Y\to N$ two local sections have the same $k$-jet
+at $x$ if their values and derivatives through order $k$ agree in
+submersion coordinates. The chain rule makes this independent of
+the coordinates. These jets form a bundle $J_N^k(Y)\to N$. A
+section $u$ gives a section $j^ku$ of this bundle by taking its jet
+at every point. We call $j^ku$ the \emph{jet prolongation} of $u$.
 
 \begin{definition}[Finite-order differential operator]
-\label[definition]{def:Finite_Order_Differential_Operator}
-A nonlinear differential operator of order at most $k$ from $Y$ to $X$
-over $N$ is a smooth map
-\[
- p\colon J_N^k(Y)\longrightarrow X
-\]
-over $N$. Its induced map on sections is
-$P(u)=p\circ j^ku$.
+  \label[definition]{def:Finite_Order_Differential_Operator}
+  A differential operator of order at most $k$ from $Y$ to $X$
+  is a smooth map $p\colon J_N^k(Y)\to X$ over $N$. The induced
+  map on sections is
+  \[
+    P\colon\Gamma(N;Y)\longrightarrow\Gamma(N;X),
+    \qquad P(u)=p\circ j^ku.
+  \]
 \end{definition}
 
-Using the lowercase $p$ distinguishes the finite-dimensional map on
-jets from the induced map $P$ on sections.
-The latter is determined at $x$ by finitely many derivatives of $u$ at
-that same point. A general map on sections need not have this locality.
-
-For $\Delta u+u^2$, $k=2$. In local coordinates the Laplacian depends
-on derivatives of $u$ of order at most two, while $u^2$ uses only its value.
-For the Cauchy--Riemann equation only first jets are needed.
-
-For $M\to S$, relative jets $J^k_{M/S}(Y)$ record derivatives in the
-directions tangent to the fibres $M_s$. No differentiation in the
-parameter $s$ is involved. The resulting map $P$ is therefore an
-$S$-family of operators on the fibre manifolds.
-
-The derived jet stack has a coordinate-independent construction.
-Let $(M/S)^{(k)}$ be the order-$k$ infinitesimal neighbourhood of the
-relative diagonal, with projections $\pi_1,\pi_2$ to $M$. Then
+For a scalar function on a Riemannian manifold the Levi-Civita
+connection identifies its second jet at $x$ with a triple
+$(a,\xi,H)$ consisting of its value, differential and Hessian.
+With our sign convention the running example is given by
 \[
- J^k_{M/S}(Y)
- =\operatorname{Res}_{(M/S)^{(k)}/M}
-       \bigl(Y\times_{M,\pi_1}(M/S)^{(k)}\bigr),
+  p_x(a,\xi,H)=-\operatorname{tr}_{g_x}(H)+a^2.
 \]
-where the Weil restriction uses $\pi_2$.
-It parametrizes sections on infinitesimal neighbourhoods.
-For an ordinary submersion this recovers the classical jet bundle.
-The construction commutes with base change along maps of smooth base
-stacks \cite[Definition~3.3.7 and Proposition~3.3.9(2)]
-{Steffens_Representability_Elliptic_Moduli}.
+On a family of Riemannian manifolds the same formula uses the
+metric and Hessian on each fiber.
 
-To prolong a family over a derived manifold $T\to S$, start with its
-section $u\colon T\times_S M\to Y$ over $M$. Pull it back along
-$\mathrm{id}_T\times\pi_1$ to obtain a section of $\pi_1^*Y$ over
-$T\times_S(M/S)^{(k)}$. This is the pullback of the thickening along
-$T\times_S M\to M$ when we use $\pi_2$ as its structure map.
-The Weil restriction adjunction therefore gives
+So far we have taken the jet at a fixed point. To obtain the
+whole function $\Delta u+u^2$ we need to let the center of the
+Taylor expansion vary as well. In one variable we can do this
+by keeping track of the pair $(x+h,x)$. Its second coordinate
+tells us where to take the jet and its first coordinate tells
+us where to evaluate the function.
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[>=stealth]
+    \fill[blue!9] (.18,0)--(4.6,4.42)--(4.6,4.78)--(0,.18)--(0,0)--cycle;
+    \draw[->] (-.25,0)--(5.1,0) node[right] {$\pi_1$};
+    \draw[->] (0,-.25)--(0,5) node[above] {$\pi_2$};
+    \draw[blue,thick] (0,0)--(4.6,4.6) node[above right] {$\Delta$};
+    \draw[gray,dashed] (0,2.1)--(2.1,2.1)--(2.1,0);
+    \draw[gray,dashed] (3.4,2.1)--(3.4,0);
+    \draw[red!75!black,very thick,->] (2.1,2.1)--(3.4,2.1)
+      node[midway,below] {$h$};
+    \fill[blue] (2.1,2.1) circle (1.7pt) node[above left] {$(x,x)$};
+    \fill[red!75!black] (3.4,2.1) circle (1.7pt)
+      node[right] {$(x+h,x)$};
+    \node[left] at (0,2.1) {$x$};
+    \node[below] at (2.1,0) {$x$};
+    \node[below] at (3.4,0) {$x+h$};
+  \end{tikzpicture}
+  \caption{Taking a jet along the diagonal. The displacement
+    $h$ in the first factor is drawn at a visible scale. In the
+    order-$k$ neighborhood we impose $h^{k+1}=0$.}
+  \label[figure]{fig:Jet_Relative_Diagonal}
+\end{figure}
+
+On a manifold $N$ the pairs of coincident points form the
+diagonal in $N\times N$. Its infinitesimal neighborhoods allow
+us to carry out the construction without choosing coordinates.
+For a family of domains $M\to S$, both points must belong to
+the same fiber, so we use the diagonal in $M\times_S M$.
+
+Suppose first that $M$ and $S$ are manifolds. Let $I_\Delta$
+be the ideal of smooth functions on $M\times_S M$ vanishing on
+the diagonal. The \emph{order-$k$ infinitesimal neighborhood of the
+relative diagonal} is
 \[
- j^ku\colon T\times_S M\longrightarrow J^k_{M/S}(Y)
+  (M/S)^{(k)}
+  =\Spec\bigl(\Cinfty(M\times_S M)/I_\Delta^{k+1}\bigr).
 \]
-over $M$. Thus $\pi_2$ specifies the point at which we take the jet,
-and $\pi_1$ evaluates $u$ on its infinitesimal neighbourhood.
-Composition with $p\colon J^k_{M/S}(Y)\to X$ gives $P(u)$, naturally
-in $T$ \cite[end of Section~3.3]{Steffens_Representability_Elliptic_Moduli}.
-
-\section{Differential moduli problems and ellipticity}
-
-We now collect the geometric data of an equation into a differential
-moduli problem. Its linearization gives the deformation-obstruction
-complex, and its principal symbol determines whether elliptic analysis
-can be applied.
-
-A useful common formulation asks two operators to have the same output:
+Here we use the ordinary quotient. In submersion coordinates
+the two projections to $M$ have the form
 \[
- P_1(u_1)=P_2(u_2).
+  \pi_1(s,x,h)=(s,x+h),\qquad \pi_2(s,x,h)=(s,x).
 \]
-It includes $P(u)=b$ by taking the second unknown bundle to be $N\to N$,
-whose only section is the identity, and taking its operator to be $b$.
+The components of $h$ generate the diagonal ideal locally. Taylor
+expansion in $h$ identifies functions on this neighborhood with
+polynomials in $h$ of degree at most $k$ with smooth coefficients
+in $(s,x)$, with products truncated above degree $k$.
 
-\begin{definition}
-\label[definition]{def:Differential_Moduli_Problem}
-Over a family $M\to S$, a differential moduli problem consists of
-submersions $Y_1,Y_2,X\to M$ and maps
-\[
- p_i\colon J^k_{M/S}(Y_i)\longrightarrow X.
-\]
-Its solution stack is
-\[
- \Sol(\mathcal E)=
- \Sec_{M/S}(Y_1)
- \times_{\Sec_{M/S}(X)}
- \Sec_{M/S}(Y_2),
-\]
-with maps induced by $p_1,p_2$.
-\end{definition}
-
-This is \cite[Definitions~3.4.1--3.4.2]
-{Steffens_Representability_Elliptic_Moduli}.
-The order $k$ is a common order: an operator of lower order can be
-composed with a jet truncation map. Ellipticity below is then a
-condition on the symbol for that chosen common order.
-
-When $S$ is a smooth stack, these data are specified on manifold
-families over $S$ and are compatible with pullback. Relative jets and
-section stacks commute with that pullback, so the equations and
-solution stacks descend. This includes families with symmetries
-encoded in the base stack.
-
-Fix first $S=*$ and a solution $u$ of $P(u)=b$.
-Variations of $u$ are sections of
-$F=u^*T_{Y/N}$; variations of the output at $b$ are sections of
-$E=b^*T_{X/N}$. Differentiating the finite jet formula gives a linear
-differential operator
-\[
- D_uP\colon\Gamma(N;F)\longrightarrow\Gamma(N;E).
-\]
-In coordinates it has the form
-\[
- D_uP(v)=\sum_{|\alpha|\leq k}A_\alpha(x)\partial^\alpha v.
-\]
-Its coefficients depend on $u$ and its derivatives, but the expression
-is linear in $v$.
-
-The kernel of $D_uP$ is visible in the solution stack itself. By
-\Cref{ex:Section_Stack_Tangent_Vectors}, a family over
-$D=\Spec(\R[\varepsilon]/(\varepsilon^2))$ in $\Sol(P;b)$ restricting to
-$u$ is a section $v$ of $F$ together with an identification
-$P(u+\varepsilon v)\simeq b_D$, where $b_D$ is the constant family.
-A map $D\times N\to X$ corresponds to a map of animated smooth rings
-from $\Cinfty(X)$ into the discrete ring of functions on $D\times N$,
-so its mapping anima is a set. The same holds for maps to $N$.
-Taking the fibre over the projection $D\times N\to N$ shows that
-$\Sec_N(X)(D)$ is a set as well. The identification with $b_D$
-therefore amounts to the equation $D_uP(v)=0$.
-Thus $\ker D_uP$ is the tangent space of $\Sol(P;b)$ at $u$.
-
-For a matching problem and solution $(u_1,u_2)$ with common output $w$,
-put
-\[
- F=u_1^*T_{Y_1/N}\oplus u_2^*T_{Y_2/N},\qquad
- E=w^*T_{X/N}.
-\]
-The linearized matching equation is
-\begin{equation}\label{eq:Tangent_Complex_Solution_Stack}
- D(v_1,v_2)=D_{u_1}P_1(v_1)-D_{u_2}P_2(v_2).
+With the center fixed, pulling a section of $Y$ back along
+$\pi_1$ restricts it to the infinitesimal neighborhood at that
+center. To let the center vary we want the space of sections of
+$\pi_1^*Y$ along each fiber of $\pi_2$. This is precisely the
+operation of Weil restriction that we used to define relative
+section stacks. We obtain
+\begin{equation}\label{eq:Jets_Weil_Restriction}
+  J^k_{M/S}(Y)
+  =\operatorname{Res}_{(M/S)^{(k)}/M}
+     \bigl(Y\times_{M,\pi_1}(M/S)^{(k)}\bigr).
 \end{equation}
-Its deformation-obstruction complex is
-$[\Gamma(N;F)\xrightarrow D\Gamma(N;E)]$ in degrees $0,-1$.
-Its degree-zero homology is the kernel, the space of infinitesimal
-solutions. Its degree $-1$ homology is the cokernel, which receives
-obstructions to solving inhomogeneous correction equations.
-For an elliptic problem on a closed fibre, the representability proof
-will show that this complex is
-quasi-isomorphic to the finite-dimensional tangent complex of a local
-derived chart
-(\Cref{chap:Elliptic_Representability_Derived_Charts}).
+Here Weil restriction makes sense along any map of stacks, by
+the same adjunction as in \Cref{def:Relative_Section_Stack}.
+Steffens constructs the infinitesimal neighborhoods over smooth
+stack bases by descent. For families of submersions the resulting
+jets recover the classical relative jet bundles over manifold bases
+and commute with base change along maps of smooth stacks
+\cite[Construction~3.3.1, Lemma~3.3.6, Definition~3.3.7 and
+Proposition~3.3.9]{Steffens_Representability_Elliptic_Moduli}.
 
-Ellipticity is a condition on the highest-order part of the linearized
-operator. In particular, it depends on the source and target bundles
-of the full matching equation.
-
-The highest-order part has a coordinate-free description through jets.
-For a vector bundle $F\to N$ and $k\geq1$, the jet bundles fit into exact sequences
+We can now prolong a family. Let $T\to S$ be a derived parameter
+and let $u\colon T\times_S M\to Y$ be a section over $M$. The diagram
 \[
- 0\longrightarrow\operatorname{Sym}^k(T^*N)\otimes F
- \longrightarrow J_N^k(F)\longrightarrow J_N^{k-1}(F)
- \longrightarrow0.
+  \begin{tikzcd}[column sep=large]
+    & T\times_S(M/S)^{(k)}
+      \arrow[dl,"{\mathrm{id}\times\pi_2}"']
+      \arrow[dr,"{\mathrm{id}\times\pi_1}"] & \\
+    T\times_S M && T\times_S M \rar["u"] & Y
+  \end{tikzcd}
 \]
-The kernel consists of the $k$-th derivatives of sections whose lower
-derivatives vanish at the point. Connections can split these sequences,
-but the sequences themselves are canonical. A linear differential
-operator $D$ of order $k$ from $F$ to $E$ is given by a bundle map
-$J_N^k(F)\to E$, and its restriction to
-$\operatorname{Sym}^k(T^*N)\otimes F$ is the principal symbol.
+shows how to form its jet. On the right we pull $u$ back to a
+section of $\pi_1^*Y$ with parameter $T$. On the left we use the
+adjunction for $\pi_2$ to turn this section into a map over $M$
+\[
+  j^ku\colon T\times_S M\longrightarrow J^k_{M/S}(Y).
+\]
+Indeed, the domain at the top of the diagram is the pullback of
+$(M/S)^{(k)}$ along $T\times_S M\to M$ using $\pi_2$.
+All the maps commute with pullback in $T$. Composing with any
+$p\colon J^k_{M/S}(Y)\to X$ over $M$ therefore gives a map of
+stacks over $S$
+\[
+  \Sec_{M/S}(Y)\xrightarrow{j^k}\Sec_{M/S}(J^k_{M/S}(Y))
+  \xrightarrow{\Sec_{M/S}(p)}\Sec_{M/S}(X)
+\]
+as in \cite[end of Section~3.3]{Steffens_Representability_Elliptic_Moduli}.
+We denote the composite by $P$.
+
+\begin{remark}[The site for the infinitesimal neighborhoods]
+  To avoid a finiteness assumption on the intermediate
+  infinitesimal neighborhood we carry out
+  \eqref{eq:Jets_Weil_Restriction} and the preceding adjunction on
+  Steffens's larger site of all affine derived schemes, then
+  restrict the resulting map of section stacks to derived
+  manifolds. This recovers our section stacks because the embedding
+  of stacks from \Cref{sec:Open_Topology_And_Descent} is fully
+  faithful and preserves finite limits
+  \cite[Proposition~2.1.40 and beginning of Section~2.2]
+  {Steffens_Representability_Elliptic_Moduli}. Hence for $T\to S$
+  from a derived manifold, both the pullback $T\times_S M$ and
+  the anima of maps from it to $Y$ over $M$ give the same answer
+  on either site. This argument applies to the section stacks
+  of both the unknowns and the outputs.
+\end{remark}
+
+\begin{example}[Two infinitesimal variables]
+  \label[example]{ex:Two_Infinitesimal_Variables}
+  Take $T=D$ and work in one coordinate $x$ on the domain.
+  To compute the first jet of $u+\varepsilon v$ we expand
+  \[
+    u(x+h)+\varepsilon v(x+h)
+    =u(x)+\varepsilon v(x)+h\,u'(x)+\varepsilon h\,v'(x)
+    \pmod{(\varepsilon^2,h^2)}.
+  \]
+  Here $\varepsilon$ varies the section and $h$ varies the point
+  at which we evaluate it. Since the two truncations are independent,
+  the mixed term $\varepsilon h$ survives. Arranging the coefficients
+  of the expansion in a table gives
+  \[
+    \begin{array}{c@{\qquad}cc}
+      \toprule
+       & 1 & h\\
+      \midrule
+      1 & u(x) & u'(x)\\
+      \varepsilon & v(x) & v'(x)\\
+      \bottomrule
+    \end{array}
+  \]
+  Thus the variation of the derivative is the derivative of
+  the variation. Keeping one more power of $h$ adds the term
+  \[
+    \tfrac12 h^2\bigl(u''(x)+\varepsilon v''(x)\bigr).
+  \]
+  In several variables the same calculation with $h_i h_j$ gives
+  the variation of every second partial derivative.
+
+  More generally, over the parameter
+  $D_r=\Spec(\R[\varepsilon]/(\varepsilon^{r+1}))$ we can take
+  the jet of each coefficient of $\varepsilon$ separately.
+  Here $D_1=D$. In domain coordinates on an open $U\subseteq N$,
+  the monomials $h^\alpha$ with $|\alpha|\leq k$
+  form a free basis over $\Cinfty(U)$ for the functions on the
+  order-$k$ neighborhood. By
+  \cite[Lemma~3.3.10]{Steffens_Representability_Elliptic_Moduli}
+  base change to $D_r\times U$ is computed on underlying modules
+  by tensor product. Freeness therefore gives the same basis
+  with coefficients in $\Cinfty(U)[\varepsilon]/(\varepsilon^{r+1})$.
+
+  Returning to $D$ and using normal coordinates at $x$, we obtain
+  \[
+    \begin{aligned}
+      P(u+\varepsilon v)(x)
+        &=-\sum_i \bigl(\partial_i^2u(x)
+                   +\varepsilon\partial_i^2v(x)\bigr)
+           +\bigl(u(x)+\varepsilon v(x)\bigr)^2\\
+        &=(\Delta u+u^2)(x)+\varepsilon(\Delta v+2uv)(x).
+    \end{aligned}
+  \]
+  In particular the coefficient of $\varepsilon$ recovers the
+  linearization of $P$ at $u$.
+\end{example}
+
+\section{Differential moduli problems and their linearization}
+
+For a pseudo-holomorphic map $u\colon\Sigma\to Z$ the form
+$\bar\partial_Ju$ takes values in a bundle depending on $u$.
+Recall how we dealt with this dependence in
+\Cref{ex:Moving_Output_Bundle}. We introduced a second map $v$
+and wrote the equation as
+\[
+  (u,\bar\partial_Ju)=(v,0).
+\]
+The right-hand side is now itself the output of an operator,
+in this case one of order zero. Since we have constructed maps
+of section stacks for both operators, we can ask for families of
+sections together with an identification of their outputs.
+
+\begin{definition}[Differential moduli problem]
+  \label[definition]{def:Differential_Moduli_Problem}
+  Let $M\to S$ be a family of manifolds over a smooth stack.
+  A \emph{differential moduli problem} $\mathcal E$ consists of
+  three families of submersions $Y_1,Y_2,X\to M$ and two maps
+  over $M$
+  \[
+    J^k_{M/S}(Y_1)\xrightarrow{p_1}X\xleftarrow{p_2}J^k_{M/S}(Y_2).
+  \]
+  Its \emph{solution stack} is the pullback over $S$
+  \[
+    \Sol(\mathcal E)=
+    \Sec_{M/S}(Y_1)\times_{\Sec_{M/S}(X)}\Sec_{M/S}(Y_2)
+  \]
+  formed using the induced operators $P_1$ and $P_2$.
+\end{definition}
+
+We follow \citet[Definitions~3.4.1--3.4.2]{Steffens_Representability_Elliptic_Moduli}.
+For two differential operators with a common target, choose a common
+order $k$ and use jet truncation for the lower-order operator.
+For $P(u)=b$ take $Y_2=M$ over $M$. Its only section is the identity,
+so $J^k_{M/S}(Y_2)=M$ and we can take $p_2=b\colon M\to X$.
+The relative section stack of $Y_2$ is $S$ and we recover
+\eqref{eq:Solution_Stack_Inhomogeneous} when $S=*$.
+
+For $T\to S$ a solution consists of two sections on $T\times_S M$
+and a path between their outputs. In particular, if $B\to S$ is
+a map from a manifold, the base change formula
+\eqref{eq:Relative_Sections_Base_Change} and compatibility of jets
+with smooth base change give
+\[
+  \Sol(\mathcal E)\times_S B\cong\Sol(\mathcal E_B).
+\]
+Here $\mathcal E_B$ is the problem on the family $M_B\to B$.
+Thus we can work with the equations on manifold bases and use
+\Cref{cor:Local_Representability_Relative} to pass to $S$.
+
+Throughout the linearization we keep the parameter $s\colon *\to S$
+fixed, write $N=M_s$ and suppress the subscript $s$ on the bundles
+and operators. Consider first a solution $u$ of $P(u)=b$. By
+\Cref{ex:Section_Stack_Tangent_Vectors}, varying $u$ in the
+direction of a section of $F=u^*T_{Y/N}$ induces a variation of
+$P(u)$ given by a section of $E=b^*T_{X/N}$.
+
+In submersion coordinates write $p=p(x,(y_\alpha)_{|\alpha|\le k})$,
+where $y_\alpha$ stands for the derivative $\partial^\alpha u(x)$.
+Taking the coefficient of $\varepsilon$ in $p(j^k(u+\varepsilon v))$
+gives a linear differential operator
+\[
+  \begin{aligned}
+    D_uP\colon\Gamma(N;F)&\longrightarrow\Gamma(N;E),\\
+    D_uP(v)(x)&=\sum_{|\alpha|\leq k}
+    \underbrace{\frac{\partial p}{\partial y_\alpha}(j^k_xu)}_{A_\alpha(x)}
+    \partial^\alpha v(x).
+  \end{aligned}
+\]
+The coordinate calculation gives an intrinsic operator since it
+computes the map on $D$-families over $u$ and $b$. Such a family
+over $u$ solves $P(u+\varepsilon v)=b_D$ precisely when $D_uP(v)=0$.
+This identifies the tangent space to the fiber of the solution
+stack at $u$ with $\ker D_uP$.
+
+Now let $(u_1,u_2)$ solve $P_1(u_1)=P_2(u_2)$ with common
+output $w$. When the fibers of $X$ have no vector space structure
+we cannot in general subtract the outputs of the two operators.
+At a solution, however, their variations are both vertical tangent
+vectors along the \emph{same} section $w$, so we can subtract
+them. Writing
+\[
+  F_i=u_i^*T_{Y_i/N},\qquad F=F_1\oplus F_2,\qquad
+  E=w^*T_{X/N},
+\]
+we obtain the linearized matching operator
+\begin{equation}\label{eq:Tangent_Complex_Solution_Stack}
+  D(v_1,v_2)=D_{u_1}P_1(v_1)-D_{u_2}P_2(v_2).
+\end{equation}
+Compare this with the linearized matching complex of
+\Cref{not:Linearized_Matching_Complex} for $f\colon A\to M$
+and $g\colon B\to M$ at a pair with $f(a)=g(b)=x$. The two
+complexes have the same form
+\[
+  \begin{array}{rcl}
+    T_aA\oplus T_bB
+      &\xrightarrow{\ d_af-d_bg\ }& T_xM,\\[4pt]
+    \Gamma(N;F_1)\oplus\Gamma(N;F_2)
+      &\xrightarrow{\qquad D\qquad}& \Gamma(N;E).
+  \end{array}
+\]
+We call the second row, in degrees $0,-1$, the \emph{relative
+deformation-obstruction complex} at $(u_1,u_2)$. As in the case
+of a prescribed right-hand side, $H_0=\ker D$ parametrizes
+infinitesimal solutions with the parameter $s$ fixed. The
+interpretation of $H_{-1}=\operatorname{coker}D$ comes from trying
+to extend these solutions to second order.
+
+\begin{proposition}[The second-order obstruction for a matching equation]
+  \label[proposition]{prop:Matching_Second_Order_Obstruction}
+  Keeping $s$ fixed, take a solution over $D_1$ reducing to
+  $(u_1,u_2)$. Lift the two input sections to $D_2$ and let $r$
+  be the coefficient of $\varepsilon^2$ in the difference of
+  the outputs in local coordinates. Then $r$ defines a section of $E$. Its class in
+  $\operatorname{coker}D$ is independent of the lifts and vanishes
+  precisely when the solution extends to $D_2$.
+\end{proposition}
+
+\begin{proof}
+  We can always lift the inputs separately, for instance by
+  Taylor expansion of a fiberwise exponential map along each $u_i$
+  through order two. The outputs already agree through first
+  order, so the quadratic terms in a change of output coordinates
+  agree for the two outputs and cancel when we subtract. Hence
+  $r$ transforms by the vertical derivative of the coordinate
+  change and gives a section of $E$.
+
+  For the same reason two lifts of the inputs differ at order two
+  by a section $v$ of $F$, and we can make any such change of
+  lift. Since the correction is multiplied by $\varepsilon^2$,
+  only the linearization contributes to the change in the error.
+  Thus $r$ changes to $r+Dv$, proving both assertions about its
+  class in the cokernel.
+\end{proof}
+
+The two spaces of sections can be infinite-dimensional. For an
+elliptic problem on a closed fiber the argument in
+\Cref{chap:Elliptic_Representability_Derived_Charts} will relate
+this complex to the finite-dimensional relative tangent complex
+of a Kuranishi chart.
+
+\section{The principal symbol and ellipticity}
+
+In \Cref{ex:Two_Infinitesimal_Variables} we found that the
+linearization of $P(u)=\Delta u+u^2$ at $u$ is
+\[
+  D_uP(v)=\Delta v+2uv .
+\]
+Changing $u$ affects only the term involving the value of $v$.
+In normal coordinates at $x$ the part involving the highest
+derivatives is always $-\sum_i\partial_i^2 v$. Replacing each
+$\partial_i$ in this part by the corresponding component $\xi_i$
+of a covector gives the polynomial
+\[
+  \sigma_{D_uP}(x,\xi)=-\sum_i\xi_i^2=-|\xi|^2 .
+\]
+This is the \emph{principal symbol} of $D_uP$. It is nonzero
+for every nonzero covector, a property called \emph{ellipticity}
+in this scalar example. We will see that on a closed manifold
+this property of the highest derivatives suffices to control the
+dimensions of the deformation and obstruction spaces.
+
+To extract the highest derivatives of a general operator in a
+coordinate-independent way, consider the map that forgets the
+last derivatives of a jet. For a vector bundle $F\to N$ and
+$k\geq1$ it fits into the canonical exact sequence
+\[
+  0\longrightarrow\operatorname{Sym}^k(T^*N)\otimes F
+   \longrightarrow J_N^k(F)\longrightarrow J_N^{k-1}(F)
+   \longrightarrow0 .
+\]
+Indeed, if all derivatives of order less than $k$ vanish, the
+$k$th derivative transforms as a symmetric tensor. A connection
+can be used to split the sequence. To isolate the highest-order
+part of $D$ we only need to restrict the bundle map $J_N^k(F)\to E$
+to the kernel on the left. Evaluating this restriction on
+$\xi^{\otimes k}\otimes w$ gives the principal symbol.
 
 \begin{definition}[Principal symbol and ellipticity]
-\label[definition]{def:Elliptic_Differential_Moduli_Problem}
-Let $D$ be a linear differential operator of order $k$ from $F$ to $E$.
-Its principal symbol at a covector $\xi\in T^*_xN$ is the linear map
-\[
- \sigma_D(x,\xi)\colon F_x\longrightarrow E_x,\qquad
- \sigma_D(x,\xi)(w)=D\bigl(\tfrac{1}{k!}f^k\tilde w\bigr)(x),
-\]
-where $f$ is a function with $f(x)=0$ and $d_xf=\xi$, and $\tilde w$ is
-a section with $\tilde w(x)=w$. In local coordinates, if
-$D=\sum_{|\alpha|\leq k}A_\alpha\partial^\alpha$, then
-\[
- \sigma_D(x,\xi)=\sum_{|\alpha|=k}A_\alpha(x)\xi^\alpha.
-\]
-The operator is elliptic if $\sigma_D(x,\xi)$ is invertible for every
-nonzero covector $\xi$.
-A differential moduli problem is elliptic if its linearized matching
-operator is elliptic at every solution on every fibre $M_s$.
+  \label[definition]{def:Elliptic_Differential_Moduli_Problem}
+  Let $D$ be a linear differential operator of order at most $k$
+  from $F$ to $E$. Its \emph{order-$k$ principal symbol} at
+  $\xi\in T_x^*N$ is the map
+  \[
+    \sigma_D(x,\xi)\colon F_x\longrightarrow E_x,\qquad
+    w\longmapsto D\bigl(f^k\tilde w/k!\bigr)(x),
+  \]
+  where $f(x)=0$, $d_x f=\xi$ and $\tilde w$ is a local section
+  through $w$. We call $D$ \emph{elliptic} of order $k$ if
+  $\sigma_D(x,\xi)$ is invertible for every nonzero $\xi$.
+
+  A differential moduli problem of order $k$ is \emph{elliptic}
+  if the linearized matching operator
+  \eqref{eq:Tangent_Complex_Solution_Stack} is elliptic of order
+  $k$ at every solution on every fiber $M_s$.
 \end{definition}
 
-To verify the formula, choose coordinates $h$ centred at $x$ and a
-local frame for $F$. The linear term of $f$ is $\xi(h)$ and the
-constant term of $\tilde w$ is $w$. Hence the Taylor polynomial of
-$f^k\tilde w/k!$ through degree $k$ is
+To check the formula, choose coordinates $h$ centered at $x$ and
+a local frame for $F$. The Taylor polynomial of $f^k\tilde w/k!$
+through degree $k$ is
 \[
- \frac{\xi(h)^k}{k!}\,w
- =\sum_{|\alpha|=k}\frac{\xi^\alpha}{\alpha!}h^\alpha w.
+  \frac{\xi(h)^k}{k!}\,w
+  =\sum_{|\alpha|=k}\frac{\xi^\alpha}{\alpha!}h^\alpha w.
 \]
-Its derivatives of order less than $k$ vanish at $x$, and its
-$\alpha$-th derivative there is $\xi^\alpha w$ for $|\alpha|=k$.
-Applying $D$ gives the stated coordinate formula and shows that the
-symbol depends only on $\xi$ and $w$.
-
-This real symbol convention omits the optional factors of $i$ used in
-Fourier analysis; the invertibility condition is unchanged.
-For the nonnegative Laplacian the real symbol with this convention is
-$-|\xi|^2$, while the Fourier convention gives $|\xi|^2$.
-Both are invertible away from the zero covector.
-
-At a point of a positive-dimensional fibre $M_s$, we can choose a
-nonzero covector $\xi$. Ellipticity then gives an isomorphism
-$\sigma_D(x,\xi)\colon F_x\to E_x$. For a matching problem, the
-fibre dimensions of $Y_1$ and $Y_2$ at the solution must therefore
-add up to that of $X$ there. For $P(u)=b$, the second unknown bundle
-is $N\to N$, whose fibres are points.
-
-Ellipticity concerns the highest-order part. On a compact manifold
-it leads to finite-dimensional kernel and cokernel after Sobolev
-completion. It does not assert surjectivity. The latter failure is
-exactly why a derived zero locus can be needed.
-
-\section{Solutions and linearization of the running example}
-
-Return to $P(u)=\Delta u+u^2$ on a closed connected manifold $N$.
-If $P(u)=0$, integration gives
+Thus all lower derivatives vanish, and the derivative $\partial^\alpha$
+at $x$ for $|\alpha|=k$ is $\xi^\alpha w$. In particular the
+symbol is independent of the choices and in local coordinates
+we have
 \[
- 0=\int_N(\Delta u+u^2)=\int_Nu^2,
+  D=\sum_{|\alpha|\leq k}A_\alpha(x)\partial^\alpha
+  \quad\Longrightarrow\quad
+  \sigma_D(x,\xi)=\sum_{|\alpha|=k}A_\alpha(x)\xi^\alpha.
 \]
-so $u=0$. Its ordinary solution set is one point.
 
-Differentiating gives
+\begin{example}[Ellipticity and the kernel of the Laplacian]
+  Our real symbol convention omits the factors of $i$ used in
+  Fourier analysis, which would give $|\xi|^2$ in place of
+  $-|\xi|^2$ in the calculation above. Either way the symbol is
+  invertible for $\xi\ne0$, even though at the solution $u=0$
+  the linearized operator $\Delta$ itself is neither injective
+  nor surjective. Its kernel consists of the constants and its
+  image of the functions of mean zero.
+\end{example}
+
+\begin{example}[Why the presentation of the equation matters]
+  On a positive-dimensional fiber ellipticity forces the sum of
+  the two source ranks in the matching problem to equal the target
+  rank. Even when the ranks agree, the choice of common order
+  matters. In \Cref{ex:Moving_Output_Bundle} the two source
+  variations are sections of $u^*TZ$. In a local trivialization
+  the linearized matching equation at a solution has the form
+  \[
+    (v_1,v_2)\longmapsto(v_1-v_2,D_uv_1),
+  \]
+  where $D_u$ linearizes $\bar\partial_J$. The first component has
+  order zero, so the order-one symbol sends $(w_1,w_2)$ to
+  $(0,\sigma_{D_u}(x,\xi)w_1)$. For $\dim Z>0$ this cannot be
+  invertible.
+
+  In \Cref{prop:Minimal_Kuranishi_Chart} we eliminated variables
+  to obtain a smaller presentation of the same derived zero locus.
+  Here we have a further reason to eliminate the repeated map
+  variable. Doing so removes the order-zero equation from our
+  presentation. In \Cref{chap:Pseudo_Holomorphic_Curves_Derived_Moduli}
+  we will justify this elimination on derived families and prove
+  ellipticity of the remaining Cauchy--Riemann operator.
+\end{example}
+
+On a closed manifold ellipticity implies finite-dimensional kernel
+and cokernel by \Cref{thm:Elliptic_Fredholm_Regularity}. We will use
+both of them in constructing a chart. The kernel supplies the
+infinitesimal variables, and the cokernel tells us which errors we
+have to allow in the equation.
+
+\section{Solutions over truncated polynomial rings}
+
+We are now in a position to compare the two equations with which
+we began the chapter. Write $\mathcal A=\Sec_N(N\times\R)$ as in
+\Cref{ex:Harmonic_Solution_Retract}. On the universal family of
+constant functions $(c,x)\mapsto c$ on $\R\times N$ the operator
+$P(u)=\Delta u+u^2$ acts by $(c,x)\mapsto c^2$. Thus the inclusion
+$i$ of the constants gives a commutative square of stacks
 \[
- D_uP(v)=\Delta v+2uv.
+  \begin{tikzcd}
+    \R\rar["i"]\dar["{c\mapsto c^2}"']&\mathcal A\dar["P"]\\
+    \R\rar["i"']&\mathcal A .
+  \end{tikzcd}
 \]
-The zeroth-order term does not change the principal symbol, so this
-operator is elliptic. At zero it is $\Delta$.
-The standard solvability theorem for the Laplacian on a closed connected
-manifold says that its image consists of the functions of integral zero.
-Consequently,
+Since $i$ preserves zero, we obtain a map on the derived fibers
+\begin{equation}\label{eq:Constants_To_Solution_Stack}
+  Z^{\mathrm{der}}(c^2)\longrightarrow\Sol(P;0).
+\end{equation}
+By \Cref{ex:Section_Stack_Tangent_Vectors} the source is the
+double point $\Spec(\R[c]/(c^2))$. Let us test the map on
+successively larger infinitesimal neighborhoods of the origin,
+starting with the ordinary point.
+
+On our closed connected Riemannian manifold $N$, an ordinary
+solution satisfies
 \[
- \ker\Delta\cong\R,\qquad\operatorname{coker}\Delta\cong\R.
+  0=\int_N P(u)\,d\mathrm{vol}=\int_N u^2\,d\mathrm{vol},
 \]
-Constants give representatives in both cases.
+so $u=0$. Every ordinary family therefore vanishes, by restriction
+to each parameter value. On the other hand, the equation over
+the double point is $\Delta v=0$ for $u=\varepsilon v$. Hence the
+solutions over $D$ are the functions $\varepsilon a$ with $a\in\R$.
 
-We can see an obstruction by trying to lift a first-order solution
-$u=\varepsilon a$, with $a\in\R$ constant, from
-$\R[\varepsilon]/(\varepsilon^2)$ to $\R[\varepsilon]/(\varepsilon^3)$.
-A lift has the form $u=\varepsilon a+\varepsilon^2w$ for a smooth
-function $w$ on $N$. The coefficient of $\varepsilon^2$ in $P(u)=0$
-gives the correction equation
+A candidate lift to $D_2=\Spec(\R[\varepsilon]/(\varepsilon^3))$
+has the form $\varepsilon a+\varepsilon^2w$, with error
 \[
- \Delta w+a^2=0.
+  P(\varepsilon a+\varepsilon^2w)=\varepsilon^2(\Delta w+a^2).
 \]
-Integrating gives $a^2\operatorname{vol}(N)=0$. Thus every nonzero
-first-order solution is obstructed at second order: its obstruction
-is the class of the constant function $a^2$ in $\operatorname{coker}\Delta$.
+Taking the mean identifies $\operatorname{coker}\Delta$ with $\R$,
+by the solvability theorem for the Laplacian on a closed connected
+manifold. The obstruction is $a^2$, so the restriction
+$\Sol(P;0)(D_2)\to\Sol(P;0)(D)$ has image just the zero family.
 
-\Cref{chap:Elliptic_Representability_Derived_Charts} will show that
-$c^2=0$ is the full local Kuranishi equation. Near zero, the
-derived solution stack is the double point
-$\Spec(\R[c]/(c^2))$. As observed in
-\Cref{sec:Smooth_Stacks_As_Derived_Stacks}, the double point and the
-point take the same values on ordinary manifolds. On the dual numbers,
-the maps $c\mapsto\varepsilon a$ recover exactly the first-order
-solutions above.
+Over $D_2$ we can therefore have a nonzero coefficient of
+$\varepsilon^2$ but no linear term. More generally, if $c$ has
+first nonzero term $a\varepsilon^j$, then $c^2$ vanishes modulo
+$\varepsilon^{r+1}$ precisely when $2j>r$. For the first few
+parameters this gives the following list, with $a,b\in\R$.
+\[
+  \begin{array}{c@{\qquad}l}
+    \toprule
+    \text{Parameter} & \text{Solutions of }c^2=0\\
+    \midrule
+    *   & 0\\
+    D_1 & a\varepsilon\\
+    D_2 & a\varepsilon^2\\
+    D_3 & a\varepsilon^2+b\varepsilon^3\\
+    D_4 & a\varepsilon^3+b\varepsilon^4\\
+    \bottomrule
+  \end{array}
+\]
+Each entry gives a family of solutions of the differential
+equation by taking constant functions on $N$. The remarkable
+point is that these exhaust the solutions at every order.
 
-\section{Further examples and exercises}
+\begin{proposition}[All solutions over truncated polynomial rings are constant]
+  \label[proposition]{prop:Solutions_Truncated_Polynomials}
+  For every $r\geq1$, the map \eqref{eq:Constants_To_Solution_Stack}
+  induces a bijection on families over
+  $D_r=\Spec(\R[\varepsilon]/(\varepsilon^{r+1}))$.
+\end{proposition}
 
-We illustrate parameter dependence with a family of metrics and give
-two further calculations.
+\begin{proof}
+  As in \Cref{ex:Section_Stack_Tangent_Vectors}, multiplication by
+  $t^{r+1}$ on $\Cinfty(N\times\R)$ is injective, so by Taylor
+  expansion through order $r$ the functions on $D_r\times N$ form
+  the discrete ring $\Cinfty(N)[\varepsilon]/(\varepsilon^{r+1})$.
+  In particular the solution anima is a set.
 
-A smooth family of metrics $g_s$ gives operators
-$P_s(u)=\Delta_{g_s}u+u^2$ on the fibres. For a family parametrized by
-a derived manifold $T\to S$, the equation is evaluated using the
-pulled-back metric.
-The parameter affects the coefficients, while all derivatives of $u$
-remain in the fibre directions.
-The relative solution stack is defined before any assertion about
-its projection to $S$ being a submersion or being representable.
+  Since the only ordinary solution is zero, we can write
+  $u=\sum_{j=1}^r\varepsilon^j u_j$. Differentiating
+  coefficientwise as in \Cref{ex:Two_Infinitesimal_Variables} gives
+  \[
+    \Delta u_j=-\sum_{\substack{a+b=j\\a,b\geq1}}u_a u_b.
+  \]
+  For $j=1$ the sum is empty, so $u_1$ is harmonic and hence
+  constant. If $u_1,\ldots,u_{j-1}$ are constant, then $\Delta u_j$
+  is constant and has mean zero, so again $u_j$ is harmonic and
+  hence constant. Thus $u$ is constant with value
+  $c\in\R[\varepsilon]/(\varepsilon^{r+1})$ and the equation
+  reduces to $c^2=0$.
+\end{proof}
 
-\begin{exercise}
-Compute the Euler--Lagrange operator for
-$\int_N(\tfrac12|du|^2+\tfrac14u^4-\tfrac12u^2)$ and its linearization
-at each constant solution. Check ellipticity.
+Thus the two equations agree on all ordinary manifolds and on
+every $D_r$. The example of a flat function in
+\Cref{ex:Flat_Equation_And_Zero_Equation} shows that even the
+full Taylor series at a point can miss nearby solutions. Here
+we know all the ordinary solutions as well, but there is still
+a difficulty. All the parameters we have used have discrete
+rings of functions, so none of them can even distinguish the
+derived self-intersection of the origin from a point
+(\Cref{ex:Families_Of_Zero_Equation}).
+
+\section{Exercises}
+
+\begin{exercise}[A quartic potential]
+  Compute the Euler--Lagrange operator for
+  $\int_N(\tfrac12|du|^2+\tfrac14u^4-\tfrac12u^2)\,d\mathrm{vol}$
+  and its linearization at each constant solution. Check ellipticity.
 \end{exercise}
 
-\begin{exercise}
-Let $P_1,P_2$ be first-order linear operators with a common target.
-Write the principal symbol of the matching equation.
-Explain why ellipticity of either operator individually does not
-imply ellipticity of their difference on the direct sum of the sources.
+\begin{exercise}[Compactness and open sets of sections]
+  For the family $u(t,x)=tx$ on $\R$, determine the set of
+  parameters for which the graph over $[-R,R]$ lies in the
+  open strip $\R\times(-1,1)$, for $R>0$. Compare these sets
+  as $R$ tends to infinity.
+
+  Let $M\to S$ be a proper submersion of manifolds, $Y\to M$
+  a submersion and $U\subseteq Y$ open. Prove that
+  $\Sec_{M/S}(U)\to\Sec_{M/S}(Y)$ is an open inclusion by
+  adapting the proof of \Cref{lem:Open_Sections_Compact_Domain}
+  to the projection $T\times_S M\to T$.
 \end{exercise}
 
-The section and jet constructions are in
-\cite[Sections~3.2--3.3 and Definitions~3.4.1--3.4.2]
-{Steffens_Representability_Elliptic_Moduli}.
-The remainder of the seminar proves Steffens's relative elliptic
-representability theorem
-\cite[Theorem~3.4.3]{Steffens_Representability_Elliptic_Moduli}: if
-$M\to S$ is a proper family of manifolds and $\mathcal E$ is an elliptic
-differential moduli problem over $M$, then $\Sol(\mathcal E)\to S$ is
-representable by quasi-smooth derived $\Cinfty$-schemes locally of
-finite presentation. \Cref{thm:Relative_Elliptic_Representability}
-states it precisely and begins the proof.
+\begin{exercise}[Two infinitesimal variables]
+  On the real line compute the second jet of $u+\varepsilon v$
+  modulo $(\varepsilon^2,h^3)$. Use it to linearize the operator
+  $u\mapsto (1+(u')^2)u''+u^2$. Determine its principal symbol.
+\end{exercise}
+
+\begin{exercise}[Varying the metric]
+  Let $g_s$ be a smooth family of metrics on $N$. Describe the
+  second-jet map for $P_s(u)=\Delta_{g_s}u+u^2$ on $S\times N\to S$.
+  Compare the linearization at fixed $s$ with the derivative along
+  a curve $(s(t),u(t))$. Which terms can occur only in the latter?
+\end{exercise}
+
+\begin{exercise}[The symbol of a matching equation]
+  Let $P_1,P_2$ be first-order linear operators with a common target.
+  Write the principal symbol of the matching equation. Give an
+  example in which both operators are elliptic and the matching
+  operator fails to be elliptic.
+\end{exercise}
+
+\begin{exercise}[The harmonic solution stack]
+  Evaluate the retract of \Cref{ex:Harmonic_Solution_Retract}
+  on $T=*\times_\R^{\mathrm{der}}*$. Use
+  \Cref{ex:Animated_Self_Intersection_Origin} to exhibit two
+  families with the same underlying function and different choices
+  of path, and use the mean to show that they lie in different
+  components of $\Sol(\Delta;0)(T)$.
+\end{exercise}
+
+\begin{exercise}[Extending a solution by one order]
+  Determine the image of
+  $\Sol(P;0)(D_{r+1})\to\Sol(P;0)(D_r)$ for $P(u)=\Delta u+u^2$.
+  Describe how the answer depends on the parity of $r$.
+\end{exercise}
+
+\begin{exercise}[Higher powers]
+  Replace the running equation by $\Delta u+u^{2k}=0$, for
+  $k\geq1$. Compare its solutions over every $D_r$ with the
+  solutions of $c^{2k}=0$ and determine the first obstruction
+  to extending a nonzero infinitesimal solution.
+\end{exercise}

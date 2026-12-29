@@ -3,58 +3,116 @@
 \chapter{Tangent and cotangent complexes}
 \label[chapter]{chap:Stable_Linearization_And_Tangent_Complexes}
 
-Let $x$ be a zero of a smooth map $f\colon U\to\R^r$. A first-order
-variation $v\in T_xU$ preserves the equation precisely when $d_xf(v)=0$.
-If the equation itself is varied by a vector $e\in\R^r$, the linearized
-problem becomes $d_xf(v)=e$. Its solvability is measured by the class of
-$e$ in $\operatorname{coker}(d_xf)$. Both questions are encoded by
+The double point has a particularly simple ring of functions,
+$A=\Cinfty(\R)/(x^2)$. From this ring we would like to recover
+the linearization of the equation $x^2=0$ at the origin. Since
+the derivative of $x^2$ vanishes there, the resulting complex is
 \[
- [T_xU\xrightarrow{d_xf}\R^r]
+  \R\xrightarrow{0}\R.
 \]
-in degrees $0$ and $-1$.
+Both copies of $\R$ have a geometric interpretation. The
+first parametrizes the solutions $x=\varepsilon v$ over the dual
+numbers. To see the role of the second, try to extend such a
+solution to second order. Substituting $x=tv+t^2w$ gives
+\[
+  (tv+t^2w)^2=t^2v^2\pmod{t^3},
+\]
+so the error $v^2$ in the second copy of $\R$ cannot be corrected
+by any choice of $w$ unless $v=0$.
 
-The Koszul model of the preceding chapter lets us differentiate a chosen
-list of equations. We want a construction that depends on the derived
-zero locus itself. The cotangent complex supplies this intrinsic
-linearization by representing smooth derivations.
+As long as we work with the Koszul algebra of the double point,
+we can read off the function to be differentiated from the
+formula $de=x^2$. But as we saw in \Cref{ex:Koszul_Multiple_Zero},
+the augmentation
+\[
+  \bigl(\Cinfty(\R)[e],\ de=x^2\bigr)
+    \longrightarrow A
+\]
+is a quasi-isomorphism. In passing to $A$ we seem to have lost
+the very generator that tells us which equation to linearize.
 
-We begin with ordinary differentials and explain why their relations
-must be retained in a complex. Fibres and cofibres then provide the
-linear algebra needed to define and calculate the cotangent complex.
-Its base-change and transitivity properties lead back to the displayed
-two-term tangent complex, whose homology describes infinitesimal
-deformations and obstructions. We quote the existence and module
-comparison theorems; the zero-locus calculation is the main conclusion.
+The same problem arises for more general systems of equations.
+At a zero $p$ of a smooth map
+$f\colon U\to\R^r$, the kernel and cokernel of the differential
+in the complex
+\[
+  [T_pU\xrightarrow{d_pf}\R^r]
+\]
+in degrees $0$ and $-1$ give the infinitesimal solutions and the
+obstruction space. We would like to recover this complex from
+the ring of functions on the derived zero locus alone, even
+when, as for the double point, the ring is discrete.
+
+Given the ring of functions, the most natural objects to
+differentiate are the functions themselves. For an ordinary
+manifold this gives us one-forms, and we recover the tangent
+space at a point by taking the dual of the space of covectors
+there. We will follow the same procedure for a derived manifold,
+where the module of one-forms will be replaced by the
+\emph{cotangent complex}. Its behavior under pushouts will
+allow us to recover the linearized matching complex of
+\Cref{not:Linearized_Matching_Complex} for any derived
+intersection of manifolds.
 
 \section{Smooth derivations and differentials}
 \label[section]{sec:Smooth_Derivations}
 
-Let $A$ be an ordinary $\Cinfty$-ring and let $M$ be an $A$-module.
+A tangent vector $v\in T_pU$ allows us to differentiate each
+smooth function $g$ on $U$ at $p$. Writing $D_v(g)=d_pg(v)$,
+the product rule takes the form
+\[
+  D_v(gh)=g(p)D_v(h)+h(p)D_v(g).
+\]
+If instead we are given a smooth vector field $V$ on $U$, we
+can differentiate $g$ at every point simultaneously. We obtain
+a smooth function $D_V(g)$ on $U$, and the product rule reads
+\[
+  D_V(gh)=gD_V(h)+hD_V(g).
+\]
+
+These are two instances of the same formula once we specify
+how smooth functions act on the values of the derivative.
+For a vector field we use the action of $\Cinfty(U)$ on itself
+by multiplication, whereas for a tangent vector at $p$ we
+regard $\R$ as a $\Cinfty(U)$-module via evaluation at $p$.
+The same observation applies to the chain rule for an arbitrary
+smooth function of several variables.
+
+Let $A$ be an ordinary $\Cinfty$-ring and let $M$ be a module
+over its underlying commutative ring.
 A \emph{smooth derivation} is a map $D\colon A\to M$ satisfying
 \begin{equation}\label{eq:Cinfty_Derivation_Chain_Rule}
  D\bigl(\varphi(a_1,\ldots,a_n)\bigr)
  =\sum_i(\partial_i\varphi)(a_1,\ldots,a_n)D(a_i)
 \end{equation}
-for every smooth function $\varphi\colon\R^n\to\R$. Addition,
-multiplication, and constants among the smooth operations show that $D$
-is $\R$-linear and satisfies the Leibniz rule. The displayed condition
-also requires compatibility with the nonpolynomial smooth operations.
+for every smooth function $\varphi\colon\R^n\to\R$. Taking
+addition, multiplication and constants for $\varphi$ shows
+that $D$ is $\R$-linear and satisfies the Leibniz rule.
+For $\varphi(x)=e^x$ we also require $D(e^a)=e^aD(a)$.
+This last identity need not follow from the algebraic rules
+alone, as we will see in \Cref{ex:Smooth_Algebraic_Derivations}.
+
+In the two examples above we first formed the one-form $dg$
+and then evaluated it on $v$ or $V$. We can express this
+common first step by a universal property.
 
 \begin{definition}[Smooth K\"ahler differentials]
 \label[definition]{def:Smooth_Kahler_Differentials}
-The module $\Omega_A^1$ of smooth K\"ahler differentials is equipped with
-a derivation $d\colon A\to\Omega_A^1$ such that
+The module $\Omega_A^1$ of \emph{smooth K\"ahler differentials}
+comes with a derivation $d\colon A\to\Omega_A^1$ such that
+precomposition with $d$ gives, naturally in $M$,
 \[
- \Hom_A(\Omega_A^1,M)\cong\operatorname{Der}_{\Cinfty}(A,M)
+  \Hom_A(\Omega_A^1,M)\cong\operatorname{Der}_{\Cinfty}(A,M).
 \]
-naturally in $M$.
 \end{definition}
 
-One construction takes the free $A$-module on symbols $da$, for $a\in A$,
-and imposes all instances of the smooth chain rule. The universal property
-follows immediately from the imposed relations.
+To construct this module, take the free $A$-module on symbols
+$da$ for $a\in A$ and impose all instances of the smooth chain
+rule. A map out of the quotient then amounts to a choice of
+images for the $da$ satisfying precisely
+\eqref{eq:Cinfty_Derivation_Chain_Rule}.
 
-\begin{proposition}
+\begin{proposition}[Differentials on Euclidean space]
 \label[proposition]{prop:Differentials_Free_Cinfty_Ring}
 For $A=\Cinfty(\R^n)$, there is an isomorphism
 \[
@@ -74,31 +132,141 @@ For a manifold $U$, the corresponding formula is
  \Omega_{\Cinfty(U)}^1\cong\Gamma(U,T^*U).
 \]
 This is \citet[Theorem~3.1.11]{Pascarella_Cotangent_Complex_Derived_Differential_Geometry}.
-After tensoring with $\R$ along evaluation at $x$, its dual is $T_xU$.
+Tensoring with $\R$ along evaluation at $p$ gives $T_p^*U$,
+whose dual is $T_pU$.
 
-For a quotient $A=B/I$, differentiating the equations gives a right exact
-sequence
+There is a second way to describe a derivation which will be
+particularly useful when we pass to animated rings. Recall from
+\Cref{prop:Double_Point_Tangent_Vectors} that a tangent vector
+$v$ at $p$ determines a homomorphism
 \[
- I/I^2\longrightarrow\Omega_B^1\otimes_B A
- \longrightarrow\Omega_A^1\longrightarrow0.
+  \Cinfty(U)\longrightarrow\R[\varepsilon]/(\varepsilon^2),
+  \qquad g\longmapsto g(p)+\varepsilon D_v(g).
 \]
-Taking the cokernel discards the kernel of the first map. This matters
-already for a hypersurface. For $B=\Cinfty(\R)$ and $I=(x^2)$, the
-differentiated relation is $2x\,dx$; at the origin it vanishes. The ordinary
-cotangent space has dimension one, but the equation still contributes
-a relation direction. A complex can retain both.
+Here the coefficient of $\varepsilon$ belongs to an ideal whose
+square is zero. We can make room for an arbitrary module $M$
+in this ideal by giving $A\oplus M$ the multiplication
+\[
+  (a,m)(b,n)=(ab,an+bm).
+\]
+The ideal $0\oplus M$ has square zero. Thus in evaluating a smooth
+function we expect only its constant and linear terms to contribute.
+For $a=(a_1,\ldots,a_n)$ set
+\begin{equation}\label{eq:Smooth_Square_Zero_Formula}
+ \varphi_{A\oplus M}((a_1,m_1),\ldots,(a_n,m_n))
+ =\left(\varphi_A(a),\sum_i(\partial_i\varphi)_A(a)m_i\right).
+\end{equation}
+The chain rule for a composite shows that these operations respect
+composition, so they make $A\oplus M$ a $\Cinfty$-ring. We call it
+the \emph{split square-zero extension} of $A$ by $M$. A section of
+the projection to $A$ has the form $a\mapsto(a,D(a))$. By
+\eqref{eq:Smooth_Square_Zero_Formula} it preserves the smooth
+operations precisely when $D$ satisfies
+\eqref{eq:Cinfty_Derivation_Chain_Rule}. Thus a derivation is a
+lift of the identity,
+\[
+  \begin{tikzcd}[column sep=large]
+    & A\oplus M \dar\\
+    A \urar[dashed,"{(\operatorname{id},D)}"] \rar[equal] & A .
+  \end{tikzcd}
+\]
+For $A=M=\R$ the extension is the ring of dual numbers, and
+the map associated to $v$ above lifts evaluation at $p$. More
+generally, given $u\colon B\to A$, a lift of $u$ to $A\oplus M$
+amounts to a smooth derivation $B\to M$ with $B$ acting via $u$.
 
-The same issue appears in families. The maps $\R\xrightarrow{t}\R$ vary
-smoothly with $t$, whereas both kernel and cokernel jump in dimension
-at zero. Keeping the differential allows a single linear description
-throughout the family.
+We now come to the case of most interest to us, where the ring
+is given by generators and relations. If a function $h$ is to
+vanish in a quotient, we must also impose the relation $dh=0$
+on differentials.
 
-\section{Complexes and the derived category}
+\begin{proposition}[The conormal sequence]
+  \label[proposition]{prop:Smooth_Conormal_Sequence}
+  For a quotient $A=B/I$ of ordinary $\Cinfty$-rings there is
+  a right exact sequence of $A$-modules
+  \[
+    I/I^2\xrightarrow{\ \delta\ }\Omega_B^1\otimes_B A
+    \longrightarrow\Omega_A^1\longrightarrow 0,\qquad
+    [h]\longmapsto dh\otimes 1 .
+  \]
+\end{proposition}
+
+\begin{proof}
+  Let $M$ be an $A$-module. A smooth derivation $D\colon B\to M$
+  vanishes on $I^2$ by the Leibniz rule, since $I$ acts by zero
+  on $M$. Its restriction to $I$ therefore gives an $A$-linear
+  map $I/I^2\to M$. Applying this to $b\mapsto db\otimes 1$
+  gives the map $\delta$ in the statement.
+
+  Now $D$ descends to $A$ precisely when it vanishes on $I$,
+  or equivalently when the corresponding map
+  $\Omega_B^1\otimes_B A\to M$ kills the image of $\delta$.
+  Thus the cokernel of $\delta$ represents smooth derivations
+  of $A$, which proves the assertion.
+\end{proof}
+
+\begin{example}[Differentiating the equation of the double point]
+  \label[example]{ex:Conormal_Double_Point}
+  For the double point take $B=\Cinfty(\R)$ and $I=(x^2)$.
+  Multiplication by $x^2$ is injective on $B$, so it identifies
+  $A$ with $I/I^2$. Writing $u$ for the class of $x^2$ in $I/I^2$,
+  we obtain
+  \[
+    A\,u\xrightarrow{\,u\mapsto 2x\,dx\,}A\,dx
+    \longrightarrow\Omega_A^1\longrightarrow 0 .
+  \]
+  Although $x^2$ vanishes in $A$, the class $u$ of the equation
+  in $I/I^2$ is a free generator. Taking the cokernel gives
+  $\Omega_A^1=(A/(x))\,dx$, but let us retain the whole map
+  $A\,u\to A\,dx$ for a moment. Its kernel is $(x)\,u$, and
+  after evaluation at the origin the map itself becomes zero.
+  Dualizing this last map gives exactly the linearization we
+  hoped to recover.
+\end{example}
+
+We will return to this map in \Cref{sec:Linearizing_Derived_Pullbacks}.
+There is a difficulty with using the conormal sequence alone
+as our definition. Writing $x^2$ twice among the generators
+of $I$ makes no difference to $I/I^2$. Yet if we differentiate
+the two equations separately, the difference of the two
+generators lies in the kernel. By
+\Cref{prop:Adjoining_Redundant_Equation} the analogous difference
+in the Koszul algebra gives a new class in degree one. We need
+a construction that takes the derived ring of functions into
+account and is independent of how we present it.
+
+\section{Kernels and cokernels in the derived category}
 \label[section]{sec:Complexes_And_Derived_Category}
 
-To retain both solutions and relations, we work with complexes rather
-than individual modules. We first describe their maps and homotopies,
-then the shifts and cones that will be used to linearize a pullback.
+We have two reasons to work with linear maps as complexes.
+The first is illustrated by the family $tu=0$ from
+\Cref{ex:Crossing_Derived_Fibers}. Along the solution $u=0$,
+differentiation with $t$ fixed gives the family
+$\R\xrightarrow{t}\R$. Although its kernels and cokernels
+jump in dimension at zero, the map itself varies smoothly and
+we can specialize it at any value of $t$.
+
+The second reason concerns the choice of equations. We can
+present the double point equally well by $x^2=0$ on the line
+or by $x^2=y=0$ on the plane, since the second equation simply
+eliminates the additional variable. At the origin the two
+linearizations are related by
+\[
+  \left[\R^2\xrightarrow{\left(\begin{smallmatrix}0&0\\0&1\end{smallmatrix}\right)}
+    \R^2\right]
+  \cong [\R\xrightarrow{0}\R]\oplus[\R\xrightarrow{1}\R].
+\]
+The extra summand contributes neither a kernel nor a cokernel,
+and we would like to be able to discard it. In
+\Cref{chap:Local_Derived_Geometry_Kuranishi_Charts} we will use
+this operation to simplify a system of equations near a solution.
+
+The derived category allows us to retain the whole linearization
+while treating the inclusion of the first summand as an
+isomorphism. We will also see how the two-term complexes
+themselves arise as pullbacks and pushouts in this category.
+
+\subsection{Complexes and their maps}
 
 A chain complex $C$ consists of real vector spaces and maps
 \[
@@ -110,11 +278,11 @@ $H_n(C)=\ker(d_n)/\operatorname{im}(d_{n+1})$.
 The underlying complexes of the preceding Koszul algebras are examples,
 concentrated in nonnegative degrees. Here we allow all degrees.
 
-A morphism of complexes commutes with the differentials. It is a
-\emph{quasi-isomorphism} if it induces isomorphisms on all homology groups.
-For example, the acyclic complex $[\R\xrightarrow{1}\R]$ is
-quasi-isomorphic to zero. Adding this complex as a direct summand should
-not change a linear invariant.
+A morphism of complexes is a collection of linear maps in
+each degree commuting with the differentials. We call it a
+\emph{quasi-isomorphism} if it induces isomorphisms on all
+homology groups. In particular the inclusion above is a
+quasi-isomorphism, since $[\R\xrightarrow{1}\R]$ is acyclic.
 
 \begin{definition}[Derived $\infty$-category]
 \label[definition]{def:Derived_Category_Real_Vector_Spaces}
@@ -123,22 +291,31 @@ localization of chain complexes of real vector spaces at
 quasi-isomorphisms.
 \end{definition}
 
-Objects can be represented by complexes, and quasi-isomorphic complexes
-represent isomorphic objects. Mapping objects are animae: they retain
-homotopies between maps and their higher homotopies.
-
-For vector spaces these can be calculated explicitly. A chain homotopy
-from $f$ to $g$ is a degree $1$ map $h$ with $f-g=dh+hd$.
-The mapping complex has terms
+As in \Cref{sec:Equality_As_Structure}, maps between two objects
+of $D(\R)$ form an anima. To see how identifications enter,
+recall that a chain homotopy from $f$ to $g$ is a degree-one map
+$h$ with $f-g=dh+hd$. Thus to describe maps and homotopies
+together it is convenient to consider the mapping complex
 \[
  \underline{\Hom}(C,D)_n
  =\prod_p\Hom_\R(C_p,D_{p+n}),\qquad
  d(h)=d_Dh-(-1)^n h\,d_C.
 \]
-Its degree-zero cycles are chain maps, and its degree-zero homology
-is chain maps modulo chain homotopy. Over a field this complex computes
-the derived mapping object; positive homology gives the higher
-homotopy groups of the mapping anima.
+The degree-zero cycles are chain maps, and the degree-zero
+boundaries are nullhomotopic maps. Over a field every acyclic complex
+is contractible, so quasi-isomorphisms are chain homotopy equivalences.
+
+We use the standard description of mapping animae over a field.
+Apply the ordinary Dold--Kan correspondence to the connective cover
+$\tau_{\geq 0}\underline{\Hom}(C,D)$. Here the connective cover
+keeps the positive degrees, takes cycles in degree zero and discards
+the negative degrees. The resulting simplicial vector space presents
+$\Hom_{D(\R)}(C,D)$. In particular,
+\[
+  \pi_n\Hom_{D(\R)}(C,D)\cong H_n(\underline{\Hom}(C,D)),\qquad n\geq 0,
+\]
+with base point the zero map for $n>0$. In degree zero we recover
+chain maps up to chain homotopy.
 
 To move between degrees, we use shifts. The shift of $C$ is defined by
 \[
@@ -147,35 +324,117 @@ To move between degrees, we use shifts. The shift of $C$ is defined by
 A vector space in degree zero moves to degree $1$ under $[1]$.
 The inverse shift $[-1]$ moves it to degree $-1$.
 Thus $H_n(C[m])=H_{n-m}(C)$.
-In particular, a Koszul generator contributes in the degree of $A[1]$;
-dualizing puts the corresponding tangent direction in degree $-1$.
 
-As a simple example of higher homotopy, the mapping anima from $\R$
-to $\R[1]$ has one component and fundamental group $\R$.
-Every map is nullhomotopic, but its nullhomotopy is additional data.
-Such data is part of a homotopy fibre.
+\begin{example}[Identifications of the zero map]
+  \label[example]{ex:Loops_Shifted_Line}
+  There is only one chain map $\R\to\R[1]$, since the two
+  complexes are concentrated in different degrees. A homotopy
+  from this map to itself, however, can send $1$ to any real
+  number in degree one, and there are no degree-two maps to
+  identify two different choices. Thus
+  \[
+    Y=\Hom_{D(\R)}(\R,\R[1])
+    \qquad\text{has}\qquad
+    \pi_0Y=*,\quad \pi_1Y\cong\R .
+  \]
+  We have met exactly this phenomenon in
+  \Cref{sec:Equality_As_Structure}, where we could choose an
+  identification of the zero map with itself. We will encounter
+  $Y$ again when asking that a derivation vanish on the
+  equation of the double point.
+\end{example}
 
-Fibres and cofibers can be calculated using cones.
-For a chain map $f\colon C\to D$, the cone is
+\subsection{Fibers, cofibers and exact sequences}
+
+For an ordinary linear map $f\colon V\to W$ the kernel is the
+pullback of $f$ along $0\to W$, and the cokernel is the pushout
+of $f$ along $V\to0$. Performing these same constructions for
+a map $f\colon C\to D$ in $D(\R)$ gives its \emph{fiber} and
+\emph{cofiber}, respectively,
 \[
- \operatorname{Cone}(f)_n=D_n\oplus C_{n-1},\qquad
- d(y,x)=(d_Dy+f(x),-d_Cx).
+  \begin{tikzcd}
+    \operatorname{fib}(f)\rar\dar\drar[pullback]&C\dar["f"]\\
+    0\rar&D
+  \end{tikzcd}
+  \qquad
+  \begin{tikzcd}
+    C\rar["f"]\dar\drar[pushout]&D\dar\\
+    0\rar&\operatorname{cofib}(f).
+  \end{tikzcd}
 \]
-It represents the cofiber of $f$ in $D(\R)$.
-Its shift $\operatorname{Cone}(f)[-1]$ represents the fibre.
-These constructions replace cokernels and kernels by operations
-invariant under quasi-isomorphism.
+The universal property on the left says that a map into
+$\operatorname{fib}(f)$ is a map into $C$ together with a
+nullhomotopy of its composite with $f$. Dually, a map out of
+$\operatorname{cofib}(f)$ is a map out of $D$ together with a
+nullhomotopy of its restriction to $C$.
 
-If $C,D$ are vector spaces in degree zero, the cone is
-$[C\xrightarrow{f}D]$ in degrees $1,0$, so
+We use the standard cone formulas for these constructions. For a
+chain map representing $f$, its \emph{mapping cone} is
 \[
- H_1(\operatorname{Cone}(f))=\ker f,\qquad
- H_0(\operatorname{Cone}(f))=\operatorname{coker}f.
+  \operatorname{Cone}(f)_n=D_n\oplus C_{n-1},\qquad
+  d(y,x)=(d_Dy+f(x),-d_Cx).
 \]
-For $f=0$, the cone is $D\oplus C[1]$. For an injective $f$, the cone
-maps quasi-isomorphically to $\operatorname{coker}f$.
-An ordinary short exact sequence
-$0\to C\to D\to E\to0$ therefore gives a cofiber sequence $C\to D\to E$.
+Then
+\[
+  \operatorname{cofib}(f)\cong\operatorname{Cone}(f),\qquad
+  \operatorname{fib}(f)\cong\operatorname{Cone}(f)[-1].
+\]
+To see how a nullhomotopy enters the first formula, write a chain
+map from the cone to $E$ as $(y,x)\mapsto g(y)+h(x)$. The chain
+map condition says that $g\colon D\to E$ is a chain map and
+\[
+  g f=d_Eh+h d_C .
+\]
+Thus $h$ is the required nullhomotopy.
+
+For a linear map $f\colon V\to W$ between vector spaces in degree
+zero, both objects can be written as $[V\xrightarrow{f}W]$. For
+the fiber we change the sign on $W$ to absorb the shift sign.
+The difference is where the two terms sit.
+\[
+  \begin{array}{c@{\qquad}c@{\qquad}ccc}
+    \toprule
+      & \text{degrees of }V,W & H_1 & H_0 & H_{-1}\\
+    \midrule
+    \operatorname{cofib}(f)&1,0&\ker f&\operatorname{coker} f&0\\
+    \operatorname{fib}(f)&0,-1&0&\ker f&\operatorname{coker} f\\
+    \bottomrule
+  \end{array}
+\]
+In particular a surjection has its usual kernel as fiber, and an
+injection has its usual cokernel as cofiber. For $f=0$ the cofiber
+is $W\oplus V[1]$. For $f=\operatorname{id}$ both objects vanish,
+as we wanted for an equation that eliminates a variable.
+
+For instance, an ordinary short exact sequence
+$0\to V\to W\to Q\to0$ exhibits $V$ as the fiber of $W\to Q$
+and $Q$ as the cofiber of $V\to W$. This symmetry persists
+for arbitrary complexes. Suppose given
+\[
+  C\xrightarrow{f}D\xrightarrow{g}E
+\]
+together with a nullhomotopy $h$ of $gf$. Then the same data
+give two comparison maps
+\[
+  u\colon\operatorname{cofib}(f)\longrightarrow E,\qquad
+  v\colon C\longrightarrow\operatorname{fib}(g).
+\]
+The first is an equivalence precisely when the second is.
+Indeed, writing $gf=dh+hd$ and using the cone convention
+above, we have $u(y,x)=g(y)+h(x)$ and $v(x)=(-h(x),f(x))$.
+Expanding the cones of the two comparison maps gives
+\[
+  \operatorname{Cone}(u)\cong\operatorname{Cone}(v)[1].
+\]
+Both sides have terms $E_n\oplus D_{n-1}\oplus C_{n-2}$
+in degree $n$, with differential
+\[
+  (z,y,x)\longmapsto
+  (dz+g(y)+h(x),-dy-f(x),dx).
+\]
+Thus the two cones are acyclic simultaneously. We call the
+resulting diagrams in which both comparisons are equivalences
+\emph{fiber sequences} or, equivalently, \emph{cofiber sequences}.
 
 Every morphism fits into an exact triangle
 \[
@@ -188,166 +447,244 @@ Its homology forms a long exact sequence
  \longrightarrow H_n(\operatorname{Cone}(f))
  \longrightarrow H_{n-1}(C)\longrightarrow\cdots.
 \]
-The connecting map relates the neighbouring homology groups.
-An exact triangle includes these maps and their compatibility, rather
-than merely three objects.
+This follows from the short exact sequence of complexes
+$0\to D\to\operatorname{Cone}(f)\to C[1]\to 0$.
 
-Short exact sequences of complexes can have nonzero connecting maps even
-over a field. Put $K=[\R\xrightarrow{1}\R]$ in degrees $1,0$.
-Its degree-zero term is a subcomplex, giving a short exact sequence
+Even over a field the connecting map can be nonzero. Consider
+the acyclic complex $K=[\R\xrightarrow{1}\R]$ in degrees $1,0$
+which we discarded in the example of the extra variable $y$, here shifted
+up by one degree.
+Its degree-zero term is a subcomplex, giving a short exact
+sequence
 \[
- 0\longrightarrow\R\longrightarrow K\longrightarrow\R[1]
- \longrightarrow0.
+  0\longrightarrow\R\longrightarrow K\longrightarrow\R[1]
+  \longrightarrow0 .
 \]
-The middle complex is acyclic. In the derived category, its triangle
-therefore becomes
+Since $K$ vanishes in the derived category, the corresponding
+triangle takes the form
 \[
- \R\longrightarrow0\longrightarrow\R[1]\iso\R[1].
+  \R\longrightarrow0\longrightarrow\R[1]\iso\R[1].
 \]
-The nonzero connecting map is essential to this triangle, even though
-its middle object is zero.
-This example also identifies the shift $\R[1]$ as the cofiber of
-$\R\to0$.
+In particular the connecting map is an isomorphism, and we
+recognize the shift $\R[1]$ as the cofiber of $\R\to0$.
 
-The cone calculations describe categorical constructions in $D(\R)$.
-The zero complex is both initial and terminal. The fibre and cofiber
-of $f\colon A\to B$ fit into the squares
+For our application to intersections it is useful to express
+the symmetry between fibers and cofibers in terms of squares.
+Consider a commutative square in $D(\R)$, including a specified
+homotopy between the two composites,
 \[
- \begin{tikzcd}
- \operatorname{fib}(f)\rar\dar\drar[pullback]&A\dar["f"]\\
- 0\rar&B
- \end{tikzcd}
- \qquad
- \begin{tikzcd}
- A\rar["f"]\dar\drar[pushout]&B\dar\\
- 0\rar&\operatorname{cofib}(f).
- \end{tikzcd}
+  \begin{tikzcd}
+    P\rar["a"]\dar["b"'] & C\dar["f"]\\
+    D\rar["g"'] & E .
+  \end{tikzcd}
 \]
-Each square includes its specified commutativity homotopy. In $D(\R)$,
-a square is a pullback if and only if it is a pushout. This can be
-checked using the cone descriptions above. Consequently,
-$A\to B\to C$, with a specified nullhomotopy of its composite, is
-a fibre sequence exactly when it is a cofiber sequence.
-
-The fibre and cofiber of the \emph{same map} differ by a shift:
+Since finite products and coproducts of complexes are both
+direct sums, we can form the sequence
 \[
- \operatorname{cofib}(f)\cong\operatorname{fib}(f)[1].
+  P\xrightarrow{(a,b)} C\oplus D\xrightarrow{f-g} E.
 \]
-In particular, $A[1]=0\amalg_A0$ and $A[-1]=0\times_A0$.
-For vector spaces concentrated in degree zero, a fibre-cofiber sequence
-is precisely a short exact sequence. For general complexes, its
-homology instead forms a long exact sequence, and no injectivity or
-surjectivity of the first map is required. Finite products and
-coproducts in $D(\R)$ agree and are given by direct sums of complexes.
+The given homotopy identifies $fa$ with $gb$, or equivalently
+gives a nullhomotopy of the composite in this sequence. In
+particular, by the universal property of the fiber,
+\[
+  C\times_E D\simeq\operatorname{fib}(C\oplus D\xrightarrow{f-g}E).
+\]
+Dually, the pushout of $C\leftarrow P\to D$ is the cofiber of
+$(a,-b)$, or equivalently the cofiber of $(a,b)$ after changing
+the sign on $D$. Thus the square is a pullback precisely when
+our sequence is a fiber sequence, and a pushout precisely when
+it is a cofiber sequence. These conditions coincide. This
+property of $D(\R)$ is called \emph{stability}, and the
+difference $f-g$ explains the sign in the matching complex
+of \Cref{not:Linearized_Matching_Complex}.
 
 \section{Modules and derived smooth derivations}
 \label[section]{sec:Square_Zero_Extensions_And_Cotangent_Complexes}
 
-We now apply this linear algebra to an animated $\Cinfty$-ring. Modules
-provide the coefficients for infinitesimal variations, square-zero
-extensions turn those variations into maps of $\Cinfty$-rings, and the
-cotangent complex represents the resulting derivations.
+The description of a derivation as a section of a square-zero
+extension has the advantage that it makes sense in any category
+in which we can form such extensions. For an animated
+$\Cinfty$-ring $A$ we will use the same universal property
+as in \Cref{sec:Smooth_Derivations}, allowing identifications
+between sections. The two constructions then run in parallel.
+\[
+  \begin{array}{lll}
+    \toprule
+      & \text{Ordinary rings} & \text{Animated rings}\\
+    \midrule
+    \text{Coefficients} & A\text{-module }M &
+      \text{Derived }A\text{-module }M\\
+    \text{Extension} & A\oplus M & A\oplus\tau_{\geq0}M\\
+    \text{Derivations} & \text{Set of sections} &
+      \text{Anima of sections}\\
+    \text{Representing object} & \Omega_A^1 & \mathbb L_A\\
+    \bottomrule
+  \end{array}
+\]
+Let us explain the first two rows before giving the definition
+of the cotangent complex $\mathbb L_A$. Our main references are
+\cite[Section~4.3 and Construction~5.1.0.1, Definition~5.1.0.2,
+Remark~5.1.0.4]{Steffens_Derived_Differential_Geometry}
+and \cite[Sections~3.2--3.3 and Appendix~D.3]{Pascarella_Cotangent_Complex_Derived_Differential_Geometry}.
 
-The tensor product of real complexes gives $D(\R)$ a symmetric
-monoidal structure with unit $\R$. To pass from an animated
-$\Cinfty$-ring $A\colon\mathrm{Euc}\to\An$ to its underlying algebra,
-restrict $A$ to the subcategory with the same Euclidean spaces and
-polynomial maps. This gives an animated commutative $\R$-algebra.
-In the dg model of \Cref{sec:Smooth_Dold_Kan_Bridge}, the same operation
-takes the underlying commutative dg-algebra. We write $A^{\mathrm{alg}}$
-for the resulting connective commutative algebra object in $D(\R)$.
+Using the description of animated rings in
+\Cref{sec:Smooth_Dold_Kan_Bridge}, choose a $\Cinfty$-dg-algebra
+$P$ presenting $A$. We can form modules over $P$ just as we
+did for an ordinary ring, taking the grading and differential
+into account. Thus a dg-module $M$ is a complex with a graded
+action of $P$ satisfying
+\[
+  d_M(am)=d_P(a)m+(-1)^{|a|}a\,d_M(m)
+\]
+for homogeneous $a\in P$. For instance, for the Koszul algebra
+$P=\Cinfty(\R)[e]$ with $de=x^2$, multiplication by $e$ gives
+a homotopy from multiplication by $x^2$ to zero, since
+\[
+  d_M(em)+e\,d_M(m)=x^2m.
+\]
+We allow $M$ to have terms in all degrees, even though $P$
+is concentrated in nonnegative degrees.
 
-\begin{definition}
-\label[definition]{def:Stable_Module_Animated_Cinfty_Ring}
-The $\infty$-category $\operatorname{Mod}_A$ is the category of
-modules over the commutative algebra object $A^{\mathrm{alg}}$ in
-$D(\R)$.
+Inverting the quasi-isomorphisms of these dg-modules gives
+a model for the $\infty$-category of derived $A$-modules.
+To describe this category independently of the choice of $P$,
+recall that in forming modules over an ordinary $\Cinfty$-ring
+we used only its underlying commutative algebra. Likewise, we
+can restrict $A\colon\mathrm{Euc}\to\An$ to the subcategory
+with the same objects and polynomial maps. This gives an animated
+commutative $\R$-algebra, or equivalently a connective commutative
+algebra object $A^{\mathrm{alg}}$ in $D(\R)$ with its usual
+tensor product. In the dg model this operation simply forgets
+the smooth operations on $P_0$.
+
+\begin{definition}[Derived modules]
+  \label[definition]{def:Stable_Module_Animated_Cinfty_Ring}
+  We write $\operatorname{Mod}_A$ for the $\infty$-category
+  of modules over $A^{\mathrm{alg}}$ in $D(\R)$.
 \end{definition}
 
-Informally, such a module is an object $M$ of $D(\R)$ equipped with
-an action $A^{\mathrm{alg}}\otimes_\R M\to M$. Associativity and the
-unit law are supplied by homotopies, together with their higher
-compatibilities. Module morphisms likewise respect the action with
-coherent homotopies, and the morphisms between two modules form an
-anima. This is the higher-categorical notion of a module; the coherence
-data is part of its structure.
+In this description the action $A^{\mathrm{alg}}\otimes_\R M\to M$
+is associative and unital up to coherent homotopies, and maps
+of modules respect the actions with all their higher
+compatibilities. For an ordinary $\Cinfty$-ring we recover the
+derived $\infty$-category of modules over its underlying ring.
+In particular $\operatorname{Mod}_\R=D(\R)$.
 
-For an explicit model, choose a $\Cinfty$-dg-algebra presenting $A$.
-Then $\operatorname{Mod}_A$ is modeled by dg-modules over its underlying
-commutative dg-algebra, with quasi-isomorphisms inverted in the
-$\infty$-categorical sense. This description presents the module
-category just defined, as in
-\citet[Corollary~4.3.1.4]{Steffens_Derived_Differential_Geometry}.
-Modules may have homology in all degrees.
-For an ordinary $\Cinfty$-ring, $\operatorname{Mod}_A$ is the derived
-$\infty$-category of ordinary $A$-modules; in particular,
-$\operatorname{Mod}_\R=D(\R)$.
-
-Shifts, fibres, and cofibres work as they do for real complexes, and a
-fibre sequence is also a cofiber sequence. In a dg-module model they
-are calculated by shifts and cones of dg-modules.
-Extension of scalars along $A\to B$ is written $M\otimes_A B$.
-All tensor products over $A$ here are derived tensor products over
-the underlying commutative algebras.
-
-The smooth operations re-enter in square-zero extensions.
-For ordinary $A,M$, the ring $A\oplus M$ has multiplication
+Fibers and cofibers of modules are computed by shifts and cones as
+in \Cref{sec:Complexes_And_Derived_Category}. For a map $A\to B$
+we denote extension of scalars by $M\mapsto M\otimes_A B$. It is
+left adjoint to restriction of scalars,
 \[
- (a,m)(b,n)=(ab,an+bm).
+  \Hom_{\operatorname{Mod}_B}(M\otimes_A B,N)
+  \simeq\Hom_{\operatorname{Mod}_A}(M,N).
 \]
-The ideal $M$ has square zero. The smooth operations are
-\begin{equation}\label{eq:Smooth_Square_Zero_Formula}
- \varphi_{A\oplus M}((a_1,m_1),\ldots,(a_n,m_n))
- =\left(\varphi_A(a),\sum_i(\partial_i\varphi)_A(a)m_i\right).
-\end{equation}
-A section $a\mapsto(a,D(a))$ of $A\oplus M\to A$ preserves these
-operations precisely when $D$ is a smooth derivation.
+Here and below tensor products of derived modules are derived tensor
+products over the underlying algebras. For example, to tensor an
+ordinary module with the residue field of a point, we can first take
+a projective resolution of the module. For a projective module the
+ordinary tensor product already gives the answer.
 
-For animated $A$ and connective $M$, there is similarly a split square-zero
-extension $A\oplus M$. In connective dg-models its underlying complex
-is the direct sum, with the displayed multiplication and smooth operations
-in degree zero. This construction respects the derived module category.
-For a general module $M$, the split square-zero extension uses the
-connective cover $\tau_{\geq0}M$
-\cite[Remark~4.3.1.5]{Steffens_Derived_Differential_Geometry}.
-In our homological convention, this cover has the same nonnegative
-homology as $M$ and zero homology in negative degrees.
+We are now ready to construct the second row of the table.
+For a connective $A$-module $M$, meaning that $H_i(M)=0$ for
+$i<0$, we may choose a dg-module model concentrated in nonnegative
+degrees. The direct sum $P\oplus M$ then becomes a
+$\Cinfty$-dg-algebra by using the multiplication of $P$ and
+its action on $M$, setting products of two elements of $M$ to
+zero and using \eqref{eq:Smooth_Square_Zero_Formula} in degree
+zero. This models the split square-zero extension of $A$ by $M$.
 
-As in the ordinary case, we define the cotangent object by its maps
-into every coefficient module. The sets of derivations are now replaced
-by animae of derivations.
+For arbitrary $M$ we first take the connective cover
+$\tau_{\geq0}M$, as in \Cref{sec:Complexes_And_Derived_Category}.
+For example, over $\R$ a summand $\R[1]$ contributes a
+degree-one generator to the extension, whereas $\R[-1]$ has
+zero connective cover and contributes nothing. This is just what
+we would expect if derivations are to be represented by a
+connective module $L$. Indeed, in that case
+\[
+  \Hom_{\operatorname{Mod}_A}(L,\tau_{\geq0}M)
+  \simeq\Hom_{\operatorname{Mod}_A}(L,M).
+\]
+We will abbreviate the resulting animated ring
+$A\oplus\tau_{\geq0}M$ to $A\oplus M$.
+For the identification of modules with the coefficients for
+square-zero extensions and the description of this functor, see
+\citet[Corollary~4.3.1.4 and Remark~4.3.1.5]{Steffens_Derived_Differential_Geometry}.
+For the role of the connective cover see also
+\citet[Definition~3.2.33 and Remarks~3.2.34--3.2.35]{Pascarella_Cotangent_Complex_Derived_Differential_Geometry}.
 
 \begin{definition}[Derived derivations and the cotangent complex]
-\label[definition]{def:Cotangent_Complex_Animated_Cinfty_Ring}
-The anima of smooth derivations is
-\[
- \operatorname{Der}_{\Cinfty}(A,M)
- =\Hom_{\operatorname{Alg}_{\Cinfty}(\An)_{/A}}(A,A\oplus M).
-\]
-The cotangent complex $\mathbb L_A$ represents this functor:
-\begin{equation}\label{eq:Cotangent_Complex_Universal_Property}
- \Hom_{\operatorname{Mod}_A}(\mathbb L_A,M)
- \cong\operatorname{Der}_{\Cinfty}(A,M).
-\end{equation}
-For $A\to B$, the relative cotangent complex $\mathbb L_{B/A}$
-represents derivations of $B$ vanishing on $A$: the maps $B\to B\oplus M$
-are taken over $B$ and under $A$.
+  \label[definition]{def:Cotangent_Complex_Animated_Cinfty_Ring}
+  Let $A$ be an animated $\Cinfty$-ring. The \emph{anima of smooth
+  derivations} of $A$ with values in $M$ is the anima of sections
+  \[
+    \operatorname{Der}_{\Cinfty}(A,M)
+    =\Hom_{\operatorname{Alg}_{\Cinfty}(\An)_{/A}}(A,A\oplus M).
+  \]
+  The \emph{cotangent complex} $\mathbb L_A$ is the $A$-module
+  representing this functor. Thus, naturally in $M$,
+  \begin{equation}\label{eq:Cotangent_Complex_Universal_Property}
+    \Hom_{\operatorname{Mod}_A}(\mathbb L_A,M)
+    \simeq\operatorname{Der}_{\Cinfty}(A,M).
+  \end{equation}
+  Given $A\to B$ and a $B$-module $M$, write
+  $\operatorname{Der}_A(B,M)$ for the anima of sections of
+  $B\oplus M\to B$ under $A$, where $A\to B\oplus M$ factors
+  through the zero section. The \emph{relative cotangent complex}
+  $\mathbb L_{B/A}$ represents this functor in $\operatorname{Mod}_B$.
 \end{definition}
 
-Existence is part of the general cotangent-complex construction.
-The complex is connective, so maps from it depend only on the connective
-cover of the target module, as required by the square-zero convention.
-For an ordinary ring $A$, $H_0(\mathbb L_A)\cong\Omega_A^1$.
-The other degrees retain relations in a presentation of $A$.
-They may be present even when $A$ itself has no higher homotopy groups.
+Being under $A$ includes a choice of identification between the
+restriction of the section to $A$ and the zero section there.
+This is the same sort of choice we encountered when taking
+pullbacks in \Cref{sec:Equality_As_Structure}. For $A=\R$ the
+choice is automatic since $\R$ is initial, so
+$\mathbb L_{B/\R}\cong\mathbb L_B$.
 
-\section{Base change and transitivity}
+We use the existence and connectivity of the cotangent complexes
+without proof, following
+\citet[Construction~5.1.0.1, Definitions~5.1.0.2
+and~5.1.0.5 and Lemma~5.1.0.6]{Steffens_Derived_Differential_Geometry}
+and \citet[Section~3.3.1]{Pascarella_Cotangent_Complex_Derived_Differential_Geometry}.
+
+Suppose $A$ is ordinary. For an ordinary module $M$ the sections
+in the definition are the derivations of \Cref{sec:Smooth_Derivations}.
+Since $\mathbb L_A$ is connective and $M$ is discrete, maps to $M$
+factor uniquely through $H_0(\mathbb L_A)$. Thus
+\[
+  H_0(\mathbb L_A)\cong\Omega_A^1 .
+\]
+To find out what else $\mathbb L_A$ remembers, we must also allow
+coefficient modules with homology in positive degrees.
+
+\section{Calculating cotangent complexes}
 \label[section]{sec:Cotangent_Base_Change_Transitivity}
 
-The universal definition makes the cotangent complex independent of a
-presentation. The following two properties let us calculate it from one.
-Base change transports equations, and transitivity compares successive
-stages of imposing them.
+In order to differentiate an intersection of manifolds we will
+need to calculate the cotangent complex of a pushout of their
+function rings. It is useful first to consider the relative
+version of this problem. When we pull back a family, we would
+like to pull back the differentials along its fibers as well.
+When we impose equations in stages, we would like to know how
+the differentials for the two stages fit together. These two
+properties are known as \emph{base change} and
+\emph{transitivity}.
+
+Both calculations use the observation at the end of
+\Cref{sec:Smooth_Derivations} that a derivation can be viewed
+as a lift of a homomorphism. Given $u\colon B\to C$, regard
+the $C$-module $M$ as a $B$-module via $u$. The square
+\[
+  \begin{tikzcd}
+    B\oplus M \rar \dar \drar[pullback] & C\oplus M \dar\\
+    B \rar["u"'] & C
+  \end{tikzcd}
+\]
+is a pullback, as one sees on the underlying animae. A derivation
+on $B$ with these coefficients therefore amounts to a lift of $u$
+to $C\oplus M$. In particular, we can restrict a derivation of $C$
+by precomposing its section with $u$.
+
+\subsection{Base change and transitivity}
 
 \begin{theorem}[Base change]
 \label[theorem]{thm:Cotangent_Complex_Base_Change}
@@ -362,6 +699,21 @@ there is a natural isomorphism
 $\mathbb L_{B/A}\otimes_B B'\cong\mathbb L_{B'/A'}$.
 \end{theorem}
 
+\begin{proof}
+  For a $B'$-module $M$, an $A'$-linear derivation of $B'$ is a
+  lift of $\operatorname{id}_{B'}$ to $B'\oplus M$ whose restriction
+  to $A'$ is identified with the zero lift. By the pushout property
+  it remains to lift $B\to B'$ to $B'\oplus M$ with its restriction
+  to $A$ identified with the zero lift. This is precisely an
+  $A$-linear derivation of $B$ with coefficients in $M$. Hence
+  \[
+    \operatorname{Der}_{A'}(B',M)
+    \simeq\operatorname{Der}_A(B,M)
+    \simeq\Hom_{\operatorname{Mod}_{B'}}(\mathbb L_{B/A}\otimes_B B',M).
+  \]
+  The result follows by Yoneda.
+\end{proof}
+
 \begin{theorem}[Transitivity]
 \label[theorem]{thm:Cotangent_Complex_Transitivity}
 For $A\to B\to C$, there is a natural cofiber sequence
@@ -371,253 +723,637 @@ For $A\to B\to C$, there is a natural cofiber sequence
 \]
 \end{theorem}
 
-For base change, an $A'$-linear derivation of $B'$ is the same as an
-$A$-linear derivation of $B$ with the indicated coefficients.
-For transitivity, restriction gives a fibre sequence
-\[
- \operatorname{Der}_B(C,M)\longrightarrow
- \operatorname{Der}_A(C,M)\longrightarrow
- \operatorname{Der}_A(B,M).
-\]
-The fibre includes the nullhomotopy expressing vanishing on $B$.
-Representing these functors gives the cofiber sequence.
-These arguments explain the formal content of the two theorems.
-For animated $\Cinfty$-rings both are
+\begin{proof}
+  Let $M$ be a $C$-module. By definition the fiber of restriction
+  over the zero derivation is the anima of derivations under $B$,
+  so we have a fiber sequence
+  \[
+    \operatorname{Der}_B(C,M)\longrightarrow
+    \operatorname{Der}_A(C,M)\longrightarrow
+    \operatorname{Der}_A(B,M).
+  \]
+  The last term is represented on $C$-modules by
+  $\mathbb L_{B/A}\otimes_B C$. A map out of the cofiber of
+  $\mathbb L_{B/A}\otimes_B C\to\mathbb L_{C/A}$ is therefore an
+  $A$-linear derivation of $C$ together with a nullhomotopy of its
+  restriction to $B$. Thus the cofiber represents
+  $\operatorname{Der}_B(C,-)$.
+\end{proof}
+
+Both formulas are recorded in
 \citet[Remark~5.1.0.4]{Steffens_Derived_Differential_Geometry}.
+For the absolute cotangent complex of an intersection we have
+to allow both factors to vary. The condition that the two maps
+to the ambient manifold agree will give us one compatibility
+condition on the derivations.
 
-Absolute cotangent complexes are relative to the initial ring $\R$.
-For $D=B\otimes_{\infty,A}^{\mathbb L}C$, base change and transitivity imply
-\begin{equation}\label{eq:Algebraic_Pushout_Cotangent_Sequence}
- \mathbb L_A\otimes_A D
- \xrightarrow{(df,-dg)}
- (\mathbb L_B\otimes_B D)\oplus(\mathbb L_C\otimes_C D)
- \longrightarrow\mathbb L_D.
-\end{equation}
-This is a cofiber sequence. The signs identify the two copies of
-a differential coming from $A$.
-
-As a first application, we compute the cotangent complex of a manifold.
-
-\begin{proposition}[Smooth manifolds]
-\label[proposition]{prop:Cotangent_Complex_Manifold}
-For a manifold $U$,
-$\mathbb L_{\Cinfty(U)}\cong\Gamma(U,T^*U)$ in degree zero.
-Its derived fibre at $x$ is $T_x^*U$.
+\begin{proposition}[The cotangent complex of a pushout]
+  \label[proposition]{prop:Cotangent_Complex_Pushout}
+  Let $D$ be the animated pushout of
+  $B\xleftarrow{f}A\xrightarrow{g}C$. There is a natural
+  cofiber sequence of $D$-modules
+  \begin{equation}\label{eq:Algebraic_Pushout_Cotangent_Sequence}
+    \mathbb L_A\otimes_A D
+    \xrightarrow{(df,-dg)}
+    (\mathbb L_B\otimes_B D)\oplus(\mathbb L_C\otimes_C D)
+    \longrightarrow\mathbb L_D ,
+  \end{equation}
+  where $df$ and $dg$ are induced by restricting derivations.
 \end{proposition}
 
 \begin{proof}
-For $P=\Cinfty(\R^n)$, a map $P\to P\oplus M$ over $P$ amounts to a
-lift of each coordinate $x_i$. Each lift has the form $(x_i,m_i)$,
-where $m_i$ belongs to the underlying anima
-$\Omega^\infty M=\Hom_{D(\R)}(\R,M)$. Thus the anima of derivations
-is $(\Omega^\infty M)^n$. The free $P$-module on $dx_1,\ldots,dx_n$
-represents this functor.
-
-Next let $U=\{a\neq0\}\subseteq\R^n$ be open, put
-$P=\Cinfty(\R^{n+1})$ and $h(x,y)=a(x)y-1$. If $B=\Cinfty(\R)$ with
-coordinate $t$, then \Cref{prop:Animated_Regular_Zero_Locus} gives
-$A=\Cinfty(U)\simeq P\otimes^{\mathbb L}_{\infty,B}\R$ along $t\mapsto h$.
-For $\R\to B\to\R$, the transitivity sequence begins $\R\,dt\to 0$,
-so $\mathbb L_{\R/B}\simeq\R\,dt[1]$. Base change gives
-$\mathbb L_{A/P}\simeq A\,dt[1]$. To identify the differential, apply
-the pushout sequence \eqref{eq:Algebraic_Pushout_Cotangent_Sequence}.
-Since $\mathbb L_\R=0$, it presents $\mathbb L_A$ as the cofiber of
-\[
- A\,dt\longrightarrow\Omega_P^1\otimes_P A,\qquad
- dt\longmapsto d h=y\,da+a\,dy.
-\]
-This map differentiates $t\mapsto h$. Since its $dy$-component $a$
-is invertible on $U$, the map is split injective,
-and its cokernel is free on $dx_1,\ldots,dx_n$. Thus
-$\mathbb L_{\Cinfty(U)}\cong\Gamma(U,T^*U)$ in degree zero.
-
-Finally, a general manifold $M$ is a retract of an open tubular
-neighbourhood $U$ of a proper embedding $M\subseteq\R^N$. Write
-$S=\Cinfty(M)$ and $T=\Cinfty(U)$. The composite $S\to T\to S$ is the
-identity, so by functoriality the composite
-$\mathbb L_S\to\mathbb L_T\otimes_T S\to\mathbb L_S$ is the identity.
-Its middle term is finite free in degree zero. Hence $\mathbb L_S$
-is discrete and projective, and identifies with
-$H_0(\mathbb L_S)=\Omega^1_S\cong\Gamma(M,T^*M)$.
-Projectivity identifies its derived fibre at $x$ with the ordinary
-fibre $T_x^*M$.
+  For a $D$-module $M$, to lift the identity of $D$ to
+  $D\oplus M$ we must lift the two maps from $B$ and $C$
+  and identify their restrictions to $A$. By the pushout
+  property this gives a pullback of animae
+  \[
+    \operatorname{Der}_{\Cinfty}(D,M)\simeq
+    \operatorname{Der}_{\Cinfty}(B,M)
+      \times_{\operatorname{Der}_{\Cinfty}(A,M)}
+    \operatorname{Der}_{\Cinfty}(C,M).
+  \]
+  Extending scalars to $D$ in the three representing modules,
+  we see that $\mathbb L_D$ is their pushout. The formula for
+  pushouts as cofibers in
+  \Cref{sec:Complexes_And_Derived_Category} now gives the
+  indicated difference of the two maps.
 \end{proof}
 
-For another proof from the universal property of differential forms, see
+\subsection{The cotangent complex of a manifold}
+
+To apply \eqref{eq:Algebraic_Pushout_Cotangent_Sequence} to an
+intersection, we need to know what its first two terms are when
+the three rings come from manifolds. Let us begin with Euclidean
+space, where we can repeat the calculation of
+\Cref{prop:Differentials_Free_Cinfty_Ring}.
+
+For $P=\Cinfty(\R^n)$, a map $P\to P\oplus M$ over $P$ amounts
+to a lift of each coordinate $x_i$. Each lift has the form
+$(x_i,m_i)$, where $m_i$ belongs to the underlying anima
+$\Omega^\infty M=\Hom_{D(\R)}(\R,M)$. Thus the anima of
+derivations is $(\Omega^\infty M)^n$, represented by the free
+$P$-module on $dx_1,\ldots,dx_n$. In particular $\mathbb L_\R=0$
+by taking $n=0$.
+
+\begin{example}[The origin relative to the line]
+  \label[example]{ex:Relative_Origin_Cotangent}
+  Let $B=\Cinfty(\R)$ with coordinate $t$ and consider
+  $\R\to B\xrightarrow{0^*}\R$. The transitivity sequence is
+  \[
+    \R\,dt\longrightarrow 0\longrightarrow\mathbb L_{\R/B},
+  \]
+  so $\mathbb L_{\R/B}\simeq\R\,dt[1]$. Although the point
+  itself has no nonzero differentials, relative to the line
+  we obtain one generator in degree one, corresponding to
+  the equation $t=0$.
+\end{example}
+
+By base change we can use this calculation whenever we impose
+one equation. In particular it applies to the equation
+$a(x)y=1$ that we used in \Cref{prop:Open_Subset_One_Relation}
+to describe open subsets of Euclidean space.
+
+\begin{proposition}[Smooth manifolds]
+  \label[proposition]{prop:Cotangent_Complex_Manifold}
+  For a manifold $U$ we have
+  $\mathbb L_{\Cinfty(U)}\cong\Gamma(U,T^*U)$ in degree zero.
+  Its derived fiber at $x$ is $T_x^*U$.
+\end{proposition}
+
+\begin{proof}
+  We have seen this for Euclidean space. For an open subset
+  $U=\{a\neq0\}\subseteq\R^n$ put $P=\Cinfty(\R^{n+1})$ and
+  $h(x,y)=a(x)y-1$. With $B$ as in
+  \Cref{ex:Relative_Origin_Cotangent}, the map $t\mapsto h$
+  gives
+  \[
+    A=\Cinfty(U)\simeq P\otimes^{\mathbb L}_{\infty,B}\R
+  \]
+  by \Cref{prop:Animated_Regular_Zero_Locus}. Base change gives
+  $\mathbb L_{A/P}\simeq A\,dt[1]$. To recover $\mathbb L_A$
+  we still need to see how this relation maps to the
+  differentials of $P$. Since $\mathbb L_\R=0$,
+  \eqref{eq:Algebraic_Pushout_Cotangent_Sequence} presents
+  $\mathbb L_A$ as the cofiber of
+  \[
+    A\,dt\longrightarrow\Omega_P^1\otimes_P A,\qquad
+    dt\longmapsto dh=y\,da+a\,dy .
+  \]
+  The coefficient of $dy$ is invertible on $U$, so the
+  relation $dh=0$ allows us to eliminate $dy$. More precisely,
+  the map is split injective with cokernel free on
+  $dx_1,\ldots,dx_n$, giving the desired formula on $U$.
+
+  Finally, a general manifold $M$ is a retract of an open tubular
+  neighborhood $U$ of a proper embedding $M\subseteq\R^N$. Write
+  $S=\Cinfty(M)$ and $T=\Cinfty(U)$. The composite $S\to T\to S$ is the
+  identity, so by functoriality the composite
+  $\mathbb L_S\to\mathbb L_T\otimes_T S\to\mathbb L_S$ is the identity.
+  Its middle term is finite free in degree zero. Hence $\mathbb L_S$
+  is discrete and projective, and identifies with
+  $H_0(\mathbb L_S)=\Omega^1_S\cong\Gamma(M,T^*M)$.
+  Projectivity identifies its derived fiber at $x$ with the ordinary
+  fiber $T_x^*M$.
+\end{proof}
+
+These identifications are natural. On $H_0$ the map on differentials
+sends $dh$ to the differential of the pulled back function, hence is
+ordinary pullback of one-forms. For another proof see
 \citet[Theorem~3.3.11]{Pascarella_Cotangent_Complex_Derived_Differential_Geometry}.
 
-\section{The tangent complex of a zero locus}
+\section{Linearizing a derived intersection}
 \label[section]{sec:Linearizing_Derived_Pullbacks}
 
-We can now recover the complex from the chapter opening without choosing
-a dg-algebra resolution. We first linearize a pullback, specialize to a
-vector bundle section, and interpret the two homology groups.
-
-For a real point $x$ of a derived manifold $X$, write $\mathbb L_X|_x$
-for the derived fibre of its cotangent complex.
+We can now calculate the tangent complex promised in
+\Cref{chap:Why_Derived_Manifolds}. For a derived manifold $X$ with
+ring $A=\mathcal O(X)$ write $\mathbb L_X$ for $\mathbb L_A$.
+A real point $p$ gives an evaluation map $A\to\R$.
 
 \begin{definition}
-\label[definition]{def:Tangent_Complex_At_A_Point}
-The tangent complex is
-$T_xX=\operatorname{RHom}_\R(\mathbb L_X|_x,\R)$.
+  \label[definition]{def:Tangent_Complex_At_A_Point}
+  The \emph{cotangent complex at $p$} and the \emph{tangent complex
+  at $p$} are respectively the derived fiber and its dual,
+  \[
+    \mathbb L_X|_p=\mathbb L_A\otimes_A\R,\qquad
+    \mathbb T_pX=\operatorname{RHom}_\R(\mathbb L_X|_p,\R).
+  \]
 \end{definition}
 
-For $X=U\times_W V$ a derived pullback of ordinary manifolds,
-\Cref{eq:Algebraic_Pushout_Cotangent_Sequence} at $(u,v)$ gives
+For an ordinary manifold $M$, \Cref{prop:Cotangent_Complex_Manifold}
+identifies $\mathbb T_pM$ with $T_pM$ placed in degree zero.
+For general $X$, degree-zero homology still recovers the
+usual description of tangent vectors. Indeed, by extension of scalars
+and \eqref{eq:Cotangent_Complex_Universal_Property},
 \[
- T_w^*W\longrightarrow T_u^*U\oplus T_v^*V
- \longrightarrow\mathbb L_X|_{(u,v)}.
+  H_0(\mathbb T_pX)
+  \cong\pi_0\Hom_{D(\R)}(\mathbb L_X|_p,\R)
+  \cong\pi_0\operatorname{Der}_{\Cinfty}(A,\R).
 \]
-Dualizing identifies
-\[
- T_{(u,v)}X\cong
- [T_uU\oplus T_vV\xrightarrow{df-dg}T_wW]
-\]
-in degrees $0,-1$. Its degree-zero homology consists of the first-order
-solutions $(v_U,v_V)$ satisfying $df(v_U)=dg(v_V)$.
-The displayed complex is the linearized matching complex
-$\mathbb T_{u,v}(f,g)$ of \Cref{not:Linearized_Matching_Complex}: as
-promised in \Cref{chap:Why_Derived_Manifolds}, it is the tangent complex
-of the derived pullback.
+Here $\R$ has its $A$-action via $p$. As we saw in the restriction
+argument, these derivations are lifts of $p$ to the dual numbers.
 
-Let $s$ be a section of $p\colon E\to U$, and let $s(x)=0_x$.
-At the zero section there is a canonical splitting
-\[
- T_{0_x}E\cong T_xU\oplus E_x.
-\]
-It uses $dp$, the derivative of the zero section, and the vertical tangent
-of the vector bundle. Since $p\circ s$ is the identity,
-$d_xs(v)=(v,D_xs(v))$ for a map $D_xs\colon T_xU\to E_x$.
-This vertical linearization is canonical at a zero; no connection is needed.
+\subsection{The double point and the matching complex}
 
-The pullback of $s$ and the zero section has tangent complex
+Take $X=Z^{\mathrm{der}}(x^2)$. In the pushout
+\eqref{eq:Derived_Zero_Locus_Animated_Pushout} the coordinate
+$t$ on the target line maps to $x^2$ on the source line. By
+\Cref{sec:Redundant_Equations}, the resulting ring is the ordinary
+ring $A=\Cinfty(\R)/(x^2)$. Since $\mathbb L_\R=0$, the cofiber
+sequence \eqref{eq:Algebraic_Pushout_Cotangent_Sequence} gives
 \[
- [T_xU\oplus T_xU\longrightarrow T_xU\oplus E_x],
- \qquad(v,w)\longmapsto(v-w,D_xs(v)).
+  \mathbb L_A\cong
+  [A\,dt\xrightarrow{\,dt\mapsto 2x\,dx\,}A\,dx]
 \]
-Changing source coordinates to $(v,v-w)$ separates the acyclic
-identity complex on $T_xU$.
+in degrees $1,0$. This is precisely the arrow of
+\Cref{ex:Conormal_Double_Point}, now obtained from the universal
+property of the cotangent complex. Its degree-one homology is
+$(x)\,dt$, even though $\pi_1 A=0$.
 
-\begin{theorem}
-\label[theorem]{thm:Tangent_Complex_Derived_Zero_Locus}
-There are isomorphisms
+Since both terms are free over $A$, we can compute the derived
+fiber by setting $x=0$ in this complex. The differential then
+vanishes, so we obtain
 \[
- T_xZ^{\mathrm{der}}(s)\cong[T_xU\xrightarrow{D_xs}E_x],\qquad
- \mathbb L_{Z^{\mathrm{der}}(s)}|_x
- \cong[E_x^\vee\xrightarrow{(D_xs)^\vee}T_x^*U],
+  \mathbb L_X|_0\cong[\R\xrightarrow{0}\R],
+  \qquad \mathbb T_0X\cong[\R\xrightarrow{0}\R]
 \]
-in degrees $0,-1$ and $1,0$, respectively.
+in degrees $1,0$ and $0,-1$, respectively. The second copy of
+$\R$ in the tangent complex is the obstruction space we were
+looking for.
+
+As in \Cref{ex:Crossing_Derived_Fibers}, it matters that we
+specialized the differential before taking homology. In fact
+the natural comparison map
+\[
+  H_1(\mathbb L_A)\otimes_A\R
+    \longrightarrow H_1(\mathbb L_A\otimes_A^{\mathbb L}\R)
+\]
+is a \emph{zero map between one-dimensional vector spaces}.
+On the left we have the fiber of the module $(x)\,dt$, with
+basis $(x\,dt)\otimes 1$ since $(x)/(x)^2\cong\R$. Its image
+on the right is represented by the evaluation of $x\,dt$ at
+zero and hence vanishes. The generator on the right is instead
+represented by $dt$, which was not even a cycle before we
+took the fiber.
+
+We can even see the obstruction direction directly in the definition
+by derivations. Take $M=\R[1]$ with $A$ acting by evaluation at zero
+and put $Y=\Hom_{D(\R)}(\R,\R[1])$. Mapping the cofiber presentation
+of $\mathbb L_A$ into $M$ gives
+\[
+  \operatorname{Der}_{\Cinfty}(A,M)\simeq
+  \operatorname{fib}(Y\xrightarrow{0}Y)\simeq Y\times\Omega_0Y,
+\]
+since $2x$ acts by zero on $M$. The loop specifies how the
+derivation vanishes on the equation. By
+\Cref{ex:Loops_Shifted_Line}, $Y$ is connected with fundamental
+group $\R$, so $\pi_0\operatorname{Der}_{\Cinfty}(A,\R[1])\cong\R$
+comes entirely from the choice of nullhomotopy.
+
+The calculation for the double point used only the description
+of its ring as a pushout of manifold function rings. Applying
+the same argument to an arbitrary pair of smooth maps gives
+the promised intrinsic interpretation of the matching complex.
+
+\begin{theorem}[The tangent complex of a derived intersection]
+  \label[theorem]{thm:Tangent_Complex_Derived_Intersection}
+  Let $X=U\times_W V$ be the derived pullback of smooth maps
+  $f\colon U\to W$ and $g\colon V\to W$. At a point $(u,v)$
+  with $w=f(u)=g(v)$ there is a natural identification
+  \[
+    \mathbb T_{(u,v)}X\cong
+    [T_uU\oplus T_vV\xrightarrow{d_uf-d_vg}T_wW]
+    =\mathbb T_{u,v}(f,g)
+  \]
+  in degrees $0,-1$.
 \end{theorem}
 
-The Koszul model gives the same answer. Its derived differentials
-have generators $dx_j$ in degree zero and $de_i$ in degree $1$,
-with differential
-\[
- d_{\mathrm{complex}}(de_i)
- =d_{\mathrm{dR}}f_i
- =\sum_j\frac{\partial f_i}{\partial x_j}\,dx_j.
-\]
-Tensoring with the residue field gives the transpose of the Jacobian.
-The relative free resolution used in the Koszul model is what makes
-this a derived differential calculation.
+\begin{proof}
+  Extension of scalars preserves cofibers, so taking the fiber
+  of \eqref{eq:Algebraic_Pushout_Cotangent_Sequence} at $(u,v)$
+  gives a cofiber sequence
+  \[
+    T_w^*W\xrightarrow{((d_uf)^\vee,-(d_vg)^\vee)}
+    T_u^*U\oplus T_v^*V\longrightarrow\mathbb L_X|_{(u,v)}.
+  \]
+  Here we used \Cref{prop:Cotangent_Complex_Manifold} to
+  identify the two maps on differentials with pullback of
+  covectors. Dualizing takes the cofiber to the fiber of
+  $d_uf-d_vg$, as desired.
+\end{proof}
 
-The homology groups are
-\[
- H_0(T_xZ^{\mathrm{der}}(s))=\ker D_xs,\qquad
- H_{-1}(T_xZ^{\mathrm{der}}(s))=\operatorname{coker}D_xs.
-\]
-The first consists of infinitesimal solutions. In coordinates,
-$x+\varepsilon v$ over $\R[\varepsilon]/(\varepsilon^2)$ satisfies
-the equation exactly when $D_xs(v)=0$.
+In particular the linearized matching complex of
+\Cref{not:Linearized_Matching_Complex} depends only on the
+pointed derived manifold up to equivalence. If the maps are
+transverse, the differential is surjective and we recover
+the ordinary tangent space of the fiber product in degree zero.
+For the geometric calculation of the cotangent complex see
+also \cite[Section~7]{Spivak_Derived_Smooth_Manifolds}.
 
-The second is the target for obstruction classes. Perturbing the equation
-by $\varepsilon e$ gives $D_xs(v)=-e$, whose obstruction is $[e]$
-in the cokernel. Extending a first-order solution illustrates the same
-phenomenon. To lift from the dual numbers to $\R[t]/(t^3)$, use the
-quotient map $t\mapsto\varepsilon$. In local coordinates write
-\[
- x(t)=x+tv+t^2w\pmod{t^3}.
-\]
-Taylor expansion in a local bundle frame gives
-\[
- D_xs(v)=0,\qquad
- D_xs(w)+\tfrac12D_x^2s(v,v)=0.
-\]
-Thus the class of $\tfrac12D_x^2s(v,v)$ obstructs extension to second order.
-The representative uses coordinates; the obstruction has an intrinsic
-cotangent-complex interpretation. A nonzero obstruction space permits
-nonzero obstruction classes, but does not imply that every deformation
-is obstructed.
+\subsection{Zero loci of sections}
 
-For $f(x)=x$ the tangent complex is acyclic. For $x^2$ at zero it is
-$[\R\xrightarrow0\R]$: every $v$ solves the first-order equation,
-but second-order extension requires $v^2=0$.
-For $x^3$ the tangent complex is identical, and the first obstruction
-occurs one order later. A tangent complex therefore does not determine
-the nonlinear derived object.
-
-For the zero section of $E$, the tangent complex is
-$[T_xU\xrightarrow0 E_x]$. In all these cases,
+Let $s$ be a section of a vector bundle $p\colon E\to U$ with zero
+section $z$. At a zero $x$ of $s$ we have a canonical splitting
 \[
- \dim H_0(T_xX)-\dim H_{-1}(T_xX)=\dim U-\operatorname{rank}E.
+  T_{0_x}E\cong T_xU\oplus E_x .
 \]
-This is the virtual dimension. Its constancy is compatible with jumps
-in the individual homology dimensions.
+Indeed, $d_xz$ splits $d_{0_x}p$, whose kernel is canonically
+identified with $E_x$. Since $ps=\operatorname{id}_U$, the derivative
+of $s$ takes the form $d_xs(v)=(v,D_xs(v))$. This defines the
+vertical linearization $D_xs$ at a zero without choosing a connection.
 
-\section{Further remarks and exercises}
+\begin{theorem}[Linearization of a zero locus]
+  \label[theorem]{thm:Tangent_Complex_Derived_Zero_Locus}
+  Put $X=Z^{\mathrm{der}}(s)$. For every zero $x$ of $s$ we have
+  \[
+    \mathbb T_xX\cong[T_xU\xrightarrow{D_xs}E_x],\qquad
+    \mathbb L_X|_x\cong[E_x^\vee\xrightarrow{(D_xs)^\vee}T_x^*U]
+  \]
+  in degrees $0,-1$ and $1,0$, respectively.
+  Locally on $X$ the cotangent complex is the cofiber of a map
+  between free $\mathcal O_X$-modules of ranks $\operatorname{rank}E$
+  and $\dim U$, respectively.
+\end{theorem}
+
+\begin{proof}
+  The matching calculation for $s$ and $z$ identifies the
+  differential of the tangent complex with
+  \[
+    T_xU\oplus T_xU\longrightarrow T_xU\oplus E_x,\qquad
+    (v,w)\longmapsto(v-w,D_xs(v)).
+  \]
+  In the source coordinates $(v,v-w)$ we recognize the direct sum
+  of the desired complex with the acyclic complex
+  $[T_xU\xrightarrow{1}T_xU]$. This proves the first formula, and
+  the second follows by duality.
+
+  To see the statement about bundles, choose coordinates
+  $x_1,\ldots,x_n$ and a frame of $E$ on an open set $V$ in $U$.
+  Write the section as $f=(f_1,\ldots,f_r)$ and put
+  $B=\mathcal O(Z^{\mathrm{der}}(f))$. In this chart the zero locus
+  is the derived fiber of $f\colon V\to\R^r$ over the origin.
+  Apply \eqref{eq:Algebraic_Pushout_Cotangent_Sequence} before
+  taking a fiber at a point. It gives the cofiber sequence
+  \[
+    B^{\oplus r}\xrightarrow{J_f^\vee}B^{\oplus n}
+      \longrightarrow\mathbb L_B,\qquad
+    dt_i\longmapsto \sum_j\frac{\partial f_i}{\partial x_j}\,dx_j .
+  \]
+  The entries of this matrix act through $\Cinfty(V)\to B$.
+  The compatibility of this calculation with restriction to open
+  subsets is proved in \eqref{eq:Cotangent_Complex_Localizes}.
+\end{proof}
+
+We can read the same matrix directly from the Koszul algebra
+$K=K_{\Cinfty(V)}(f)$ of \Cref{thm:Koszul_Presentation_Derived_Zero_Locus}.
+Write $\partial$ for the differential of $K$. Form its module of
+formal differentials using a degree-zero derivation $d$ satisfying
+the smooth chain rule on $\Cinfty(V)$ and the Leibniz rule on
+products. As a graded $K$-module it is free on $dx_j$ in degree
+zero and $de_i$ in degree one. Requiring $d$ to commute with
+$\partial$ gives
+\[
+  \partial(dx_j)=0,\qquad
+  \partial(de_i)=d(\partial e_i)=df_i
+  =\sum_j\frac{\partial f_i}{\partial x_j}\,dx_j .
+\]
+This is exactly the cone of $J_f^\vee$ above, with the $de_i$
+coming from its shifted source. Thus the formal differentials of
+this particular presentation compute the cotangent complex. For
+the double point, taking ordinary differentials of the quotient
+$\Cinfty(\R)/(x^2)$ would instead give just the cokernel.
+
+\section{Deformations and obstructions}
+\label[section]{sec:Deformations_And_Obstructions}
+
+The tangent complex gives us a convenient way to compare two
+obstruction problems we encountered in
+\Cref{chap:Why_Derived_Manifolds}. For a zero $x$ of a section
+$s$ with derived zero locus $X$, write
+\[
+  H_0(\mathbb T_xX)=\ker D_xs,\qquad
+  H_{-1}(\mathbb T_xX)=\operatorname{coker}D_xs .
+\]
+We call these the \emph{deformation space} and the
+\emph{obstruction space} at $x$.
+
+Suppose first that we perturb the equation. In a local frame
+we can replace $s$ by $s-\varepsilon e$ and try to correct
+the solution to $x+\varepsilon v$. Comparing coefficients of
+$\varepsilon$ gives $D_xs(v)=e$, so the class of $e$ in the
+obstruction space must vanish. If it does, any two corrections
+differ by an element of the deformation space.
+
+The same obstruction space occurs when we keep the section fixed
+and try to extend an infinitesimal solution $v\in\ker D_xs$ to
+second order. To lift the corresponding point over the dual numbers
+along
+$\R[t]/(t^3)\to\R[\varepsilon]/(\varepsilon^2)$, $t\mapsto\varepsilon$,
+write in local coordinates
+\[
+  x(t)=x+tv+t^2w\pmod{t^3}.
+\]
+Writing $f$ for $s$ in a local frame, the coefficient of $t^2$ in
+$f(x(t))$ is
+\[
+  D_xs(w)+\tfrac12 d_x^2 f(v,v).
+\]
+A choice of $w$ canceling this term exists precisely when $v$
+lies in the zero locus of the \emph{second-order obstruction map}
+\[
+  H_0(\mathbb T_xX)\longrightarrow H_{-1}(\mathbb T_xX),
+  \qquad v\longmapsto\bigl[\tfrac12 d_x^2 f(v,v)\bigr].
+\]
+Although we have used a choice of coordinates and a local
+frame to write down this map, the class in the cokernel is
+independent of both. A change of coordinates changes the
+second-order correction by a vector whose image under $D_xs$
+disappears in the cokernel. Under a change of frame $f\mapsto gf$,
+the additional terms from differentiating $g$ vanish since
+$f(x)=0$ and $d_xf(v)=0$.
+
+\begin{example}[The square and the cube]
+  For $x^2$ and $x^3$ at the origin the tangent complex is
+  $[\R\xrightarrow{0}\R]$, so in both cases the deformation
+  and obstruction spaces are copies of $\R$. The second-order
+  obstruction maps between them are quite different. Indeed,
+  \[
+    (tv+t^2w)^2\equiv t^2v^2,\qquad
+    (tv+t^2w)^3\equiv 0\pmod{t^3}.
+  \]
+  Thus the square gives the map $v\mapsto v^2$, whereas the
+  cube gives the zero map. For the cube every velocity lifts
+  to second order, and the obstruction $v^3$ appears one
+  order later, as in
+  \Cref{ex:Square_And_Cube_Infinitesimal_Tests}.
+  The tangent complex determines the space in which these
+  obstructions take values. To calculate the obstruction maps
+  we also needed the nonlinear terms of the equation.
+\end{example}
+
+\begin{example}[Holding a parameter fixed]
+  \label[example]{ex:Relative_Tangent_Jumping_Family}
+  For the family $tu=0$ over the parameter line $S=\R$ let
+  $X$ be the derived zero locus in $S\times\R$. We can
+  deform a solution either by moving on the crossing or by
+  moving in a fixed fiber of $X\to S$. In the latter problem
+  we use the relative cotangent complex
+  $\mathbb L_{\mathcal O(X)/\Cinfty(S)}$ in the definition
+  of the tangent complex. By \Cref{thm:Cotangent_Complex_Base_Change}
+  its fiber at $(t,u)$ is the cotangent complex of the
+  derived fiber $X_t$ at $u$.
+
+  In \Cref{ex:Crossing_Derived_Fibers} we obtained $X_t$ by
+  specializing the differential $de=tu$ at the chosen parameter.
+  Differentiating with respect to both variables or just to
+  $u$ gives, respectively,
+  \[
+    \begin{aligned}
+      \mathbb T_{(t,u)}X
+        &\cong [\R^2\xrightarrow{(\dot t,\dot u)\mapsto u\dot t+t\dot u}\R],\\
+      \mathbb T_{(t,u)}(X/S)\cong\mathbb T_uX_t
+        &\cong [\R\xrightarrow{\dot u\mapsto t\dot u}\R].
+    \end{aligned}
+  \]
+  At $(0,0)$ both differentials vanish, but the absolute
+  complex allows the extra velocity varying $t$ that we saw
+  in \Cref{ex:Crossing_Infinitesimal_Motion}. At $(0,u)$ with
+  $u\ne0$ the difference is more striking. The total space
+  is smooth there, since we can solve for $t$, while the
+  relative obstruction space is still one-dimensional. If we
+  hold $t$ fixed at zero there is no way to correct a nonzero
+  perturbation of the equation by varying $u$.
+\end{example}
+
+Along the solution $u=0$ the relative deformation and obstruction
+spaces both jump from dimension zero to dimension one at $t=0$.
+Their difference in dimension, however, stays constant.
+
+\begin{definition}[Virtual dimension]
+  \label[definition]{def:Virtual_Dimension_Zero_Locus}
+  The \emph{virtual dimension} of a derived zero locus $X$ at
+  a point $x$ is the Euler characteristic of its tangent complex,
+  \[
+    \operatorname{vdim}_x X=
+    \dim H_0(\mathbb T_xX)-\dim H_{-1}(\mathbb T_xX).
+  \]
+\end{definition}
+
+If $X$ is cut out by a section of $E\to U$, rank-nullity
+gives $\operatorname{vdim}_x X=\dim U-\operatorname{rank}E$.
+Thus the expected dimension we assigned to a system of
+equations is an invariant of the derived zero locus. For
+the examples of \Cref{chap:Derived_Zero_Loci_And_Tangent_Complexes}
+we obtain
+\[
+  \begin{array}{lrrr}
+    \toprule
+    X & \dim H_0(\mathbb T_xX) & \dim H_{-1}(\mathbb T_xX)
+      & \operatorname{vdim}_x X\\
+    \midrule
+    \text{Ordinary point} & 0 & 0 & 0\\
+    \text{Double point} & 1 & 1 & 0\\
+    \text{Self-intersection of the origin} & 0 & 1 & -1\\
+    \text{Line cut out by five equations} & 1 & 4 & -3\\
+    \bottomrule
+  \end{array}
+\]
+In particular, we can now account for the discrepancy in the
+bordism argument of \Cref{sec:What_Ordinary_Envelope_Forgets}.
+A point on a circle has no infinitesimal freedom to move in
+its self-intersection, but the tangent line of the circle
+appears in degree $-1$. Its contribution gives the derived
+self-intersection exactly the expected dimension $-1$.
+
+\section{Finiteness and amplitude of the cotangent complex}
 \label[section]{sec:Supplement_Intrinsic_Stable_Modules}
 
-The following observations distinguish smooth from algebraic
-differentials and clarify how the finiteness of a tangent complex
-differs from that of the homotopy of functions.
+For a zero locus of a vector bundle section we have obtained a
+two-term complex of finite-dimensional vector spaces at each
+point. We will see that finiteness follows already from finite
+presentation of the animated ring. The restriction to two
+degrees is a much stronger condition.
 
-Modules have an algebraic description, while their extensions carry
-smooth operations. Thus the smooth cotangent complex represents
-smooth derivations. In general it cannot be replaced by the algebraic
-cotangent complex of the underlying $\R$-algebra.
-For example, $\Cinfty(\R)$ is free on one generator as a $\Cinfty$-ring,
-but is not the polynomial $\R$-algebra on that generator.
+\begin{definition}[Perfect modules]
+  \label[definition]{def:Perfect_Module}
+  A \emph{perfect} $A$-module is a retract of a module built
+  from finitely many shifts of $A$ by finite sums and cofibers.
+\end{definition}
 
-A finitely presented animated $\Cinfty$-ring has a perfect cotangent complex.
-After taking its fibre at a real point, a perfect complex is represented
-by a bounded complex of finite-dimensional vector spaces. The tangent
-complex at that point consequently has
-finite-dimensional homology in finitely many degrees.
-There is no universal two-term bound for all derived manifolds.
-The two-term form above reflects the particular presentation by a
-section of an ordinary vector bundle. The next chapter characterizes
-the objects that have such local presentations.
+\begin{proposition}[Perfection of the cotangent complex]
+  \label[proposition]{prop:Perfect_Cotangent_Complex}
+  If $A$ is a finitely presented animated $\Cinfty$-ring,
+  then $\mathbb L_A$ is perfect.
+\end{proposition}
 
-For example, the free $\Cinfty$-dg-algebra $\R[z]$ with $|z|=2$ and
-$dz=0$ is a finite cell algebra. Its derived differentials are freely
-generated by $d_{\mathrm{dR}}z$ in degree $2$. At its real point,
-the cotangent complex is $\R[2]$ and the tangent complex is $\R[-2]$,
-concentrated in degree $-2$. Its function algebra has nonzero homotopy
-in every nonnegative even degree. Bounded tangent information and
-bounded homotopy of functions are therefore different finiteness conditions.
+\begin{proof}
+  For a free ring on finitely many generators we obtained a
+  finite free module. Extension of scalars preserves shifts,
+  finite sums, cofibers and retracts, so it takes perfect
+  modules to perfect modules. By
+  \Cref{prop:Cotangent_Complex_Pushout}, if the three rings
+  in a pushout diagram have perfect cotangent complexes,
+  so does their pushout. Together with $\mathbb L_\R=0$
+  this gives closure under finite colimits.
 
-\begin{exercise}
-For a linear map $f\colon V\to W$, write down its fibre complex and
-verify that its cofiber is the shift of its fibre. Check zero maps
-and identity maps.
+  For a retraction of rings $A\to B\to A$, the module
+  $\mathbb L_A$ is a retract of $\mathbb L_B\otimes_B A$,
+  as in the proof of \Cref{prop:Cotangent_Complex_Manifold}.
+  The result now follows from
+  \Cref{lem:Compact_Animated_Rings_By_Free_Rings}.
+\end{proof}
+
+After taking the fiber at a real point, we build our complex
+from shifts of $\R$. Thus the cotangent complex at a point
+and its dual are represented by bounded complexes of
+finite-dimensional vector spaces. In particular we can take
+the Euler characteristic of the tangent complex of any derived
+manifold. Its homology need no longer be confined to degrees
+$0$ and $-1$.
+
+\begin{example}[A generator in degree two]
+  \label[example]{ex:Degree_Two_Tangent}
+  Consider again the free $\Cinfty$-dg-algebra $\R[z]$ with $|z|=2$
+  and zero differential. The corresponding animated ring $A$ is
+  obtained by adjoining one free generator in degree two. It is
+  compact, and $\mathbb L_A\cong A[2]$ with generator $dz$
+  \cite[Corollary~5.1.0.13]{Steffens_Derived_Differential_Geometry}.
+  At its real point the tangent complex is $\R[-2]$. Thus the
+  tangent complex has homology in just one degree, although the
+  powers of $z$ give nonzero homotopy groups of $A$ in every
+  nonnegative even degree.
+\end{example}
+
+To distinguish a zero locus from this last example, we can
+look at the degrees in which the cotangent complex has
+homology \emph{after} tensoring with a discrete module. Indeed,
+the local presentation in
+\Cref{thm:Tangent_Complex_Derived_Zero_Locus} becomes the
+cofiber of a map between finite sums of copies of that module,
+so only degrees $0$ and $1$ can contribute. This property
+is called having \emph{Tor-amplitude in $[0,1]$}. In the
+example of the degree-two generator, even tensoring with the
+residue field of the point produces homology in degree two.
+
+In \Cref{chap:Local_Derived_Geometry_Kuranishi_Charts} we will
+see that this gives a converse to our linearization theorem.
+If the cotangent complex of a derived manifold has Tor-amplitude
+in $[0,1]$, we can locally find a vector bundle and a section
+whose derived zero locus presents the manifold.
+
+\section{Exercises}
+
+\begin{exercise}[Smooth and algebraic differentials]
+  \label[exercise]{ex:Smooth_Algebraic_Derivations}
+  Construct an $A$-module $K$ for $A=\Cinfty(\R)$ and an
+  algebraic derivation $D\colon A\to K$ which violates the
+  smooth chain rule for the exponential.
 \end{exercise}
 
-\begin{exercise}
-Calculate the tangent complexes of the derived zero loci of $(x,0)$
-and $(x,x)$ as maps $\R\to\R^2$. Compare the Koszul models.
+\begin{proof}[Solution]
+  We will arrange that $D(x)=0$ and $D(e^x)=1$.
+  Make the field $K=\R((t))$ of formal Laurent series an
+  $A$-module via Taylor expansion at zero.
+  The two elements $t$ and $e^t$ are algebraically independent over
+  $\R$. Indeed, a polynomial relation would give a sum
+  $\sum_{j=0}^m p_j(t)e^{jt}$ with zero Taylor series and
+  $p_m\ne 0$. This real analytic function would vanish identically.
+  Dividing by $e^{mt}$ and letting $t\to+\infty$ would then give
+  $p_m(t)\to 0$, a contradiction.
+
+  Extend $t,e^t$ to a transcendence basis of $K$ over $\R$.
+  There is a derivation on the rational function field in this basis
+  sending $e^t$ to $1$ and every other basis element to zero. It
+  extends uniquely to $K$ since the remaining extension is algebraic
+  in characteristic zero. Composing with Taylor expansion gives an
+  algebraic derivation $D\colon A\to K$ with $D(x)=0$ and $D(e^x)=1$.
+  Thus $D(e^x)\ne e^xD(x)$ as desired.
+\end{proof}
+
+\begin{exercise}[A fiber and its shift]
+  For a linear map $f\colon V\to W$, write down its fiber complex
+  and verify that its cofiber is the shift of its fiber. Check the
+  signs for the zero map and the identity map.
 \end{exercise}
 
-\begin{exercise}
-For a smooth family of equations and zeros, show that the Euler
-characteristic of the tangent complex is locally constant even where
-its homology dimensions jump.
+\begin{exercise}[Two presentations of the self-intersection]
+  Calculate the tangent complexes of the derived zero loci of
+  $(x,0)$ and $(x,x)$ as maps $\R\to\R^2$. Compare the change of
+  basis you use with the change of generators in the Koszul algebra.
 \end{exercise}
 
-The smooth module comparison and cotangent construction are developed in
-\cite[Section~4.3 and Construction~5.1.0.1, Definition~5.1.0.2,
-Remark~5.1.0.4]{Steffens_Derived_Differential_Geometry}.
-For a complementary account, see
-\cite[Sections~3.2--3.3 and Appendix~D.3]
-{Pascarella_Cotangent_Complex_Derived_Differential_Geometry}.
-Spivak's geometric cotangent calculation is in
-\cite[Section~7]{Spivak_Derived_Smooth_Manifolds}.
+\begin{exercise}[Differentiating the four redundant equations]
+  For the five equations in \Cref{ex:Five_Equations_For_A_Line},
+  let $X$ be the derived zero locus and $K$ its Koszul algebra.
+  Compute the deformation and obstruction spaces at a point $p$
+  of the line. Write $\R_p$ for $\R$ with its $H_0(K)$-action
+  given by evaluation at $p$. Show that
+  \[
+    H_1(K)\otimes_{H_0(K)}\R_p
+    \longrightarrow H_1(\mathbb L_X|_p)\cong H_{-1}(\mathbb T_pX)^\vee,
+    \qquad [\eta_i]\otimes 1\longmapsto [d\eta_i|_p]
+  \]
+  is an isomorphism. Differentiate the generators before evaluating
+  their coefficients at $p$.
+\end{exercise}
+
+\begin{exercise}[Virtual dimension in a family]
+  For a smooth family of equations and zeros, show that the Euler
+  characteristic of the relative tangent complex is locally constant
+  even where its homology dimensions jump.
+\end{exercise}
+
+\begin{exercise}[Two projections of the parabola]
+  Consider $X=\{(s,x)\mid s=x^2\}$ with its projections to
+  the $s$-line and to the $x$-line. Compute the two relative
+  tangent complexes at the origin and compare them with the
+  absolute tangent complex of $X$. Interpret the answer using
+  the derived fibers in \Cref{ex:Parabola_Derived_Fibers}.
+\end{exercise}
+
+\begin{exercise}[Lifting a velocity on the crossing]
+  For $tu=0$ at the origin compute the second-order obstruction
+  map on the absolute deformation space. Show that its zero
+  locus consists precisely of the velocities of smooth curves
+  on the crossing. Compare it with the relative obstruction
+  map when $t$ is fixed at zero.
+\end{exercise}

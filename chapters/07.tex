@@ -3,441 +3,943 @@
 \chapter{Quasi-smooth derived geometry and Kuranishi charts}
 \label[chapter]{chap:Local_Derived_Geometry_Kuranishi_Charts}
 
-The preceding chapters described the functions and tangent complexes of
-derived zero loci. We now ask when a derived object admits such a
-presentation locally. The answer is detected by its cotangent complex:
-the quasi-smooth objects are precisely those locally presented as zero
-loci of sections of finite-rank vector bundles.
+Suppose we are given a smooth map $f\colon U\to\R^r$ and a
+solution $x$ of the equation $f=0$. If the derivative of $f$ at
+$x$ is surjective, the implicit function theorem allows us to
+describe all nearby solutions by freely varying a parameter in
+a neighborhood of zero in $\ker d_xf$.
 
-To make this local statement precise, we first pass from animated
-$\Cinfty$-rings to their spectra and structure sheaves. Smooth localization supplies
-the restriction maps, and gluing affine objects leads to derived
-$\Cinfty$-schemes. We then state the local zero-locus theorem and study
-its presentations, called Kuranishi charts. Stabilization and changes of
-bundle frame illustrate how different equations can describe the same
-derived object. These comparisons will be used later in the finite-dimensional
-reduction of elliptic equations.
+When the derivative fails to be surjective, we can still apply the
+implicit function theorem to as many of the equations as possible.
+Having solved these equations, we are left with a smaller system
+of equations which we can write as a smooth map
+\[
+  \kappa\colon V\longrightarrow\operatorname{coker}d_xf
+\]
+from a neighborhood $V$ of zero in the deformation space
+$\ker d_xf$ to the obstruction space. Moreover, the derivative
+of $\kappa$ at zero vanishes.
 
-\section{Smooth localization}
+For instance, consider the two equations
+\[
+  y-z^2=0,\qquad yz=0
+\]
+near the origin. Here the kernel of the derivative is the $z$-axis
+and the cokernel is represented by the second coordinate of the
+target. We might therefore be tempted to restrict the second
+equation to the $z$-axis, where it vanishes identically. In doing
+so we would miss the entire difficulty of the problem. The first
+equation forces us to move along the parabola $y=z^2$, and on
+this parabola the second equation becomes $z^3=0$.
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[>=stealth]
+    \begin{scope}
+      \draw[->] (-2.35,0)--(2.35,0) node[right] {$z$};
+      \draw[->] (0,-.55)--(0,2.1) node[above] {$y$};
+      \draw[very thick,blue,domain=-1.85:1.85,samples=61]
+        plot (\x,{.5*\x*\x});
+      \node[blue,right] at (1.88,1.42) {$y=z^2$};
+      \draw[red!75!black,dashed,thick] (-2.1,0)--(2.1,0);
+      \fill (0,0) circle (1.5pt);
+    \end{scope}
+    \begin{scope}[xshift=6.7cm,yshift=.6cm]
+      \draw[->] (-2.35,0)--(2.35,0) node[right] {$z$};
+      \draw[->] (0,-1.48)--(0,1.5) node[above] {$yz$};
+      \draw[very thick,blue,domain=-1.74:1.74,samples=81]
+        plot (\x,{.25*\x*\x*\x});
+      \node[blue,left] at (1.33,1.05) {$z^3$};
+      \draw[red!75!black,dashed,thick] (-2.1,0)--(2.1,0);
+      \fill (0,0) circle (1.5pt);
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Evaluating $yz$ along the parabola and along its
+    tangent line gives the two functions on the right.}
+  \label[figure]{fig:Eliminating_Parabola}
+\end{figure}
+
+In this calculation we knew the equations from the outset. If
+we are given a derived manifold $X$, we can form its tangent
+complex at any point, but it is far from clear that we can find
+smooth equations presenting $X$ in a neighborhood of that point.
+Steffens's normal form theorem gives a remarkably simple criterion.
+It suffices that at every point the tangent complex have homology
+only in degrees $0$ and $-1$.
+
+We will first make sense of restricting a derived manifold to an
+open neighborhood and use this to formulate the theorem also for
+spaces obtained by gluing derived manifolds. Once we have found
+equations, we will return to the implicit function theorem and
+show that the elimination we carried out on the parabola preserves
+the entire derived zero locus. For the localization and normal
+form theorems we follow
+\cite[Sections~4.1.3 and~5.1.1]{Steffens_Derived_Differential_Geometry}.
+
+\section{Restricting functions to an open subset}
 \label[section]{sec:Localization_To_Derived_Spectra}
 
-For a smooth function $a$ on a manifold $M$, put
-$D(a)=\{x\in M:a(x)\neq0\}$. The smooth localization satisfies
+Even for an ordinary manifold $M$, passing to an open subset
+changes the ring of functions in a way that is easy to underestimate.
+On the punctured line, for instance, we can apply any smooth
+function to $1/x$, obtaining functions such as $\exp(1/x^2)$
+that we would miss by algebraic localization. Recall from
+\Cref{prop:Smooth_Localization} how smooth localization accounts
+for all these functions. For $a\in\Cinfty(M)$ we introduce a new
+coordinate $y$ and impose the equation $ya(x)=1$. Its solutions
+form the graph of $1/a$ over the open set where $a$ is nonzero,
+giving
 \[
- \Cinfty(M)[a^{-1}]\cong\Cinfty(D(a)).
+  \Cinfty(M)[a^{-1}]\cong\Cinfty(D(a)),\qquad
+  D(a)=\{x\in M\mid a(x)\neq0\}.
 \]
-One way to see this is to identify $D(a)$ with the graph of $1/a$ in
-$M\times\R$. This graph is the transverse zero locus of
-$ya(x)-1$, so adjoining a smooth inverse to $a$ gives precisely its
-function ring.
-
-Smooth localization is larger than algebraic localization of the underlying
-ring. For instance, $\Cinfty(\R)[x^{-1}]$ contains the smooth function
-$\exp(1/x^2)$ on the punctured line. It is not a fraction $g(x)/x^n$
-with $g$ smooth on all of $\R$: multiplication by any power of $x$
-leaves its divergence at zero. Smooth functional calculus is part of
-the localization.
-
-Let now $A$ be an animated $\Cinfty$-ring and $a\in\pi_0A$.
+The same description by a single equation makes sense when $a$
+is a function on a derived manifold.
 
 \begin{definition}
-\label[definition]{def:Derived_Localization}
-The smooth localization $A[a^{-1}]$ is initial among animated
-$\Cinfty$-rings under $A$ in which the image of $a$ is invertible in $\pi_0$.
+  \label[definition]{def:Derived_Localization}
+  Let $A$ be an animated $\Cinfty$-ring and $a\in\pi_0A$. The
+  \emph{smooth localization} $A[a^{-1}]$ is initial among animated
+  $\Cinfty$-rings under $A$ in which the image of $a$ is invertible
+  in $\pi_0$.
 \end{definition}
 
-Choose a representative of $a$, hence a map $\Cinfty(\R)\to A$.
-The localization is the pushout
+Choosing a representative of $a$ gives the top map in the square
 \[
- \begin{tikzcd}
- \Cinfty(\R)\rar\dar\drar[pushout]&A\dar\\
- \Cinfty(\R\setminus\{0\})\rar&A[a^{-1}].
- \end{tikzcd}
+  \begin{tikzcd}
+    \Cinfty(\R)\rar\dar\drar[pushout]&A\dar\\
+    \Cinfty(\R\setminus\{0\})\rar&A[a^{-1}].
+  \end{tikzcd}
 \]
-The universal property makes the result independent of this choice.
+To see why this is a pushout, recall that the projection of
+the hyperbola $xy=1$ onto the $x$-axis identifies it with the
+punctured line. Since the equation is transverse, this description
+also exhibits the punctured line as a derived zero locus. Thus,
+given a map $A\to B$, an extension to the pushout specifies an
+element $y$ of the underlying anima of $B$ together with a path
+from $ay$ to $1$, where we also write $a$ for its image in $B$
+(\Cref{sec:Equality_As_Structure}). In other words, the space of
+extensions is the fiber over $1$ of
+\[
+  B(\R)\xrightarrow{\ \cdot a\ } B(\R).
+\]
+The existence of a point in this fiber forces $a$ to be a unit
+in $\pi_0B$. Conversely, if $a$ is a unit in $\pi_0B$, multiplication
+by any representative of its inverse gives a homotopy inverse
+to the displayed map, so the fiber is contractible.
+
+This verifies the universal property and shows in particular that
+the result is independent of the representative of $a$. If $A$
+is finitely presented, so is its localization, since both rings
+on the left are compact by
+\Cref{cor:Manifold_Function_Ring_Animated_Compact} and compact
+objects are closed under finite colimits.
 
 \begin{theorem}[Homotopy groups of smooth localizations]
-\label[theorem]{thm:Homotopy_Groups_Smooth_Localization}
-There are natural isomorphisms
-\[
- \pi_0(A[a^{-1}])\cong(\pi_0A)[a^{-1}],\qquad
- \pi_i(A[a^{-1}])
- \cong\pi_i(A)\otimes_{\pi_0A}(\pi_0A)[a^{-1}].
-\]
-The smooth localization of the ordinary ring $\pi_0A$ is flat as
-a module over its underlying ring.
+  \label[theorem]{thm:Homotopy_Groups_Smooth_Localization}
+  Write $B=\pi_0A$. The ordinary smooth localization $B[a^{-1}]$
+  is flat over the underlying ring of $B$, and we have
+  \[
+    \pi_0(A[a^{-1}])\cong B[a^{-1}],\qquad
+    \pi_i(A[a^{-1}])\cong\pi_i(A)\otimes_B B[a^{-1}]
+    \quad(i>0).
+  \]
 \end{theorem}
 
-The homotopy-group formula is
-\citet[Proposition~4.1.3.13]{Steffens_Derived_Differential_Geometry}.
-The tensor product in it is an ordinary module tensor product. To see
-flatness, put $B=\pi_0A$. First suppose $B=P/I$ with $P=\Cinfty(\R^n)$.
-Choose a lift of $a$ to $P$ and let $U$ be its cozero set. Localizing
-the quotient imposes the same relations on $\Cinfty(U)$, so
-\[
- B[a^{-1}]\cong\Cinfty(U)/I\Cinfty(U)
-             \cong B\otimes_P\Cinfty(U).
-\]
-The last tensor product is algebraic. Since $\Cinfty(U)$ is flat over
-$P$ by \cite[Lemma~4.1.3.12]{Steffens_Derived_Differential_Geometry},
-base change gives flatness over $B$.
-
-For general $B$, take its filtered union of finitely generated
-$\Cinfty$-subrings $B_i$ containing $a$. The universal property of
-localization gives $B[a^{-1}]\cong\operatorname{colim}_i B_i[a^{-1}]$,
-also on underlying rings since all smooth operations have finite arity.
-For any ordinary $B$-module $M$ this gives
-\[
- M\otimes_B B[a^{-1}]
- \cong \operatorname{colim}_i \bigl(M\otimes_{B_i} B_i[a^{-1}]\bigr).
-\]
-Indeed, every scalar in a balancing relation on the left belongs to
-some $B_i$, and every finite collection of such relations holds at a
-common stage. Each functor on the right preserves injections by the
-finitely generated case. Filtered colimits preserve injections, proving
-flatness. This is the filtered-colimit reduction in the proof of
+The first formula follows by applying $\pi_0$ to the pushout.
+We quote the higher homotopy calculation from
 \cite[Proposition~4.1.3.13]{Steffens_Derived_Differential_Geometry}.
+The tensor product here is the ordinary tensor product of modules.
+We return to flatness in \Cref{sec:Flatness_Smooth_Localization}.
 
-The corresponding relative cotangent complex vanishes:
-\[
- \mathbb L_{A[a^{-1}]/A}\cong0.
-\]
-Indeed, put $P=\Cinfty(\R)$ and $Q=\Cinfty(\R\setminus\{0\})$.
-By \Cref{prop:Cotangent_Complex_Manifold}, the map
-$\mathbb L_P\otimes_P Q\to\mathbb L_Q$ restricts one-forms. It sends the
-basis $dt$ to $dt|_{\R\setminus\{0\}}$, a basis of $\mathbb L_Q$.
-Its cofiber $\mathbb L_{Q/P}$ therefore vanishes. Base change along the
-pushout defining $A[a^{-1}]$ proves the claim, also stated in
-\cite[Corollary~5.1.0.14]{Steffens_Derived_Differential_Geometry}.
-By transitivity,
-\begin{equation}\label{eq:Cotangent_Complex_Localizes}
- \mathbb L_{A[a^{-1}]}\cong\mathbb L_A\otimes_A A[a^{-1}].
-\end{equation}
-This is the compatibility needed to regard cotangent complexes as local
-geometric objects.
+\begin{example}[Restricting the crossing]
+  In \Cref{fig:Two_Families_Derived_Fibers} we drew the crossing
+  $tu=0$ as a family over the $t$-axis. Let us remove the fiber
+  over the origin by inverting $t$. The ring of functions
+  $A=K_{\Cinfty(\R^2)}(tu)$ on the total space is discrete, since
+  multiplication by $tu$ is injective on smooth functions by
+  density of the complement of the crossing. Thus the theorem gives
+  \[
+    A[t^{-1}]\cong\Cinfty(\{t\neq0\})/(tu)
+      =\Cinfty(\{t\neq0\})/(u)\cong\Cinfty(\R\setminus\{0\}).
+  \]
+  Geometrically, we can solve for $u$ everywhere on this open
+  subset and are left with the punctured $t$-axis. It is worth
+  comparing this with the calculation of the fiber we removed
+  (\Cref{ex:Crossing_Derived_Fibers}). Setting $t=0$ makes $tu$
+  vanish identically, so along the entire $u$-axis the Koszul
+  generator survives as a class in degree one.
+\end{example}
 
-\section{The spectrum and its structure sheaf}
+At any point of an open subset of a manifold we can calculate
+tangent vectors using curves in the open subset, since any curve
+through the point stays in it for sufficiently small time. For
+derived manifolds the analogous assertion holds for the entire
+cotangent complex, as we can see by returning to the punctured line.
 
-Assume $A$ is finitely presented as an animated $\Cinfty$-ring.
-Its spectrum has underlying set
-\[
- |\Spec A|=\Hom_{\Cinfty\text{-rings}}(\pi_0A,\R).
-\]
-These are real points, not arbitrary prime ideals of an underlying
-commutative ring. A point determines a maximal ideal with residue field
-$\R$, namely the kernel of its evaluation map. The evaluation map
-is the useful datum in smooth geometry.
-
-For $a\in\pi_0A$, the subsets
-\[
- D(a)=\{x:x(a)\neq0\}
-\]
-form a basis for a topology, since $D(a)\cap D(b)=D(ab)$.
-If $\pi_0A=\Cinfty(\R^n)/I$, evaluation identifies this topological
-space with the common zero set $Z(I)\subseteq\R^n$, with its subspace
-topology. To check the topology, bump functions give basic
-neighbourhoods inside any prescribed Euclidean open set.
-
-\begin{construction}[Derived spectrum]
-\label[construction]{con:Derived_Spectrum}
-The derived spectrum is
-\[
- \Spec A=(|\Spec A|,\mathcal O_{\Spec A}),
-\]
-where the sheaf of animated $\Cinfty$-rings is obtained from smooth
-localizations. In the finite-presentation setting,
-\[
- \mathcal O_{\Spec A}(D(a))\cong A[a^{-1}].
-\]
-The local ring at $x$ is the filtered colimit of these localizations
-over basic neighbourhoods of $x$.
-\end{construction}
-
-The assertion that these assignments have the required sheaf and
-reconstruction properties is a theorem about $\Cinfty$-rings.
-It is part of the affine comparison
-\cite[Section~4.1.3, especially Corollary~4.1.3.34 and Remark~4.1.3.35]
-{Steffens_Derived_Differential_Geometry}.
-For unrestricted $\Cinfty$-rings one must take care with sheafification
-and reconstruction; finite presentation is the class used here.
-
-The term \emph{locally animated $\Cinfty$-ringed space} means that
-$\pi_0$ of every stalk is a local $\Cinfty$-ring. At $x$ its residue map
-is evaluation in $\R$. The higher homotopy modules remain in the stalk.
-A stalk belongs to a point; the values on basic opens are the
-localizations before taking that colimit.
-
-For an ordinary manifold, the construction recovers its familiar
-ringed space:
-\[
- \Spec\Cinfty(M)\cong(M,\Cinfty_M).
-\]
-Real homomorphisms are evaluations at points, the basic opens give
-the manifold topology, and the localization formula identifies the
-structure sheaf with smooth functions.
-
-The examples from \Cref{chap:Derived_Zero_Loci_And_Tangent_Complexes} now have an explicit topological meaning.
-The spectra of $\R$, $\R[\varepsilon]/(\varepsilon^2)$, and
-$\R[e]$ with $|e|=1$, $de=0$, all have one point.
-Their structure sheaves differ. The second has nilpotents in degree zero;
-the third has a nonzero homotopy group in degree one.
-
-\section{Derived schemes and quasi-smoothness}
-
-The spectrum construction supplies affine objects and their open subsets.
-We can therefore define locally affine objects, then use the cotangent
-complex to single out those that should admit local presentations by
-vector bundle sections.
-
-An open subset $V\subseteq|X|$ of a locally ringed object defines
-an open subobject $(V,\mathcal O_X|_V)$. In particular,
-\[
- \Spec A[a^{-1}]
- \cong(D(a),\mathcal O_{\Spec A}|_{D(a)}).
-\]
-Thus algebraic localization becomes geometric open restriction.
-
-\begin{definition}
-\label[definition]{def:Derived_Cinfty_Scheme}
-A derived $\Cinfty$-scheme locally of finite presentation is a locally
-animated $\Cinfty$-ringed space with an open cover by spectra of
-finitely presented animated $\Cinfty$-rings.
-\end{definition}
-
-The affine objects in this definition are exactly the derived manifolds
-of the universal-property convention in \Cref{chap:From_Smooth_Algebra_To_Derived_Manifolds}:
-\[
- \mathrm{DMfd}\simeq
- \bigl(\operatorname{Alg}_{\Cinfty}(\An)^{\mathrm{fp}}\bigr)^{\mathrm{op}}.
-\]
-In particular, an ordinary manifold is affine in this sense.
-Affineness does not mean that it is a single Euclidean coordinate chart.
-For example, $S^1=\Spec\Cinfty(S^1)$ is affine.
-Allowing locally affine objects supplies the category in which
-open gluing can be performed.
-
-The classical truncation is
-\[
- t_0X=(|X|,\pi_0\mathcal O_X).
-\]
-It keeps the topology and removes higher homotopy from the structure
-sheaf. It can still contain nilpotents. Thus classical truncation and
-the underlying zero set are different operations.
-
-Cotangent complexes restrict by
-\Cref{eq:Cotangent_Complex_Localizes}, so they glue over affine opens.
-A module over an animated ring $A$ is \emph{perfect} if it is a retract
-of a finite construction by cofibers from shifts of finite sums of $A$.
-For an ordinary ring this is equivalent to having a bounded complex
-of finitely generated projective modules as a presentation. Perfection
-on a derived scheme is checked on its affine opens. A module has Tor-amplitude
-in $[a,b]$ if tensoring with any discrete module produces homology
-only in degrees $a,\ldots,b$.
-This condition concerns derived tensor products; it is stronger than
-merely locating the homology of the original complex.
-
-\begin{definition}[Quasi-smoothness]
-\label[definition]{def:Quasi_Smooth_Derived_Cinfty_Scheme}
-A derived $\Cinfty$-scheme locally of finite presentation is
-\emph{quasi-smooth} if its cotangent complex is perfect of
-Tor-amplitude contained in $[0,1]$.
-For a morphism, the same definition uses the relative cotangent complex.
-\end{definition}
-
-Perfection and Tor-amplitude can be checked locally.
-A two-term complex of finite-rank vector bundles in degrees $1,0$
-has this amplitude. The cotangent calculation of \Cref{chap:Stable_Linearization_And_Tangent_Complexes} therefore
-proves that every derived zero locus of a section of a finite-rank
-bundle is quasi-smooth.
-
-For a perfect complex the amplitude condition can also be tested on
-residue fields. Consequently, at each real point of a quasi-smooth
-object its tangent complex has homology only in degrees $0,-1$.
-The bundle presentation of the cotangent complex, rather than just
-a dimension count at individual points, is the local structure behind
-this assertion.
-
-\section{Local presentations by Kuranishi charts}
-\label[section]{sec:Kuranishi_Charts_As_Presentations}
-
-The cotangent calculation already shows that a vector bundle zero locus
-is quasi-smooth. The local normal-form theorem supplies the converse.
-We first specify what data is included in a chart.
-
-\begin{definition}[Kuranishi chart]
-\label[definition]{def:Kuranishi_Chart}
-A Kuranishi presentation is a triple $(U,E,s)$ consisting of a
-finite-dimensional manifold, a finite-rank vector bundle on it,
-and a smooth section. Its associated derived object is
-$Z^{\mathrm{der}}(s)$.
-A Kuranishi chart for $X$ also includes an identification of this
-derived zero locus with an open subobject of $X$.
-\end{definition}
-
-This usage concerns charts without isotropy, boundary, or corners.
-It is the local presentation needed in the representability proof.
-A choice of charts alone does not specify any of the more elaborate
-global notions called Kuranishi structures in the literature.
-
-\begin{theorem}[Local zero-locus form]
-\label[theorem]{thm:Local_Zero_Locus_Form}
-A derived $\Cinfty$-scheme locally of finite presentation is
-quasi-smooth if and only if it admits an open cover by Kuranishi charts.
-\end{theorem}
-
-The forward implication is the substantive normal-form theorem. For
-affine objects it holds globally.
-
-\begin{theorem}[Global normal form for derived manifolds]
-\label[theorem]{thm:Global_Normal_Form_Affine}
-A derived manifold is quasi-smooth if and only if it is isomorphic to
-the derived zero locus $Z^{\mathrm{der}}(s)$ of a section $s$ of a
-vector bundle $E$ over an open subset $U\subseteq\R^n$.
-\end{theorem}
-
-This is \citet[Proposition~5.1.1.11 and Corollary~5.1.1.13]
-{Steffens_Derived_Differential_Geometry}. A derived manifold in
-$\mathrm{DMfd}$ is affine and its animated ring of functions is finitely
-presented, which supplies the finiteness hypothesis. Its underlying topological
-space may be noncompact. Applying the theorem on affine opens
-proves the local form of \Cref{thm:Local_Zero_Locus_Form}. The reverse
-implications are the cotangent calculation. In particular, a
-quasi-smooth derived manifold can always be treated as a single
-Kuranishi chart.
-
-The proof begins by choosing generators for the ring, giving an
-ambient smooth affine object. The relative cotangent complex describes
-its equations. The amplitude assumption implies that the shifted
-relative cotangent complex is a finite projective module, which can
-be extended to a vector bundle on an ambient neighbourhood.
-Lifting the relations then produces a section of that bundle.
-A cotangent criterion identifies its derived zero locus with the
-original object. This explains the role of the amplitude assumption;
-the extension and comparison theorems in this argument are quoted.
-
-At a point of a chart, the tangent complex is
-$[T_xU\to E_x]$, and the virtual dimension is
-$\dim U-\operatorname{rank}E$. Quasi-smoothness permits both singular
-classical truncations and nonzero higher homotopy. The zero locus of
-$x^2$ illustrates the first, and a zero equation illustrates the second.
-
-\section{Changing a presentation}
-
-The quotient rings, Koszul algebras, and tangent complexes calculated
-earlier distinguish different geometric objects. We now use those
-calculations to recognize changes of equations that preserve an object.
-
-Let $f\colon U\to\R^r$, and define
-\[
- f'\colon U\times\R^q\longrightarrow\R^r\times\R^q,
- \qquad f'(x,y)=(f(x),y).
-\]
-The additional equation forces the additional variable to zero.
-
-\begin{proposition}[Stabilization]
-\label[proposition]{prop:Stabilization_Kuranishi_Chart}
-Projection onto $U$ induces an isomorphism
-$Z^{\mathrm{der}}(f')\cong Z^{\mathrm{der}}(f)$.
+\begin{proposition}[Restriction of the cotangent complex]
+  \label[proposition]{prop:Cotangent_Localization}
+  We have $\mathbb L_{A[a^{-1}]/A}\cong0$ and hence
+  \begin{equation}\label{eq:Cotangent_Complex_Localizes}
+    \mathbb L_A\otimes_A A[a^{-1}]\cong\mathbb L_{A[a^{-1}]}.
+  \end{equation}
 \end{proposition}
 
 \begin{proof}
-The second factor is the derived zero locus of the identity of $\R^q$.
-That map is transverse to zero, so its zero locus is the ordinary point.
-Pasting pullbacks gives the stated isomorphism.
-Equivalently, the new Koszul generators satisfy $de'_j=y_j$.
-Evaluation at $y=0$, $e'=0$ removes an acyclic Koszul resolution.
+  Put $P=\Cinfty(\R)$ and $Q=\Cinfty(\R\setminus\{0\})$.
+  By \Cref{prop:Cotangent_Complex_Manifold}, the map
+  $\mathbb L_P\otimes_P Q\to\mathbb L_Q$ restricts one-forms.
+  It takes the basis $dx$ to the basis given by its restriction.
+  Its cofiber $\mathbb L_{Q/P}$ therefore vanishes. Base change
+  in the localization square gives $\mathbb L_{A[a^{-1}]/A}\cong0$,
+  and transitivity gives \eqref{eq:Cotangent_Complex_Localizes}
+  (\Cref{thm:Cotangent_Complex_Base_Change,thm:Cotangent_Complex_Transitivity}).
 \end{proof}
 
-For example, $x^2$ and $(x^2,y)$ give the same derived object.
-Their tangent presentations differ by
-$[\R\xrightarrow1\R]$, an acyclic summand.
-Both ambient dimension and the number of equations increase by one,
-leaving virtual dimension unchanged.
+\section{From affine spectra to derived schemes}
 
-Changing a bundle frame likewise changes the list of equations
-without changing the object. If $g(x)$ is an invertible matrix of
-smooth functions, then $f$ and $g f$ present isomorphic derived zero loci.
-Explicitly, the map from the Koszul algebra for $gf$ to that for $f$
-sends its generator $e'_i$ to $\sum_jg_{ij}e_j$.
-The inverse matrix gives the inverse dg-algebra map.
-The intrinsic bundle model with differential $\iota_s$ makes this
-independence immediate.
+To speak of a chart around a point of $X$ we need to know both
+which points are near it and which functions are defined on a
+neighborhood. For an ordinary manifold we recovered the topology
+from the sets on which a smooth function is nonzero. We can do
+the same for $X$ and then use localization to recover the functions
+on these sets.
 
-In contrast, $x$ and $(x,0)$ have the same ordinary zero set but
-different derived zero loci. The extra zero equation contributes a
-degree-minus-one tangent direction and a degree-one homotopy class of functions.
-Nor does equality of tangent complexes suffice: $x^2$ and $x^3$
-have the same tangent complex at zero but distinct classical
-function rings. Comparisons of charts must respect their equations.
-
-\section{Further remarks and exercises}
-
-Two refinements of the chart description will recur later: removing
-transverse directions makes a chart minimal at a point, while a
-nontrivial obstruction bundle shows what local frames can conceal.
-
-A useful refinement makes a chart minimal at a chosen point.
-Suppose $f\colon U\subseteq\R^n\to\R^r$ vanishes at $x$ and $d_xf$
-has rank $q$. After a linear change of the equations, that is, of the
-basis of $\R^r$, $q$ components of $f$ have independent differentials. The inverse function theorem
-allows these components to be used as coordinates $y\in\R^q$.
-Writing the remaining coordinates as $z$, the map becomes
+Let $A$ be a finitely presented animated $\Cinfty$-ring. Its real
+points form the set
 \[
- (y,z)\longmapsto(y,g(y,z)).
+  |\Spec A|=\Hom_{\Cinfty\text{-rings}}(\pi_0A,\R).
 \]
-Hadamard's lemma gives a smooth matrix $H$ with
-$g(y,z)=g(0,z)+H(y,z)y$.
-An invertible change of equation generators subtracts $H(y,z)y$,
-giving $(y,g(0,z))$. Stabilization now removes the coordinates $y$.
+We give it the topology with basis the sets
+$D(a)=\{x\mid x(a)\neq0\}$ for $a\in\pi_0A$, called
+\emph{principal opens}. Since $D(1)$ is the whole space and
+$D(a)\cap D(b)=D(ab)$, these sets do form a basis. A particularly
+useful feature of smooth functions is that even an arbitrary
+union of principal opens is principal.
 
-The resulting local chart is the zero locus of
+\begin{lemma}[Every open in an affine spectrum is principal]
+  \label[lemma]{lem:Open_Affine_Spectrum_Principal}
+  Every open subset of $|\Spec A|$ is of the form $D(a)$.
+\end{lemma}
+
+\begin{proof}
+  Writing $\pi_0A=\Cinfty(\R^n)/I$, we can identify the real points
+  with $Z(I)\subseteq\R^n$ by evaluation
+  (\Cref{prop:Real_Points_Of_Quotient}). The $D(a)$ are precisely
+  the relatively open subsets of $Z(I)$. Indeed, each $D(a)$ is
+  relatively open, and given an open $W\subseteq\R^n$ we may take
+  for $a$ the class of a smooth function with cozero set $W$
+  (\Cref{lem:Open_Subset_Cozero_Locus}), so that $D(a)=W\cap Z(I)$.
+\end{proof}
+
+Before using this observation to define the structure sheaf,
+let us specify the category in which our spectra will live.
+A \emph{locally animated $\Cinfty$-ringed space} is a space $X$
+with a sheaf $\mathcal O_X$ of animated $\Cinfty$-rings such
+that $\pi_0(\mathcal O_{X,x})$ is local with residue field $\R$
+at every point $x$. A morphism consists of a continuous map
+$h\colon X\to Y$ and a map of sheaves
+$h^{-1}\mathcal O_Y\to\mathcal O_X$ inducing local maps on
+$\pi_0$ of the stalks.
+
+\begin{construction}[Derived spectrum]
+  \label[construction]{con:Derived_Spectrum}
+  The \emph{derived spectrum} of $A$ is the pair
+  \[
+    \Spec A=(|\Spec A|,\mathcal O_{\Spec A}),\qquad
+    \mathcal O_{\Spec A}(D(a))\cong A[a^{-1}].
+  \]
+  For $D(b)\subseteq D(a)$ the restriction map is the further
+  localization $A[a^{-1}]\to A[(ab)^{-1}]\cong A[b^{-1}]$.
+\end{construction}
+
+Here we have tacitly assumed that two functions with the same
+cozero set give the same localization and that compatible local
+functions glue. Both assertions are part of the following theorem.
+
+\begin{theorem}[Affine comparison]
+  \label[theorem]{thm:Affine_Comparison_Smooth_Spectra}
+  For a finitely presented animated $\Cinfty$-ring $A$ the
+  localization $A[a^{-1}]$ depends only on the open $D(a)$,
+  and these localizations form a sheaf of animated $\Cinfty$-rings.
+  The resulting functor $\Spec$ from the opposite of the category
+  of such rings to locally animated $\Cinfty$-ringed spaces is
+  fully faithful, with inverse on its image given by global
+  sections.
+\end{theorem}
+
+For the ordinary construction see
+\cite[Sections~2.2 and~3.1]{Joyce_Introduction_Cinfty_Schemes}.
+The affine comparison in
+\cite[Proposition~4.1.3.33, Corollary~4.1.3.34 and Remark~4.1.3.35]
+{Steffens_Derived_Differential_Geometry} applies to almost finitely
+presented rings. Our compact rings satisfy this hypothesis, since
+mapping out of them preserves filtered colimits even without a
+truncation bound. In Steffens's terminology they are therefore
+\emph{fair}. For arbitrary animated $\Cinfty$-rings sheafification
+can change the global sections, whereas here we simply have
+$\mathcal O(\Spec A)\cong A[1^{-1}]\cong A$.
+
+We can see the locality assertion directly. The stalk at $x$ is
 \[
- \kappa\colon\R^{n-q}\supseteq V\longrightarrow\R^{r-q},
- \qquad\kappa(z)=g(0,z),
+  A_x\cong\operatorname*{colim}_{D(a)\ni x}A[a^{-1}],
 \]
-with $d\kappa$ zero at the chosen point.
-Its source tangent and target identify with
-$\ker d_xf$ and $\operatorname{coker}d_xf$.
-These identifications use choices; the derived object they present is
-the original open neighbourhood. The analytic reduction of an elliptic
-equation will produce a chart of this kind from an initially
-infinite-dimensional problem.
+where the maps go from larger to smaller neighborhoods. Evaluation
+at $x$ gives a residue map $\pi_0(A_x)\to\R$, and a germ with
+nonzero value at $x$ is already invertible on a sufficiently small
+neighborhood of $x$. Hence the kernel of evaluation is the unique
+maximal ideal.
 
-\begin{example}[An obstruction bundle with no global frame]
-Let $L\to S^1$ be the M\"obius line bundle and form
-$X=S^1\times_L S^1$ using two zero sections.
-The intrinsic Koszul algebra is the exterior algebra of $L^\vee$
-with zero differential. Therefore
+For a manifold $M$ we recover $\Spec\Cinfty(M)\cong(M,\Cinfty_M)$.
+Indeed its real points are evaluations, every open is a cozero set
+and smooth localization gives exactly the smooth functions there
+(\Cref{cor:Recovering_Manifolds,lem:Open_Subset_Manifold_Cozero,prop:Smooth_Localization}).
+More generally, on any affine spectrum the universal property of
+localization identifies
 \[
- \pi_0\mathcal O_X=\Cinfty_{S^1},\qquad
- \pi_1\mathcal O_X=\Gamma(-,L^\vee).
+  \Spec(A[a^{-1}])\cong(D(a),\mathcal O_{\Spec A}|_{D(a)}).
 \]
-Each trivializing open gives a single zero equation. On overlaps the
-generator changes by the transition function of $L^\vee$.
-There is no globally nonvanishing generator, although the derived
-self-intersection is defined globally.
+Indeed, on points this selects the evaluations for which $a$ is
+nonzero, and on functions we need only localize again. Under a map
+induced by $A\to B$ the inverse image of $D(a)$ is the cozero set
+of the image of $a$ in $\pi_0B$, and the resulting square of
+spectra is a pullback.
 
-After restriction to the classical circle, the tangent complex is
-$[TS^1\xrightarrow0 L]$. Its obstruction sheaf remembers the
-nontrivial line bundle. This shows why vector bundles, rather than only
-fixed vector spaces of equations, naturally occur in Kuranishi charts.
+We can therefore glue affine spectra along open subsets just as
+we glue coordinate charts of a manifold.
+
+\begin{definition}
+  \label[definition]{def:Derived_Cinfty_Scheme}
+  A \emph{derived $\Cinfty$-scheme locally of finite presentation}
+  is a locally animated $\Cinfty$-ringed space with an open cover by
+  spectra of finitely presented animated $\Cinfty$-rings.
+  Its \emph{classical truncation} is
+  $t_0X=(|X|,\pi_0\mathcal O_X)$, where $\pi_0$ denotes the
+  homotopy sheaf.
+\end{definition}
+
+\begin{example}[Three structures on a point]
+  \label[example]{ex:Three_Structures_On_Point}
+  Even when the underlying space consists of a single point $p$,
+  we can lose information in two successive steps, first by taking
+  the classical truncation and then by remembering only the real
+  points. To see the difference, compare the ordinary point, the
+  double point $D$ and the self-intersection
+  $P=*\times_\R^{\mathrm{der}}*$. The calculations of
+  \Cref{sec:Redundant_Equations,sec:Linearizing_Derived_Pullbacks}
+  give the following table.
+  \[
+    \begin{array}{c@{\quad}cccc}
+      \toprule
+      X & \pi_0\mathcal O(X) & \pi_1\mathcal O(X)
+        & H_0(\mathbb T_pX) & H_{-1}(\mathbb T_pX)\\
+      \midrule
+      * & \R & 0 & 0 & 0\\
+      D & \R[\varepsilon]/(\varepsilon^2) & 0 & \R & \R\\
+      P & \R & \R & 0 & \R\\
+      \bottomrule
+    \end{array}
+  \]
+  In the last row we have viewed $P$ as the zero locus of the
+  zero section of a line over a point, so its tangent complex is
+  $[0\to\R]$. Although $D$ and $P$ both have an obstruction line,
+  only $P$ has functions in degree one. Thus classical truncation
+  turns $P$ into an ordinary point while preserving $D$, whose
+  nilpotent function $\varepsilon$ becomes invisible when we
+  evaluate at the unique real point.
 \end{example}
 
-\begin{exercise}
-Show that the derived zero locus of $(x,xy)\colon\R^2\to\R^2$
-is locally, and in this case globally, the product of a line and
-the derived zero locus of the zero map from a point to $\R$.
+By \Cref{cor:Derived_Manifolds_Animated_Cinfty_Rings} we have
+\[
+  \mathrm{DMfd}\simeq\operatorname{Alg}_{\Cinfty}(\An)_{\mathrm{fp}}\catop .
+\]
+With our conventions a \emph{derived manifold} is thus a single
+affine spectrum of the kind used in the definition. Even $S^1$ is
+affine since it is $\Spec\Cinfty(S^1)$, but already the simple
+gluing below takes us outside the affine case.
+
+\begin{example}[The line with two origins]
+  \label[example]{ex:Doubled_Line_Scheme}
+  Glue two copies of $\Spec\Cinfty(\R)$ along $D(x)$ by the
+  identity, leaving their origins $0_1$ and $0_2$ distinct.
+  Every neighborhood of $0_1$ meets every neighborhood of $0_2$,
+  since both contain all sufficiently small nonzero real numbers.
+  This space cannot be affine, as every affine spectrum under
+  consideration embeds topologically in some $\R^n$ by the proof
+  of \Cref{lem:Open_Affine_Spectrum_Principal}.
+
+  \begin{center}
+    \begin{tikzpicture}[>=stealth]
+      \foreach \x in {-4,-3.5,-3,-2.5,-2,-1.5,-1,-.5,.5,1,1.5,2,2.5,3,3.5,4}
+        \draw[gray,densely dashed] (\x,0)--(\x,1.22);
+      \foreach \y in {0,1.22}
+        \draw[<->] (-4.45,\y)--(4.45,\y);
+      \draw[blue,very thick] (-1.35,1.22)--(1.35,1.22);
+      \draw[red!75!black,very thick] (-1.85,0)--(1.85,0);
+      \fill[blue] (0,1.22) circle (2pt) node[above] {$0_1$};
+      \fill[red!75!black] (0,0) circle (2pt) node[below] {$0_2$};
+    \end{tikzpicture}
+  \end{center}
+
+  The dashed lines indicate some of the identifications on the
+  punctured line. A global function is a pair of smooth functions
+  agreeing there, and by continuity they agree also at zero.
+  Consequently the ring of global functions is just $\Cinfty(\R)$.
+  If we tried to reconstruct the space by taking the spectrum of
+  this ring, we would identify the two origins.
+\end{example}
+
+\section{Recognizing a zero locus from its cotangent complex}
+\label[section]{sec:Kuranishi_Charts_As_Presentations}
+
+If $X$ is covered by affine spectra, the cotangent complexes on
+these spectra agree on overlaps by \eqref{eq:Cotangent_Complex_Localizes}
+and hence glue to a cotangent complex $\mathbb L_X$ on $X$.
+In particular, we can ask whether $\mathbb L_X$ has the property
+we found at the end of
+\Cref{chap:Stable_Linearization_And_Tangent_Complexes} for the
+derived zero locus of a section. In local coordinates and a bundle
+frame its presentation has just two terms, one for the equations
+and one for the coordinates.
+
+By \Cref{prop:Perfect_Cotangent_Complex} the cotangent complex
+on every affine open $\Spec A$ is already perfect, meaning that
+it is a retract of a module built from finitely many shifts of
+$A$ by finite sums and cofibers. To express the restriction on the
+degrees we recall why we tested the complex on discrete modules.
+
+\begin{definition}
+  \label[definition]{def:Quasi_Smooth_Derived_Cinfty_Scheme}
+  An $A$-module $P$ has \emph{Tor-amplitude in $[a,b]$} if
+  \[
+    H_i(P\otimes_A N)=0\qquad\text{for }i\notin[a,b]
+  \]
+  for every discrete $A$-module $N$. The tensor product is derived.
+
+  A derived $\Cinfty$-scheme locally of finite presentation is
+  \emph{quasi-smooth} if its cotangent complex is perfect of
+  Tor-amplitude in $[0,1]$. We check these conditions locally on
+  affine opens. For a morphism we use the relative cotangent
+  complex.
+\end{definition}
+
+\begin{example}[A generator in degree one or two]
+  For the derived self-intersection of the origin in $\R$ we have
+  $A=\R[e]$ with $|e|=1$ and $\mathbb L_A\cong A[1]$.
+  In particular $H_2(\mathbb L_A)\cong\R$, generated by $e\,de$.
+  Nevertheless $\mathbb L_A\otimes_A N\cong N[1]$ for every
+  discrete module $N$, so $\Spec A$ is quasi-smooth. For the free
+  algebra on a generator of degree two in
+  \Cref{ex:Degree_Two_Tangent} we get $N[2]$ instead.
+  Taking $N=\R$ rules out quasi-smoothness.
+\end{example}
+
+The definition asks us to tensor with every discrete module,
+whereas the tangent complex at a point only tells us what happens
+when we tensor with the residue field of that point. For perfect
+modules these tests suffice. The idea is to cancel pairs of terms
+in a complex whenever the differential identifies one of them
+with a summand of the other, as in
+\Cref{sec:Complexes_And_Derived_Category}. The issue is to make
+these cancellations simultaneously at all points.
+
+\begin{lemma}[Testing Tor-amplitude at real points]
+  \label[lemma]{lem:Amplitude_Real_Fibers}
+  Let $A$ be a finitely presented animated $\Cinfty$-ring and $P$
+  a perfect $A$-module. If $P\otimes_A\R$ has homology in $[a,b]$
+  for every real point $A\to\R$, then $P$ has Tor-amplitude in $[a,b]$.
+\end{lemma}
+
+\begin{proof}
+  Put $B=\pi_0A$. Since every discrete module $N$ is a $B$-module,
+  \[
+    P\otimes_A N\cong(P\otimes_A B)\otimes_B N.
+  \]
+  The perfect complex $P\otimes_A B$ is represented by a bounded
+  complex $C$ of finite projective $B$-modules. We will split off
+  contractible summands until only degrees $a,\ldots,b$ remain.
+
+  First, an element $h$ of $B$ which is nonzero at every real point
+  is a unit. Indeed, write $B=\Cinfty(\R^n)/(g_1,\ldots,g_m)$
+  and lift $h$ to $\widetilde h$. Then
+  $\widetilde h^2+\sum_i g_i^2$ is everywhere positive on $\R^n$,
+  so its image $h^2$ is invertible in $B$.
+
+  Consequently a map $u\colon F\to G$ between finite projective
+  $B$-modules that is injective on every real fiber has a left
+  inverse. For free modules, the matrix $M$ of $u$ has full column
+  rank at every real point. Thus $\det(M^{\mathsf T}M)$ is a unit
+  and $(M^{\mathsf T}M)^{-1}M^{\mathsf T}$ is a left inverse.
+  In general choose $F'$ with $F\oplus F'$ finite free. Apply the
+  free case to $u\oplus 1_{F'}$ followed by a split inclusion
+  of $G\oplus F'$ into a finite free module, then project back
+  to $F$. Dually, a map surjective on real fibers has a right inverse.
+
+  If the highest nonzero term of $C$ lies above $b$, its outgoing
+  differential is injective on every real fiber by the homology
+  assumption. A left inverse splits off that term together with
+  its image in the next degree. Likewise, if the lowest term lies
+  below $a$, the differential onto it has a right inverse.
+  Repeating these cancellations gives the desired complex. Its
+  terms are projective, so tensoring with $N$ now proves the claim.
+\end{proof}
+
+We can now formulate the geometric counterpart of the amplitude
+condition. We use the terminology of Kuranishi charts for the
+local presentations by equations that we met in
+\Cref{sec:Elliptic_Moduli}.
+
+\begin{definition}[Kuranishi chart]
+  \label[definition]{def:Kuranishi_Chart}
+  A \emph{Kuranishi presentation} $(U,E,s)$ consists of a
+  finite-dimensional manifold $U$, a finite-rank vector bundle
+  $E\to U$ and a smooth section $s$. A \emph{Kuranishi chart}
+  for $X$ consists of such a presentation and an isomorphism
+  \[
+    Z^{\mathrm{der}}(s)\xrightarrow{\ \cong\ }V
+  \]
+  onto an open subobject $V\subseteq X$.
+\end{definition}
+
+Here we consider charts without isotropy, boundary or corners.
+The identification with $V$ lets us compare two charts by
+restricting both to their common open in $X$. If we start with a
+collection of triples alone, we still have to supply the overlaps
+and their compatibilities. We return to this issue in
+\Cref{chap:Coherence_Descent_Local_Representability}.
+
+\begin{theorem}[Recognizing quasi-smooth derived schemes]
+  \label[theorem]{thm:Local_Zero_Locus_Form}
+  \label[theorem]{prop:Test_Quasi_Smoothness_At_Points}
+  For a derived $\Cinfty$-scheme $X$ locally of finite presentation
+  the following are equivalent.
+  \begin{enumerate}
+    \item $X$ is quasi-smooth.
+    \item At every real point $x$ of $X$ we have
+      $H_i(\mathbb T_xX)=0$ for $i\notin\{0,-1\}$.
+    \item $X$ admits an open cover by Kuranishi charts.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  Since $\mathbb T_xX$ is dual to the fiber of $\mathbb L_X$ at
+  $x$, the equivalence of the first two conditions follows from
+  \Cref{lem:Amplitude_Real_Fibers} on each affine open. A Kuranishi
+  chart gives the second condition by
+  \Cref{thm:Tangent_Complex_Derived_Zero_Locus}. For the remaining
+  implication we apply the following theorem of Steffens to each
+  affine open in a cover of $X$.
+\end{proof}
+
+For a derived manifold the conclusion is considerably stronger
+than the existence of charts around individual points. A single
+bundle and section suffice for the whole space, even when the
+underlying space is noncompact.
+
+\begin{theorem}[Global normal form for derived manifolds]
+  \label[theorem]{thm:Global_Normal_Form_Affine}
+  A derived manifold $X$ is quasi-smooth if and only if
+  $X\cong Z^{\mathrm{der}}(s)$ for a smooth section $s$ of a
+  finite-rank vector bundle $E$ over an open subset $U\subseteq\R^n$.
+  The rank is bounded and may vary between components of $U$.
+\end{theorem}
+
+This is the form we will use in
+\Cref{chap:Derived_Bordism_And_Fundamental_Classes}. To apply
+\citet[Proposition~5.1.1.11 and Corollary~5.1.1.13]
+{Steffens_Derived_Differential_Geometry} to $X=\Spec A$, recall
+that $A$ is fair by \Cref{thm:Affine_Comparison_Smooth_Spectra},
+$\pi_0A$ is finitely presented by
+\Cref{warn:Ordinary_Fp_Not_Necessarily_Animated_Fp}, and
+$\mathbb L_A$ is perfect. The amplitude $[-1,0]$ in Steffens's
+grading is $[0,1]$ in our homological grading.
+
+To see where the bundle might come from, suppose for a moment that
+we knew a presentation by $r$ equations on $U$. Writing
+$Q=\Cinfty(U)$, we would have $A\cong K_Q(f)$, and the pullback
+square defining the zero locus would give
+\[
+  \mathbb L_{A/Q}
+  \cong A\otimes_{\R}\mathbb L_{\R/\Cinfty(\R^r)}
+  \cong A^{\oplus r}[1]
+\]
+by \Cref{thm:Cotangent_Complex_Base_Change,ex:Relative_Origin_Cotangent}.
+The relative cotangent complex records one generator in degree
+one for each equation. For a section of a bundle $E$ the same
+calculation in local frames identifies $\mathbb L_{A/Q}[-1]$
+with the restriction of $E^\vee$ to $X$. Thus once we have found
+ambient coordinates we know where to look for the dual of the
+bundle of equations.
+
+\begin{proof}[Sketch of the proof of \Cref{thm:Global_Normal_Form_Affine}]
+  \emph{Choosing ambient coordinates.}
+  Choose generators of $\pi_0A$ and lift them to obtain a map
+  $P=\Cinfty(\R^n)\to A$. On real points this embeds $|X|$ as a
+  closed subset of $\R^n$. By
+  \Cref{thm:Cotangent_Complex_Transitivity} we have a cofiber
+  sequence
+  \[
+    A^{\oplus n}\longrightarrow\mathbb L_A
+      \longrightarrow\mathbb L_{A/P}.
+  \]
+  The cofiber is perfect of Tor-amplitude in $[0,1]$. Moreover
+  $H_0(\mathbb L_{A/P})=0$ since $\pi_0P\to\pi_0A$ is surjective
+  and hence there are no relative differentials in degree zero.
+  By connectivity the same vanishing holds after tensoring with
+  any discrete module. Thus $\mathbb L_{A/P}[-1]$ is connective
+  and perfect of Tor-amplitude zero, hence finite projective.
+
+  \emph{Recovering the bundle.}
+  We have found the dual of the desired bundle over $X$, whereas
+  the equations have to be defined on a neighborhood of $|X|$.
+  The vector bundle extension lemma
+  \cite[Lemma~4.3.4.13]{Steffens_Derived_Differential_Geometry}
+  now gives a bundle $E$ on a neighborhood $U$ of $|X|$ in $\R^n$
+  whose dual restricts to this module. We explain the extension
+  in \Cref{rem:Extend_Idempotent_Near_Spectrum}. Write $U=D(h)$ and
+  $Q=\Cinfty(U)$. Since $h$ is nonzero at every point of $|X|$,
+  its image in $\pi_0A$ is a unit, as in the proof of
+  \Cref{lem:Amplitude_Real_Fibers}. Thus $P\to A$ factors through
+  $Q$, and localization gives $\mathbb L_{A/Q}\cong\mathbb L_{A/P}$.
+  Put $F=\Gamma(U,E^\vee)$ and $I=\ker(Q\to\pi_0A)$. We have
+  $F\otimes_Q A\cong\mathbb L_{A/Q}[-1]$.
+
+  \emph{Finding the section.}
+  To give a section $s$ vanishing on the classical truncation is
+  to give a map $F\to I\subseteq Q$. To obtain a map from $X$ to
+  the derived zero locus of $s$ over $U$, we also need to choose
+  a nullhomotopy of the composite $F\to Q\to A$. Together these
+  data amount to a single map $F\to K$, where
+  $K=\operatorname{fib}(Q\to A)$ in $Q$-modules.
+
+  One can see how much depends on this nullhomotopy already for
+  the self-intersection of the origin in
+  \Cref{ex:Animated_Self_Intersection_Origin}. Take $Q=\R$ and
+  $A=\R[e]$ with $|e|=1$ and zero differential. Here $I=0$,
+  so the only possible equation is zero. But the fiber sequence
+  gives $H_0(K)\cong\pi_1A\cong\R$, and choosing the class of $e$
+  as the nullhomotopy sends the Koszul generator of the zero
+  equation to $e$. Choosing the constant nullhomotopy would send
+  it to zero and we would fail to recover $A$ by this map.
+
+  In general, since $Q\to\pi_0A$ is surjective, $K$ is connective.
+  To relate the possible choices to the bundle we have just found,
+  we use the relative Hurewicz theorem
+  \cite[Proposition~5.1.1.1]{Steffens_Derived_Differential_Geometry}
+  for the cofiber $K[1]$ of $Q\to A$. It gives a natural isomorphism
+  \[
+    H_0(K)\otimes_Q\pi_0A\cong H_1(\mathbb L_{A/Q}).
+  \]
+  Since $F$ is projective, we may lift the prescribed map $F\to
+  H_1(\mathbb L_{A/Q})$ along the surjection from $H_0(K)$ and
+  represent the lift by a map $F\to K$. Composing with $K\to Q$ we
+  obtain our section.
+
+  \emph{Checking the presentation.}
+  The images of the equations generate $I/I^2$, since $H_0(K)\to I$
+  is surjective and remains so after tensoring with $\pi_0A$. As
+  $I$ is finitely generated, we can shrink $U$ around $|X|$ so that
+  the equations generate $I$ itself, by Nakayama's lemma and a
+  partition of unity as in \Cref{lem:Local_Ideal_Membership}. The
+  map $B=\mathcal O(Z^{\mathrm{der}}(s))\to A$ determined by the
+  equations and the nullhomotopy therefore induces an isomorphism
+  $\pi_0B\cong Q/I\cong\pi_0A$. On relative cotangent complexes it
+  induces
+  \[
+    \mathbb L_{B/Q}\otimes_B A
+    \cong (F\otimes_Q A)[1]\longrightarrow\mathbb L_{A/Q}.
+  \]
+  By naturality of the Hurewicz map this induces the chosen
+  isomorphism on $H_1$. Both sides are shifts of finite projective
+  $A$-modules, so the map is an isomorphism. Transitivity now gives
+  $\mathbb L_{A/B}\cong0$. Together with the calculation of
+  $\pi_0$ this implies
+  $B\cong A$ by the cotangent criterion
+  \cite[Corollary~5.1.1.4]{Steffens_Derived_Differential_Geometry}.
+\end{proof}
+
+\section{Eliminating variables and equations}
+
+We are now in the situation of the opening example, with smooth
+equations defining $X$ near a chosen point $x$. To see why solving
+some of them by the implicit function theorem preserves the derived
+zero locus, it helps to consider the reverse operation first.
+Whenever we introduce a new variable $y$ together with the equation
+$y=0$, we know in advance that we will be able to eliminate it.
+
+\begin{proposition}[Stabilization]
+  \label[proposition]{prop:Stabilization_Kuranishi_Chart}
+  Let $f\colon U\to\R^r$ and put
+  \[
+    f'\colon U\times\R^q\longrightarrow\R^r\times\R^q,\qquad
+    f'(x,y)=(f(x),y).
+  \]
+  Projection onto $U$ induces an isomorphism
+  $Z^{\mathrm{der}}(f')\cong Z^{\mathrm{der}}(f)$.
+\end{proposition}
+
+\begin{proof}
+  Taking the fiber over $(0,0)$ gives the product of the fiber of
+  $f$ over zero and the fiber of the identity of $\R^q$ over zero.
+  The latter is a point.
+\end{proof}
+
+For instance, $x^2$ and $(x^2,y)$ present the same double point.
+The extra variable and its equation contribute the contractible
+summand $[\R\xrightarrow{1}\R]$ to the tangent complex. In the
+Koszul algebra the new generator has differential $y$, so setting
+both the generator and $y$ equal to zero removes a resolution of
+the point.
+
+It matters here that we introduced a new variable along with the
+equation. If instead we append a zero equation to $x^2$ on the
+original line, the new generator has zero differential and gives
+a nonzero degree-one class by \Cref{prop:Adjoining_Redundant_Equation}.
+The ordinary zero set stays the same, but the virtual dimension
+drops by one.
+
+To put the equations into a form where we can undo a stabilization,
+we will also change the frame of the bundle of equations. Given a smooth
+$G\colon U\to\mathrm{GL}_r(\R)$, the Koszul algebra for $Gf$ maps
+isomorphically to that for $f$ by
+\[
+  e'_i\longmapsto\sum_jG_{ij}e_j .
+\]
+Indeed the differential of the right hand side is $(Gf)_i$, and
+$G^{-1}$ gives the inverse. This is the change of frame in the
+bundle description of \Cref{prop:Vector_Bundle_Koszul_Presentation}.
+
+\begin{example}[Eliminating the equation of the parabola]
+  In \Cref{fig:Eliminating_Parabola} we solved $y-z^2=0$ and
+  substituted into $yz=0$. We can now justify this substitution
+  even for the derived zero locus. Taking $w=y-z^2$ as a new
+  coordinate and subtracting $z$ times the first equation from
+  the second gives
+  \[
+    (y-z^2,yz)=(w,wz+z^3)\longmapsto(w,z^3).
+  \]
+  The last operation is an invertible change of frame, so we can
+  undo the stabilization by $w$ and obtain precisely the derived
+  zero locus of $z^3$.
+\end{example}
+
+In general we use the splitting from \Cref{sec:Elliptic_Moduli}.
+Write $K=\ker d_xf$ and $I=\operatorname{im}d_xf$, and choose
+complements $B$ and $C$ as in the diagram
+\[
+  \begin{tikzcd}[column sep=small,row sep=large]
+    T_xU \rar[equal] \dar["d_xf"'] &
+    B \dar["\cong"] & {} \oplus {} & K \dar["0"] \\
+    \R^r \rar[equal] & I & {} \oplus {} & C .
+  \end{tikzcd}
+\]
+The restriction of $d_xf$ to $B$ identifies it with $I$, so we
+can solve the $I$-component of the equation for the variable in
+$B$. This is the nonlinear counterpart of canceling a contractible
+summand in the proof of \Cref{lem:Amplitude_Real_Fibers}. The
+remaining equation takes values in $C\cong\operatorname{coker}d_xf$.
+
+\begin{proposition}[A minimal chart at a point]
+  \label[proposition]{prop:Minimal_Kuranishi_Chart}
+  Suppose $f\colon U\to\R^r$ vanishes at $x$. After making choices,
+  a neighborhood of $x$ in $Z^{\mathrm{der}}(f)$ is isomorphic to
+  the derived zero locus of a smooth map
+  \[
+    \kappa\colon V\longrightarrow\operatorname{coker}d_xf,\qquad
+    V\subseteq\ker d_xf
+  \]
+  with $V$ an open neighborhood of zero, $\kappa(0)=0$ and
+  $d_0\kappa=0$. The isomorphism takes $x$ to zero.
+\end{proposition}
+
+\begin{proof}
+  Choose local coordinates centered at $x$ with values in
+  $K\oplus B$ and derivative the identity, and write $f=(f_I,f_C)$
+  in the chosen splitting of the target. For $z$ in a neighborhood
+  $V$ of zero in $K$ the implicit function theorem gives a unique
+  small solution $b=\phi(z)$ of $f_I(z,b)=0$. Since $d_xf$ kills
+  $K$ and maps $B$ isomorphically to $I$, differentiating this
+  identity gives $d_0\phi=0$. The remaining equation is
+  \[
+    \kappa(z)=f_C(z,\phi(z))=0.
+  \]
+  As $f_C$ itself has zero derivative at the origin, so does $\kappa$.
+
+  To check that this procedure preserves the derived zero locus,
+  use $y=f_I(z,b)$ as a coordinate in place of $b$. By the inverse
+  function theorem we can do this on a neighborhood of the origin,
+  and in the new coordinates $f$ takes the form $(y,g(y,z))$
+  with $g(0,z)=\kappa(z)$. On a small product of balls, Hadamard's
+  lemma gives
+  \[
+    g(y,z)=\kappa(z)+H(y,z)y,\qquad
+    H(y,z)=\int_0^1 D_y g(ty,z)\,dt .
+  \]
+  Subtracting $H(y,z)$ times the first block of equations from
+  the second is an invertible change of frame. We can now remove
+  the first block from $(y,\kappa(z))$ by
+  \Cref{prop:Stabilization_Kuranishi_Chart}, since the identity
+  on the $y$-ball still has a point as its fiber over zero.
+\end{proof}
+
+By \Cref{thm:Tangent_Complex_Derived_Zero_Locus} we can write
+the resulting \emph{Kuranishi map} as
+\[
+  \kappa\colon V\subseteq H_0(\mathbb T_xX)
+    \longrightarrow H_{-1}(\mathbb T_xX).
+\]
+In any chart the deformation space is a subspace of the space of
+variables and the obstruction space is a quotient of the space of
+equations. This explains the word \emph{minimal}, since our chart
+attains both lower bounds on the dimensions. For $tu=0$ in
+\Cref{ex:Relative_Tangent_Jumping_Family} the original chart is
+already minimal at the origin, whereas at $(t,0)$ with $t\neq0$
+a minimal chart has one variable and no equations.
+
+Although the construction of $\kappa$ involved several choices,
+we recognize its quadratic term from
+\Cref{sec:Deformations_And_Obstructions}. Differentiating twice
+along the graph of $\phi$ gives, for $v\in K$,
+\[
+  \tfrac12 d_0^2\kappa(v,v)
+    =\bigl[\tfrac12 d_x^2 f(v,v)\bigr]\in\operatorname{coker}d_xf.
+\]
+Indeed $d_0\phi=0$, and the term involving $d_0^2\phi$ is in the
+image of $d_xf$ before projection to the cokernel. Thus the
+second-order obstruction map is precisely the quadratic term of
+the Kuranishi map. In our example with the parabola this term
+vanishes, and it is the cubic term that obstructs extending a
+nonzero velocity to third order.
+
+We will use the same splitting for Fredholm operators in
+\Cref{chap:Elliptic_Representability_Smooth_Derived_Bridge,chap:Elliptic_Representability_Derived_Charts}.
+There the spaces $B$ and $I$ can be infinite-dimensional, while
+the kernel and cokernel are still finite-dimensional.
+
+Even when the number of equations in a minimal chart is the same at
+every point, we may be unable to choose that many scalar equations
+globally.
+
+\begin{example}[An obstruction bundle with no global frame]
+  \label[example]{ex:Mobius_Obstruction_Line}
+  Consider again the self-intersection of the zero section in
+  \Cref{ex:Koszul_Zero_Section}, now for the M\"obius line bundle
+  $L\to S^1$. For $X=S^1\times_L S^1$ the Koszul algebra is the
+  exterior algebra of $L^\vee$ with zero differential by
+  \Cref{prop:Vector_Bundle_Koszul_Presentation}, so
+  \[
+   \pi_0\mathcal O_X=\Cinfty_{S^1},\qquad
+   \pi_1\mathcal O_X=\Gamma(-,L^\vee).
+  \]
+  On each trivializing arc we have a single zero equation,
+  and on overlaps the Koszul generator changes by the transition
+  function of $L^\vee$. The same twisting is visible in the
+  tangent complex restricted to the classical circle, which is
+  $[TS^1\xrightarrow0 L]$. In particular these charts are minimal
+  at every point. If one scalar equation on a one-dimensional
+  manifold sufficed globally, its derivative would have to vanish
+  along the circle and its obstruction line would be trivial.
+  Here the obstruction line is $L$ itself.
+  In \Cref{sec:Intersection_Products_And_Euler_Classes} we will
+  interpret self-intersections of this kind as Euler classes.
+\end{example}
+
+\section{Extending bundles and flatness of localization}
+\label[section]{sec:Flatness_Smooth_Localization}
+
+We give two details of the preceding arguments. The first explains
+how to extend the bundle of equations from a derived manifold to
+an open neighborhood in Euclidean space. The second reduces the
+flatness assertion for smooth localization to the case of functions
+on such an open subset.
+
+\begin{remark}[Extending the bundle of equations]
+  \label[remark]{rem:Extend_Idempotent_Near_Spectrum}
+  In the proof of \Cref{thm:Global_Normal_Form_Affine}, present
+  $\mathbb L_{A/P}[-1]$ as a summand of $A^{\oplus m}$. The
+  corresponding projector is given up to homotopy by an idempotent
+  matrix over $\pi_0A$. Lift its entries to a smooth matrix $T$ on
+  $\R^n$. Although $T^2=T$ on $|X|$, this equality need not hold
+  on any neighborhood of $|X|$.
+
+  To correct the lift, recall that a matrix $T$ is idempotent
+  precisely when $2T-1$ squares to the identity. Its square is
+  $1+D$ with $D=4(T^2-T)$, so we restrict to the open neighborhood
+  where $\|D\|<1$ in the operator norm. There the binomial series
+  for $(1+D)^{-1/2}$ converges to a smooth matrix commuting with
+  $T$, and the matrix
+  \[
+    S=(2T-1)(1+D)^{-1/2}
+  \]
+  satisfies $S^2=1$. The idempotent $(1+S)/2$ still lifts the
+  original matrix over $\pi_0A$, since $(1+D)^{-1/2}-1$ is $D$
+  times a smooth matrix and $D$ maps to zero in $\pi_0A$. We may
+  take $E^\vee$ to be the image bundle of $(1+S)/2$, as the two
+  projectors agree up to homotopy after extension of scalars to $A$
+  and hence have isomorphic summands.
+\end{remark}
+
+\begin{remark}[Flatness of ordinary smooth localization]
+  Let $B$ be an ordinary $\Cinfty$-ring and $a\in B$. We show
+  that $B[a^{-1}]$ is flat over $B$, as used in
+  \Cref{thm:Homotopy_Groups_Smooth_Localization}.
+  First suppose $B=P/I$ with $P=\Cinfty(\R^n)$.
+  Choose a lift of $a$ to $P$ and let $U$ be its cozero set. Localizing
+  the quotient imposes the same relations on $\Cinfty(U)$, so
+  \[
+   B[a^{-1}]\cong\Cinfty(U)/I\Cinfty(U)
+               \cong B\otimes_P\Cinfty(U).
+  \]
+  The last tensor product is algebraic. Since $\Cinfty(U)$ is flat over
+  $P$ by \cite[Lemma~4.1.3.12]{Steffens_Derived_Differential_Geometry},
+  base change gives flatness over $B$.
+
+  For general $B$, take its filtered union of finitely generated
+  $\Cinfty$-subrings $B_i$ containing $a$. The universal property of
+  localization gives $B[a^{-1}]\cong\operatorname{colim}_i B_i[a^{-1}]$,
+  also on underlying rings since all smooth operations have finite arity.
+  For any ordinary $B$-module $M$ this gives
+  \[
+   M\otimes_B B[a^{-1}]
+   \cong \operatorname{colim}_i \bigl(M\otimes_{B_i} B_i[a^{-1}]\bigr).
+  \]
+  Indeed, every scalar in a balancing relation on the left belongs to
+  some $B_i$, and every finite collection of such relations holds at a
+  common stage. Each functor on the right preserves injections by the
+  finitely generated case. Filtered colimits preserve injections, proving
+  flatness. This is the filtered-colimit reduction in the proof of
+  \cite[Proposition~4.1.3.13]{Steffens_Derived_Differential_Geometry}.
+\end{remark}
+
+\section{Exercises}
+
+\begin{exercise}[A redundant equation]
+  For $f(x,y)=(x,xy)$, find a global change of frame reducing
+  $f$ to $(x,0)$. Deduce that its derived zero locus is the product
+  of a line and the derived self-intersection of the origin in
+  $\R$. Identify a cycle in the original Koszul algebra representing
+  the extra degree-one generator.
 \end{exercise}
 
-\begin{exercise}
-For $f(x,y)=x^2+y^2$, calculate the tangent complex at the origin
-and compare its virtual dimension with the dimension of its zero set.
-Explain why the zero set alone cannot carry this information.
+\begin{exercise}[A minimal chart with an isolated solution]
+  For $f(x,y)=x^2+y^2$, calculate the tangent complex at the origin
+  and compare its virtual dimension with the dimension of its zero
+  set. Show that the chart is minimal there and determine which
+  infinitesimal solutions extend to second order.
 \end{exercise}
 
-For ordinary smooth spectra and their structure sheaves, see
-\cite[Sections~2.2 and~3.1]{Joyce_Introduction_Cinfty_Schemes}.
-The localization and normal-form statements used here are in
-\cite[Sections~4.1.3 and~5.1.1]{Steffens_Derived_Differential_Geometry}.
-They provide the passage from the affine universal theory to the
-local charts used in geometric moduli problems.
+\begin{exercise}[The first nonzero obstruction]
+  For $m\geq 2$, consider the equations $y-z^2=0$ and $y^m=0$.
+  Find a minimal chart at the origin by a change of coordinates
+  and a change of frame. Determine the largest $k$ for which the
+  velocity $(0,1)$ extends to a solution over $\R[t]/(t^{k+1})$.
+  Compare this with restricting the second equation to the kernel
+  of the derivative.
+\end{exercise}
+
+\begin{exercise}[Minimal charts on a cone]
+  Describe minimal charts for $xy=z^2$ at the vertex and at a
+  point away from the vertex. Show that the virtual dimension is
+  constant even though the number of variables and the number of
+  equations in the minimal charts both change.
+\end{exercise}

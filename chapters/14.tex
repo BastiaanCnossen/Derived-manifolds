@@ -3,56 +3,91 @@
 \chapter{Pseudo-holomorphic curves as a derived moduli problem}
 \label[chapter]{chap:Pseudo_Holomorphic_Curves_Derived_Moduli}
 
-Let $(\Sigma,j)$ be a closed Riemann surface and $(Z,J)$ an almost complex
-manifold. A map $u\colon\Sigma\to Z$ is pseudo-holomorphic when its derivative
-is complex linear. This first-order equation provides an application of the
-elliptic representability argument of the preceding three chapters.
+Let $\Sigma$ be a closed connected Riemann surface and $Z$ a
+complex manifold. We would like to study the space of holomorphic
+maps from $\Sigma$ to $Z$. Depending on the geometry of $\Sigma$
+and $Z$, it may be quite difficult to decide whether there are
+any nonconstant holomorphic maps at all. For each point $x\in Z$,
+however, we always have the constant map
+\[
+  u_x\colon\Sigma\longrightarrow Z,\qquad p\longmapsto x.
+\]
+As $x$ varies, these maps give us a copy of $Z$ inside the space
+of holomorphic maps. In fact, we will see that every holomorphic
+map sufficiently close to a constant map is itself constant.
 
-We first write the equation as a section of its bundle of
-complex-antilinear forms and put it into the local coordinates required
-by the representability proof. The main calculation is its principal
-symbol. Ellipticity then gives a quasi-smooth derived scheme of maps
-from a fixed domain, with tangent complex given by the linearized
-Cauchy--Riemann equation. Constant maps provide an explicit example
-of its deformation and obstruction groups.
+Although the ordinary moduli space near a constant map looks
+the same for every $\Sigma$, its derived structure depends on
+the genus of $\Sigma$. For a sphere we will recover just an open
+subset of $Z$, whereas for a torus we will find an obstruction
+space of the same dimension as $Z$. This may seem surprising,
+since every infinitesimal deformation of a constant map extends
+to an actual family of constant maps. We will compute the
+Kuranishi map to see how this can happen.
 
-Allowing the domain to vary produces a derived moduli stack over the
-smooth stack of Riemann surfaces. This relative formulation keeps
-deformations of the map distinct from variations and automorphisms of
-its domain. We conclude by explaining what further input would be
-needed for nodal compactifications and enumerative invariants.
+To formulate the Cauchy--Riemann equation we will only need to
+know how to multiply tangent vectors to $Z$ by $i$. This allows
+us to work with an almost complex target throughout. The output
+of the equation is a form along the unknown map $u$, so the
+vector space in which the equation takes its values varies
+with $u$. We will see how to write the equation locally in a
+fixed vector bundle and then allow the complex structure of the
+domain to vary. In this way we can study how deformations of
+the domain can remove obstructions to deforming a map and how
+reparametrizations enter the expected dimension.
 
 \section{The Cauchy--Riemann equation}
 \label[section]{sec:Cauchy_Riemann_Equation_Fourteen}
 
-The condition that a derivative be complex linear is expressed by
-the vanishing of its complex-antilinear part. We recall this
-decomposition and apply it pointwise to a smooth map.
-
-An almost complex structure on a smooth manifold $Z$ is a vector-bundle
-endomorphism
+Every real-linear map $L\colon\mathbb C\to\mathbb C$ can be
+written uniquely in the form
 \[
-  J\colon TZ\longrightarrow TZ
+  L(h)=ah+b\bar h,\qquad a,b\in\mathbb C.
 \]
-satisfying $J^2=-\operatorname{id}_{TZ}$. Each tangent space $T_xZ$ thereby
-becomes a complex vector space, with multiplication by $i$ given by $J_x$.
-The adjective \emph{almost} records that these pointwise complex structures need
-not arise from complex coordinates on $Z$.
+Indeed, evaluating at $1$ and $i$ gives $L(1)=a+b$ and
+$L(i)=i(a-b)$, from which we can recover both coefficients.
+The first summand is complex linear and the second is complex
+antilinear. In particular $L$ is holomorphic precisely when $b=0$.
 
-A Riemann surface can be described similarly as a smooth real surface
-$\Sigma$ equipped with an endomorphism $j\colon T\Sigma\to T\Sigma$ satisfying
-$j^2=-1$. In real dimension two every almost complex structure is integrable,
-but this fact will not be needed. The tangent-bundle formulation puts the
-differential equation directly in view.
+For a smooth function $f$ on an open subset of $\mathbb C$ this
+is the familiar decomposition of the differential
+\[
+  d_zf(h)=\frac{\partial f}{\partial z}(z)h+
+          \frac{\partial f}{\partial\bar z}(z)\bar h.
+\]
+Writing $z=s+it$ and solving for the second coefficient gives
+\[
+  \frac{\partial f}{\partial\bar z}
+    =\tfrac12\bigl(\partial_s f+i\partial_t f\bigr).
+\]
+Thus the Cauchy--Riemann equation says that at every point the
+antilinear part of the differential vanishes. The same calculation
+applies componentwise to a map with values in $\mathbb C^n$.
 
-We begin with the relevant linear algebra. Let $(V,j)$ and $(W,J)$ be complex
-vector spaces regarded as real vector spaces with chosen complex structures.
-For a real-linear map $L\colon V\to W$, define
-\begin{equation}
-  \label{eq:Linear_Antilinear_Decomposition_Fourteen}
-  L^{1,0}=\frac12(L-JLj),
-  \qquad
-  L^{0,1}=\frac12(L+JLj).
+This description suggests how to formulate the equation for
+maps between manifolds. On the Riemann surface $\Sigma$ we have
+multiplication by $i$ on the tangent spaces, given by a bundle
+endomorphism $j$ with $j^2=-1$. In a complex coordinate $s+it$
+we have $j\partial_s=\partial_t$. To ask that the differential
+of $u\colon\Sigma\to Z$ be complex linear we only need a similar
+endomorphism $J$ of $TZ$. We call such a smooth endomorphism with
+$J^2=-1$ an \emph{almost complex structure} on $Z$.
+
+For example, the complex structure of a complex manifold induces
+an almost complex structure by multiplication by $i$ in local
+holomorphic coordinates. In higher dimensions there are almost
+complex structures for which no such coordinates exist, even
+locally. On a surface every almost complex structure comes from
+complex coordinates
+\cite[Theorem~2.6]{Wendl_Lectures_Holomorphic_Curves}.
+
+We can recover the two parts of the differential without choosing
+coordinates. For a real-linear map $L\colon V\to W$ between
+complex vector spaces with complex structures $j$ and $J$, the
+operation $L\mapsto JLj$ acts by $-1$ on complex-linear maps
+and by $1$ on antilinear maps. The corresponding projections are
+\begin{equation}\label{eq:Linear_Antilinear_Decomposition_Fourteen}
+  L^{1,0}=\tfrac12(L-JLj),\qquad L^{0,1}=\tfrac12(L+JLj).
 \end{equation}
 
 \begin{lemma}[Complex-linear decomposition]
@@ -71,27 +106,23 @@ For a real-linear map $L\colon V\to W$, define
     L^{1,0}j=\tfrac12(Lj+JL)=JL^{1,0},\qquad
     L^{0,1}j=\tfrac12(Lj-JL)=-JL^{0,1}.
   \]
-  The sum of the two parts is $L$. Thus $L^{0,1}=0$ implies that
-  $L$ is complex linear; conversely, $Lj=JL$ gives $JLj=-L$ and
-  hence $L^{0,1}=0$.
+  The two parts add up to $L$. If $Lj=JL$, then $JLj=-L$
+  and $L^{0,1}=0$. The converse follows from the decomposition.
 \end{proof}
 
-For $p\in\Sigma$ and $x\in Z$, write
+Apply the second projection in
+\eqref{eq:Linear_Antilinear_Decomposition_Fourteen} to maps
+$T_p\Sigma\to T_xZ$. Its image
 \[
-  \Hom^{0,1}_{j,J}(T_p\Sigma,T_xZ)
+  H^{0,1}_{(p,x)}
+  =\{A\colon T_p\Sigma\to T_xZ\text{ real linear}:Aj_p=-J_xA\}
 \]
-for the real-linear maps $A\colon T_p\Sigma\to T_xZ$ satisfying
-$A\circ j=-J\circ A$. These vector spaces form a vector bundle over
-$\Sigma\times Z$. Restriction along the graph of a map $u$ gives the bundle
-of complex-antilinear one-forms with values in $u^*TZ$, whose sections are
-denoted
-\[
-  \Omega^{0,1}(\Sigma,u^*TZ)
-  =
-  \Gamma\bigl(
-    \Hom^{0,1}_{j,J}(T\Sigma,u^*TZ)
-  \bigr).
-\]
+forms a vector bundle $H^{0,1}$ over $\Sigma\times Z$. Indeed,
+an antilinear map out of a complex line is determined freely
+by its value on one nonzero vector, so the projection has
+constant rank. Pulling back along the graph of $u$ gives
+$E_u=\Hom^{0,1}_{j,J}(T\Sigma,u^*TZ)$. We write
+$\Omega^{0,1}(\Sigma,u^*TZ)=\Gamma(\Sigma;E_u)$.
 
 \begin{definition}[Nonlinear Cauchy--Riemann operator]
   \label[definition]{def:Nonlinear_Cauchy_Riemann_Operator_Fourteen}
@@ -107,96 +138,113 @@ denoted
   \emph{$J$-holomorphic}, if $\bar\partial_Ju=0$.
 \end{definition}
 
-By \Cref{lem:Complex_Linear_Decomposition_Fourteen}, the equation is
-equivalent to
+By \Cref{lem:Complex_Linear_Decomposition_Fourteen} the equation
+says $du\circ j=J\circ du$. Evaluating $2\bar\partial_Ju$ on
+$\partial_s$ gives $\partial_su+J_{u(p)}\partial_tu$. Here we
+see one source of nonlinearity. As we vary $u$, the coefficient
+$J_{u(p)}$ can vary along with the derivatives of $u$.
+
+\begin{example}[Maps of Riemann surfaces]
+  Every constant map satisfies the equation since its differential
+  vanishes. For the identity of a Riemann surface the differential
+  is the identity on each tangent plane, so it too is complex
+  linear. More generally, between Riemann surfaces the equation
+  in local holomorphic coordinates is precisely the usual
+  Cauchy--Riemann equation. Complex conjugation on the Riemann
+  sphere gives an example where the entire differential is
+  antilinear and its complex-linear part vanishes.
+\end{example}
+
+For a biholomorphism $\varphi\colon(\Sigma',j')\to(\Sigma,j)$,
+substituting $d\varphi\circ j'=j\circ d\varphi$ into
+\eqref{eq:Nonlinear_Cauchy_Riemann_Operator_Fourteen} gives
 \[
-  du\circ j=J\circ du.
+  \bar\partial_J(u\circ\varphi)
+  =\varphi^*(\bar\partial_Ju).
 \]
-When $Z=\mathbb C^n$ with its standard complex structure, this is the ordinary
-Cauchy--Riemann equation in local coordinates.
+In particular a change of parametrization takes solutions to
+solutions. We will use the same identity in families.
 
-The dependence on the value $u(p)$ makes this a nonlinear equation in
-general: varying $u$ changes the endomorphism $J_{u(p)}$ as well as $du$.
-
-The equation is invariant under reparametrization. If
-$\varphi\colon(\Sigma',j')\to(\Sigma,j)$ is biholomorphic, then
-\[
-  \bar\partial_J(u\circ\varphi)=0
-\]
-whenever $\bar\partial_Ju=0$. Indeed,
-$d\varphi\circ j'=j\circ d\varphi$, and substitution in
-\Cref{eq:Nonlinear_Cauchy_Riemann_Operator_Fourteen} proves the claim. This
-elementary invariance is the first indication that a moduli object for varying
-domains must retain automorphisms.
-
-Steffens formulates the application for a symplectic manifold $(Z,\omega)$
-equipped with an $\omega$-tame almost complex structure, meaning
-\[
-  \omega(v,Jv)>0
-\]
-for every nonzero tangent vector $v$. The symplectic form is fundamental for
-energy estimates and compactness, but the equation, the symbol calculation,
-and the local representability argument below use only $J$. We will state the
-representability theorem first for an almost complex target and return to the
-role of $\omega$ at the end.
-
-\section{The fixed-domain solution stack}
+\section{Eliminating the repeated map}
 \label[section]{sec:Cauchy_Riemann_Local_Coordinates}
 
-The output of the Cauchy--Riemann operator lies in a bundle depending
-on the map. First jets define the global section and its derived zero
-locus. Near any chosen map, trivializing the equation bundle gives a
-single operator between sections of fixed vector bundles.
+For a map $u$ from one circle to another, the logarithmic
+derivative $-iu^{-1}du$ of \Cref{sec:Global_Circle_Solutions}
+is a real one-form on the domain, whatever the map $u$ may be.
+In the equation $\bar\partial_Ju=0$ even the zero on the right
+depends on $u$, since it is the zero form with values in $u^*TZ$
+(\Cref{ex:Moving_Output_Bundle}). We have met the same situation
+in finite dimensions whenever we took the zero locus of a
+section of a vector bundle.
 
-The equation depends only on the value and first derivative of $u$. A first
-jet at $p\in\Sigma$ can be represented by a pair
+\begin{example}[The two copies of the base]
+  Let $s$ be a section of a vector bundle $E\to B$. Its derived
+  zero locus is the pullback of $s$ and the zero section, so we
+  have two copies of $B$ mapping to $E$. In a trivialization
+  $E|_U\cong U\times V$, writing $f\colon U\to V$ for the fiber
+  coordinate of $s$, we are matching the maps
+  \[
+    x\longmapsto(x,f(x)),\qquad y\longmapsto(y,0).
+  \]
+  The first coordinates give the equation $x=y$. Once we use it
+  to eliminate $y$, we are left with $f(x)=0$.
+
+  \begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[>=stealth]
+      \fill[blue!4] (-3.6,-1.35) rectangle (3.6,1.55);
+      \foreach \x in {-3,-2,-1,0,1,2,3}
+        \draw[gray!45] (\x,-1.35)--(\x,1.55);
+      \draw[red!75!black,very thick] (-3.6,0)--(3.6,0)
+        node[right] {$(y,0)$};
+      \draw[blue,very thick,domain=-3.6:3.6,samples=81]
+        plot (\x,{.16*(\x*\x-4)}) node[right] {$(x,f(x))$};
+      \foreach \x in {-2,2} \fill (\x,0) circle (2pt);
+      \draw[->] (-3.6,-1.95)--(3.6,-1.95) node[right] {$U$};
+      \foreach \x in {-2,2} {
+        \draw[dashed,->] (\x,-.12)--(\x,-1.85);
+        \fill (\x,-1.95) circle (1.7pt);
+      }
+    \end{tikzpicture}
+    \caption{At an intersection of the two sections the base
+      coordinates agree. The remaining equation is the vanishing
+      of the fiber coordinate of the blue section.}
+    \label[figure]{fig:Two_Sections_Cauchy_Riemann}
+  \end{figure}
+
+  For derived families the same elimination takes the form
+  \[
+    U\times_{U\times V}^{\mathrm{der}}U
+       \cong U\times_V^{\mathrm{der}}\{0\}.
+  \]
+  Indeed, the zero section $U\to U\times V$ is the pullback of
+  $\{0\}\to V$ along projection. We can therefore paste pullback
+  squares as in \Cref{sec:Families_Of_Equations}.
+\end{example}
+
+For maps from our fixed surface the role of the base is played by
+the stack of maps to $Z$. Over each such map we have the vector
+space of forms along it. More precisely, put
 \[
-  (x,L),
-  \qquad
-  x\in Z,
-  \quad
-  L\colon T_p\Sigma\longrightarrow T_xZ.
+  \mathcal B=\Sec_\Sigma(\Sigma\times Z),\qquad
+  \mathcal F=\Sec_\Sigma(H^{0,1}).
 \]
-The complex-antilinear projection defines a smooth map on first jets,
-\begin{equation}
-  \label{eq:Cauchy_Riemann_Jet_Map_Fourteen}
-  (x,L)
-  \longmapsto
-  \left(x,\frac12(L+J_xLj_p)\right).
+For the second we use the composite $H^{0,1}\to\Sigma\times Z
+\to\Sigma$. Thus an ordinary point of $\mathcal F$ is a pair
+$(u,\eta)$ with $\eta\in\Omega^{0,1}(\Sigma,u^*TZ)$, and
+$\mathcal F\to\mathcal B$ forgets $\eta$. Over an ordinary
+parameter manifold $T$ we get a map $T\times\Sigma\to Z$ and
+a smoothly varying form along it in the $\Sigma$-directions.
+
+A first jet at $p$ consists of a value $x\in Z$ and a real-linear
+map $L\colon T_p\Sigma\to T_xZ$. The smooth map on jets
+\begin{equation}\label{eq:Cauchy_Riemann_Jet_Map_Fourteen}
+  (x,L)\longmapsto\bigl(x,\tfrac12(L+J_xLj_p)\bigr)
 \end{equation}
-Thus pseudo-holomorphicity is a first-order differential equation in the sense
-of \Cref{chap:Section_Stacks_Jets_Solution_Stacks}.
-
-For the moment keep the domain fixed. The smooth mapping object
-\[
-  \mathcal B=C^\infty(\Sigma,Z)
-\]
-has tangent space
-\[
-  T_u\mathcal B=\Gamma(\Sigma,u^*TZ)
-\]
-at $u$. Over $\mathcal B$ there is a bundle $\mathcal F\to\mathcal B$ whose
-fiber is
-\[
-  \mathcal F_u=\Omega^{0,1}(\Sigma,u^*TZ).
-\]
-The nonlinear Cauchy--Riemann operator is a section
-\[
-  \bar\partial_J\colon\mathcal B\longrightarrow\mathcal F.
-\]
-To take its derived zero locus, regard these as derived section stacks:
-\[
- \mathcal B=\Sec_\Sigma(\Sigma\times Z),\qquad
- \mathcal F=\Sec_\Sigma(H^{0,1}),
-\]
-where $H^{0,1}\to\Sigma\times Z$ is the bundle defined above and the second
-section stack uses its composite map to $\Sigma$.
-Since $\Sigma$ is compact, the derived mapping stack $\mathcal B$ is
-recovered from the Fr\'echet manifold $C^\infty(\Sigma,Z)$ by $j_!$
-\cite[Lemma~3.2.11]{Steffens_Representability_Elliptic_Moduli}. We will
-only use $\mathcal F$ near a chosen map, after trivializing it below, so
-no comparison for sections of the nonlinear bundle $H^{0,1}$ is needed.
-The derived solution object is the pullback
+defines a section of $\mathcal F\to\mathcal B$ on all derived
+families by \eqref{eq:Jets_Weil_Restriction}. We denote it by
+$\bar\partial_J$. The map $(x,L)\mapsto(x,0)$ gives a second
+section. Define the fixed-domain solution stack by the pullback
 \begin{equation}
   \label{eq:Symmetric_Cauchy_Riemann_Pullback_Fourteen}
   \begin{tikzcd}[column sep=large]
@@ -209,121 +257,165 @@ The derived solution object is the pullback
   \end{tikzcd}
 \end{equation}
 
-The composite $H^{0,1}\to\Sigma\times Z\to\Sigma$ is a fixed submersion
-over the domain. A section records both a map and a form along it.
-Thus matching the two sections in
-\eqref{eq:Symmetric_Cauchy_Riemann_Pullback_Fourteen} equates their
-underlying map values as well as their forms. The first condition has
-order zero, so the first-order symbol misses the map-value component.
-To apply \Cref{thm:Relative_Elliptic_Representability}, we will eliminate
-this repeated variable in local coordinates. Steffens's printed
-five-tuple has a further issue with its choice of common output.
+Over a derived parameter this gives us maps $u,v$ and a path
+from $(u,\bar\partial_Ju)$ to $(v,0)$. Projecting to $\mathcal B$
+gives a path from $u$ to $v$. Over an ordinary manifold the
+conditions reduce to $u=v$ and $\bar\partial_Ju=0$ on each
+fiber.
 
-\begin{warning}[The printed five-tuple]
-  \label[warning]{warn:Steffens_Five_Tuple_Fourteen}
-  In Steffens's Construction~4.0.1, the common output of the displayed
-  Cauchy--Riemann and zero maps is the full relative first-jet bundle. Taken
-  literally, its linearized matching complex has complementary
-  complex-linear jet directions in degree minus one, in addition to the
-  Cauchy--Riemann Fredholm complex.
+For a finite-dimensional bundle we could have left the repeated
+variable in the equations. Here that would prevent us from
+applying the elliptic representability theorem. Indeed, the
+equation $u=v$ has order zero, so its contribution to the
+first-order symbol vanishes, as we saw in
+\Cref{chap:Section_Stacks_Jets_Solution_Stacks}. To eliminate
+$v$ while retaining all the paths in the pullback, we will
+trivialize the bundle of forms locally, just as we did in
+\Cref{fig:Two_Sections_Cauchy_Riemann}.
 
-  Replacing the common output by the bundle of complex-antilinear maps
-  removes those extra obstruction directions. The resulting symmetric matching operator still
-  has a zeroth-order component, equating the underlying map values, and a
-  first-order Cauchy--Riemann component. It is therefore not elliptic in the
-  fixed-order sense of \cite[Definition~3.4.2]{Steffens_Representability_Elliptic_Moduli}.
-  The general theorem cannot be invoked verbatim from that five-tuple.
-\end{warning}
-
-Instead, we remove the dependence of the output bundle on $u$ by a local
-trivialization.
-
-Fix a map $u$. Exponential coordinates identify nearby maps with a
-neighbourhood $Q$ of zero in $\Gamma(\Sigma;F)$, where $F=u^*TZ$.
-Choose a connection preserving $J$. Parallel transport along the short
-exponential paths gives complex-linear isomorphisms
-$\tau_v\colon u^*TZ\to(\exp_u v)^*TZ$.
-These identify the nearby bundles of complex-antilinear forms with
+Fix a smooth map $u$ and set $F=u^*TZ$ and $E=E_u$. Choose
+exponential coordinates $e\colon V_F\to\Sigma\times Z$ around
+its graph, as in \Cref{chap:Elliptic_Equations_Kuranishi_Models}.
+By \Cref{lem:Open_Sections_Compact_Domain},
 \[
- E=\Hom^{0,1}_{j,J}(T\Sigma,u^*TZ).
+  Q=\Sec_\Sigma(V_F)
 \]
-The transformed equation is
+is open in $\Sec_\Sigma(F)$ and maps isomorphically to an open
+in $\mathcal B$ by $v\mapsto u_v=\exp_u v$.
+
+Choose a connection on $TZ$ preserving $J$, for instance a
+Hermitian connection. Parallel transport along
+$r\mapsto\exp_{u(p)}(rv(p))$ gives complex-linear isomorphisms
+$\tau_v\colon u^*TZ\to u_v^*TZ$. Thus transporting a form along
+$u_v$ back to $u$ preserves antilinearity. We obtain an operator
 \begin{equation}\label{eq:Local_Cauchy_Riemann_Operator_Fourteen}
- P(v)=\tau_v^{-1}\bar\partial_J(\exp_u v)
- \colon Q\longrightarrow\Gamma(\Sigma;E).
+  \widetilde P\colon Q\longrightarrow\Sec_\Sigma(E),\qquad
+  \widetilde P(v)=\tau_v^{-1}\bar\partial_Ju_v .
 \end{equation}
-All coordinate changes depend pointwise on $v$. Thus $P$ is still a
-first-order differential operator between sections of fixed vector bundles.
+Transport depends smoothly on $p$ and $v(p)$ alone. The operator
+therefore comes from a smooth map $J^1_\Sigma(V_F)\to E$, with
+$J^1_\Sigma(V_F)$ open in $J^1_\Sigma(F)$.
 
 \begin{proposition}[Local trivialization of the equation]
   \label[proposition]{prop:Cauchy_Riemann_Local_Trivialization_Fourteen}
-  Regard $Q$ as an open substack of $\mathcal B$ via the exponential map.
-  Then there is an isomorphism of derived stacks
+  There is an isomorphism of derived stacks over $Q$
   \[
     \mathcal M_{(\Sigma,j)}(Z,J)\times_{\mathcal B}Q
-    \simeq
-    \Sol(P;0)=Q\times^{\mathrm{der}}_{\Sec_\Sigma(E)}\{0\}.
+    \cong Q\times^{\mathrm{der}}_{\Sec_\Sigma(E)}\{0\}.
   \]
-  If $u$ is pseudo-holomorphic, $\Sol(P;0)$ is an open neighbourhood of $u$ in the
-  fixed-domain solution stack.
+  If $u$ is pseudo-holomorphic, this gives an open neighborhood
+  of $u$ in the solution stack.
 \end{proposition}
 
 \begin{proof}
-  Let $V_F\subseteq F$ be the domain of the exponential chart. Parallel
-  transport is induced by an isomorphism of vector bundles over $V_F$
-  between the pullback of $H^{0,1}$ along
-  $(p,v)\mapsto(p,\exp_{u(p)}v)$ and the pullback of $E$ along
-  $V_F\to\Sigma$. Taking section stacks gives an isomorphism
-  $\mathcal F\times_{\mathcal B}Q\simeq Q\times\Sec_\Sigma(E)$ of stacks
-  over $Q$. It carries the zero section to $Q\times\{0\}$ and the
-  Cauchy--Riemann section to $(\mathrm{id},P)$. Restricting
-  \Cref{eq:Symmetric_Cauchy_Riemann_Pullback_Fourteen} to $Q$ therefore
-  gives
+  Writing $\pi\colon V_F\to\Sigma$ for the projection, we may use
+  parallel transport to identify $e^*H^{0,1}$ with $\pi^*E$ over
+  $V_F$. The functor of section stacks is a right adjoint and hence
+  preserves pullbacks, so with $A=\Sec_\Sigma(E)$ we obtain
   \[
-    Q\times_{Q\times\Sec_\Sigma(E)}Q\simeq Q\times_{\Sec_\Sigma(E)}\{0\},
+    \mathcal F\times_{\mathcal B}Q\cong Q\times A.
   \]
-  where the two maps $Q\to Q\times\Sec_\Sigma(E)$ are $(\mathrm{id},P)$
-  and $(\mathrm{id},0)$. Openness holds because $Q\subseteq\mathcal B$
-  is open and pullbacks preserve open inclusions.
+  By naturality of jet prolongation, our two sections become
+  $(\mathrm{id},\widetilde P)$ and $(\mathrm{id},0)$ on all families.
+  Both maps in \eqref{eq:Symmetric_Cauchy_Riemann_Pullback_Fourteen}
+  are over $\mathcal B$, so we can pull the whole diagram back to
+  $Q$. In these coordinates we obtain the left square below.
+  \[
+    \begin{tikzcd}
+      Q\times_A\{0\} \rar \dar \drar[pullback]
+        & Q \rar \dar["{(\mathrm{id},0)}"] \drar[pullback]
+        & * \dar["0"] \\
+      Q \rar["{(\mathrm{id},\widetilde P)}"'] & Q\times A \rar["\operatorname{pr}_2"'] & A .
+    \end{tikzcd}
+  \]
+  This is the diagram of \Cref{sec:Families_Of_Equations} with
+  the parameter space replaced by $Q$. The right square is a
+  pullback, so the outer rectangle computes the left pullback
+  as the derived zero locus of $\widetilde P$. Openness follows by base change from
+  $Q\to\mathcal B$.
 \end{proof}
 
-The proposition explains why the local formulation succeeds where the
-symmetric one fails. In the symmetric pullback the map appears twice,
-once in each copy of $\mathcal B$, and equality of the two copies is a
-zeroth-order equation. After trivializing $\mathcal F$ over $Q$, the
-repeated map variable is absorbed into the base $Q$, and only the
-first-order equation $P(v)=0$ remains. The linear shadow of this
-cancellation is \Cref{lem:Repeated_Field_Cancellation_Fourteen} below.
+In particular the path witnessing the equation is still present.
+It has become a path from $\widetilde P(v)$ to zero in the fixed
+section stack $A$.
 
-This proposition replaces \Cref{prop:Local_Vector_Bundle_Reduction} in
-the proof of \Cref{thm:Relative_Elliptic_Representability}. All later
-steps, namely the analysis of
-\Cref{chap:Elliptic_Representability_Smooth_Derived_Bridge,chap:Elliptic_Representability_Derived_Charts}
-and the gluing of \Cref{sec:Open_Covers_Parameter_Families}, use only
-the local operator $P$ between sections of fixed vector bundles.
+There is an important difference between the equation $u=v$
+and an equation of the form $0=0$. In the first case we have an
+extra variable $v$ determined by the equation. In the second
+case there is no variable to eliminate, and even for a single
+real equation the choice of a path from zero to itself gives
+the derived self-intersection of the origin
+(\Cref{ex:Families_Of_Zero_Equation}). This distinction matters
+for the choice of target of the Cauchy--Riemann operator.
+
+\begin{warning}[The choice of output in Steffens's construction]
+  \label[warning]{warn:Steffens_Five_Tuple_Fourteen}
+  The five-tuple printed in \cite[Construction~4.0.1, p.~73]
+  {Steffens_Representability_Elliptic_Moduli}
+  uses the full first-jet bundle as common target. Both maps
+  have zero complex-linear component in the decomposition
+  \eqref{eq:Linear_Antilinear_Decomposition_Fourteen}. Matching
+  these components imposes the redundant equation $0=0$.
+  At a solution this would add the sections of
+  $\Hom^{1,0}_{j,J}(T\Sigma,u^*TZ)$ in degree $-1$ of the
+  linearized complex, with zero incoming differential.
+
+  Taking $H^{0,1}$ as output removes those directions. There is
+  still the order-zero equation matching the maps. Thus for
+  $\dim Z>0$ the two-section presentation fails the order-one
+  ellipticity test of \Cref{def:Elliptic_Differential_Moduli_Problem}.
+  We use \Cref{prop:Cauchy_Riemann_Local_Trivialization_Fourteen}
+  in place of the matching reduction in the proof of
+  \Cref{thm:Relative_Elliptic_Representability} and apply
+  \Cref{thm:Elliptic_Vector_Bundle_Charts} to $\widetilde P$ directly.
+\end{warning}
 
 \section{Linearization and ellipticity}
 \label[section]{sec:Cauchy_Riemann_Linearization_Fourteen}
 
-We differentiate at a solution and calculate the principal symbol of
-the resulting operator. The symbol is invertible on every nonzero
-covector, so the elliptic theory of the preceding chapter applies.
-The index formula and the constant-map example describe the resulting
-finite-dimensional linear data.
-
-Let $u$ be pseudo-holomorphic. Because $\bar\partial_Ju=0$, the vertical
-derivative of the section at $u$ is intrinsically defined:
+For maps to $\mathbb C^n$ the Cauchy--Riemann operator is
+already linear. In a complex coordinate $s+it$ on the domain,
+evaluation of $\bar\partial\xi$ on $\partial_s$ gives
 \[
-  D_u\colon
-  \Gamma(\Sigma,u^*TZ)
-  \longrightarrow
+  \tfrac12(\partial_s\xi+i\partial_t\xi).
+\]
+Thus at a real covector $\zeta=\zeta_s\,ds+\zeta_t\,dt$ the
+symbol, under this identification of the target, is multiplication
+by the complex number $\tfrac12(\zeta_s+i\zeta_t)$. Its
+invertibility for $\zeta\ne0$ is simply the invertibility of a
+nonzero complex number.
+
+We will see that exactly the same calculation proves ellipticity
+for an almost complex target. Let $u$ be pseudo-holomorphic.
+To apply the vector-bundle theorem at $v=0$ in
+\eqref{eq:Local_Cauchy_Riemann_Operator_Fourteen} we need to
+compute the derivative
+\[
+  D_u=D_0\widetilde P\colon\Gamma(\Sigma;u^*TZ)\longrightarrow
   \Omega^{0,1}(\Sigma,u^*TZ).
 \]
-Choose a torsion-free connection $\nabla$ on $TZ$ in order to write it.
+When we constructed $\widetilde P$ we chose a connection
+preserving $J$. This ensured that parallel transport identified
+the spaces of antilinear forms even away from a solution. In
+computing the derivative we would like to use a torsion-free
+connection, so that we can interchange derivatives along the
+surface and in the direction of a variation of $u$.
+
+We have this freedom because we are differentiating at a zero.
+Indeed, changing the trivialization of the output by a family
+$A(v)$ with $A(0)=\mathrm{id}$ changes the derivative by
+\[
+  (D_0A)(\xi)\widetilde P(0)=0.
+\]
+We can even perform the differentiation in the larger bundle
+of all real-linear maps, in which any connection on $TZ$ gives
+us a way of comparing the outputs. Since the exponential chart
+has derivative the identity at zero, we can use any variation
+of $u$ with prescribed velocity $\xi$.
 
 \begin{proposition}[Linearized Cauchy--Riemann operator]
   \label[proposition]{prop:Linearized_Cauchy_Riemann_Operator_Fourteen}
-  For $\xi\in\Gamma(\Sigma,u^*TZ)$, the linearization is
+  For any torsion-free connection $\nabla$ on $TZ$ we have
   \begin{equation}
     \label{eq:Linearized_Cauchy_Riemann_Operator_Fourteen}
     D_u\xi
@@ -334,42 +426,43 @@ Choose a torsion-free connection $\nabla$ on $TZ$ in order to write it.
     +
     \frac12(\nabla_\xi J)\circ du\circ j.
   \end{equation}
-  In particular, $D_u$ is a real Cauchy--Riemann type operator: its
-  first-order part is a Cauchy--Riemann operator, while the second summand is
-  zeroth order.
+  Only the first summand differentiates $\xi$.
 \end{proposition}
 
 \begin{proof}
-  Choose a smooth family $u_t$ with $u_0=u$ and
-  $\frac{d}{dt}|_{t=0}u_t=\xi$. Covariant differentiation gives
+  Let $u_t$ be a family through $u$ with velocity
+  $\xi\in\Gamma(\Sigma;u^*TZ)$ and extend a vector field $Y$ on
+  $\Sigma$ constantly in $t$. Since $[\partial_t,Y]=0$ and $\nabla$
+  is torsion-free,
   \[
-    \left.\frac{D}{dt}\right|_{t=0}du_t=\nabla\xi.
+    \left.\nabla_t\right|_{t=0}du_t(Y)=\nabla_Y\xi .
   \]
-  Differentiating the target almost complex structure gives
-  \[
-    \left.\frac{D}{dt}\right|_{t=0}J(u_t)=\nabla_\xi J.
-  \]
-  The complex structure $j$ on the fixed domain does not vary. Applying the
-  product rule to
-  \Cref{eq:Nonlinear_Cauchy_Riemann_Operator_Fourteen} proves
-  \Cref{eq:Linearized_Cauchy_Riemann_Operator_Fourteen}.
-
-  The connection is used only to compare the bundles $u_t^*TZ$ for varying
-  $t$. The vertical derivative of a bundle section at a zero is independent
-  of this choice, so $D_u$ is intrinsic.
+  Applying the same formula to $jY$ and using the product rule, we
+  find that the derivative of $J(u_t)du_t(jY)$ is $(\nabla_\xi
+  J)du(jY)+J\nabla_{jY}\xi$. Substituting these two derivatives in
+  \eqref{eq:Nonlinear_Cauchy_Riemann_Operator_Fourteen} proves
+  \eqref{eq:Linearized_Cauchy_Riemann_Operator_Fourteen}.
 \end{proof}
 
-The first summand differentiates $\xi$. The term involving $\nabla_\xi J$
-contains no derivative of $\xi$, and hence contributes nothing to the
-principal symbol. Consequently the principal symbol is the same as that of the first summand.
+Although $\nabla$ need not preserve $J$, the result lies in the
+antilinear subbundle. Indeed, differentiating
+$\bar\partial_Ju_t\circ j=-J(u_t)\bar\partial_Ju_t$ gives
+$(D_u\xi)\circ j=-J(u)D_u\xi$, since the term in which we
+differentiate $J$ is multiplied by $\bar\partial_Ju=0$.
+In the formula for $D_u$ itself the term involving $\nabla_\xi J$
+can be nonzero, but it contains no derivatives of $\xi$ and so
+does not contribute to the symbol.
 
-For a first-order differential operator, the principal symbol is obtained by
-retaining only the coefficient of the first derivative. Fix $p\in\Sigma$,
-$0\neq\zeta\in T_p^*\Sigma$, and $v\in T_{u(p)}Z$.
+We use the factor $1/2$ in the projection to antilinear forms.
+\citet[Definition~2.48 and Section~2.4]{Wendl_Lectures_Holomorphic_Curves}
+omits this factor, so the real Cauchy--Riemann type operator in
+his convention is $2D_u$. This leaves the kernel, image and
+index unchanged.
 
 \begin{theorem}[Ellipticity of the Cauchy--Riemann operator]
   \label[theorem]{thm:Cauchy_Riemann_Ellipticity_Fourteen}
-  The principal symbol of $D_u$ is
+  For $p\in\Sigma$ and $\zeta\in T_p^*\Sigma$, the principal
+  symbol of $D_u$ is
   \begin{equation}
     \label{eq:Cauchy_Riemann_Principal_Symbol_Fourteen}
     \sigma_\zeta(D_u)(v)(Y)
@@ -388,140 +481,52 @@ $0\neq\zeta\in T_p^*\Sigma$, and $v\in T_{u(p)}Z$.
 \end{theorem}
 
 \begin{proof}
-  The first-order part of $D_u$ is
-  \[
-    \xi\longmapsto
-    \frac12(\nabla\xi+J\circ\nabla\xi\circ j).
-  \]
-  Replacing $\nabla_Y\xi$ by $\zeta(Y)v$ gives
-  \Cref{eq:Cauchy_Riemann_Principal_Symbol_Fourteen}.
+  Choose $f$ with $f(p)=0$ and $d_pf=\zeta$, and a section
+  $\xi$ with $\xi(p)=v$. By
+  \Cref{def:Elliptic_Differential_Moduli_Problem} we must compute
+  $D_u(f\xi)(p)$. Only the derivatives of $f$ survive in
+  \eqref{eq:Linearized_Cauchy_Riemann_Operator_Fourteen}, giving
+  \eqref{eq:Cauchy_Riemann_Principal_Symbol_Fourteen}. The result
+  is the antilinear part of $\zeta\otimes v$.
 
-  First observe that the resulting map is complex antilinear in $Y$. Indeed,
-  \begin{align*}
-    \sigma_\zeta(D_u)(v)(jY)
-    &=\frac12\bigl(
-       \zeta(jY)v-\zeta(Y)Jv
-      \bigr)\\
-    &=-J\sigma_\zeta(D_u)(v)(Y).
-  \end{align*}
-
-  Choose a $j$-compatible inner product on $T_p\Sigma$ and let $Y$ be the
-  metric dual of $\zeta$. Then
-  \[
-    \zeta(Y)>0,
-    \qquad
-    \zeta(jY)=0.
-  \]
-  If $\sigma_\zeta(D_u)(v)=0$, evaluation at $Y$ gives
-  \[
-    0=\frac12\zeta(Y)v,
-  \]
-  and therefore $v=0$. The symbol is injective. Since $T_p\Sigma$ has complex
-  dimension one, a complex-antilinear map out of $T_p\Sigma$ is determined by
-  its value on one nonzero real direction. Hence the source and target of the
-  symbol have the same real dimension, so the symbol is an isomorphism.
+  For $\zeta\ne0$, choose $Y$ with $\zeta(Y)=1$ and $\zeta(jY)=0$.
+  Such a $Y$ exists since $\zeta$ and $\zeta\circ j$ are real
+  linearly independent. Evaluation on $Y$ identifies the target
+  with $T_{u(p)}Z$, since $Y,jY$ form a real basis of $T_p\Sigma$.
+  Under this identification the symbol is simply $v\mapsto v/2$.
 \end{proof}
 
-This proof is pointwise. It uses neither a symplectic form on $Z$ nor
-integrability of $J$. It also works uniformly when the domain and the map vary
-in smooth families.
-
-Since $\Sigma$ is closed, after completing in Sobolev norms,
-the elliptic Fredholm theorem applies.
+This is where we use the dimension of the domain. In higher
+complex dimension one value of an antilinear form would no
+longer determine it.
 
 \begin{corollary}[Fredholm deformation operator]
   \label[corollary]{cor:Cauchy_Riemann_Fredholm_Fourteen}
-  For sufficiently large $k$, the extension
+  For each integer $\ell\geq0$ the extension
   \[
-    D_u\colon
-    H^{k+1}(\Sigma,u^*TZ)
-    \longrightarrow
-    H^k\Omega^{0,1}(\Sigma,u^*TZ)
+    D_u\colon H^{\ell+1}(\Sigma;u^*TZ)
+    \longrightarrow H^\ell(\Sigma;E_u)
   \]
-  is Fredholm. Its kernel and cokernel are finite-dimensional and are
-  represented by smooth sections.
+  is Fredholm. The inclusions of smooth sections induce
+  isomorphisms on kernels and cokernels.
 \end{corollary}
 
 \begin{proof}
-  Fredholmness follows from
-  \Cref{thm:Cauchy_Riemann_Ellipticity_Fourteen} and the elliptic Fredholm
-  theorem used in
-  \Cref{thm:Elliptic_Fredholm_Regularity}.
-  Elliptic regularity identifies the Sobolev kernel and cokernel with their
-  smooth counterparts.
+  Apply \Cref{thm:Elliptic_Fredholm_Regularity} to the elliptic
+  operator $D_u$ on the closed surface $\Sigma$.
 \end{proof}
 
-If $Z$ has complex dimension $n$, Riemann--Roch gives the real index
-\begin{equation}
-  \label{eq:Cauchy_Riemann_Index_Fourteen}
-  \operatorname{ind}_{\mathbb R}(D_u)
-  =
-  n\chi(\Sigma)
-  +2\left\langle c_1(u^*TZ),[\Sigma]\right\rangle.
+We can also see the effect of eliminating the repeated variable
+directly on the linearization. With $A=\Gamma(\Sigma;u^*TZ)$ and
+$B=\Omega^{0,1}(\Sigma,u^*TZ)$, the linearized matching complex of
+\eqref{eq:Symmetric_Cauchy_Riemann_Pullback_Fourteen} is
+\begin{equation}\label{eq:Symmetric_Tangent_Complex_Fourteen}
+  [A\oplus A\xrightarrow{\delta}A\oplus B],\qquad
+  \delta(\xi_1,\xi_2)=(\xi_1-\xi_2,D_u\xi_1).
 \end{equation}
-This is the Riemann--Roch formula
-\cite[Theorem~3.22]{Wendl_Lectures_Holomorphic_Curves}.
-It is the virtual dimension of the moduli problem
-relative to the fixed domain. For an unparametrized problem with varying
-domains, the deformation theory of the domain must also be included.
-
-\begin{example}[Constant maps]
-Fix $x\in Z$ and let $u_x\colon\Sigma\to Z$ be the constant map with value
-$x$. Since $du_x=0$, it is pseudo-holomorphic, and the zeroth-order term in
-\Cref{eq:Linearized_Cauchy_Riemann_Operator_Fourteen} vanishes. Thus
-$D_{u_x}$ is the Dolbeault operator on the trivial complex vector bundle with
-fiber $T_xZ$:
-\[
-  \bar\partial\colon
-  \Omega^0(\Sigma)\otimes_{\mathbb C}T_xZ
-  \longrightarrow
-  \Omega^{0,1}(\Sigma)\otimes_{\mathbb C}T_xZ.
-\]
-For connected $\Sigma$ this gives
-\begin{equation}
-  \label{eq:Constant_Map_Deformation_Obstruction_Fourteen}
-  \ker D_{u_x}\cong T_xZ,
-  \qquad
-  \operatorname{coker}D_{u_x}
-  \cong
-  H^{0,1}(\Sigma)\otimes_{\mathbb C}T_xZ.
-\end{equation}
-
-Indeed, holomorphic functions on a closed connected Riemann surface are
-constant, giving the kernel. Dolbeault cohomology is, by definition, the
-cokernel of the scalar $\bar\partial$ operator on a surface, giving the
-second formula. If $\Sigma$ has genus $g$ and $\dim_{\mathbb C}Z=n$, these
-groups have real dimensions $2n$ and $2ng$. The index is $2n(1-g)$.
-
-For a sphere, the cokernel vanishes. When $ng>0$, every constant map
-has a nonzero obstruction space. We describe the derived moduli object
-near this family in \Cref{ex:Constant_Maps_Derived_Structure_Fourteen}.
-\end{example}
-
-We can now record the linear shadow of
+Its first-order symbol forgets $\xi_2$ altogether. At the level
+of complexes we can see exactly what we eliminated in
 \Cref{prop:Cauchy_Riemann_Local_Trivialization_Fourteen}.
-Linearize the symmetric pullback \eqref{eq:Symmetric_Cauchy_Riemann_Pullback_Fourteen}.
-At a solution $u$, put
-\[
-  A=\Gamma(\Sigma,u^*TZ),
-  \qquad
-  B=\Omega^{0,1}(\Sigma,u^*TZ).
-\]
-Linearizing this pullback presentation gives
-\begin{equation}
-  \label{eq:Symmetric_Tangent_Complex_Fourteen}
-  \left[
-    A\oplus A
-    \xrightarrow{\delta}
-    A\oplus B
-  \right],
-  \qquad
-  \delta(\xi_1,\xi_2)
-  =
-  (\xi_1-\xi_2,D_u\xi_1).
-\end{equation}
-The first component differentiates equality of the underlying maps, and the
-second differentiates the Cauchy--Riemann equation.
 
 \begin{lemma}[Cancellation of the repeated field]
   \label[lemma]{lem:Repeated_Field_Cancellation_Fourteen}
@@ -534,486 +539,939 @@ second differentiates the Cauchy--Riemann equation.
     [A\xrightarrow{\operatorname{id}}A].
   \]
   Consequently,
-  \Cref{eq:Symmetric_Tangent_Complex_Fourteen} is quasi-isomorphic to the
+  \eqref{eq:Symmetric_Tangent_Complex_Fourteen} is quasi-isomorphic to the
   Cauchy--Riemann deformation complex.
 \end{lemma}
 
 \begin{proof}
-  On the source use the coordinates
-  \[
-    (\xi_1,\xi_2)
-    \longmapsto
-    (\xi_1,\xi_1-\xi_2).
-  \]
-  Reorder the target $A\oplus B$ as $B\oplus A$. In these coordinates the
-  differential is
-  \[
-    (\xi,r)\longmapsto(D_u\xi,r),
-  \]
-  which is the displayed direct sum. The identity complex is contractible.
+  Use the change of variables from the proof of
+  \Cref{thm:Tangent_Complex_Derived_Zero_Locus}. In source
+  coordinates $(\xi,r)=(\xi_1,\xi_1-\xi_2)$ and target
+  coordinates $B\oplus A$, the differential is
+  $(\xi,r)\mapsto(D_u\xi,r)$. The identity summand is contractible.
 \end{proof}
 
-The cancellation recovers the Cauchy--Riemann deformation complex.
-Its identification with the intrinsic tangent complex uses the local
-Kuranishi reduction of the next section. The first-order symbol of the displayed
-matching operator is still $(\xi_1,\xi_2)\mapsto(0,\sigma(D_u)\xi_1)$,
-which is not invertible. Passing to the single local equation removes the
-repeated map variable before applying elliptic analysis.
+This is the same cancellation we saw for the two curves on the
+sphere in \Cref{ex:Matching_Curves_Sphere}, now with a whole
+space of sections in place of $\R$. It explains why we recover
+the same deformation theory after eliminating the repeated
+variable. To apply the vector-bundle theorem we needed the
+corresponding calculation on the nonlinear equation itself.
 
-These kernel and cokernel calculations give the linear data.
-The Kuranishi construction identifies their two-term complex with
-the intrinsic derived tangent complex, as we now explain.
-
-\section{Deformation theory with the domain fixed}
+\section{The derived space of maps from a fixed surface}
 \label[section]{sec:Pseudo_Holomorphic_Deformation_Theory_Fourteen}
 
-The local Kuranishi construction turns the elliptic deformation
-complex into an intrinsic tangent complex. We use this identification
-to interpret regularity, obstruction groups, and virtual dimension
-while keeping the domain fixed.
+With the domain fixed we can apply the vector-bundle theorem
+directly to the equation in exponential coordinates. Its
+linearization $D_u$ will allow us to describe the tangent complex
+without reference to the choice of chart.
 
-Let
-\[
-  \mathcal M_{(\Sigma,j)}(Z,J)
-\]
-denote the derived solution stack for the fixed domain $(\Sigma,j)$. For
-an ordinary manifold $T$, a family over $T$ is a smooth map
-\[
-  u\colon T\times\Sigma\longrightarrow Z
-\]
-whose restriction to every slice is pseudo-holomorphic. Over a derived
-manifold, the equation is imposed by a derived zero locus and hence
-retains its infinitesimal intersection data. By the case $T=\mathrm{pt}$
-of \Cref{thm:Pseudoholomorphic_Representability_Fourteen} below, whose
-proof only uses \Cref{prop:Cauchy_Riemann_Local_Trivialization_Fourteen}
-and the analysis of the preceding chapters, $\mathcal M_{(\Sigma,j)}(Z,J)$
-is represented by a quasi-smooth derived scheme.
-
-The analytic deformation complex is the two-term complex with differential
-$D_u$. Its identification with a derived tangent complex follows from the
-finite-dimensional Kuranishi reduction.
-
-\begin{theorem}[Fixed-domain tangent complex]
+\begin{theorem}[Fixed-domain representability and tangent complex]
   \label[theorem]{thm:Fixed_Domain_Tangent_Complex_Fourteen}
-  At a pseudo-holomorphic map $u\colon(\Sigma,j)\to(Z,J)$, the tangent complex
-  of the fixed-domain derived solution stack is
-  \begin{equation}
-    \label{eq:Fixed_Domain_Tangent_Complex_Fourteen}
+  The stack $\mathcal M_{(\Sigma,j)}(Z,J)$ is represented by a
+  quasi-smooth derived $\Cinfty$-scheme locally of finite
+  presentation. At a pseudo-holomorphic map $u$ its tangent
+  complex is
+  \begin{equation}\label{eq:Fixed_Domain_Tangent_Complex_Fourteen}
     \mathbb T_u\mathcal M_{(\Sigma,j)}(Z,J)
     \simeq
-    \left[
-      \Gamma(\Sigma,u^*TZ)
-      \xrightarrow{D_u}
-      \Omega^{0,1}(\Sigma,u^*TZ)
-    \right]
+    \bigl[\Gamma(\Sigma;u^*TZ)\xrightarrow{D_u}
+      \Omega^{0,1}(\Sigma,u^*TZ)\bigr]
   \end{equation}
-  in homological degrees $0$ and $-1$.
+  in homological degrees $0,-1$.
 \end{theorem}
 
 \begin{proof}
-  Use the local operator of
-  \Cref{sec:Cauchy_Riemann_Local_Coordinates}, whose zero locus is an
-  open neighbourhood of $u$ by
-  \Cref{prop:Cauchy_Riemann_Local_Trivialization_Fourteen}.
-  Its derivative at the chosen zero is $D_u$, which is elliptic.
-  The construction of \Cref{chap:Elliptic_Representability_Derived_Charts} gives a finite-dimensional chart
-  $\kappa\colon Z_U\to V$ and a quasi-isomorphism
-  \[
-    [T_uZ_U\longrightarrow V]\longrightarrow
-    [\Gamma(\Sigma,u^*TZ)\xrightarrow{D_u}
-      \Omega^{0,1}(\Sigma,u^*TZ)].
-  \]
-  The left side is the tangent complex of the finite-dimensional derived
-  zero locus, by the calculation in \Cref{chap:Stable_Linearization_And_Tangent_Complexes}. This proves the formula
-  without applying a finite-dimensional cotangent theorem directly to
-  the infinite-dimensional mapping object.
+  At each real solution $u$, use
+  \Cref{prop:Cauchy_Riemann_Local_Trivialization_Fourteen} to
+  write an open neighborhood as the derived zero locus of $\widetilde P$.
+  Its derivative at zero is elliptic by
+  \Cref{thm:Cauchy_Riemann_Ellipticity_Fourteen}. Hence
+  \Cref{thm:Elliptic_Vector_Bundle_Charts} gives a smaller open
+  neighborhood of $u$ of the form
+  $Z_U\times_V^{\mathrm{der}}\{0\}$. These opens cover by
+  \Cref{cor:Open_Atlas_Real_Points}, so they give the required
+  scheme by \Cref{thm:Open_Local_Representability}.
+
+  At the point $q$ of the chart over $u$, its tangent complex is
+  $[T_qZ_U\xrightarrow{d_q\kappa}V]$. The quasi-isomorphism of
+  \Cref{prop:Elliptic_Chart_Tangent_Complex} identifies this
+  finite-dimensional complex with the one in
+  \eqref{eq:Fixed_Domain_Tangent_Complex_Fourteen}.
 \end{proof}
 
-Consequently,
-\begin{align*}
-  H_0\mathbb T_u
-  &\cong\ker D_u,\\
-  H_{-1}\mathbb T_u
-  &\cong\operatorname{coker}D_u.
-\end{align*}
-The first group is the space of infinitesimal deformations of the map with the
-domain fixed. The second is its obstruction space. Both are finite-dimensional
-by \Cref{cor:Cauchy_Riemann_Fredholm_Fourteen}.
+Thus $H_0\mathbb T_u=\ker D_u$ describes infinitesimal
+deformations with the domain fixed and $H_{-1}\mathbb T_u=
+\operatorname{coker}D_u$ is the obstruction space. Their difference
+in real dimensions is the virtual dimension. For a target of
+complex dimension $n$, Riemann--Roch gives
+\begin{equation}\label{eq:Cauchy_Riemann_Index_Fourteen}
+  \operatorname{ind}_{\R}D_u
+  =n\chi(\Sigma)+2\langle c_1(u^*TZ),[\Sigma]\rangle
+\end{equation}
+where we count real dimensions even when $D_u$ is complex linear.
+We use this formula in all genera as an input.
+\citet[Theorem~3.22]{Wendl_Lectures_Holomorphic_Curves} states
+the general result and explains the argument for the sphere.
 
 \begin{definition}[Regular pseudo-holomorphic map]
   \label[definition]{def:Regular_Pseudo_Holomorphic_Map_Fourteen}
-  A pseudo-holomorphic map $u$ is \emph{regular} if $D_u$ is surjective.
+  A pseudo-holomorphic map $u$ is \emph{regular for the fixed
+  domain} if $D_u$ is surjective.
 \end{definition}
 
-At a regular map the obstruction group vanishes. The Banach implicit function
-theorem then identifies the nearby ordinary solution space with a smooth
-manifold of dimension $\operatorname{ind}_{\mathbb R}(D_u)$. Derivedly, the
-tangent complex is concentrated in degree $0$.
+At a regular map we can take $V=0$ in
+\Cref{con:Fredholm_Augmentation}, so the whole derived chart is an
+ordinary manifold of dimension $\operatorname{ind}_{\R}D_u$.
+As we will see for constant maps, the ordinary solutions can
+form a smooth manifold of dimension $\dim_{\R}\ker D_u$ even
+when the obstruction space is nonzero.
 
-If the cokernel is nonzero, it receives obstructions to extending an
-infinitesimal deformation to an actual family. A particular obstruction
-class can still vanish. The Kuranishi map describes these nonlinear
-conditions; its derivative alone need not determine them.
+\section{The derived structure near constant maps}
+\label[section]{sec:Chart_Constant_Maps}
 
-The virtual dimension at $u$ is
+Let us return to the family of constant maps with which we began
+the chapter. We first compute the tangent complex at a constant
+map, and then use the existence of the entire family to determine
+the nonlinear Kuranishi map.
+
+The only operator we will need for the calculation is the scalar
+Dolbeault operator
 \[
-  \dim H_0\mathbb T_u-\dim H_{-1}\mathbb T_u
-  =\operatorname{ind}_{\mathbb R}(D_u),
+  \bar\partial\colon\Cinfty(\Sigma;\mathbb C)
+       \longrightarrow\Omega^{0,1}(\Sigma).
 \]
-which is given by \Cref{eq:Cauchy_Riemann_Index_Fourteen}.
+Its kernel consists of holomorphic functions, which are constant
+by the maximum principle since $\Sigma$ is compact and connected.
+Its cokernel is the Dolbeault cohomology group $H^{0,1}(\Sigma)$.
+Indeed, on a Riemann surface there are no forms of type $(0,2)$,
+so every $(0,1)$-form is $\bar\partial$-closed. For a surface of
+genus $g$ we can read off the dimension of this cokernel from
+\eqref{eq:Cauchy_Riemann_Index_Fourteen} applied to the trivial
+complex line. The real index is $2-2g$ and the kernel has real
+dimension two, so $\dim_{\mathbb C}H^{0,1}(\Sigma)=g$.
 
-\begin{example}[The derived structure near constant maps]
-  \label[example]{ex:Constant_Maps_Derived_Structure_Fourteen}
-  Let $\Sigma$ be connected of genus $g$, let $\dim_{\mathbb C}Z=n$, and
-  let $u_x$ be a constant map. Apply the construction of
-  \Cref{chap:Elliptic_Representability_Derived_Charts} at $u_x$ with
-  $V=\operatorname{coker}D_{u_x}\cong H^{0,1}(\Sigma)\otimes_{\mathbb C}T_xZ$,
-  of real dimension $2ng$. Choose a linear splitting $\iota$ of the
-  cokernel projection. The augmented derivative $D_{u_x}+\iota$ is
-  surjective, so the augmented solution manifold $Z_U$ has dimension
+\begin{example}[Fourier series on the square torus]
+  \label[example]{ex:Square_Torus_Fourier}
+  On $\Sigma=\mathbb C/(\Z+i\Z)$ we can see the kernel and
+  cokernel directly. Write $z=s+it$ and use $d\bar z$ to
+  trivialize the bundle of $(0,1)$-forms. As for differentiation
+  on the circle in \Cref{ex:Circle_Sobolev_Norms}, we compute on
+  Fourier modes. For $m,n\in\Z$ put
   \[
-    \operatorname{ind}_{\mathbb R}(D_{u_x})+\dim V=2n(1-g)+2ng=2n.
+    e_{m,n}(s,t)=\exp\bigl(2\pi i(ms+nt)\bigr).
   \]
-  In the exponential chart centred at $u_x$, a nearby constant map
-  $u_y$ is the constant section $v_y(p)=\exp_x^{-1}(y)$ of
-  $\Sigma\times T_xZ$. Its Cauchy--Riemann form vanishes, so it still
-  vanishes after parallel transport. We therefore have a smooth map
-  $c\colon W\to Z_U$, $y\mapsto(v_y,0)$, for $W$ a neighbourhood of
-  $x$ in $Z$. Its differential at $x$ sends $w$ to $(p\mapsto w,0)$.
-  This identifies $T_xZ$ with the full tangent space of $Z_U$ at the
-  origin. Indeed, if $D_{u_x}\xi+\iota(a)=0$, projection to the
-  cokernel gives $a=0$, and then $\xi$ is constant.
-
-  By the inverse function theorem, after shrinking $W$, $c$ identifies
-  it with an open neighbourhood of the origin in $Z_U$. Since
-  $\kappa$ is projection to the auxiliary coordinate, it is zero on
-  this neighbourhood. Taking its derived zero fibre gives the local
-  presentation
+  Then
   \[
-    \mathcal M_{(\Sigma,j)}(Z,J)\simeq
-    W\times\bigl(\{0\}\times^{\mathrm{der}}_V\{0\}\bigr).
+    \bar\partial e_{m,n}
+     =\tfrac12(\partial_s+i\partial_t)e_{m,n}\,d\bar z
+     =\pi(im-n)e_{m,n}\,d\bar z.
   \]
-  The obstruction space $V$ is intrinsic to $u_x$. The displayed
-  presentation uses the chosen chart and splitting $\iota$.
-  The ordinary solutions in this neighbourhood are the constant maps.
-  When $ng>0$, the structure sheaf of the derived self-intersection in
-  the second factor has nonzero $\pi_1$, canonically the real dual
-  $V^\vee$, by the Koszul calculation of
-  \Cref{thm:Koszul_Presentation_Derived_Zero_Locus}.
+  Every nonconstant mode can be inverted. More precisely, given
+  a smooth form $h\,d\bar z$ whose coefficient has mean zero,
+  divide each nonzero mode of $h$ by $\pi(im-n)$. The resulting
+  coefficients still decay faster than any power of the frequency
+  and hence give a smooth solution. The constant mode of $h$ can
+  never occur in the image. Thus the constants span the kernel
+  and $d\bar z$ represents a basis of the cokernel.
 \end{example}
 
-\section{Varying domains and relative representability}
+\begin{example}[The tangent complex at a constant map]
+  \label[example]{ex:Constant_Maps_Derived_Structure_Fourteen}
+  Let $u_x$ be constant with value $x\in Z$. Since $du_x=0$,
+  the last term of \eqref{eq:Linearized_Cauchy_Riemann_Operator_Fourteen}
+  vanishes. The bundle $u_x^*TZ$ is trivial with fiber $T_xZ$,
+  so $D_{u_x}$ is the scalar Dolbeault operator tensored with
+  this complex vector space,
+  \[
+    \bar\partial\colon
+    \Omega^0(\Sigma;\mathbb C)\otimes_{\mathbb C}T_xZ
+    \longrightarrow
+    \Omega^{0,1}(\Sigma)\otimes_{\mathbb C}T_xZ .
+  \]
+  In particular, even if $J$ admits no local holomorphic
+  coordinates near $x$, the linearized operator at the constant
+  map is complex linear. Taking the kernel and cokernel gives
+  \begin{equation}\label{eq:Constant_Map_Deformation_Obstruction_Fourteen}
+    K=\ker D_{u_x}\cong T_xZ,\qquad
+    V=\operatorname{coker}D_{u_x}
+      \cong H^{0,1}(\Sigma)\otimes_{\mathbb C}T_xZ .
+  \end{equation}
+  If $\dim_{\mathbb C}Z=n$, their real dimensions are $2n$ and
+  $2ng$, respectively.
+\end{example}
+
+Here is how the dimensions change with the genus. All entries
+are real dimensions.
+\[
+  \begin{array}{lccc}
+    \toprule
+    \text{Domain} & \text{Deformations} & \text{Obstructions}
+      & \text{Virtual dimension}\\
+    \midrule
+    \text{Sphere}    & 2n & 0   & 2n\\
+    \text{Torus}     & 2n & 2n  & 0\\
+    \text{Genus two} & 2n & 4n  & -2n\\
+    \text{Genus }g   & 2n & 2ng & 2n(1-g)\\
+    \bottomrule
+  \end{array}
+\]
+Already for a surface of genus two and $n>0$, the virtual
+dimension is negative even though we have a $2n$-dimensional
+family of solutions. To see precisely how this happens we can
+use the family itself to compute the chart.
+
+\begin{proposition}[The Kuranishi map at a constant map]
+  \label[proposition]{prop:Constant_Map_Zero_Chart}
+  With $K$ and $V$ as in
+  \eqref{eq:Constant_Map_Deformation_Obstruction_Fourteen}, the
+  Kuranishi map on a neighborhood of zero in $K$ vanishes
+  identically. For a sufficiently small open neighborhood $W$
+  of $x$ in $Z$ this gives an open chart
+  \[
+    W\times\bigl(*\times_V^{\mathrm{der}}*\bigr)
+      \longrightarrow\mathcal M_{(\Sigma,j)}(Z,J)
+  \]
+  whose ordinary points are precisely the constant maps with
+  values in $W$.
+\end{proposition}
+
+\begin{proof}
+  Choose exponential coordinates from a metric on $Z$, a lift
+  $\iota$ of the cokernel and a projection $\Pi$ onto the
+  constants as in \Cref{con:Fredholm_Augmentation}. By
+  \eqref{eq:Fredholm_Local_Coordinates}, for each small $c\in K$
+  there is a unique nearby pair $(v,a)$ satisfying
+  \[
+    \Pi v=c,\qquad \widetilde P(v)+\iota(a)=0.
+  \]
+  The constant section $v(p)=c$ has the required projection and
+  exponentiates to the constant map with value $\exp_x c$. This
+  map is already pseudo-holomorphic, so $(v,0)$ solves the
+  augmented equation. By uniqueness the correction
+  $a=\kappa(c)$ is zero for every sufficiently small $c$.
+
+  Identifying the neighborhood of zero in $K=T_xZ$ with $W$
+  by $\exp_x$, our chart is therefore the derived zero locus
+  of the zero map $W\to V$. Factoring this map through the
+  origin gives the asserted product.
+\end{proof}
+
+For the sphere we have $V=0$, so the chart is just $W$. For
+the torus the ordinary solutions still form the same manifold
+$W$, but there is now a derived self-intersection of the origin
+in a real vector space of dimension $2n$. For instance, the ring
+of functions on this self-intersection has $\pi_1\cong V^\vee$
+by \Cref{thm:Koszul_Presentation_Derived_Zero_Locus}. This is
+information we cannot detect by varying the constant map in an
+ordinary family.
+
+The product description is local on $Z$. In fact, the obstruction
+spaces in \eqref{eq:Constant_Map_Deformation_Obstruction_Fourteen}
+vary with $x$ as the fibers of the bundle
+$H^{0,1}(\Sigma)\otimes_{\mathbb C}TZ$. As the M\"obius line in
+\Cref{ex:Mobius_Obstruction_Line} illustrates, vanishing of the
+Kuranishi maps in individual charts gives us no reason to expect
+the obstruction bundle to be trivial.
+
+It is instructive to compare the corrections we have found in
+three of our examples.
+\[
+  \begin{array}{ll}
+    \toprule
+    \text{Equation near the chosen solution} & \text{Kuranishi map}\\
+    \midrule
+    u'=0\text{ on the circle} & c\longmapsto 0\\
+    \Delta u+u^2=0\text{ near zero} & c\longmapsto -c^2\\
+    \bar\partial_Ju=0\text{ near a constant map} & c\longmapsto 0\\
+    \bottomrule
+  \end{array}
+\]
+In each case the kernel consists of constants. For the middle
+equation the constant function $c$ already has an error of order
+two (\Cref{cor:Elliptic_Double_Point}), whereas in the other two
+examples every small constant gives an actual solution.
+
+\section{Varying the domain}
 \label[section]{sec:Pseudo_Holomorphic_Families_Representability_Fourteen}
 
-We now retain the complex structure and automorphisms of the domain
-as part of the moduli problem. The stack of compact Riemann surfaces
-supplies a universal proper family. The relative Cauchy--Riemann
-section defines the solution stack over this base, and the local
-elliptic argument proves its relative representability.
-
-The fixed-domain problem ignores reparametrizations and variations of the
-complex structure. To retain both, let
+Consider the holomorphic maps of degree one from the Riemann
+sphere to itself. These are precisely the M\"obius transformations
 \[
-  S=\operatorname{Surf}_{\mathbb C}
+  z\longmapsto\frac{az+b}{cz+d},\qquad ad-bc\ne0.
 \]
-denote the smooth stack of compact Riemann surfaces. For a manifold $T$,
-an object of $S(T)$ is a proper submersion
-\[
-  \pi\colon C\longrightarrow T
-\]
-with compact surface fibers, together with a smooth complex structure on the
-vertical tangent bundle $T(C/T)$. Morphisms are Cartesian diagrams whose maps
-on fibers are biholomorphic.
+With the domain fixed they form the six-dimensional real manifold
+$\operatorname{PSL}_2(\mathbb C)$. If we allow a change of
+parametrization of the domain, every one of these maps becomes
+isomorphic to the identity. Moreover, there is a unique such
+change of parametrization, since a degree-one map is invertible.
+Thus up to reparametrization we have just one point with trivial
+automorphism group.
 
-The stack retains smooth dependence on parameters and the automorphisms of
-each surface. For example, the Riemann sphere has automorphism group
-$\operatorname{PSL}_2(\mathbb C)$, which appears as isotropy at its point of $S$.
+For a constant map from the very same sphere, every M\"obius
+transformation preserves the map. In this case the six dimensions
+of reparametrizations all appear as automorphisms of a single
+object. To keep track of these automorphisms as well as changes
+in the complex structure of the domain, we will work over the
+stack of Riemann surfaces.
 
-The stack carries a universal family
-\begin{equation}
-  \label{eq:Universal_Riemann_Surface_Family_Fourteen}
+Let $S=\operatorname{Surf}_{\mathbb C}$ be the smooth stack of
+closed Riemann surfaces. Over a manifold $T$ an object is a proper
+submersion $C\to T$ with surface fibers and a smooth endomorphism
+$j$ of $T(C/T)$ with $j^2=-1$. Morphisms are Cartesian diagrams
+inducing biholomorphisms on the fibers. Giving a point of the
+surface in addition gives the universal family
+\begin{equation}\label{eq:Universal_Riemann_Surface_Family_Fourteen}
   M=\widetilde{\operatorname{Surf}}_{\mathbb C}
-  \longrightarrow
-  S=\operatorname{Surf}_{\mathbb C}.
+  \longrightarrow S=\operatorname{Surf}_{\mathbb C}.
 \end{equation}
-Its fiber over $(\Sigma,j)$ is the surface $\Sigma$ itself. In particular,
-$M\to S$ is a proper family of smooth compact manifolds, which is exactly the
-domain hypothesis in the elliptic representability theorem.
+Indeed, its pullback along the classifying map $T\to S$ is
+$C\to T$. In particular $M\to S$ is a proper family in the sense
+of \Cref{def:Family_Of_Manifolds_Over_Stack}. As usual we write
+$S$ also for $j_!S$ when passing to derived stacks.
 
-Kodaira--Spencer theory implies that $S$ is a smooth Artin
-$\Cinfty$-stack. We quote this result, as Steffens does in
-\cite[Remark~4.0.3]{Steffens_Representability_Elliptic_Moduli}. Its role will
-be to turn relative representability over $S$ into an absolute derived Artin
-statement.
-
-The Artin terminology allows smooth submersive atlases, with representable
-overlaps, in place of the open atlases for schemes. Such a stack can have
-positive-dimensional groups of automorphisms. In the derived version the
-atlas objects are derived schemes. Pulling a smooth atlas of $S$ back to a
-relatively representable moduli stack gives an atlas of this kind.
-Here a derived Artin stack is called quasi-smooth when it admits a smooth
-atlas by quasi-smooth derived schemes.
-
-Put $Y=Z\times M$ over $M$. A section of $Y$ over a family $C\to T$ is a
-smooth family of maps $C\to Z$. The corresponding section stack
+The construction of the equation now works over $S$. Over
+$M\times Z$ take the bundle $H^{0,1}$ whose fiber at $(p,x)$
+is the space of antilinear maps from the vertical tangent plane
+at $p$ to $T_xZ$. Put
 \[
-  \mathcal B
-  =\Sec_{M/S}(Y)
+  \mathcal B=\Sec_{M/S}(M\times Z),\qquad
+  \mathcal F=\Sec_{M/S}(H^{0,1}).
 \]
-parametrizes the unknown maps.
-
-Over $Y$ there is a finite-rank vector bundle $H^{0,1}\to Y$ whose fiber at
-$(c,x)$ is
-\[
-  \Hom^{0,1}_{j_c,J_x}
-  \bigl(T_c(M/S),T_xZ\bigr).
-\]
-Pulling this bundle back along a map-section and taking relative sections
-produces a bundle $\mathcal F\to\mathcal B$. Its fiber at a family $u$ is the
-family of spaces
-\[
-  \Omega^{0,1}(C_t,u_t^*TZ).
-\]
-
-The complex-antilinear projection of the relative first jet defines a section
-\[
-  \operatorname{CR}\colon\mathcal B\longrightarrow\mathcal F,
-  \qquad
-  u\longmapsto\bar\partial_Ju.
-\]
-The construction uses only the vertical tangent bundle, the fiberwise complex
-structure, and $J$. It is therefore natural under Cartesian base change of
-families of surfaces.
+On each family $C\to T$, apply
+\eqref{eq:Cauchy_Riemann_Jet_Map_Fourteen} to first jets in the
+fiber directions. The reparametrization formula shows that
+these maps agree under Cartesian base change. They therefore
+define a relative jet map and hence a section
+$\operatorname{CR}\colon\mathcal B\to\mathcal F$ over $S$.
 
 \begin{definition}[Derived moduli stack of pseudo-holomorphic maps]
   \label[definition]{def:Derived_Moduli_Pseudoholomorphic_Maps_Fourteen}
-  The \emph{derived moduli stack of pseudo-holomorphic maps}, denoted
-  $\mathcal M(Z,J)$, is the derived zero locus of the Cauchy--Riemann section
-  over $\mathcal B$.
+  The derived moduli stack $\mathcal M(Z,J)$ is the pullback
+  of $\operatorname{CR}$ and the zero section in stacks over $S$
+  \[
+    \mathcal M(Z,J)=\mathcal B\times_{\mathcal F}\mathcal B .
+  \]
 \end{definition}
 
-It comes with a natural morphism
-\[
-  \mathcal M(Z,J)
-  \longrightarrow
-  \operatorname{Surf}_{\mathbb C}.
-\]
-Over an ordinary manifold $T\to S$ classifying $C\to T$, its ordinary
-points are precisely smooth maps $u\colon C\to Z$ whose restrictions to the
-fibers are pseudo-holomorphic. The derived zero locus retains the higher
-intersection data of this equation.
+Over a specified ordinary family $C\to T$, a solution is a
+smooth map $u\colon C\to Z$ that is pseudo-holomorphic on each
+fiber. By base change for section stacks and jets, the derived
+fiber over $(\Sigma,j)$ is precisely
+$\mathcal M_{(\Sigma,j)}(Z,J)$. To prove relative representability
+we need charts over a neighborhood of a parameter. The new
+difficulty is that the meaning of \emph{antilinear} varies
+with $j$.
 
-\begin{theorem}[Pseudo-holomorphic representability]
+\begin{theorem}[Relative representability]
   \label[theorem]{thm:Pseudoholomorphic_Representability_Fourteen}
-  Let $(Z,J)$ be an almost complex manifold. The morphism
-  \begin{equation}
-    \label{eq:Pseudoholomorphic_Representability_Morphism_Fourteen}
-    \mathcal M(Z,J)
-    \longrightarrow
-    \operatorname{Surf}_{\mathbb C}
+  For any almost complex manifold $(Z,J)$ the morphism
+  \begin{equation}\label{eq:Pseudoholomorphic_Representability_Morphism_Fourteen}
+    \mathcal M(Z,J)\longrightarrow\operatorname{Surf}_{\mathbb C}
   \end{equation}
-  is representable by quasi-smooth derived $\Cinfty$-schemes locally of finite
-  presentation. Consequently, $\mathcal M(Z,J)$ is a quasi-smooth derived
-  Artin $\Cinfty$-stack.
+  is representable by quasi-smooth derived $\Cinfty$-schemes
+  locally of finite presentation.
 \end{theorem}
 
 \begin{proof}
-  Representability, together with relative quasi-smoothness, is local on
-  the base by \Cref{cor:Local_Representability_Relative}. It therefore
-  suffices to pull back along maps $T\to\operatorname{Surf}_{\mathbb C}$
-  from manifolds that jointly form an effective epimorphism. Each such map classifies a
-  smooth proper family of Riemann surfaces $C\to T$. Locally on $T$, Ehresmann
-  triviality identifies the underlying family with
-  $T'\times\Sigma\to T'$, although the fiberwise complex structure may still
-  vary with the parameter.
+  By \Cref{sec:Smooth_Stacks_As_Derived_Stacks,cor:Local_Representability_Relative}
+  it suffices to pull back along all ordinary manifolds $T\to S$.
+  Fix a solution $u$ over $s_0\in T$. By Ehresmann's theorem
+  we can identify the underlying family near $s_0$ with
+  $T'\times\Sigma\to T'$. Write $j_s$ for the resulting family
+  of complex structures on $\Sigma$.
 
-  Fix a solution $u$ over $s_0\in T'$. Exponential coordinates give a
-  neighbourhood $T'\times Q$ in the family of mapping spaces after
-  shrinking $T'$. As in \Cref{prop:Cauchy_Riemann_Local_Trivialization_Fourteen},
-  parallel transport brings the values of the forms back to $u^*TZ$.
-  To account for the varying domain structure $j_s$, project each
-  transported $j_s$-antilinear form $A$ to its $j_{s_0}$-antilinear
-  part $\tfrac12(A+J\circ A\circ j_{s_0})$. At $s=s_0$ this is the
-  identity. Invertibility is open and $\Sigma$ is compact, so after
-  shrinking $T'$ the projection is a bundle isomorphism onto the fixed
-  bundle $E=\Hom^{0,1}_{j_{s_0},J}(T\Sigma,u^*TZ)$ for every $s\in T'$.
-  In these coordinates the family Cauchy--Riemann section becomes a
-  smooth family of nonlinear first-order operators
-  \begin{equation}
-    \label{eq:Family_Local_Cauchy_Riemann_Operator_Fourteen}
-    P\colon
-    T'\times Q
-    \longrightarrow
-    T'\times\Gamma(\Sigma;E).
+  Keep the exponential coordinates $u_v$ around $u$ and the
+  transport $\tau_v$ from the fixed-domain argument. For every
+  $s$, transport brings the forms back to the bundle
+  $E_s=\Hom^{0,1}_{j_s,J}(T\Sigma,u^*TZ)$. Even at $v=0$ we
+  still have a varying target, since a form antilinear for one
+  complex structure need not be antilinear for another.
+
+  At each point of $\Sigma$ these spaces are subspaces of the
+  same space of real-linear maps. Recall that if we project a
+  vector space onto a subspace along a chosen complement, the
+  projection restricts to an isomorphism on any nearby subspace
+  of the same dimension. Here we can use the decomposition into
+  linear and antilinear parts for $j_{s_0}$ and project to the
+  antilinear summand,
+  \[
+    R_s\colon E_s\longrightarrow E_{s_0},\qquad
+    A\longmapsto\tfrac12(A+J\circ A\circ j_{s_0}).
+  \]
+  At $s=s_0$ this is the identity. The locus of invertibility
+  in $T'\times\Sigma$ is open and contains
+  $\{s_0\}\times\Sigma$. By
+  \Cref{lem:Common_Neighborhood_Compact_Fiber} we can shrink $T'$
+  once so that $R_s$ is invertible everywhere on $\Sigma$ for
+  every $s\in T'$.
+
+  We may therefore carry out the local trivialization of
+  \Cref{prop:Cauchy_Riemann_Local_Trivialization_Fourteen} over
+  $T'$, obtaining the family
+  \begin{equation}\label{eq:Family_Local_Cauchy_Riemann_Operator_Fourteen}
+    \widetilde P_s(v)=R_s\tau_v^{-1}\tfrac12
+    \bigl(du_v+J(u_v)\circ du_v\circ j_s\bigr).
   \end{equation}
-  Its vertical linearization at $u$ is $D_u$, which is elliptic by
-  \Cref{thm:Cauchy_Riemann_Ellipticity_Fourteen}.
+  For $F=u^*TZ$ this family is induced by a smooth jet map
+  $T'\times J^1_\Sigma(V_F)\to E_{s_0}$. To apply
+  \Cref{thm:Elliptic_Vector_Bundle_Charts} we need only check the
+  equation and ellipticity at the original solution. There we have
+  $\widetilde P_{s_0}(0)=0$ and $D_0\widetilde P_{s_0}=D_u$, even
+  though $\widetilde P_s(0)$ may well be nonzero for nearby $s$.
 
-  The local Kuranishi construction of \Cref{chap:Elliptic_Representability_Smooth_Derived_Bridge,chap:Elliptic_Representability_Derived_Charts} applies to
-  this operator. It produces a quasi-smooth derived
-  $\Cinfty$-scheme locally of finite presentation representing a neighborhood
-  of $u$ in the solution stack, quasi-smooth over $T'$. These neighbourhoods
-  cover the pullback over $T$, and the open atlas criterion
-  (\Cref{thm:Open_Local_Representability}) glues them, exactly as in
-  \Cref{sec:Open_Covers_Parameter_Families}. This proves relative
-  representability.
-
-  Finally, $\operatorname{Surf}_{\mathbb C}$ is a smooth Artin
-  $\Cinfty$-stack. Relative quasi-smooth representability over this base makes
-  the total solution stack a quasi-smooth derived Artin $\Cinfty$-stack.
+  The resulting charts are quasi-smooth over $T'$ and cover the
+  solution stack over $T$ as we vary the solution, so they glue as
+  in \Cref{sec:Open_Covers_Parameter_Families}.
 \end{proof}
 
-Steffens states this conclusion in the symplectic tame setting in
-\cite[Construction~4.0.1 and Remark~4.0.3]{Steffens_Representability_Elliptic_Moduli}.
-The proof above uses the local form of the representability argument
-given by \Cref{prop:Cauchy_Riemann_Local_Trivialization_Fourteen}, for
-the reason explained in \Cref{warn:Steffens_Five_Tuple_Fourteen}. It also shows that the local
-representability statement depends only on $J$.
+The theorem gives us a derived scheme once we specify a family
+of surfaces, even if the surfaces have many automorphisms. For
+the total stack we encounter the same issue as for a quotient
+over $BG$ in \Cref{ex:Finite_Quotient_Relative}. A constant map
+from the sphere has automorphism group
+$\operatorname{PSL}_2(\mathbb C)$, so it cannot lie in an open
+scheme chart. Indeed, an open inclusion preserves the
+automorphisms of its points, and a real point of a derived scheme
+has no nontrivial automorphisms.
 
-In particular, given a manifold $T$ and a
-specified family $C\to T$ of Riemann surfaces, the pullback
-\[
-  T\times_{\operatorname{Surf}_{\mathbb C}}\mathcal M(Z,J)
-\]
-is represented by a quasi-smooth derived $\Cinfty$-scheme locally of finite
-presentation over $T$. Its relative tangent complex at a map $u$ is
-\begin{equation}
-  \label{eq:Relative_Tangent_Complex_Final_Fourteen}
-  \mathbb T_u\bigl(
-    \mathcal M(Z,J)/\operatorname{Surf}_{\mathbb C}
-  \bigr)
-  \simeq
-  \left[
-    \Gamma(\Sigma,u^*TZ)
-    \xrightarrow{D_u}
-    \Omega^{0,1}(\Sigma,u^*TZ)
-  \right].
+To describe the total stack we allow more general charts.
+A \emph{submersive atlas} is a representable submersion admitting
+local lifts. Its pullback along a test manifold is a submersion
+with local sections. For instance, for a Lie group $G$ the map
+$*\to BG$ is such an atlas, since pulling back along a family of
+torsors gives the underlying principal bundle. The overlap
+$*\times_{BG}*$ recovers $G$ itself.
+
+We use the atlas criterion for derived Artin stacks as an input.
+For a smooth Artin stack the submersive atlas can be taken to
+consist of ordinary manifolds. In the derived setting a submersive
+atlas by quasi-smooth derived schemes with representable overlaps
+presents a quasi-smooth derived Artin stack. To apply this
+criterion we need a further geometric result about the stack of
+surfaces, in addition to the relative representability we just
+proved.
+
+\begin{corollary}[The total moduli stack]
+  \label[corollary]{cor:Total_Artin_Moduli_Fourteen}
+  The stack $\mathcal M(Z,J)$ is a quasi-smooth derived Artin
+  $\Cinfty$-stack.
+\end{corollary}
+
+\begin{proof}
+  We use one further input from Kodaira--Spencer theory, quoted
+  in \cite[Remark~4.0.3]{Steffens_Representability_Elliptic_Moduli}.
+  The stack $S$ is smooth Artin. Choose a submersive atlas
+  by ordinary manifolds $B\to S$, writing $B$ for one chart
+  at a time. These maps remain submersive by
+  \Cref{thm:Smooth_Derived_Submersion_Comparison}. They still
+  jointly admit local lifts, since $j_!$ preserves the colimit
+  of the \v{C}ech nerve and the comparison identifies all its
+  pullbacks. Base change thus gives an atlas
+  \[
+    \mathcal M(Z,J)\times_S B\longrightarrow\mathcal M(Z,J).
+  \]
+  The source is a derived scheme quasi-smooth over $B$ by
+  \Cref{thm:Pseudoholomorphic_Representability_Fourteen}, hence
+  quasi-smooth over the point since $B$ is smooth. The overlaps
+  are representable by base change of the atlas map.
+\end{proof}
+
+One can add marked points by including disjoint sections of the
+domain family, or allow $J$ and even the almost complex target
+to vary in smooth families
+\cite[Remark~4.0.2]{Steffens_Representability_Elliptic_Moduli}.
+For a Lie group acting smoothly on the target by almost complex
+automorphisms one can similarly take the associated target family
+over its classifying stack.
+
+\section{Deformations and automorphisms of the domain}
+\label[section]{sec:Pseudoholomorphic_Summary_Supplements_Fourteen}
+
+To compute the expected dimension when the domain varies, we have
+to take into account both its deformations and its infinitesimal
+automorphisms. Write $\mathcal M=\mathcal M(Z,J)$ and
+$S=\operatorname{Surf}_{\mathbb C}$.
+By \Cref{thm:Fixed_Domain_Tangent_Complex_Fourteen}, computing
+in the fiber over $(\Sigma,j)$ gives
+\begin{equation}\label{eq:Relative_Tangent_Complex_Final_Fourteen}
+  \mathbb T_u(\mathcal M/S)
+  \simeq\bigl[\Gamma(\Sigma;u^*TZ)\xrightarrow{D_u}
+    \Omega^{0,1}(\Sigma,u^*TZ)\bigr].
 \end{equation}
-The absolute tangent complex also contains deformations and infinitesimal
-automorphisms of the domain. The corresponding fiber sequence is recorded in
-\Cref{eq:Absolute_Tangent_Fiber_Sequence_Fourteen}.
+
+For the absolute tangent complex we take as input the extension
+of transitivity (\Cref{thm:Cotangent_Complex_Transitivity}) to
+derived Artin stacks. For the corresponding fiber sequence of
+derivations under the hypothesis of infinitesimal cohesiveness see
+\cite[Remark~3.5.18]{Pascarella_Cotangent_Complex_Derived_Differential_Geometry}.
+Dualizing transitivity at the given point gives a fiber sequence
+\begin{equation}\label{eq:Absolute_Tangent_Fiber_Sequence_Fourteen}
+  \mathbb T_u(\mathcal M/S)\longrightarrow
+  \mathbb T_u\mathcal M\longrightarrow
+  \mathbb T_{(\Sigma,j)}S .
+\end{equation}
+We can compute the last term by applying transitivity once more,
+this time to an atlas $B\to S$. Choose a lift $b$ of the given
+surface, and write $s,t\colon B\times_S B\to B$ for source and
+target. We have a fiber sequence
+\[
+  T_b(B/S)\longrightarrow T_bB\longrightarrow
+  \mathbb T_{(\Sigma,j)}S .
+\]
+The fiber of the atlas over our surface identifies with the
+source fiber through the identity arrow $1_b$. Its map to $B$
+is the target map. Hence the tangent complex of $S$ at our
+surface is
+\[
+  \bigl[\ker(d_{1_b}s)\xrightarrow{d_{1_b}t}T_bB\bigr]
+  \qquad\text{in degrees }1,0.
+\]
+This is dual to the atlas description of the cotangent complex
+of a differentiable stack in
+\cite[Proposition~3.5.30]{Pascarella_Cotangent_Complex_Derived_Differential_Geometry}.
+The differential takes an infinitesimal arrow with fixed source
+to the motion of its target. Its kernel thus consists of
+infinitesimal automorphisms, and its cokernel describes
+first-order deformations up to isomorphism.
+
+For a Riemann surface these are the holomorphic vector fields and
+the first-order changes of complex structure up to
+reparametrization. The calculation of the automorphism Lie algebra
+and the tangent space to Teichm\"uller space in
+\cite[Theorem~4.30]{Wendl_Lectures_Holomorphic_Curves} identifies
+them with the kernel and cokernel of the Dolbeault operator on
+$T\Sigma$. Thus in holomorphic tangent sheaf cohomology, viewed
+over $\R$, we have
+\[
+  H_1\mathbb T_{(\Sigma,j)}S=H^0(\Sigma,T\Sigma),\qquad
+  H_0\mathbb T_{(\Sigma,j)}S=H^1(\Sigma,T\Sigma).
+\]
+
+We can now write out the long exact sequence of
+\eqref{eq:Absolute_Tangent_Fiber_Sequence_Fourteen}. Putting
+$T_i=H_i\mathbb T_u\mathcal M$ for the moment, we obtain
+\begin{equation}\label{eq:Absolute_Map_Long_Exact}
+  \begin{aligned}
+    0\longrightarrow T_1
+      &\longrightarrow H^0(\Sigma,T\Sigma)
+         \xrightarrow{du}\ker D_u\longrightarrow T_0\\
+      &\longrightarrow H^1(\Sigma,T\Sigma)
+         \xrightarrow{\delta}\operatorname{coker}D_u
+         \longrightarrow T_{-1}\longrightarrow0 .
+  \end{aligned}
+\end{equation}
+Here $T_1$ consists of infinitesimal automorphisms of the pair,
+$T_0$ describes its first-order deformations up to isomorphism,
+and $T_{-1}$ is the obstruction space when both the map and the
+complex structure are allowed to vary.
+
+The first connecting map takes a holomorphic vector field $X$
+on the domain to the variation $du(X)$ of the map obtained by
+precomposition with its flow. Its kernel consists precisely of
+the infinitesimal reparametrizations preserving $u$. Its image
+accounts for those deformations of the map that become trivial
+after allowing reparametrizations. For a constant map the whole
+space of holomorphic vector fields lies in the kernel, whereas
+for an immersion the kernel is zero.
+
+The other connecting map asks whether a first-order change of
+complex structure lifts to a deformation of the pair $(j,u)$.
+Represent the change by $\dot j$ with $\dot j j+j\dot j=0$.
+Differentiating \eqref{eq:Nonlinear_Cauchy_Riemann_Operator_Fourteen}
+in both variables gives the equation
+\[
+  D_u\xi+\tfrac12 J(u)\circ du\circ\dot j=0 .
+\]
+Thus the obstruction is the class of the second summand in
+$\operatorname{coker}D_u$. A change induced by reparametrization
+gives zero in the cokernel, since we can reparametrize $u$ at the
+same time. This describes the map
+$H^1(\Sigma,T\Sigma)\to\operatorname{coker}D_u$ up to the sign
+convention for connecting maps. At a constant map it vanishes.
+
+When the domain varies, regularity means surjectivity of the
+combined linearization in $(\dot j,\xi)$. Equivalently, the
+connecting map to the fixed-domain obstruction space must be
+surjective. See \cite[equation~(4.11), Definition~4.38 and
+Lemma~4.39]{Wendl_Lectures_Holomorphic_Curves}.
+
+By exactness, the obstruction space for the pair is precisely
+the quotient of $\operatorname{coker}D_u$ by the image of
+$\delta$. We can see both connecting maps at work on the same
+surface.
+
+\begin{example}[Two maps from a torus to itself]
+  \label[example]{ex:Two_Torus_Maps}
+  Let $E=\mathbb C/(\Z+i\Z)$ with its usual complex structure
+  $j$, and consider a constant map $E\to E$ and the identity
+  map. The target has a translation-invariant complex frame.
+  In this frame both fixed-domain deformation operators are the
+  scalar Dolbeault operator of \Cref{ex:Square_Torus_Fourier}, so
+  in both cases the kernel and cokernel have complex dimension
+  one.
+
+  For the constant map both connecting maps vanish because
+  $du=0$. Hence $T_1$ consists of the infinitesimal translations
+  of $E$, and $T_{-1}$ is the entire fixed-domain obstruction
+  space. In degree zero we can move the value of the map and
+  vary the complex structure on the domain independently.
+
+  For the identity, $du$ identifies the holomorphic vector fields
+  on the domain with the constant sections of the target tangent
+  bundle. Thus the first connecting map is an isomorphism. For
+  the second, identify $H^1(E,TE)$ with the Dolbeault cokernel
+  on $TE$. Every class has a representative given by a constant
+  antilinear form $A$, by the same Fourier calculation. Taking
+  $\dot j=-2jA$ gives
+  \[
+    \dot j j+j\dot j=0,\qquad
+    \tfrac12 j\circ du\circ\dot j=A.
+  \]
+  Indeed, the family $j_t=(1+tA)j(1+tA)^{-1}$ has derivative
+  $Aj-jA=-2jA$ at zero. Thus every obstruction class is in the
+  image of $\delta$, which is therefore an isomorphism by
+  dimension. Exactness now shows that the absolute tangent
+  complex is acyclic.
+
+  In complex dimensions we have obtained
+  \[
+    \begin{array}{lcc}
+      \toprule
+       & \text{Constant map} & \text{Identity map}\\
+      \midrule
+      \ker D_u & 1 & 1\\
+      \operatorname{coker}D_u & 1 & 1\\
+      \midrule
+      T_1\ \text{(automorphisms)} & 1 & 0\\
+      T_0\ \text{(deformations)} & 2 & 0\\
+      T_{-1}\ \text{(obstructions)} & 1 & 0\\
+      \bottomrule
+    \end{array}
+  \]
+  Geometrically, a degree-one holomorphic map from a torus to the
+  fixed target $E$ identifies its domain with $E$. Up to a change
+  of parametrization there is no freedom left, even to vary the
+  complex structure of the domain.
+\end{example}
+
+Although the two connecting maps can change each of the three
+homology groups, their ranks cancel in the alternating sum.
+Consequently we can determine the expected dimension without
+computing either map.
+
+\begin{proposition}[Expected dimension with varying domain]
+  \label[proposition]{prop:Expected_Dimension_Varying_Domain}
+  For a connected surface $\Sigma$ of genus $g$ without marked
+  points and a target of complex dimension $n$, the real virtual
+  dimension at $u$ is
+  \[
+    \operatorname{vdim}_{\R,u}\mathcal M
+      =(n-3)(2-2g)+2\langle c_1(u^*TZ),[\Sigma]\rangle.
+  \]
+\end{proposition}
+
+\begin{proof}
+  By Riemann--Roch, or
+  \cite[equation~(4.7)]{Wendl_Lectures_Holomorphic_Curves},
+  the real contribution of the base is
+  \[
+    \dim_{\R}H^1(\Sigma,T\Sigma)-\dim_{\R}H^0(\Sigma,T\Sigma)
+    =6g-6.
+  \]
+  Taking alternating dimensions in \eqref{eq:Absolute_Map_Long_Exact}
+  adds this number to the fixed-domain index
+  \eqref{eq:Cauchy_Riemann_Index_Fourteen}, giving the formula.
+\end{proof}
+
+For the torus the contribution of the base is zero because one
+complex dimension of deformations cancels one of infinitesimal
+automorphisms. For the sphere we subtract six real dimensions
+for reparametrizations. We can now check the calculation for
+degree-one maps of the sphere with which we began the discussion
+of varying domains.
+
+\begin{example}[Degree one on the sphere]
+  For a M\"obius transformation $u$ we have
+  $u^*T\mathbb{CP}^1\cong\mathcal O(2)$. The fixed-domain index
+  is six and the kernel consists of the holomorphic sections of
+  $\mathcal O(2)$, of complex dimension three, so the cokernel
+  vanishes. The first connecting map identifies this kernel
+  with the infinitesimal reparametrizations. As the sphere has
+  no infinitesimal deformations of its complex structure up to
+  isomorphism, the absolute tangent complex is acyclic, in
+  agreement with the virtual dimension $6-6=0$.
+\end{example}
 
 \section{Compactification and enumerative questions}
 \label[section]{sec:Pseudoholomorphic_Boundary_Fourteen}
 
-Properness of the domain family ensures compact fibres on which elliptic
-analysis applies. Compactness of the solution object is another issue.
-Even with compact target, sequences of maps can develop bubbles, and smooth
-domains can degenerate to nodal curves. These limits require an enlarged
-moduli problem, typically stable nodal maps with fixed genus, marked points,
-and homology class.
+The properness assumption used in constructing charts concerns the
+family of domains. Even with compact domain and target and a fixed
+homology class, the moduli space of maps can fail to be compact.
 
-Representing that compactification requires analysis near its nodal objects,
-including gluing. An enumerative application then needs a properness theorem
-and appropriate orientations and virtual classes. \Cref{chap:Derived_Bordism_And_Fundamental_Classes} supplies a
-bordism class for a compact quasi-smooth derived manifold. The total
-moduli stack here may have isotropy, so a virtual-class construction for
-stacks requires additional theory.
+\begin{example}[A sphere bubbling off]
+  On the Riemann sphere consider the degree-two maps
+  \[
+    u_\varepsilon(z)=z+\frac{\varepsilon}{z},
+    \qquad \varepsilon>0 .
+  \]
+  Away from zero they converge to the identity as
+  $\varepsilon\to0$, yet $u_\varepsilon(0)=\infty$. To see where
+  the missing degree has gone, look more closely near zero by
+  putting $z=\varepsilon w$. In this coordinate
+  \[
+    u_\varepsilon(\varepsilon w)=\varepsilon w+1/w
+    \longrightarrow 1/w
+  \]
+  away from $w=\infty$. The two limiting spheres agree at the
+  attaching points $z=0$ and $w=\infty$, both of which map to
+  zero. Joining them at these points gives a nodal map of total
+  degree two, as in \Cref{fig:Bubble_Two_Charts}.
 
-When $J$ is tamed by a symplectic form $\omega$, the area
-$\int_\Sigma u^*\omega$ is positive for a nonconstant pseudo-holomorphic map
-from a connected domain, and depends only on its homology class.
-With the associated $J$-invariant metric, it equals the energy of the map.
-Thus fixing the class gives an
-energy bound, an essential input to compactness. The bound allows bubbling
-and explains why nodal maps enter the compactification.
+  \begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[>=stealth]
+      \begin{scope}
+        \fill[blue!4] (0,0) circle (1.42);
+        \draw[blue!70!black,thick] (0,0) circle (1.42);
+        \draw[blue!60,dashed] (-1.42,0) arc (180:0:1.42 and .31);
+        \draw[blue!60] (-1.42,0) arc (180:360:1.42 and .31);
+        \fill[red!16] (.53,-.57) ellipse (.37 and .31);
+        \draw[red!75!black,thick] (.53,-.57) ellipse (.37 and .31);
+        \fill (.53,-.57) circle (1.6pt);
+        \node[left] at (.21,-.61) {$z=0$};
+        \node at (0,1.88) {$z\longmapsto z+\varepsilon/z$};
+      \end{scope}
+      \draw[->,thick] (1.85,0)--(4.03,0)
+        node[midway,above] {$\varepsilon\to0$};
+      \begin{scope}[xshift=5.9cm]
+        \foreach \x/\col in {0/blue,2.84/red} {
+          \fill[\col!5] (\x,0) circle (1.42);
+          \draw[\col!70!black,thick] (\x,0) circle (1.42);
+          \draw[\col!60,dashed] ({\x-1.42},0)
+            arc (180:0:1.42 and .31);
+          \draw[\col!60] ({\x-1.42},0)
+            arc (180:360:1.42 and .31);
+        }
+        \fill (1.42,0) circle (2pt);
+        \node at (0,1.88) {$z\longmapsto z$};
+        \node at (2.84,1.88) {$w\longmapsto 1/w$};
+        \draw[<-] (1.42,-.13)--(1.42,-1.46)
+          node[below] {$z=0,\ w=\infty$};
+      \end{scope}
+      \draw[red!75!black,->,dashed,thick] (.75,-.86)
+        .. controls (2,-2.95) and (8.5,-2.95) .. (8.74,-1.52)
+        node[pos=.43,below] {$z=\varepsilon w$};
+    \end{tikzpicture}
+    \caption{Rescaling a shrinking neighborhood of zero reveals
+      a second sphere. Each component of the nodal domain carries
+      a map of degree one, and the two maps agree at the node.}
+    \label[figure]{fig:Bubble_Two_Charts}
+  \end{figure}
 
-\section{Further remarks and exercises}
-\label[section]{sec:Pseudoholomorphic_Summary_Supplements_Fourteen}
+  Since we now allow changes of parametrization, we should check
+  that the need for a second sphere is independent of our choice
+  of coordinates on the first. The derivative
+  $1-\varepsilon/z^2$ vanishes at $\pm\sqrt{\varepsilon}$, giving
+  the two critical values
+  \[
+    u_\varepsilon(\pm\sqrt{\varepsilon})
+       =\pm2\sqrt{\varepsilon}.
+  \]
+  Precomposing with a M\"obius transformation can move the
+  critical points but leaves these critical values unchanged.
 
-We record the absolute tangent complex when the domain varies, the
-resulting expected dimension, and further choices of geometric data.
+  If the reparametrized maps converged smoothly to a degree-two
+  map, the limit would have two simple critical points with
+  distinct images. Indeed, the total ramification is two by
+  Riemann--Hurwitz, and each ramification point already accounts
+  for a whole fiber of degree two. By the implicit function
+  theorem the two simple critical points persist under small
+  holomorphic perturbations, so the two critical values would
+  have distinct limits. Instead both tend to zero.
+\end{example}
 
-
-
-The complex in \Cref{eq:Relative_Tangent_Complex_Final_Fourteen} holds the
-domain and its complex structure fixed. The absolute tangent complex also
-contains the deformation theory of $(\Sigma,j)$. It fits into the relative
-tangent fiber sequence
-\begin{equation}
-  \label{eq:Absolute_Tangent_Fiber_Sequence_Fourteen}
-  \mathbb T_u\bigl(
-    \mathcal M(Z,J)/\operatorname{Surf}_{\mathbb C}
-  \bigr)
-  \longrightarrow
-  \mathbb T_u\mathcal M(Z,J)
-  \longrightarrow
-  \mathbb T_{(\Sigma,j)}\operatorname{Surf}_{\mathbb C}.
-\end{equation}
-The last term records deformations and infinitesimal automorphisms of the
-domain. For a smooth Riemann surface, these are measured by
-$H^1(\Sigma,T\Sigma)$ and $H^0(\Sigma,T\Sigma)$, respectively,
-placed in tangent degrees $0$ and $1$. Thus passing from the relative
-complex to the absolute one includes both changes of complex structure
-and reparametrizations.
-In this example the absolute tangent complex has amplitude in $[-1,1]$;
-the degree $1$ term accounts for infinitesimal automorphisms. This is
-compatible with quasi-smoothness of the Artin stack as defined through
-its smooth atlases.
-
-This distinction prevents an ambiguity in expected-dimension formulas. The
-index in \Cref{eq:Cauchy_Riemann_Index_Fourteen} is the relative virtual
-dimension for a fixed domain. An unparametrized moduli problem with varying
-domains must also account for
-$\mathbb T_{(\Sigma,j)}\operatorname{Surf}_{\mathbb C}$.
-
-For connected genus-$g$ domains and no marked points, Riemann--Roch for
-$T\Sigma$ gives the real virtual dimension $6g-6$ of the domain stack.
-Adding this to the relative index gives
-\[
- \operatorname{vdim}_{\R}\mathcal M(Z,J)
- =(n-3)(2-2g)+2\langle c_1(u^*TZ),[\Sigma]\rangle.
-\]
-In genus zero the contribution $-6$ accounts for the six-dimensional
-reparametrization group. This is an expected dimension for the stack,
-including its infinitesimal automorphisms.
-
-Several variations fit the same representability argument.
-\begin{enumerate}
-  \item One may let $J$ vary in a smooth family by enlarging the base stack.
-  \item One may allow a smooth family of almost complex target manifolds.
-  \item One may add marked points by adding sections of the universal curve to
-    the objects classified by the domain stack.
-  \item One may formulate equivariant problems over quotient stacks, thereby
-    retaining isotropy rather than passing to a naive orbit set.
-\end{enumerate}
-The first three variants are noted in
-\cite[Remark~4.0.2]{Steffens_Representability_Elliptic_Moduli}. All still
-concern smooth compact domains.
-
-\begin{exercise}
-At a constant map from a genus-$g$ surface to a complex $n$-fold, compute
-the dimensions of the relative deformation and obstruction spaces.
-Check the Riemann--Roch formula.
-\end{exercise}
-
-\begin{exercise}
-Write the first-order principal symbol of the symmetric matching operator
-in \Cref{eq:Symmetric_Tangent_Complex_Fourteen}.
-Show why it fails to be invertible even though its complex is
-quasi-isomorphic to the elliptic Cauchy--Riemann complex.
-\end{exercise}
-
-The primary derived-geometric source is
-\citet{Steffens_Representability_Elliptic_Moduli}.
-The construction in
+So far we have used only the almost complex structure $J$. To
+understand the concentration phenomenon in this example, let us
+assume as in
 \cite[Construction~4.0.1]{Steffens_Representability_Elliptic_Moduli}
-defines the stack of smooth compact
-Riemann surfaces, its universal family, the jet-level Cauchy--Riemann map, and
-the solution stack. Varying data, marked points, and the derived Artin
-conclusion are discussed in
-\cite[Remarks~4.0.2--4.0.3]{Steffens_Representability_Elliptic_Moduli}.
-The source correction needed for the printed five-tuple is recorded in
-\Cref{warn:Steffens_Five_Tuple_Fourteen}.
+that the target carries a symplectic form $\omega$ taming $J$,
+meaning that $\omega(v,Jv)>0$ for $v\ne0$. Tameness allows us to
+define a $J$-invariant metric by
+\[
+  g(v,w)=\tfrac12\bigl(\omega(v,Jw)+\omega(w,Jv)\bigr).
+\]
+For a pseudo-holomorphic map, $v=du(e)$ determines $du(je)=Jv$.
+Choosing $e,je$ orthonormal for a $j$-invariant domain metric, we
+find $\tfrac12|du|^2=g(v,v)=u^*\omega(e,je)$. Integrating over the
+surface we obtain
+\[
+  \tfrac12\int_\Sigma |du|^2\,d\mathrm{vol}
+  =\int_\Sigma u^*\omega=\langle[\omega],u_*[\Sigma]\rangle .
+\]
+Thus fixing the homology class fixes the energy, though as the
+example shows, part of this energy can concentrate in a shrinking
+region of the domain. See \cite[Proposition~2.19 and Section~5.3]
+{Wendl_Lectures_Holomorphic_Curves}.
 
-For the analytic background, Wendl's
-\emph{Lectures on Holomorphic Curves in Symplectic and Contact Geometry}
-develops almost complex structures and pseudo-holomorphic maps in Section~2.1,
-real Cauchy--Riemann type operators and their linearization in
-Sections~2.3--2.4, regularity in Section~2.5, and Fredholm and index theory in
-Sections~3.3--3.4
-\cite{Wendl_Lectures_Holomorphic_Curves}. Moduli spaces with varying
-domains, and the Teichm\"uller and moduli spaces of pointed Riemann
-surfaces underlying the count $6g-6$, are treated in Sections~4.1--4.2
-there. These sections support the
-linearization, symbol, Fredholm, and Riemann--Roch statements used here.
+A compactification by stable maps allows nodal domains and
+requires finite automorphism groups of the maps with their marked
+points. To see the difficulty in extending our representability
+argument to such domains, we need only look at a neighborhood
+of the node in \Cref{fig:Bubble_Two_Charts}. The coordinates
+$x=z$ on the first sphere and $y=1/w$ on the second satisfy
+$xy=\varepsilon$ on the overlap before taking the limit.
+
+\begin{example}[Smoothing a node]
+  \label[example]{ex:Node_Smoothing_Fourteen}
+  Consider the family
+  \[
+    \{(x,y,t)\in\mathbb C^3:xy=t\}\longrightarrow\mathbb C,
+    \qquad (x,y,t)\longmapsto t.
+  \]
+  At $t=0$ we have two coordinate axes meeting at the origin.
+  For $t\ne0$ we can solve for $y=t/x$, which identifies the
+  part of the fiber with $|x|,|y|<1$ with the annulus
+  $|t|<|x|<1$. The total space is smooth, since it is the graph
+  of $(x,y)\mapsto xy$. In these coordinates the derivative
+  of the projection is
+  \[
+    (\dot x,\dot y)\longmapsto y\dot x+x\dot y,
+  \]
+  which vanishes at the node. The two axes in the central fiber
+  are the complex analogue of the crossing in
+  \Cref{ex:Crossing_Derived_Fibers}.
+\end{example}
+
+Thus even in a proper family of stable curves the projection
+can fail to be a submersion. In particular we cannot begin the
+argument of \Cref{sec:Pseudo_Holomorphic_Families_Representability_Fourteen}
+by identifying nearby domains with the central one. To construct
+charts near nodal maps one needs additional analysis comparing
+solutions on the components with solutions on the surfaces
+obtained by gluing them.
+
+There is a further step from a moduli space to an enumerative
+invariant. For example, with marked points we can evaluate a map
+at those points and ask that the images lie on prescribed
+submanifolds of $Z$. In virtual dimension zero after imposing
+these conditions, one would like to assign a count that is
+unchanged under suitable deformations. In
+\Cref{sec:Fundamental_Classes_And_Their_Limits} we used bordism
+to obtain fundamental classes for compact quasi-smooth derived
+manifolds. Here we would still need a compactness theorem, an
+extension of the local construction across the nodal boundary,
+and a virtual class accounting for the isotropy of stable maps,
+with suitable orientations for a signed count. The
+representability theorem proved in this chapter concerns the
+moduli problem on smooth domains.
+
+\section{Exercises}
+
+\begin{exercise}[The two parts of the differential]
+  For $f(z)=z^2\bar z$ write $d_zf(h)$ as $a(z)h+b(z)\bar h$.
+  Recover the coefficients using
+  \eqref{eq:Linear_Antilinear_Decomposition_Fourteen}. At which
+  points is the differential complex linear?
+\end{exercise}
+
+\begin{exercise}[The dimension of the domain]
+  Replace $T_p\Sigma$ in
+  \eqref{eq:Cauchy_Riemann_Principal_Symbol_Fourteen} by a complex
+  vector space of dimension $m>1$. For a nonzero real covector
+  show that the symbol is injective and determine the dimension
+  of its cokernel. Explain the role of $m=1$ for ellipticity of
+  this individual operator.
+\end{exercise}
+
+\begin{exercise}[Solving the equation on the square torus]
+  Use \Cref{ex:Square_Torus_Fourier} to solve
+  $\bar\partial f=(\sin(2\pi s)+i\cos(2\pi t))\,d\bar z$
+  with $f$ of mean zero. Show that the inverse on mean-zero
+  coefficients gains one Sobolev derivative. What happens if
+  we add $d\bar z$ to the right-hand side?
+\end{exercise}
+
+\begin{exercise}[Constant maps with varying domain]
+  Take a constant map from a connected surface of genus $g$ to
+  a target of complex dimension $n$. Use
+  \eqref{eq:Constant_Map_Deformation_Obstruction_Fourteen} and
+  \eqref{eq:Absolute_Tangent_Fiber_Sequence_Fourteen} to compute
+  the real dimensions of all three absolute tangent homology
+  groups for $g=0$, $g=1$ and $g\geq2$. Check the virtual dimension.
+\end{exercise}
+
+\begin{exercise}[The symbol before cancellation]
+  Compute the order-one symbol of $\delta$ in
+  \eqref{eq:Symmetric_Tangent_Complex_Fourteen}. What are its
+  kernel and cokernel at a nonzero covector? Explain why splitting
+  off the identity complex changes the answer. What further
+  cokernel would the full first-jet target contribute?
+\end{exercise}
+
+\begin{exercise}[Marked points and automorphisms]
+  For a constant map from the sphere, compute the automorphism
+  groups after marking one, two and three distinct ordered
+  points. For a constant map from a complex torus, show that
+  marking one point removes all infinitesimal automorphisms.
+  Must every automorphism then be trivial?
+\end{exercise}
+
+\begin{exercise}[The identity of a complex torus]
+  For $E=\mathbb C/(\Z+i\Z)$ and $u=\mathrm{id}_E$, represent
+  a variation of the domain by a smooth antilinear endomorphism
+  $\dot j$ of $TE$. Use Fourier series to determine when
+  $\tfrac12 j\dot j$ lies in the image of $D_u$. Relate the
+  answer to the second connecting map in
+  \eqref{eq:Absolute_Map_Long_Exact}.
+\end{exercise}
+
+\begin{exercise}[The two scales of the bubbling family]
+  For the maps of \Cref{fig:Bubble_Two_Charts} locate the two
+  critical points in both the $z$- and the $w$-coordinate.
+  Show that both approach the node in each description. What
+  limit do we obtain by taking $z=\sqrt{\varepsilon}\,v$ for
+  fixed $v\in\mathbb C^\times$?
+\end{exercise}
+
+\begin{exercise}[The central fiber of a smoothing]
+  In \Cref{ex:Node_Smoothing_Fourteen} compute the relative
+  tangent complex at the node and at a smooth point of the
+  central fiber, using real tangent spaces. Compare the
+  dimensions of the homology groups and the relative virtual
+  dimensions. Describe the effect of replacing $t$ by $t^2$
+  by base change.
+\end{exercise}
+
+\section*{The obstruction space and the obstruction map}
+
+We began these notes with a line tangent to a parabola
+(\Cref{fig:Two_Intersections}). Every vector along the common
+tangent gives an infinitesimal deformation of the intersection
+point, and the quadratic term in the equation of the parabola
+obstructs every nonzero such deformation at second order.
+
+At the other end of the manuscript we encountered the space of
+pseudo-holomorphic maps from a fixed torus to a positive-dimensional
+almost complex manifold. Near a constant map we again found an
+obstruction space of the same dimension as the space of
+infinitesimal deformations. This time every infinitesimal
+deformation extends to an actual family of solutions.
+
+In both examples we can describe the derived moduli space locally
+as the derived zero locus of a map from a neighborhood of the
+origin in the deformation space to the obstruction space. For the
+tangency this map is $x\mapsto x^2$. For the constant maps from
+the torus it vanishes identically
+(\Cref{prop:Constant_Map_Zero_Chart}). Its derivative vanishes in
+both examples, so to decide which infinitesimal deformations
+extend we really do need to know the map itself.
+
+Much of the work of these chapters went into giving a precise
+meaning to this local description. We can now construct the
+derived space of solutions independently of the choices involved
+in finding a local equation, recover the deformation and
+obstruction spaces from its tangent complex, and compare the
+local equations by regarding their derived zero loci as open
+charts on the same space.

@@ -1,458 +1,998 @@
 % !TEX root = ../main.tex
 
-\chapter{Elliptic representability II: the local Kuranishi criterion}
-\label[chapter]{chap:Elliptic_Representability_Smooth_Derived_Bridge}
+\chapter{Elliptic representability II: Fredholm analysis}
+\label[chapter]{chap:Elliptic_Representability_Derived_Charts}
 
-After the local reduction, the equation has the form
+To solve the equation
 \[
- \widetilde P\colon Q\subseteq\Sec_N(F)\longrightarrow\Sec_N(E),
- \qquad \widetilde P(u)=0,
+  u'+a=h
 \]
-for vector bundles on a closed manifold $N$.
-We will add finitely many parameters so that the augmented equation
-has an ordinary manifold of solutions. Setting the added parameters
-back to zero will then give a finite-dimensional derived zero locus.
-
-The pullback identity is formal, but identifying the augmented derived
-zero locus with an ordinary manifold requires more than a description
-of its real solutions. We formulate the needed condition as
-submersiveness in smooth stacks: every smooth family of right-hand
-sides must have a finite-dimensional solution manifold submersive over
-its parameter manifold.
-
-We first establish the augmentation identity, then explain how smooth
-families of sections connect the analytic setting to section stacks.
-The comparison theorem for submersions gives a local Kuranishi
-criterion, including its relative form. The next chapter will choose
-the auxiliary variables and prove the family condition by elliptic analysis.
-
-\section{Adding auxiliary variables}
-
-Adding a finite-dimensional space of parameters turns the original
-problem into a fibre of an augmented problem. We first establish this
-identity globally and illustrate it with $x^2$, then restrict it to the
-neighbourhoods needed in the analytic argument.
-
-Let $V$ be a finite-dimensional vector space and choose a linear map
+on the circle, we can first take the mean of $h$ to determine
+the constant $a$ and then integrate to find $u$ up to its value
+at zero. As we saw in \Cref{ex:Augmented_Circle_Derivative},
+this gives us coordinates
 \[
- \iota\colon V\longrightarrow\Gamma(N;E).
+  (u,a)\longmapsto\bigl(u(0),u'+a\bigr)
 \]
-It gives a map $V\to\Sec_N(E)$: a family of vectors is sent to the
-corresponding linear combination of fixed smooth sections.
-Define
-\[
- \overline P\colon Q\times V\longrightarrow\Sec_N(E),
- \qquad\overline P(u,a)=\widetilde P(u)+\iota(a).
-\]
-Its solution stack has a projection
-$\pi\colon\Sol(\overline P)\to V$.
+in which the augmented operator is simply projection to the
+second factor.
 
-\begin{proposition}[The augmentation identity]
-\label[proposition]{prop:Augmentation_Pullback_Identity}
-The following square is a pullback in derived stacks:
+We would like to find such coordinates near a solution $t$ of a
+nonlinear elliptic equation. For $\Delta u+u^2=0$ on a closed
+connected Riemannian manifold the analogous map is
 \[
-\begin{tikzcd}
- \Sol(\widetilde P) \rar \dar \drar[pullback]
-   & \Sol(\overline P) \dar["\pi"] \\
- \{0\} \rar & V.
-\end{tikzcd}
+  (u,a)\longmapsto
+  \bigl(\langle u\rangle,\Delta u+u^2+a\bigr),
 \]
+where $\langle u\rangle$ denotes the mean of $u$. Its derivative at
+the origin is invertible, since from the mean of $v$ and the
+function $\Delta v+b$ we can recover $b$ by integration and then
+solve for the mean-zero part of $v$. If we were working in Banach
+spaces, the inverse function theorem would now give us the desired
+coordinates.
+
+On a Fr\'echet space of smooth functions this conclusion can fail
+even for a very simple map. Consider, for instance,
+\[
+  \Cinfty(\R)\longrightarrow\Cinfty(\R),\qquad u\longmapsto e^u.
+\]
+Its derivative at zero is the identity, yet its image contains no
+neighborhood of the constant function $1$. Indeed, a basic
+neighborhood of $1$ only controls the function and finitely many
+of its derivatives on a compact subset of $\R$. We can change the
+function outside this compact set to make it negative somewhere,
+in which case it can no longer be an exponential. This particular
+example exploits the noncompactness of $\R$, whereas our manifold
+$N$ is closed. It does show that we will need to use more than
+the invertibility of the derivative on smooth functions.
+
+The idea is to construct the coordinates first on a Banach space
+in which we control only finitely many derivatives. To return to smooth
+sections we will use elliptic regularity twice, in rather different
+ways. Nonlinear regularity ensures that a smooth right-hand side
+gives a smooth solution, whereas linear regularity applied to the
+equation for variations will allow us to prove smooth dependence on
+parameters. It is this last point that we need for
+\Cref{prop:Elliptic_Augmentation_Exists}.
+
+\section{Sobolev spaces of sections}
+
+Let us first keep the coefficients of the equation fixed, so that
+the only parameter we allow is the right-hand side. As in
+\Cref{thm:Elliptic_Vector_Bundle_Charts}, let $F,E$ be finite-rank
+vector bundles over a closed manifold $N$ of dimension $n$. An open
+subset $W\subseteq J_N^k(F)$ and a smooth map $\widetilde p\colon
+W\to E$ over $N$ give an operator
+\[
+  \widetilde P\colon Q\subseteq\Gamma(N;F)\longrightarrow\Gamma(N;E),
+  \qquad u\longmapsto\widetilde p\circ j^ku.
+\]
+We use $Q$ for the open set of smooth sections whose jets lie in $W$.
+Fix a solution $t$ at which $D=D_t\widetilde P$ is elliptic of order
+$k$. Our task is to choose a finite-dimensional space $V$, a linear
+map $\iota\colon V\to\Gamma(N;E)$ and a single open neighborhood
+$U$ of $(t,0)$ such that for every smooth family $h$ of right-hand
+sides the equation
+\[
+  \widetilde P(u)+\iota(a)=h(z),\qquad (u,a)\in U,
+\]
+satisfies the submersiveness condition of
+\eqref{eq:Augmented_Right_Hand_Sides}.
+
+To apply the inverse function theorem we need norms on both spaces
+of sections. Even in the case of differentiation on the circle
+there is a good reason to choose different norms on the two spaces.
+
+\begin{example}[Sobolev norms on the circle]
+  \label[example]{ex:Circle_Sobolev_Norms}
+  Write a smooth function on $\R/\Z$ as a Fourier series
+  \[
+    u(x)=\sum_{m\in\Z}u_m e^{2\pi imx}.
+  \]
+  Differentiation multiplies the $m$th coefficient by $2\pi im$.
+  Thus even among functions of $L^2$-norm one, the derivatives
+  can have arbitrarily large $L^2$-norm. To bound the derivative
+  we have to give greater weight to the higher frequencies in
+  measuring the size of $u$.
+
+  For an integer $\ell\geq0$, Parseval's identity gives
+  \[
+    \begin{aligned}
+      \|u\|_{H^\ell}^2
+        :=\sum_{j=0}^\ell\int_0^1|u^{(j)}(x)|^2\,dx
+        &=\sum_{m\in\Z}\left(\sum_{j=0}^\ell(2\pi m)^{2j}\right)|u_m|^2\\
+        &\asymp\sum_{m\in\Z}(1+m^2)^\ell|u_m|^2,
+    \end{aligned}
+  \]
+  where the comparison constants depend only on $\ell$. The
+  completion for this norm is the \emph{Sobolev space} $H^\ell$.
+  In terms of Fourier coefficients it consists of all series for
+  which the last sum is finite.
+
+  Increasing $\ell$ by one gives us just the extra factor needed
+  to make differentiation a bounded map $H^{\ell+1}\to H^\ell$.
+  Conversely, given $h\in H^\ell$ of mean zero, we can divide its
+  nonzero Fourier modes by $2\pi im$ and set the constant term
+  equal to zero. This gives the unique mean-zero primitive of $h$,
+  which belongs to $H^{\ell+1}$. In this sense differentiation
+  loses one derivative and integration gains one.
+
+  A smooth function belongs to every $H^\ell$. Conversely, if the
+  sums above are finite for all $\ell$, then the coefficients
+  decay faster than any power of $|m|$, so we can differentiate
+  the Fourier series term by term as often as we like.
+\end{example}
+
+The description of the norm in terms of derivatives carries over
+directly to sections of vector bundles. Choose Riemannian and
+bundle metrics and a connection on $E$. We define $H^\ell(N;E)$
+as the completion of the smooth sections for the norm
+\[
+  \|u\|_{H^\ell}^2
+  =\sum_{j=0}^\ell\int_N|\nabla^ju|^2\,d\mathrm{vol}.
+\]
+This is a Hilbert space whose elements have square-integrable
+weak derivatives through order $\ell$. Different choices of
+metrics and connection give equivalent norms. We use the same
+construction for $F$ and its jet bundles.
+
+Just as on the circle, we allow for the loss of $k$ derivatives
+by taking the input of $\widetilde P$ in $H^{k+\ell}$ and its
+output in $H^\ell$. For a nonlinear operator we must also ensure
+that we can evaluate the $k$-jet of a section at each point and
+substitute it into the smooth map $\widetilde p$.
+
+For this purpose it suffices to take $\ell>n/2$. Indeed, the
+Sobolev embedding theorem gives a continuous inclusion
+$H^{k+\ell}(N;F)\to C^k(N;F)$. Since $N$ is compact, the condition
+$j^ku(N)\subseteq W$ therefore defines an open subset
+$Q_{k+\ell}\subseteq H^{k+\ell}(N;F)$ on which our operator
+extends to a smooth map
+\begin{equation}\label{eq:Sobolev_Extension_Nonlinear_Operator}
+  \widetilde P_\ell\colon Q_{k+\ell}\longrightarrow H^\ell(N;E).
+\end{equation}
+Indeed, jet prolongation is bounded linear from $H^{k+\ell}(N;F)$
+to $H^\ell(N;J_N^k(F))$. At $\ell>n/2$ multiplication of scalar
+$H^\ell$ functions is continuous, so for example $u\mapsto u^2$
+is smooth. More generally the Sobolev composition theorem gives
+smoothness of substitution into a smooth map over $N$ between
+vector bundles
+\cite[Lemma~3.4.5]{Steffens_Representability_Elliptic_Moduli}.
+
+There is a small point here since $\widetilde p$ may be defined
+only on $W$. Fix $u\in Q_{k+\ell}$ and choose a smooth cutoff
+supported in $W$ and equal to one near the compact set $j^ku(N)$.
+Multiplying $\widetilde p$ by this cutoff and extending by zero
+gives a smooth map on the whole jet bundle. By Sobolev embedding,
+the new map gives the same operator as $\widetilde p$ on a
+neighborhood of $u$.
+
+These extensions agree under the inclusions between Sobolev
+spaces. As on the circle, we recover the smooth sections by taking
+the intersection of all the Sobolev spaces, or equivalently
+\[
+  \Gamma(N;E)\cong\lim_\ell H^\ell(N;E).
+\]
+Indeed, for any $r$ the Sobolev embedding theorem gives control
+of the $C^r$-norm as soon as $\ell>r+n/2$. Conversely, on our
+compact manifold the $C^\ell$-norm controls the $H^\ell$-norm,
+so together the Sobolev norms give precisely the usual topology
+on smooth sections.
+
+We will use this description for families. Suppose that a map
+from an ordinary manifold $T$ to $\Gamma(N;E)$ is smooth as a map
+to each $H^\ell(N;E)$. Its derivatives in the parameter at the
+different levels agree under the inclusions, and hence define
+derivatives with values in $\Gamma(N;E)$, continuous for each of
+the Sobolev norms. Thus the original family is smooth. The converse
+follows by composing with the continuous linear inclusions into
+the Sobolev spaces.
+
+In the language of \Cref{sec:Section_Stack_Charts_Twelve}, this
+exhibits $j_{\mathrm{Con}}\Gamma(N;E)$ as the limit of the
+$j_{\mathrm{Con}}H^\ell(N;E)$ in smooth stacks. The same argument
+applies to $Q$ and the $Q_{k+\ell}$ for $\ell>n/2$.
+
+\section{The kernel and cokernel supply the coordinates}
+
+In the circle example the constants appeared twice. Adding a constant
+to the equation allowed every right-hand side, while specifying
+$u(0)$ distinguished solutions with the same right-hand side.
+For a general operator the cokernel and kernel of $D$ play these
+two roles. We first explain why both are finite-dimensional.
+
+\begin{definition}[Fredholm operator]
+  \label[definition]{def:Fredholm_Operator}
+  A bounded linear map $D$ between Banach spaces is \emph{Fredholm}
+  if its image is closed and its kernel and cokernel are
+  finite-dimensional. Its \emph{index} is
+  \[
+    \operatorname{ind}D=\dim\ker D-\dim\operatorname{coker}D.
+  \]
+\end{definition}
+
+\begin{theorem}[Linear elliptic theory]
+  \label[theorem]{thm:Elliptic_Fredholm_Regularity}
+  Let $D$ be a linear elliptic differential operator of order $k$
+  with smooth coefficients on a closed manifold $N$. For every
+  integer $\ell\geq0$ its extension
+  \[
+    D_\ell\colon H^{k+\ell}(N;F)\longrightarrow H^\ell(N;E)
+  \]
+  is Fredholm. If $v$ is a Sobolev section and $Dv\in H^r(N;E)$
+  for an integer $r\geq0$, then $v\in H^{k+r}(N;F)$. In particular
+  any solution with smooth right-hand side is smooth. Inclusion of
+  smooth sections induces isomorphisms on kernels and cokernels at
+  every level.
+\end{theorem}
+
+The two conclusions of this theorem, Fredholmness and regularity,
+have a common explanation. Although $D$ may have both a kernel
+and a cokernel, we can construct an operator $B$ that inverts
+$D$ up to errors taking values in smooth sections. Such an
+operator is called a \emph{parametrix}.
+
+\begin{example}[A parametrix for differentiation]
+  \label[example]{ex:Circle_Parametrix}
+  On the circle let $\Pi$ denote projection onto the constant
+  functions by taking the mean. For $D=d/dx$ we take $Bh$ to be
+  the mean-zero primitive of $h-\Pi h$ constructed in
+  \Cref{ex:Circle_Sobolev_Norms}. By construction $DBh=h-\Pi h$.
+  In the other direction, the mean-zero primitive of $u'$ is
+  $u-\Pi u$, so
+  \[
+    BD=1-\Pi,\qquad DB=1-\Pi.
+  \]
+  Thus the two errors are both of rank one and take values in
+  smooth functions. Moreover, $B$ gains one derivative, so the
+  identity $u=B(Du)+\Pi u$ explains why knowing that $Du$ belongs
+  to $H^r$ suffices to conclude that $u$ belongs to $H^{r+1}$.
+\end{example}
+
+For a general elliptic operator we use the elliptic parametrix
+theorem. For the Fredholm assertion
+\citet[proof of Theorem~3.4.3, p.~68]{Steffens_Representability_Elliptic_Moduli}
+cites \cite[Theorems~19.5.1--19.5.2]{Hormander_Analysis_Linear_PDE_III}.
+The theorem supplies a pseudodifferential operator $B$ of order
+$-k$ such that
+\[
+  BD=1-R_F,\qquad DB=1-R_E.
+\]
+What we need about $B$ is that it gains $k$ derivatives, giving a
+bounded map $H^r(N;E)\to H^{r+k}(N;F)$ for each $r\geq0$. The
+errors $R_F$ and $R_E$ are smoothing, so they map each Sobolev
+space continuously into every higher Sobolev space.
+
+In particular, each error is compact on a given Sobolev space,
+since it factors through the next higher space and the inclusion
+back is compact by the Rellich theorem on the closed manifold $N$.
+Thus $D_\ell$ is invertible modulo compact operators and hence
+Fredholm. For regularity we use the first identity just as in
+the example. In the expression
+\[
+  v=B(Dv)+R_Fv
+\]
+the first term belongs to $H^{r+k}$ whenever $Dv$ belongs to
+$H^r$, and the second term is smooth. Taking norms gives, for
+$v$ smooth, the elliptic estimate
+\[
+  \|v\|_{H^{k+\ell}}\leq
+  C_\ell\bigl(\|Dv\|_{H^\ell}+\|v\|_{L^2}\bigr).
+\]
+
+In particular the kernel at every Sobolev level consists of the
+same smooth sections. To compare the cokernels, observe that the
+image of the smooth sections in the finite-dimensional quotient
+$H^\ell(N;E)/\operatorname{im}D_\ell$ is dense and hence equal to
+the whole quotient. Moreover, if a smooth section lies in the
+image of $D_\ell$, any preimage is smooth by regularity. Thus a
+class represented by a smooth section vanishes in this quotient
+precisely when it already vanishes in the cokernel on smooth
+sections.
+
+We can now choose the coordinates for our linearized equation
+once and use them at every Sobolev level.
+
+\begin{construction}[Augmenting the linearization]
+  \label[construction]{con:Fredholm_Augmentation}
+  Return to $D=D_t\widetilde P$ and put
+  \[
+    K=\ker D,\qquad V=\operatorname{coker}D
+       =\Gamma(N;E)/D\Gamma(N;F).
+  \]
+  Choose a smooth representative for each vector of a basis of
+  $V$ and extend linearly to a map $\iota\colon V\to\Gamma(N;E)$.
+  By the theorem the same representatives give a splitting of
+  the cokernel projection at every Sobolev level. For the kernel
+  coordinate let $\Pi$ be the $L^2$-orthogonal projection onto
+  $K$. This is continuous on every $H^{k+\ell}(N;F)$ since $K$
+  has a finite basis of smooth sections.
+
+  Just as in the circle example, we claim that we have a bounded
+  linear isomorphism
+  \begin{equation}\label{eq:Augmented_Linear_Coordinates}
+    \begin{aligned}
+      H^{k+\ell}(N;F)\oplus V&\longrightarrow K\oplus H^\ell(N;E),\\
+      (v,b)&\longmapsto\bigl(\Pi v,D_\ell v+\iota(b)\bigr).
+    \end{aligned}
+  \end{equation}
+  To see how to invert this map, suppose we are given $c\in K$
+  and $h\in H^\ell(N;E)$ and wish to solve
+  \[
+    \Pi v=c,\qquad D_\ell v+\iota(b)=h.
+  \]
+  Projecting the second equation to the cokernel determines
+  $b$ as the class of $h$. We can therefore solve
+  $D_\ell v=h-\iota(b)$, and any two solutions differ by an
+  element of $K$. If $v_0$ is one such solution, the unique one
+  satisfying the first equation is
+  \[
+    v=v_0+(c-\Pi v_0).
+  \]
+  This proves bijectivity, and the bounded inverse theorem gives
+  continuity of the inverse. In particular the augmented operator
+  $(v,b)\mapsto D_\ell v+\iota(b)$ is surjective with kernel
+  $K\times\{0\}$.
+\end{construction}
+
+For $D=d/dx$ this procedure gives $b=\langle h\rangle$ and
+$v=c+Bh$, where $B$ is the parametrix of
+\Cref{ex:Circle_Parametrix}. The only difference from the
+calculation in \Cref{ex:Augmented_Circle_Derivative} is that
+we have prescribed the mean of $v$ in place of its value at zero.
+For $D=\Delta$ on a closed connected Riemannian manifold, we
+can again take $\iota$ to be the inclusion of the constants and
+$\Pi$ to be the mean. This gives exactly the linear coordinates
+from the introduction.
+
+\section{One neighborhood for all right-hand sides}
+
+To pass from linear to nonlinear coordinates we will use the Banach
+implicit function theorem in a form that leaves the variables in
+the kernel free.
+
+\begin{theorem}[Implicit function theorem]
+  \label[theorem]{thm:Banach_Implicit_Function}
+  Let $g\colon O\to C$ be a smooth map from an open subset of
+  a Banach space $B$ to a Banach space $C$. Suppose $d_bg$ is
+  surjective and there is a bounded projection $p$ onto its kernel
+  $K$. Then
+  \[
+    x\longmapsto\bigl(p(x-b),g(x)\bigr)
+  \]
+  is a diffeomorphism from a neighborhood of $b$ onto an open
+  subset of $K\times C$.
+\end{theorem}
+
+\begin{proof}
+  Write $B=K\oplus\ker p$. The restriction of $d_bg$ to $\ker p$
+  is a bounded bijection onto $C$, hence a Banach space isomorphism.
+  Thus the displayed map has invertible derivative at $b$ and the
+  Banach inverse function theorem applies.
+\end{proof}
+
+We want to apply this theorem to the augmented equation and then
+use elliptic regularity to pass back to smooth sections. Since
+we will allow the right-hand side to vary, we will need ellipticity
+of the linearization even at nearby sections $u$ that do not solve
+the original equation.
+
+Recall that the principal symbol of the linearization depends
+smoothly on the $k$-jet of $u$ and on the covector. At each jet
+$j_x^kt$ it is invertible on the unit cotangent sphere. By compactness of the unit spheres and
+openness of invertibility we can shrink $W$ around $j^kt(N)$
+so that the symbol is invertible at every jet in $W$ for every
+nonzero covector. We use $Q$ and $Q_{k+\ell}$ for the resulting
+smaller domains.
+
+In choosing the Sobolev level we now have to take account of the
+regularity theorem we will use. The bound $\ell>n/2$ sufficed to
+make the nonlinear operator smooth between Banach spaces. To
+deduce higher regularity of its solutions we will use the stronger
+bound $\ell>k+n/2$.
+
+\begin{fact}[Gain of one derivative]
+  \label[fact]{fact:Nonlinear_Elliptic_Regularity}
+  Suppose $\ell>k+n/2$ and $u\in Q_{k+\ell}$. Then
+  \[
+    \widetilde P_\ell(u)\in H^{\ell+1}(N;E)
+    \quad\Longrightarrow\quad u\in H^{k+\ell+1}(N;F).
+  \]
+  In particular, if $\widetilde P_\ell(u)$ is smooth then $u$
+  is smooth.
+\end{fact}
+
+For $k>0$ we use
+\cite[Theorem~1.2.D]{Taylor_Pseudodifferential_Nonlinear_PDE}
+in local coordinates with $m=k$, $s=\ell$ and $p=2$.
+For this Sobolev scale Taylor's condition $s-m\in\Sigma$
+reads $\ell-k>n/2$. Iterating the gain of one derivative proves the
+smoothness statement used in
+\cite[Lemma~3.4.6]{Steffens_Representability_Elliptic_Moduli}.
+
+For order zero on a positive-dimensional domain, ellipticity means
+that the fiber derivative of $\widetilde p$ is invertible. The
+ordinary inverse function theorem and Sobolev composition then give
+the same gain of one derivative locally. On a zero-dimensional
+domain all sections are smooth.
+
+The difficulty in deducing this fact from linear regularity is
+already visible if we differentiate $\widetilde p(x,j^ku)=f$
+in a coordinate direction $x_i$. We obtain a linear equation for
+$\partial_i u$,
+\[
+  \sum_{|\alpha|\leq k}
+    \frac{\partial\widetilde p}{\partial y_\alpha}(x,j^ku)
+    \,\partial^\alpha(\partial_i u)
+  =\partial_i f-\frac{\partial\widetilde p}{\partial x_i}(x,j^ku),
+\]
+where the $y_\alpha$ are the jet coordinates. Although the operator
+on the left is elliptic, its coefficients are only known to belong
+to $H^\ell$. It is elliptic regularity for coefficients of this
+limited differentiability that enters Taylor's theorem.
+
+Fix once and for all an integer $\ell_0>k+n/2$. For $\ell\geq\ell_0$
+define
+\[
+  G_\ell(u,a)=\widetilde P_\ell(u)+\iota(a),\qquad
+  \Phi_\ell(u,a)=\bigl(\Pi(u-t),G_\ell(u,a)\bigr).
+\]
+The derivative of $\Phi_\ell$ at $(t,0)$ is precisely the
+isomorphism \eqref{eq:Augmented_Linear_Coordinates}. Thus we
+could apply the inverse function theorem at every level $\ell$
+and obtain a neighborhood of $(t,0)$ on which $\Phi_\ell$ gives
+coordinates. There is a difficulty with using these neighborhoods
+to obtain a single neighborhood in the space of smooth sections.
+
+\begin{example}[Intersecting Sobolev neighborhoods]
+  \label[example]{ex:Intersecting_Sobolev_Neighborhoods}
+  Consider the open unit ball about zero in each of the spaces
+  $H^\ell(\R/\Z)$ of \Cref{ex:Circle_Sobolev_Norms}. Each ball
+  cuts out an open neighborhood of zero in $\Cinfty(\R/\Z)$, but
+  their intersection contains no such neighborhood.
+
+  Indeed, any neighborhood of zero contains a ball on smooth
+  functions defined by a bound on a single $H^r$-norm, since
+  finitely many bounds can be replaced by one at the highest
+  level. For positive integers $m$ the functions
+  \[
+    u_m(x)=m^{-r-1}\sin(2\pi mx)
+  \]
+  tend to zero in $H^r$, while their $H^{r+2}$-norms tend to
+  infinity. Thus we can leave the unit ball at level $r+2$ while
+  staying arbitrarily close to zero at level $r$.
+\end{example}
+
+We therefore choose our neighborhood at the single level $\ell_0$.
+Applying \Cref{thm:Banach_Implicit_Function} to $G_{\ell_0}$ with
+kernel projection $(v,b)\mapsto\Pi v$ gives a diffeomorphism
+between open neighborhoods of $(t,0)$ and $(0,0)$,
+\begin{equation}\label{eq:Fredholm_Local_Coordinates}
+  \Phi_{\ell_0}\colon
+  U_{\ell_0}\iso O_{\ell_0}\subseteq K\times H^{\ell_0}(N;E).
+\end{equation}
+In these coordinates $G_{\ell_0}$ is projection to the second
+factor. We write $\Psi$ for the inverse of $\Phi_{\ell_0}$, so
+that $\Psi(c,h)$ is the unique nearby pair $(u,a)$ with kernel
+coordinate $c$ and right-hand side $h$.
+
+We now use the domain of this one coordinate system to define
+our neighborhoods at all higher levels. For $\ell\geq\ell_0$ put
+\[
+  U_\ell=U_{\ell_0}\cap(Q_{k+\ell}\times V),\qquad
+  U=U_{\ell_0}\cap(Q\times V).
+\]
+By continuity of the inclusions, $U_\ell$ is open at level $\ell$
+and $U$ is open in the smooth-section topology. Every $U_\ell$
+cuts out exactly the same neighborhood $U$ on smooth sections,
+and we have chosen it before specifying any family of right-hand
+sides.
+
+In the proof of \cite[Theorem~3.4.3, p.~69]
+{Steffens_Representability_Elliptic_Moduli}, Steffens chooses
+compatible open sets on which the augmented derivatives are
+surjective Fredholm at each level. With our choice of coordinates
+at level $\ell_0$, we will only need the inverse function theorem
+for solutions with smooth right-hand side when we pass to the
+higher levels.
+
+\section{Smooth solutions and smooth families}
+\label[section]{sec:Fredholm_Smooth_Families}
+
+Let $T$ be an ordinary manifold and $h\colon T\to\Gamma(N;E)$ a
+smooth map. At level $\ell$ we want to understand the set
+\begin{equation}\label{eq:Sobolev_Test_Family}
+  W_\ell
+  =\{(z,u,a)\in T\times U_\ell:G_\ell(u,a)=h(z)\}.
+\end{equation}
+In the coordinates \eqref{eq:Fredholm_Local_Coordinates} the
+equation at level $\ell_0$ prescribes the second coordinate to be
+$h(z)$, leaving $z$ and the kernel coordinate $c=\Pi(u-t)$ free.
+Thus $W_{\ell_0}$ is diffeomorphic to the open set
+\[
+  B_h=\{(z,c)\in T\times K:(c,h(z))\in O_{\ell_0}\}
+\]
+by the parametrization
+\[
+  (z,c)\longmapsto\bigl(z,\Psi(c,h(z))\bigr).
+\]
+Since $B_h$ is open in $T\times K$, it is a finite-dimensional
+Hausdorff second countable manifold submersive over $T$. For
+differentiation on the circle we obtained all of $T\times\R$ in
+this way. Here we may have to restrict both the parameter and
+the kernel coordinate to stay within our coordinate neighborhood.
+
+So far we have a smooth family of solutions with values in
+$H^{k+\ell_0}(N;F)\times V$. Since each $h(z)$ is a smooth
+section on $N$, nonlinear elliptic regularity will tell us that
+each of the solutions is itself smooth on $N$.
+
+We would like to conclude that we have a \emph{smooth family of
+smooth sections}. There is still something to prove here. Knowing
+that each member of a family has derivatives of all orders tells
+us very little about how these derivatives vary with the parameter.
+For instance, as we saw in
+\Cref{ex:Intersecting_Sobolev_Neighborhoods}, even a sequence of
+smooth functions converging to zero in one Sobolev norm can be
+unbounded in a higher norm.
+
+\begin{lemma}[Smooth dependence on the parameters]
+  \label[lemma]{lem:Smooth_Augmented_Inverse}
+  The map $(z,c)\mapsto\Psi(c,h(z))$ takes values in $U$ and is
+  smooth as a map $B_h\to U$.
+\end{lemma}
+
+\begin{proof}
+  Fix $(z,c)\in B_h$ and put $(u,a)=\Psi(c,h(z))$. The equation
+  satisfied by $u$ is
+  \[
+    \widetilde P_{\ell_0}(u)=h(z)-\iota(a).
+  \]
+  Since the right-hand side is smooth on $N$,
+  \Cref{fact:Nonlinear_Elliptic_Regularity} implies that $u$ is
+  smooth as well. In particular $(u,a)$ belongs to $U$, and all the
+  inclusions $W_\ell\to W_{\ell_0}$ for $\ell\geq\ell_0$ are
+  bijections.
+
+  Since $u$ is smooth, the linearization $D_u$ of $\widetilde P$
+  at this section has smooth coefficients. We can therefore use
+  linear elliptic regularity to show
+  that the inverse function theorem applies at $(u,a)$ at every
+  higher Sobolev level.
+
+  For $\ell\geq\ell_0$ consider the commutative square
+  \[
+    \begin{tikzcd}[column sep=huge,row sep=large]
+      H^{k+\ell}(N;F)\oplus V
+        \rar["{d_{(u,a)}\Phi_\ell}"] \dar[hook]
+        & K\oplus H^\ell(N;E) \dar[hook]\\
+      H^{k+\ell_0}(N;F)\oplus V
+        \rar["{d_{(u,a)}\Phi_{\ell_0}}"',"\cong"]
+        & K\oplus H^{\ell_0}(N;E).
+    \end{tikzcd}
+  \]
+  The bottom arrow is invertible since $\Phi_{\ell_0}$ is a
+  diffeomorphism on $U_{\ell_0}$. It suffices to show that its
+  inverse carries the upper right space into the upper left one.
+  Given $(d,g)\in K\oplus H^\ell(N;E)$, solve
+  \[
+    \Pi v=d,\qquad D_uv+\iota(b)=g
+  \]
+  at level $\ell_0$. As $D_uv=g-\iota(b)$ belongs to $H^\ell$,
+  \Cref{thm:Elliptic_Fredholm_Regularity} gives $v\in H^{k+\ell}$,
+  as desired. Thus the top arrow is bijective, and its inverse is
+  bounded by the bounded inverse theorem.
+
+  The inverse function theorem at $(u,a)$ supplies a local inverse
+  to $\Phi_\ell$ near $(c,h(z))$ in $K\times H^\ell(N;E)$. Since it
+  takes values in $U_\ell\subseteq U_{\ell_0}$, it must agree there
+  with the inverse $\Psi$ we constructed at level $\ell_0$. Thus
+  near $(z,c)$ the map $(z',c')\mapsto\Psi(c',h(z'))$ is smooth as
+  a map to $U_\ell$.
+
+  Notice that the neighborhood of $(z,c)$ obtained in this way
+  may depend on $\ell$. When we chose $U$ we needed a single
+  domain on which to \emph{define} the family. Here we already
+  have a map on all of $B_h$ and are checking its smoothness.
+  For each $\ell$ we have proved that this map is locally smooth
+  into $U_\ell$ at every point of $B_h$, hence smooth into $U_\ell$
+  on all of $B_h$. By the limit description of smooth sections
+  this gives smoothness into $U$.
+\end{proof}
+
+\begin{proposition}[Submersiveness of the augmented operator]
+  \label[proposition]{prop:Augmented_Operator_Submersive}
+  Put $G(u,a)=\widetilde P(u)+\iota(a)$ on $U$. For every $T$ and
+  $h$ as above the smooth-stack pullback
+  \[
+    T\times^{\mathrm{Sm}}_{j_{\mathrm{Con}}\Gamma(N;E)}
+    j_{\mathrm{Con}}U
+  \]
+  is represented over $T$ by $B_h$. In particular
+  $j_{\mathrm{Con}}G$ is submersive.
 \end{proposition}
 
 \begin{proof}
-The pullback of $Q\times V\to V$ along the origin is $Q$.
-On this pullback, $\overline P$ restricts to $\widetilde P$ because
-$\iota(0)=0$. Pulling back the equation $\overline P=0$ along the
-same map therefore imposes $\widetilde P=0$.
-Associativity of pullbacks gives the displayed isomorphism.
+  By the lemma we have a smooth family of solutions on $B_h$.
+  Conversely, let $R$ be an ordinary manifold and suppose
+  $z\colon R\to T$ and $(u,a)\colon R\to U$ are smooth with
+  $G(u,a)=h\circ z$. Then
+  \[
+    r\longmapsto\bigl(z(r),\Pi(u(r)-t)\bigr)
+  \]
+  is a smooth map to $B_h$. These operations are inverse by
+  \eqref{eq:Fredholm_Local_Coordinates} and commute with
+  pullback in $R$. This proves representability. Projection
+  $B_h\to T$ is a submersion since $B_h$ is open in $T\times K$.
 \end{proof}
 
-This identity holds for every choice of augmentation, regardless of
-whether $\Sol(\overline P)$ is represented by a manifold.
+This proves \Cref{prop:Elliptic_Augmentation_Exists} over a point.
+By taking the limit of the Sobolev tower in smooth stacks before
+applying \Cref{thm:Smooth_Derived_Submersion_Comparison}, we avoid
+having to assume that $j_!$ preserves this limit
+\cite[Remark~3.4.7]{Steffens_Representability_Elliptic_Moduli}.
 
-If it is represented by an ordinary finite-dimensional manifold $Z$,
-the projection becomes a smooth map $\kappa\colon Z\to V$, and
+\section{Allowing the coefficients to vary}
+
+Recall the family $su=0$ of \Cref{ex:Augmented_Jumping_Family}.
+At $s=0$ both the kernel and the cokernel are $\R$, whereas for
+$s\ne0$ both vanish. Nevertheless the coordinates
 \[
- \Sol(\widetilde P)\cong Z\times_V^{\mathrm{der}}\{0\}.
+  (s,u,a)\longmapsto(s,u,su+a)
 \]
-The right side is the Kuranishi presentation $(Z,Z\times V,\kappa)$.
-The remaining equation $\kappa=0$ need not be transverse.
-It retains the singularities of the original problem.
+work for every $s$, since given $(s,u,h)$ we can recover $a$
+as $h-su$. In particular we can continue to use $u$ as our free
+coordinate even where the original operator has trivial kernel.
 
-For example, augment $f(x)=x^2$ to
-\[
- \overline f(x,a)=x^2+a\colon\R^2\longrightarrow\R.
-\]
-Its derivative $(v,b)\mapsto2xv+b$ is surjective everywhere. Its derived
-zero locus is therefore the ordinary parabola $Z=\{a=-x^2\}$.
-Using $x$ as a coordinate on $Z$, the projection to the auxiliary line
-is $\kappa(x)=-x^2$. Its derived zero fibre is the double point with
-function ring $\R[c]/(c^2)$, writing $c$ for the coordinate.
-The singularity is retained by the projection $\kappa$ from the smooth
-augmented zero manifold.
+This is just how we will proceed for a family $\widetilde P_s$
+of elliptic operators depending smoothly on a parameter $s$ in
+a manifold $S$. We choose the coordinates at the given solution
+$t$ for $s=s_0$ and allow $s$ itself to vary as an additional
+coordinate.
 
-This toy example is the finite-dimensional shadow of the running
-example $P(u)=\Delta u+u^2$ on a closed connected Riemannian manifold
-$N$. The cokernel of $\Delta$ is represented by the constants, so we
-take $V=\R$ and let $\iota(a)$
-be the constant function $a$, so that $\overline P(u,a)=\Delta u+u^2+a$.
-\Cref{chap:Elliptic_Representability_Derived_Charts} shows that near
-$(0,0)$ the augmented solution manifold is the curve $a=-c^2$ of
-constant functions $u=c$, with Kuranishi map $\kappa(c)=-c^2$.
+\begin{proof}[Conclusion of the proof of \Cref{prop:Elliptic_Augmentation_Exists}]
+  Apply \Cref{con:Fredholm_Augmentation} to the vertical operator
+  $D=D_t\widetilde P_{s_0}$. Keep $K,V,\Pi$ and $\iota$ fixed.
+  After shrinking $S$ around $s_0$ and $W$ around $j^kt(N)$, the
+  vertical symbol is invertible at all jets in $S\times W$ and all
+  nonzero covectors. Indeed, the elliptic locus is open and contains
+  $\{s_0\}\times j^kt(N)$, whose second factor is compact.
 
-In practice we work on an open neighbourhood $U\subseteq Q\times V$
-of a point $(t,0)$. Set
-\[
- H=\{u\in Q:(u,0)\in U\}.
-\]
-This is an open substack of $Q$.
-Let $\mathcal Z_U=\Sol(\overline P|_U)$, with its projection to $V$.
-The same argument gives
-\begin{equation}\label{eq:Local_Augmentation_Identity}
- \Sol(\widetilde P|_H)\cong\mathcal Z_U\times_V^{\mathrm{der}}\{0\}.
-\end{equation}
-If $\mathcal Z_U$ is represented by a finite-dimensional manifold
-$Z_U$, this is a Kuranishi chart around $t$.
-Using $H$ records exactly which part of the original equation lies
-inside the chosen augmented neighbourhood.
+  The Sobolev extensions $\widetilde P_{s,\ell}$ depend smoothly on
+  $s$ by the same composition theorem as in
+  \eqref{eq:Sobolev_Extension_Nonlinear_Operator}. In a coordinate
+  neighborhood of $s_0$ we can regard $s$ as an additional constant
+  section. At level $\ell_0$ the proposed change of coordinates is
+  \[
+    (s,u,a)\longmapsto
+    \bigl(s,\Pi(u-t),\widetilde P_{s,\ell_0}(u)+\iota(a)\bigr).
+  \]
+  Write $A$ for the derivative of $s\mapsto\widetilde P_s(t)$
+  at $s_0$. With the variables ordered as above, the derivative
+  of the change of coordinates at $(s_0,t,0)$ has the form
+  \[
+    \begin{pmatrix}
+      1 & 0 & 0\\
+      0 & \Pi & 0\\
+      A & D_{\ell_0} & \iota
+    \end{pmatrix}.
+  \]
+  The lower right two-by-two block is the isomorphism
+  \eqref{eq:Augmented_Linear_Coordinates}. Since we can read off
+  the variation $\sigma$ of $s$ from the first component and
+  subtract $A\sigma$ from the last, the whole derivative is
+  invertible. This explains why ellipticity of the vertical
+  linearization suffices.
 
-\section{From smooth section spaces to section stacks}
-\label[section]{sec:Section_Stack_Charts_Twelve}
+  The inverse function theorem therefore supplies a local inverse
+  on an open $O_{\ell_0}\subseteq S\times K\times H^{\ell_0}(N;E)$.
+  As before, we take $U$ to be the intersection of its image with
+  $S\times Q\times V$.
 
-The local operators can be studied analytically on Fr\'echet spaces
-of sections. To use their analytic properties in derived geometry,
-we need to identify the associated functors of smooth families and
-then their extensions to all derived manifolds.
-
-For a finite-rank bundle $E$ over compact $N$, the space $\Gamma(N;E)$
-has seminorms measuring all derivatives:
-\[
- p_r(u)=\max_{0\leq j\leq r}\sup_{x\in N}|\nabla^j u(x)|.
-\]
-They give a complete metrizable locally convex topology, hence a
-Fr\'echet space. Choices of connection and metrics give the same
-topology. There is generally no single norm controlling all derivatives.
-
-Fr\'echet spaces are examples of \emph{convenient vector spaces}.
-One characterization of convenience is that every smooth curve admits
-a smooth antiderivative. Smooth maps in the convenient calculus can
-be tested on smooth curves. For Fr\'echet spaces this agrees with
-the usual smooth calculus based on jointly continuous iterated
-directional derivatives.
-
-A convenient manifold is locally modelled on suitable open subsets
-of convenient vector spaces, with smooth transition maps.
-Only Fr\'echet section spaces, their open subsets, and Banach Sobolev
-manifolds will occur below.
-
-A convenient manifold $B$ determines a smooth stack
-\[
- j_{\mathrm{Con}}(B)(T)=C^\infty(T,B),
- \qquad T\in\mathrm{Mfd}.
-\]
-This is the restricted Yoneda functor. It is fully faithful
-\cite[Proposition~3.1.7]{Steffens_Representability_Elliptic_Moduli},
-and, like any restricted Yoneda functor, it preserves all limits that
-exist in convenient manifolds. These limits are preserved in
-\emph{smooth stacks}. After further inclusion into derived stacks by
-$j_!$, arbitrary pullbacks need not be preserved; the derived
-self-intersection of the origin in $\R$ in
-\Cref{sec:Smooth_Stacks_As_Derived_Stacks} is an example.
-
-The exponential law says that a smooth map
-$T\to\Gamma(N;E)$ is exactly a jointly smooth section on $T\times N$.
-Consequently,
-\[
- j_{\mathrm{Con}}\Gamma(N;E)\cong j^*\Sec_N(E).
-\]
-This identifies the analytic notion of a smooth family of sections
-with the restriction of the section stack to ordinary manifolds
-\cite[Proposition~3.1.9]{Steffens_Representability_Elliptic_Moduli}.
-
-We also need the identification on all derived manifolds:
-\begin{equation}\label{eq:Section_Stack_Convenient_Comparison}
- j_!j_{\mathrm{Con}}\Gamma(N;E)\cong\Sec_N(E).
-\end{equation}
-It uses the additional theorem that this derived section stack is smooth
-\cite[Lemma~3.2.11]{Steffens_Representability_Elliptic_Moduli}.
-The ordinary exponential law alone would not imply that assertion.
-
-The same comparison applies to the open sets of sections produced in
-\Cref{chap:Elliptic_Equations_Kuranishi_Models}. Let
-$Q_{\mathrm{an}}\subseteq\Gamma(N;F)$ be the open subset of sections
-whose $k$-jets take values in $W$. Under \eqref{eq:Section_Stack_Convenient_Comparison},
-open substacks correspond to open subsets of the convenient manifold,
-and the corresponding subset is determined by its ordinary points
-\cite[Propositions~3.1.11(1) and~3.1.12]{Steffens_Representability_Elliptic_Moduli}.
-Thus $Q\simeq j_!j_{\mathrm{Con}}(Q_{\mathrm{an}})$.
-Since $j_!$ preserves finite products
-\cite[Lemma~2.2.14]{Steffens_Representability_Elliptic_Moduli}, the same
-holds for open subsets of $\Gamma(N;F)\times V$. Thus $Q$, $U$, and their
-operators can be discussed both as convenient manifolds and as smooth
-stacks, with the derived incarnations specified by
-\Cref{eq:Section_Stack_Convenient_Comparison}.
-
-\section{Submersions and the comparison of pullbacks}
-
-The inclusion of smooth stacks into derived stacks does not preserve
-every pullback. Submersiveness gives a sufficient condition. Its
-definition is phrased in terms of families so that the analytic
-argument can verify it by testing against ordinary manifolds.
-
-For ordinary manifolds, a smooth map is a submersion if its differential
-is surjective everywhere. The implicit function theorem identifies it
-locally with a projection. Its pullback along any smooth map from
-another manifold is again a manifold, and the resulting projection
-is a submersion.
-
-\begin{definition}[Submersiveness in smooth stacks]
-\label[definition]{def:Submersive_Smooth_Stack_Map}
-A morphism $\mathcal A\to\mathcal B$ of smooth stacks is submersive if,
-for every ordinary manifold $T$ and map $T\to\mathcal B$, the pullback
-\[
- T\times_{\mathcal B}^{\mathrm{Sm}}\mathcal A
-\]
-is represented by a finite-dimensional manifold whose map to $T$ is a
-submersion.
-\end{definition}
-
-Here, unlike in the rest of these notes, we follow
-\citet[Definition~2.1.53]{Steffens_Representability_Elliptic_Moduli} and
-allow manifolds that are not Hausdorff or second countable: a
-finite-dimensional manifold means a space locally modelled on open
-subsets of Euclidean spaces. This is needed for the equivalence in
-\Cref{thm:Smooth_Derived_Submersion_Comparison}; for example, the line
-with two origins of \Cref{ex:Line_Two_Origins} is submersive over a
-point. In our application the relevant fibres are finite-dimensional
-submanifolds of separable Banach manifolds, and hence manifolds in the
-usual sense.
-
-The superscript indicates that the pullback is computed in smooth
-stacks. It will be useful when comparing categories.
-A submersion need not be surjective; the definition permits an empty
-fibre. The finite-dimensionality requirement is substantial when
-$\mathcal A$ and $\mathcal B$ arise from infinite-dimensional manifolds.
-
-There is an analogous definition for derived stacks.
-After base change to a derived manifold $T$, a submersive morphism
-must be represented by a derived submersion over $T$, locally a
-projection with a finite-dimensional smooth manifold factor
-\cite[Definition~2.1.53]{Steffens_Representability_Elliptic_Moduli}.
-The following comparison makes it possible to test this property using
-only ordinary manifolds.
-
-\begin{theorem}[Comparison along submersions]
-\label[theorem]{thm:Smooth_Derived_Submersion_Comparison}
-A morphism of smooth stacks is submersive in smooth stacks if and
-only if it is submersive after inclusion into derived smooth stacks.
-If $\mathcal A\to\mathcal B$ is such a morphism and
-$\mathcal C\to\mathcal B$ is a map of smooth stacks, then
-\[
- j_!\bigl(\mathcal A\times_{\mathcal B}^{\mathrm{Sm}}\mathcal C\bigr)
- \cong
- j_!\mathcal A\times_{j_!\mathcal B}^{\mathrm{der}}j_!\mathcal C.
-\]
-\end{theorem}
-
-The first assertion is
-\cite[Corollary~2.2.19]{Steffens_Representability_Elliptic_Moduli},
-whose proof rests on Propositions~2.2.17--2.2.18 there; we take it as an
-input. The second assertion is a special case of
-\cite[Proposition~2.2.17(3)]{Steffens_Representability_Elliptic_Moduli},
-and follows from the first as we now explain.
-
-\begin{proof}[Proof of the pullback formula]
-Both sides preserve colimits as functors of $\mathcal C\to\mathcal B$
-in the slice over $\mathcal B$, since $j_!$ is a left adjoint and base
-change preserves colimits in both $\infty$-topoi. Every object of this
-slice is a colimit of maps $h_T\to\mathcal B$ from ordinary manifolds.
-It therefore suffices to check the canonical comparison on such a map.
-
-By the first assertion, $j_!\mathcal A\to j_!\mathcal B$ is submersive
-in derived stacks. Hence the derived pullback
-$X=h_T\times_{j_!\mathcal B}^{\mathrm{der}}j_!\mathcal A$ is a derived
-scheme which is submersive over $T$, so locally a product of an open
-subset of $T$ with an open subset of a Euclidean space. Thus $X$ is
-a smooth manifold in the sense above.
-
-Choose a cover of $X$ by coordinate opens $U_i$. Each intersection
-$U_{i_0\ldots i_n}=U_{i_0}\cap\cdots\cap U_{i_n}$ is open in $U_{i_0}$
-and hence belongs to the ordinary manifold site. In both smooth and
-derived geometry the pullback of open subobjects is their intersection.
-Thus the atlas nerves of $j^*X$ in smooth stacks and of $X$ in
-derived stacks both have in degree $n$ the coproduct of the stacks
-represented by these same intersections. The face maps come
-from the inclusions obtained by omitting an index, and the degeneracies
-repeat an index. Since $j_!$ sends each represented overlap and each
-inclusion to its derived counterpart and preserves coproducts, it sends
-the smooth \v{C}ech nerve to the derived one as a simplicial diagram.
-It also preserves realization, so it sends the realization in smooth
-stacks to $X$ by \Cref{lem:Gluing_Derived_Schemes}.
-
-Consequently $X$ lies in the essential image of $j_!$ and the counit
-$j_!j^*X\to X$ is an isomorphism. Since $j^*$ preserves limits and
-$j^*j_!\simeq\mathrm{id}$, we have
-$j^*X\simeq h_T\times_{\mathcal B}^{\mathrm{Sm}}\mathcal A$.
-Under this identification the counit is the canonical comparison.
+  For a family $(s,h)\colon T\to S\times\Gamma(N;E)$ the free
+  variables range over
+  \[
+    B_{s,h}=\{(z,c)\in T\times K:
+       (s(z),c,h(z))\in O_{\ell_0}\}.
+  \]
+  At fixed $z$ the nonlinear regularity argument applies with
+  the same $\ell_0$, since the bound depends only on $n$ and $k$.
+  At the resulting smooth solution $u$, the differentiated
+  equation for the last component reads
+  \[
+    D_u\widetilde P_s(v)+\iota(b)
+      =g-(\partial_s\widetilde P_s)(u)\sigma,
+    \qquad s=s(z).
+  \]
+  The term involving $\sigma$ is a smooth section on $N$, so
+  whenever $g$ belongs to $H^\ell$ the entire right-hand side
+  belongs to $H^\ell$. The argument of
+  \Cref{lem:Smooth_Augmented_Inverse} now applies without change.
+  We obtain a smooth family over $B_{s,h}$, and as in
+  \Cref{prop:Augmented_Operator_Submersive} the inverse on
+  families reads off $z$ and $\Pi(u-t)$. Thus $B_{s,h}$
+  represents the required pullback and is submersive over $T$.
 \end{proof}
 
-In particular, the derived fibre of a submersive map over an ordinary
-point is the ordinary smooth fibre. This is the mechanism that will
-make the augmented zero locus finite-dimensional and ordinary.
-The final fibre over $0\in V$ is a different pullback, for which
-submersiveness of $\kappa$ is not assumed.
-
-\section{The local Kuranishi criterion}
-
-The section-stack identification and the comparison along submersions
-now combine with the augmentation identity. We state the criterion
-over a point, spell out the analytic condition it requires, and then
-retain a parameter base in the same construction.
-
-Consider the convenient smooth map
+This completes the proof of the local representability theorem
+for vector bundles (\Cref{thm:Elliptic_Vector_Bundle_Charts}).
+We can now describe the chart quite explicitly. Taking $T=S$,
+$s=\mathrm{id}$ and $h=0$ identifies the augmented solution
+manifold with the open subset
 \[
- G=\overline P|_U\colon U\longrightarrow\Gamma(N;E).
+  Z_U=\{(s,c)\in S\times K:(s,c,0)\in O_{\ell_0}\}.
 \]
-Via the preceding identifications it induces the augmented operator
-on section stacks.
+For each $(s,c)$ in this open set there is a unique pair $(u,a)$
+in the chosen neighborhood satisfying
+\[
+  \Pi(u-t)=c,\qquad \widetilde P_s(u)+\iota(a)=0.
+\]
+Reading off $a$ defines the smooth map $\kappa\colon Z_U\to V$.
+By the pullback argument of
+\Cref{chap:Elliptic_Representability_Smooth_Derived_Bridge}, the
+derived zero locus of this finite-dimensional map describes all
+nearby solutions of the original equation over $S$.
 
-\begin{theorem}[Local Kuranishi criterion]
-\label[theorem]{thm:Local_Kuranishi_Criterion}
-Suppose that the morphism
+\section{The tangent complex of the chart}
+
+In constructing the chart we have replaced two spaces of sections
+by finite-dimensional spaces. We can compare the resulting
+tangent complexes by the same calculation as in the exercise on
+the tangent complex of a linear equation at the end of
+\Cref{chap:Elliptic_Representability_Smooth_Derived_Bridge}.
+Here we allow the solution to vary in the chart, so the fixed
+space $V$ may be larger than the cokernel of the linearization
+at the solution under consideration.
+
+Fix $s$ and a solution $u$ in the chart. Write $D_u$ for the
+linearization of $\widetilde P_s$ at $u$ and put $q=(s,u,0)\in Z_U$.
+By the coordinates just constructed the augmented vertical derivative
+is surjective on smooth sections and
 \[
- j_{\mathrm{Con}}G\colon j_{\mathrm{Con}}U
- \longrightarrow j_{\mathrm{Con}}\Gamma(N;E)
+  K_q=T_q(Z_U/S)=
+  \{(v,b)\in\Gamma(N;F)\oplus V:D_uv+\iota(b)=0\}.
 \]
-is submersive as a map of smooth stacks.
-Then its derived zero fibre is represented by an ordinary
-finite-dimensional manifold $Z_U$.
-Projection onto $V$ defines a Kuranishi map
-$\kappa\colon Z_U\to V$, and
-\[
- \Sol(\widetilde P|_H)\cong
- Z_U\times_V^{\mathrm{der}}\{0\}.
-\]
-\end{theorem}
+Indeed, the derivative of the inverse coordinates solves the
+linearized equation for any smooth right-hand side. The derivative
+of $\kappa$ on $K_q$ sends $(v,b)$ to $b$.
+
+\begin{proposition}[The relative tangent complex]
+  \label[proposition]{prop:Elliptic_Chart_Tangent_Complex}
+  At $(s,u)$ the tangent complex of the solution stack relative
+  to $S$ is quasi-isomorphic to
+  \[
+    [\Gamma(N;F)\xrightarrow{D_u}\Gamma(N;E)]
+  \]
+  in degrees $0,-1$. Its virtual dimension is $\operatorname{ind}D_u$.
+\end{proposition}
 
 \begin{proof}
-The smooth-stack pullback along $0\colon *\to\Gamma(N;E)$ is represented
-by an ordinary finite-dimensional manifold by the definition of
-submersiveness. The comparison theorem identifies its image in
-derived stacks with the derived zero fibre of $G$.
-Now apply \eqref{eq:Local_Augmentation_Identity}.
+  By \Cref{thm:Tangent_Complex_Derived_Zero_Locus} applied in
+  the fiber over $s$, the top row of the diagram
+  \[
+    \begin{tikzcd}[column sep=large]
+      K_q \rar["d_q\kappa"] \dar["{\operatorname{pr}_1}"']
+          & V \dar["{-\iota}"]\\
+      \Gamma(N;F) \rar["D_u"'] & \Gamma(N;E)
+    \end{tikzcd}
+  \]
+  represents the relative tangent complex. The square commutes
+  because $D_uv=-\iota(b)$ on $K_q$.
+
+  Projection identifies $\ker d_q\kappa$ with $\ker D_u$.
+  In degree $-1$, surjectivity of the augmented derivative says
+  that $-\iota$ maps onto the cokernel of $D_u$ after passing
+  to the quotient. A vector $b$ maps to zero there exactly when
+  $D_uv=-\iota(b)$ for some $v$, that is, when $b$ lies in the
+  image of $d_q\kappa$ on $K_q$. This proves the quasi-isomorphism.
+  Taking alternating dimensions of homology gives
+  \[
+    \dim K_q-\dim V=\dim\ker D_u-\dim\operatorname{coker}D_u .
+  \]
 \end{proof}
 
-Thus $\Sol(\widetilde P|_H)$ is a quasi-smooth derived scheme.
-Restricting $\kappa$ to a coordinate neighbourhood of $(t,0)$ in
-$Z_U$ gives a derived zero locus in a Euclidean open set. This is a
-quasi-smooth derived-manifold chart around the chosen solution in
-$\Sol(P;b)$ by \Cref{prop:Local_Vector_Bundle_Reduction}.
-
-This isolates the sufficient condition to be proved by analysis.
-Explicitly, for every ordinary manifold $T$ and smooth family
-$h\colon T\to\Gamma(N;E)$, the smooth-stack pullback
+At the center $(s_0,t,0)$ the map $\iota$ represents the cokernel
+of $D$ exactly. Projecting $Dv+\iota(b)=0$ to this cokernel
+forces $b=0$, so $K_q=K\times\{0\}$ and the vertical derivative
+of $\kappa$ vanishes. Our chart therefore gives the particularly
+simple model
 \[
- T\times_{\Gamma(N;E)}^{\mathrm{Sm}}U
+  \mathbb T_{(s_0,t)}(\Sol(\widetilde P)/S)
+    \simeq [\ker D\xrightarrow{0}\operatorname{coker}D].
 \]
-must be a finite-dimensional manifold submersive over $T$.
-Its equation is
+These are precisely the spaces of infinitesimal deformations and
+obstructions that we found by linearizing the equation in
+\Cref{sec:Elliptic_Moduli}. We now see their difference in
+dimension, the Fredholm index, as the relative virtual dimension
+of the derived solution space. To determine which infinitesimal
+deformations actually extend, we still need the nonlinear terms
+of $\kappa$.
+
+\section{The running example as a double point}
+\label[section]{sec:Running_Example_Double_Point}
+
+We are now in a position to justify the calculation we made in
+\Cref{sec:Elliptic_Moduli} for the operator $P(u)=\Delta u+u^2$
+on a closed connected Riemannian manifold $N$.
+
+\begin{corollary}[The solution stack of the running equation]
+  \label[corollary]{cor:Elliptic_Double_Point}
+  The map \eqref{eq:Constants_To_Solution_Stack} given by constant
+  functions is an isomorphism of derived stacks
+  \[
+    \Spec(\R[c]/(c^2))\iso\Sol(P;0).
+  \]
+\end{corollary}
+
+\begin{proof}
+  For the linearization $\Delta$ at the origin we chose the mean
+  of $u$ as kernel coordinate and the constant functions as
+  representatives for the cokernel. Thus for every sufficiently
+  small $c$ the coordinates \eqref{eq:Fredholm_Local_Coordinates}
+  determine a unique nearby pair $(u,a)$ satisfying
+  \[
+    \langle u\rangle=c,\qquad \Delta u+u^2+a=0.
+  \]
+  We already know such a pair, since the constant function $u=c$
+  has the prescribed mean and its error $c^2$ is canceled by
+  $a=-c^2$. By uniqueness these are all the nearby augmented
+  solutions, so our Kuranishi map is
+  \[
+    \kappa(c)=-c^2.
+  \]
+
+  To see that the resulting identification is induced by the
+  inclusion of the constants, apply the same augmentation to the
+  equation $c^2=0$. Writing $\iota\colon\R\to\Cinfty(N)$ for
+  the inclusion of constants in both source and target, we have
+  on the universal family over $\R^2$
+  \[
+    P(\iota(c))+\iota(a)=\iota(c^2+a).
+  \]
+  Thus $(c,a)\mapsto(\iota(c),a)$ induces a map of augmented
+  solution stacks over the $a$-line. By naturality of the iterated
+  pullback in \Cref{prop:Augmentation_Pullback_Identity}, the map
+  on derived fibers over $a=0$ is precisely
+  \eqref{eq:Constants_To_Solution_Stack}.
+
+  Near the origin the augmented solution manifold is the parabola
+  $a=-c^2$, with inverse to the inclusion given by
+  $(u,a)\mapsto(\langle u\rangle,a)$. Taking derived fibers over
+  $a=0$ therefore identifies an open neighborhood of zero in the
+  double point (\Cref{ex:Augmented_Parabola}) with one in the
+  original solution stack.
+
+  Each of these opens contains the only real point of its stack,
+  since for the differential equation $\int_N u^2=0$. By
+  \Cref{cor:Open_Atlas_Real_Points} both inclusions are covering
+  open inclusions and hence isomorphisms.
+\end{proof}
+
+We can also see the uniqueness in this proof directly by returning
+to the splitting $u=c+w$ of \Cref{sec:Elliptic_Moduli}, where
+$\langle w\rangle=0$. Subtracting the mean of the augmented
+equation gives
 \[
- \widetilde P(u)+\iota(a)=h(t).
+  \Delta w+2cw+w^2-\langle w^2\rangle=0.
 \]
-Checking only $h=0$ establishes one fibre. The universal condition
-on $T,h$ is what proves submersiveness and permits the comparison
-with derived pullbacks.
+The derivative in $w$ at $(0,0)$ is $\Delta$, an isomorphism
+between the mean-zero subspaces of $H^{2+\ell_0}$ and $H^{\ell_0}$.
+The Banach implicit function theorem therefore gives a unique small
+$w=w(c)$, and $w=0$ works for every $c$. Taking the mean of the
+augmented equation now gives $a=-c^2$.
 
-It is also stronger than surjectivity of the derivative as a map of
-Fr\'echet spaces. General Fr\'echet calculus has no implicit function
-theorem with that hypothesis alone. The next chapter uses Sobolev
-completions and elliptic regularity to prove the stated family condition.
+This calculation also explains the change of sign from
+\Cref{sec:Elliptic_Moduli}. There the Kuranishi map recorded
+the remaining error $\langle P(u)\rangle$, whereas here it
+records the correction $a$ that cancels this error. For the same
+reason the map of tangent complexes in
+\Cref{prop:Elliptic_Chart_Tangent_Complex} uses $-\iota$.
+Negation on the target fixes zero, so both conventions give
+isomorphic derived zero loci.
 
-Let $S$ now be an ordinary manifold, with local operator
-$\widetilde P_s$ as in \Cref{chap:Elliptic_Equations_Kuranishi_Models}.
-Take an open neighbourhood
-$U\subseteq S\times Q\times V$ and form the map over $S$
+We have thus come back to the tangency in
+\Cref{fig:Two_Intersections}. The derived intersection of the
+parabola with its tangent line describes the entire solution
+stack of a nonlinear differential equation on $N$. The agreement
+over truncated polynomial rings of
+\Cref{prop:Solutions_Truncated_Polynomials} extends to \emph{every}
+derived parameter, including all the homotopies in a family.
+
+The tangent complex $[\R\xrightarrow{0}\R]$ recovers the kernel and
+cokernel of $\Delta$. Our solution stack is a compact quasi-smooth
+derived manifold of virtual dimension zero with a single real
+point, yet its unoriented bordism class vanishes by
+\Cref{ex:Double_Point_Bordism}. Compactness here is special to the
+example, as even $u'=0$ on the circle has a noncompact line of
+solutions.
+
+\section{Choices and exercises}
+
+Our construction involved choices even after we had fixed the
+equation and the solution. For instance, we could have started
+at a higher Sobolev level or used a different projection onto
+the kernel. Either change may affect the size of the neighborhood
+on which we obtain coordinates. As long as we keep the augmentation
+fixed, the two augmented manifolds agree on the overlap by
+\Cref{prop:Augmented_Operator_Submersive}, since they represent
+the same smooth families. The Kuranishi maps agree there as well,
+since both read off the same auxiliary variable.
+
+Changing the augmentation can even change the dimension of the
+manifold. For example, enlarge $V$ to $V\oplus W'$ and extend
+$\iota$ by zero on $W'$. The new variable $w$ can be chosen freely
+in the augmented equation, so the new chart has the form
 \[
- G(s,u,a)=\bigl(s,\widetilde P_s(u)+\iota(a)\bigr)
- \colon U\longrightarrow S\times\Gamma(N;E).
+  Z_U\times W'\longrightarrow V\oplus W',
+  \qquad (z,w)\longmapsto(\kappa(z),w).
 \]
-Suppose it is submersive as a map of smooth stacks.
-Its pullback along the zero section
-$S\to S\times\Gamma(N;E)$ is an ordinary manifold
-$Z_U$ submersive over $S$.
-The auxiliary-variable projection gives a map over $S$
-\[
- \kappa\colon Z_U\longrightarrow S\times V.
-\]
-The local original solution stack is
-\[
- Z_U\times_{S\times V}^{\mathrm{der}}S.
-\]
+This is the stabilization of
+\Cref{prop:Stabilization_Kuranishi_Chart}. More generally, for any
+two augmentations satisfying the family condition, the derived
+zero loci agree over their common open in the original solution
+stack by \Cref{prop:Augmentation_Pullback_Identity}.
 
-This is relatively quasi-smooth over $S$.
-Indeed, $Z_U\to S$ is a submersion, so its relative cotangent bundle
-is in degree zero. Imposing the $V$-valued equation gives a
-two-term relative cotangent complex in degrees $1,0$.
-It is therefore a relative Kuranishi presentation.
-
-The resulting zero locus identifies an open substack of the original
-solution stack. This is the local output needed for globalization.
-It remains conditional on submersiveness of the augmented operator;
-the next chapter proves that condition and then assembles the open atlas.
-
-The pullback argument is the final part of the proof of
-\cite[Theorem~3.4.3, following claim~$(*)$]
-{Steffens_Representability_Elliptic_Moduli}.
-At this point the remaining task is to choose $V,\iota,U$ for which
-the submersiveness hypothesis holds.
-
-\section{Further remarks and exercises}
-
-Two comparisons clarify the criterion: the weaker notion of stacky
-submersiveness explains why finite-dimensional fibres must be required,
-and a linear example isolates the role of the auxiliary variables.
-
-Steffens also uses the weaker term \emph{stacky submersive}.
-Its local models, after stacky \'etale changes, are projections
-away from an arbitrary smooth stack, rather than necessarily
-a finite-dimensional manifold
-\cite[Definition~2.2.16]{Steffens_Representability_Elliptic_Moduli}.
-His pullback-preservation theorem holds in that greater generality.
-For the Kuranishi criterion, however, we need the representable
-submersive condition, since the augmented fibre must be an ordinary
-finite-dimensional manifold.
-
-The distinction is visible in the projection
-$j_{\mathrm{Con}}\Gamma(N;E)\to*$.
-It is stacky submersive, as a projection away from a smooth stack,
-but an infinite-dimensional section space is not a finite-dimensional
-manifold. Stacky submersiveness alone cannot give the required
-Kuranishi chart.
-
-\begin{example}[The finite-dimensional linear analogue]
-The augmentation construction has a finite-dimensional analogue.
-For $f\colon A\to B$ between vector spaces, choose $\iota\colon V\to B$
-surjecting onto $\operatorname{coker}f$. Then
-\[
- f+\iota\colon A\oplus V\longrightarrow B
-\]
-is surjective. Its kernel $Z$ is a vector space, and the derived
-zero locus of $Z\to V$ recovers the derived zero fibre of $f$.
-The elliptic argument is a nonlinear version of this construction,
-with analysis needed to justify the ordinary manifold $Z$.
-\end{example}
-
-\begin{exercise}
-For a linear map $f\colon A\to B$ and the surjective augmentation above,
-prove that the tangent complex $[Z\to V]$ is quasi-isomorphic to
-$[A\to B]$ in degrees $0,-1$.
+\begin{exercise}[A parametrix for the Laplacian]
+  On $\R/\Z$ let $\Delta=-d^2/dx^2$. Construct a parametrix $B$
+  by specifying its action on each Fourier mode. Show that
+  $B\Delta=\Delta B=1-\Pi$, where $\Pi$ is projection onto the
+  constants, and prove that $B$ maps $H^\ell$ continuously into
+  $H^{\ell+2}$. Compare $B$ with the square of the operator in
+  \Cref{ex:Circle_Parametrix}.
 \end{exercise}
 
-\begin{exercise}
-Compute the pullback of $x^2\colon\R\to\R$ along zero in smooth stacks.
-Apply $j_!$ to this pullback and compare it with the pullback formed
-in derived stacks by evaluating both on the dual numbers
-$D=\Spec(\R[\varepsilon]/(\varepsilon^2))$ of
-\Cref{ex:Section_Stack_Tangent_Vectors}. Which hypothesis of
-\Cref{thm:Smooth_Derived_Submersion_Comparison} fails?
+\begin{exercise}[Infinitely many bounds on derivatives]
+  For the norms defined by integrals of derivatives in
+  \Cref{ex:Circle_Sobolev_Norms}, determine the intersection of
+  all the open unit balls in $\Cinfty(\R/\Z)$. Show that even
+  if we choose a different positive radius at each level, the
+  intersection has empty interior.
+\end{exercise}
+
+\begin{exercise}[Additional error directions]
+  Let $D_\ell$ be the Sobolev extension of a linear elliptic
+  operator and let $\iota'\colon V'\to\Gamma(N;E)$ be a linear
+  map from a finite-dimensional vector space whose composite
+  with the cokernel projection is surjective.
+  Compute the kernel dimension of the augmented derivative.
+  What happens when $V'\to\operatorname{coker}D_\ell$ is an
+  isomorphism?
+\end{exercise}
+
+\begin{exercise}[The index under stabilization]
+  For the enlargement by $W'$ above, compute the Fredholm index
+  of the augmented linearization before and after the enlargement.
+  Identify the extra summand in the tangent complex of the chart
+  and explain why the virtual dimension stays the same.
+\end{exercise}
+
+\begin{exercise}[Two coordinates for the constants]
+  For the circle operator $u'+a$ use the mean of $u$ as kernel
+  coordinate in place of $u(0)$. Write the inverse coordinates
+  explicitly and compare the two descriptions of $B_h$.
+\end{exercise}
+
+\begin{exercise}[Changing the kernel projection]
+  Fix the augmentation and let $\Pi_1,\Pi_2$ be two bounded
+  projections onto $K$ at the initial Sobolev level. Write
+  $(u_i(c),a_i(c))$ for the nearby solution of the augmented
+  equation with $\Pi_i(u_i(c)-t)=c$. Show that
+  $c\mapsto\Pi_2(u_1(c)-t)$ is a local diffeomorphism with
+  derivative the identity at zero and that it intertwines the
+  two Kuranishi maps. Compare with
+  \Cref{sec:Local_Zero_Loci_Not_Enough}.
+\end{exercise}
+
+\begin{exercise}[A cubic nonlinearity]
+  Replace $u^2$ by $u^3$ in the running example. Use the mean-zero
+  equation to compute the local Kuranishi map. Compare the local
+  function ring, the tangent complex and the first order at which
+  a nonzero constant velocity is obstructed.
+\end{exercise}
+
+\begin{exercise}[Varying the constant on the right]
+  Consider $\Delta u+u^2=s$ for a real parameter $s$ near zero.
+  Determine the Kuranishi map in coordinates $(s,c)$. Compare the
+  total space and its fibers with the parabola in
+  \Cref{ex:Parabola_Parameter_Derivative} for $s<0$, $s=0$ and $s>0$.
 \end{exercise}
