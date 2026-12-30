@@ -1,0 +1,26 @@
+.ai-work .guide{border-top:1px solid var(--ai-edge);padding:1.1rem 0}
+.ai-work .guide h3{margin:0 0 .45rem}
+.ai-work .guide p{margin:0 0 .35rem}
+.ai-work .guide small{font:500 .9rem/1.5 system-ui,sans-serif}
+.ai-work .lead{font-size:1.13em}
+.ai-work .anchor{display:block;scroll-margin-top:1.7rem}
+.ai-work figure{margin:1.4rem 0 1.8rem}
+.ai-work figcaption{font-size:.92em;line-height:1.5;text-align:center}
+.ai-work .formula:has(.eqno){display:flex;align-items:center;gap:1em}
+.ai-work .formula:has(.eqno) mjx-container{margin:auto!important}
+.ai-work .formula img{padding:.35rem;box-sizing:content-box}
+.ai-work .formula img+img{margin-top:1.2em}
+.ai-work .eqno{font-variant-numeric:tabular-nums;margin-left:auto}
+.ai-work .citation{text-decoration:none}
+.ai-work .entry-text{margin-top:1.8em}
+.ai-work .entry-text:first-child{margin-top:0}
+.ai-work .reference-links a{overflow-wrap:anywhere}
+.ai-work #contents [aria-current=page]{font-weight:650}
+.ai-work .notes-page :target{scroll-margin-top:1.8rem}
+.ai-work .notes-page .entry-text:target{outline:2px solid var(--ai-edge);outline-offset:.45rem}
+.ai-work .notes-page details.argument{scroll-margin-top:1.5em}
+.ai-work .notes-page li p{margin-bottom:.55em}
+.ai-work .notes-page li::marker{content:counter(list-item) ".  "}
+@media(max-width:640px){.ai-work .formula{padding-bottom:.65em}.ai-work .notes-page{min-width:0}}
+
+.ai-work .ai-notice time{white-space:nowrap}
