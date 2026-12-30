@@ -34,12 +34,19 @@ we never have to differentiate in the $T$-direction. It is this
 last observation that will allow us to make sense of the equation
 even when the parameter $T$ is derived.
 
-We will use section stacks to describe how the unknown $u$ varies
-with the parameter and jets to take its derivatives on $N$. By
-the end of the chapter we will be able to compare the two equations
-over every truncated polynomial ring $\R[\varepsilon]/(\varepsilon^{r+1})$.
-The comparison over \emph{all} derived parameters will have to
-wait until \Cref{sec:Running_Example_Double_Point}.
+For the equation on $N$ we need two constructions. The section
+stack describes the functions on $T\times N$, and the second
+jet of such a function in the $N$-direction gives us its Laplacian.
+We can then test the inclusion of the constant functions on every
+truncated polynomial ring $\R[\varepsilon]/(\varepsilon^{r+1})$
+(\Cref{sec:Solutions_Truncated_Rings}). The comparison over
+\emph{all} derived parameters will have to wait until
+\Cref{sec:Running_Example_Double_Point}.
+
+We will also allow the domain of the equation to vary. For a
+first reading with the Laplacian in mind, one can take $S=*$
+and $M=N$ throughout. The parameter $T$ of a family of functions
+can still be an arbitrary derived manifold.
 
 \section{Unknowns and equations in geometry}
 
@@ -603,6 +610,51 @@ With our sign convention the running example is given by
 On a family of Riemannian manifolds the same formula uses the
 metric and Hessian on each fiber.
 
+\begin{example}[Two infinitesimal variables]
+  \label[example]{ex:Two_Infinitesimal_Variables}
+  Take $T=D$ and work in one coordinate $x$ on the domain.
+  To compute the first jet of $u+\varepsilon v$ we expand
+  \[
+    u(x+h)+\varepsilon v(x+h)
+    =u(x)+\varepsilon v(x)+h\,u'(x)+\varepsilon h\,v'(x)
+    \pmod{(\varepsilon^2,h^2)}.
+  \]
+  Here $\varepsilon$ varies the section and $h$ varies the point
+  at which we evaluate it. Since the two truncations are independent,
+  the mixed term $\varepsilon h$ survives. Arranging the coefficients
+  of the expansion in a table gives
+  \[
+    \begin{array}{c@{\qquad}cc}
+      \toprule
+       & 1 & h\\
+      \midrule
+      1 & u(x) & u'(x)\\
+      \varepsilon & v(x) & v'(x)\\
+      \bottomrule
+    \end{array}
+  \]
+  Thus the variation of the derivative is the derivative of
+  the variation. Keeping one more power of $h$ adds the term
+  \[
+    \tfrac12 h^2\bigl(u''(x)+\varepsilon v''(x)\bigr).
+  \]
+  In several variables the same calculation with $h_i h_j$ gives
+  the variation of every second partial derivative.
+
+  In normal coordinates at $x$ we therefore obtain
+  \[
+    \begin{aligned}
+      P(u+\varepsilon v)(x)
+        &=-\sum_i \bigl(\partial_i^2u(x)
+                   +\varepsilon\partial_i^2v(x)\bigr)
+           +\bigl(u(x)+\varepsilon v(x)\bigr)^2\\
+        &=(\Delta u+u^2)(x)+\varepsilon(\Delta v+2uv)(x).
+    \end{aligned}
+  \]
+  In particular the coefficient of $\varepsilon$ recovers the
+  linearization of $P$ at $u$.
+\end{example}
+
 So far we have taken the jet at a fixed point. To obtain the
 whole function $\Delta u+u^2$ we need to let the center of the
 Taylor expansion vary as well. In one variable we can do this
@@ -723,67 +775,130 @@ We denote the composite by $P$.
   of both the unknowns and the outputs.
 \end{remark}
 
-\begin{example}[Two infinitesimal variables]
-  \label[example]{ex:Two_Infinitesimal_Variables}
-  Take $T=D$ and work in one coordinate $x$ on the domain.
-  To compute the first jet of $u+\varepsilon v$ we expand
-  \[
-    u(x+h)+\varepsilon v(x+h)
-    =u(x)+\varepsilon v(x)+h\,u'(x)+\varepsilon h\,v'(x)
-    \pmod{(\varepsilon^2,h^2)}.
-  \]
-  Here $\varepsilon$ varies the section and $h$ varies the point
-  at which we evaluate it. Since the two truncations are independent,
-  the mixed term $\varepsilon h$ survives. Arranging the coefficients
-  of the expansion in a table gives
-  \[
-    \begin{array}{c@{\qquad}cc}
-      \toprule
-       & 1 & h\\
-      \midrule
-      1 & u(x) & u'(x)\\
-      \varepsilon & v(x) & v'(x)\\
-      \bottomrule
-    \end{array}
-  \]
-  Thus the variation of the derivative is the derivative of
-  the variation. Keeping one more power of $h$ adds the term
-  \[
-    \tfrac12 h^2\bigl(u''(x)+\varepsilon v''(x)\bigr).
-  \]
-  In several variables the same calculation with $h_i h_j$ gives
-  the variation of every second partial derivative.
+For the parameters we will use first, the construction above gives
+a familiar rule. Over $D_r=\Spec(\R[\varepsilon]/(\varepsilon^{r+1}))$
+we can take the jet of each coefficient of $\varepsilon$ separately,
+as we did for $D_1=D$ in \Cref{ex:Two_Infinitesimal_Variables}.
+Indeed, in domain coordinates on an open $U\subseteq N$,
+the monomials $h^\alpha$ with $|\alpha|\leq k$
+form a free basis over $\Cinfty(U)$ for the functions on the
+order-$k$ neighborhood. By
+\cite[Lemma~3.3.10]{Steffens_Representability_Elliptic_Moduli}
+base change to $D_r\times U$ is computed on underlying modules
+by tensor product. Freeness therefore gives the same basis
+with coefficients in $\Cinfty(U)[\varepsilon]/(\varepsilon^{r+1})$.
 
-  More generally, over the parameter
-  $D_r=\Spec(\R[\varepsilon]/(\varepsilon^{r+1}))$ we can take
-  the jet of each coefficient of $\varepsilon$ separately.
-  Here $D_1=D$. In domain coordinates on an open $U\subseteq N$,
-  the monomials $h^\alpha$ with $|\alpha|\leq k$
-  form a free basis over $\Cinfty(U)$ for the functions on the
-  order-$k$ neighborhood. By
-  \cite[Lemma~3.3.10]{Steffens_Representability_Elliptic_Moduli}
-  base change to $D_r\times U$ is computed on underlying modules
-  by tensor product. Freeness therefore gives the same basis
-  with coefficients in $\Cinfty(U)[\varepsilon]/(\varepsilon^{r+1})$.
+\section{Solutions over truncated polynomial rings}
+\label[section]{sec:Solutions_Truncated_Rings}
 
-  Returning to $D$ and using normal coordinates at $x$, we obtain
+We are now in a position to compare the two equations with which
+we began the chapter. Write $\mathcal A=\Sec_N(N\times\R)$ as in
+\Cref{ex:Harmonic_Solution_Retract}. On the universal family of
+constant functions $(c,x)\mapsto c$ on $\R\times N$ the operator
+$P(u)=\Delta u+u^2$ acts by $(c,x)\mapsto c^2$. Thus the inclusion
+$i$ of the constants gives a commutative square of stacks
+\[
+  \begin{tikzcd}
+    \R\rar["i"]\dar["{c\mapsto c^2}"']&\mathcal A\dar["P"]\\
+    \R\rar["i"']&\mathcal A .
+  \end{tikzcd}
+\]
+Since $i$ preserves zero, we obtain a map on the derived fibers
+\begin{equation}\label{eq:Constants_To_Solution_Stack}
+  Z^{\mathrm{der}}(c^2)\longrightarrow\Sol(P;0).
+\end{equation}
+By \Cref{ex:Section_Stack_Tangent_Vectors} the source is the
+double point $\Spec(\R[c]/(c^2))$. Let us test the map on
+successively larger infinitesimal neighborhoods of the origin,
+starting with the ordinary point.
+
+On our closed connected Riemannian manifold $N$, an ordinary
+solution satisfies
+\[
+  0=\int_N P(u)\,d\mathrm{vol}=\int_N u^2\,d\mathrm{vol},
+\]
+so $u=0$. Every ordinary family therefore vanishes, by restriction
+to each parameter value. On the other hand, the equation over
+the double point is $\Delta v=0$ for $u=\varepsilon v$. Hence the
+solutions over $D$ are the functions $\varepsilon a$ with $a\in\R$.
+
+A candidate lift to $D_2=\Spec(\R[\varepsilon]/(\varepsilon^3))$
+has the form $\varepsilon a+\varepsilon^2w$, with error
+\[
+  P(\varepsilon a+\varepsilon^2w)=\varepsilon^2(\Delta w+a^2).
+\]
+Taking the mean identifies $\operatorname{coker}\Delta$ with $\R$,
+by the solvability theorem for the Laplacian on a closed connected
+manifold. The obstruction is $a^2$, so the restriction
+$\Sol(P;0)(D_2)\to\Sol(P;0)(D)$ has image just the zero family.
+
+Over $D_2$ we can therefore have a nonzero coefficient of
+$\varepsilon^2$ but no linear term. More generally, if $c$ has
+first nonzero term $a\varepsilon^j$, then $c^2$ vanishes modulo
+$\varepsilon^{r+1}$ precisely when $2j>r$. For the first few
+parameters this gives the following list, with $a,b\in\R$.
+\[
+  \begin{array}{c@{\qquad}l}
+    \toprule
+    \text{Parameter} & \text{Solutions of }c^2=0\\
+    \midrule
+    *   & 0\\
+    D_1 & a\varepsilon\\
+    D_2 & a\varepsilon^2\\
+    D_3 & a\varepsilon^2+b\varepsilon^3\\
+    D_4 & a\varepsilon^3+b\varepsilon^4\\
+    \bottomrule
+  \end{array}
+\]
+Each entry gives a family of solutions of the differential
+equation by taking constant functions on $N$. The remarkable
+point is that these exhaust the solutions at every order.
+
+\begin{proposition}[All solutions over truncated polynomial rings are constant]
+  \label[proposition]{prop:Solutions_Truncated_Polynomials}
+  For every $r\geq1$, the map \eqref{eq:Constants_To_Solution_Stack}
+  induces a bijection on families over
+  $D_r=\Spec(\R[\varepsilon]/(\varepsilon^{r+1}))$.
+\end{proposition}
+
+\begin{proof}
+  As in \Cref{ex:Section_Stack_Tangent_Vectors}, multiplication by
+  $t^{r+1}$ on $\Cinfty(N\times\R)$ is injective, so by Taylor
+  expansion through order $r$ the functions on $D_r\times N$ form
+  the discrete ring $\Cinfty(N)[\varepsilon]/(\varepsilon^{r+1})$.
+  In particular the solution anima is a set.
+
+  Since the only ordinary solution is zero, we can write
+  $u=\sum_{j=1}^r\varepsilon^j u_j$. Differentiating
+  coefficientwise as above gives
   \[
-    \begin{aligned}
-      P(u+\varepsilon v)(x)
-        &=-\sum_i \bigl(\partial_i^2u(x)
-                   +\varepsilon\partial_i^2v(x)\bigr)
-           +\bigl(u(x)+\varepsilon v(x)\bigr)^2\\
-        &=(\Delta u+u^2)(x)+\varepsilon(\Delta v+2uv)(x).
-    \end{aligned}
+    \Delta u_j=-\sum_{\substack{a+b=j\\a,b\geq1}}u_a u_b.
   \]
-  In particular the coefficient of $\varepsilon$ recovers the
-  linearization of $P$ at $u$.
-\end{example}
+  For $j=1$ the sum is empty, so $u_1$ is harmonic and hence
+  constant. If $u_1,\ldots,u_{j-1}$ are constant, then $\Delta u_j$
+  is constant and has mean zero, so again $u_j$ is harmonic and
+  hence constant. Thus $u$ is constant with value
+  $c\in\R[\varepsilon]/(\varepsilon^{r+1})$ and the equation
+  reduces to $c^2=0$.
+\end{proof}
+
+Thus the two equations agree on all ordinary manifolds and on
+every $D_r$. The example of a flat function in
+\Cref{ex:Flat_Equation_And_Zero_Equation} shows that even the
+full Taylor series at a point can miss nearby solutions. Here
+we know all the ordinary solutions as well, but there is still
+a difficulty. All the parameters we have used have discrete
+rings of functions, so none of them can even distinguish the
+derived self-intersection of the origin from a point
+(\Cref{ex:Families_Of_Zero_Equation}).
 
 \section{Differential moduli problems and their linearization}
 
-For a pseudo-holomorphic map $u\colon\Sigma\to Z$ the form
-$\bar\partial_Ju$ takes values in a bundle depending on $u$.
+For the Laplacian we had a single unknown and a prescribed
+right-hand side. We would also like to compare the outputs of
+two differential operators. For instance, for a pseudo-holomorphic
+map $u\colon\Sigma\to Z$ the form $\bar\partial_Ju$ takes values
+in a bundle depending on $u$.
 Recall how we dealt with this dependence in
 \Cref{ex:Moving_Output_Bundle}. We introduced a second map $v$
 and wrote the equation as
@@ -1035,109 +1150,6 @@ and cokernel by \Cref{thm:Elliptic_Fredholm_Regularity}. We will use
 both of them in constructing a chart. The kernel supplies the
 infinitesimal variables, and the cokernel tells us which errors we
 have to allow in the equation.
-
-\section{Solutions over truncated polynomial rings}
-
-We are now in a position to compare the two equations with which
-we began the chapter. Write $\mathcal A=\Sec_N(N\times\R)$ as in
-\Cref{ex:Harmonic_Solution_Retract}. On the universal family of
-constant functions $(c,x)\mapsto c$ on $\R\times N$ the operator
-$P(u)=\Delta u+u^2$ acts by $(c,x)\mapsto c^2$. Thus the inclusion
-$i$ of the constants gives a commutative square of stacks
-\[
-  \begin{tikzcd}
-    \R\rar["i"]\dar["{c\mapsto c^2}"']&\mathcal A\dar["P"]\\
-    \R\rar["i"']&\mathcal A .
-  \end{tikzcd}
-\]
-Since $i$ preserves zero, we obtain a map on the derived fibers
-\begin{equation}\label{eq:Constants_To_Solution_Stack}
-  Z^{\mathrm{der}}(c^2)\longrightarrow\Sol(P;0).
-\end{equation}
-By \Cref{ex:Section_Stack_Tangent_Vectors} the source is the
-double point $\Spec(\R[c]/(c^2))$. Let us test the map on
-successively larger infinitesimal neighborhoods of the origin,
-starting with the ordinary point.
-
-On our closed connected Riemannian manifold $N$, an ordinary
-solution satisfies
-\[
-  0=\int_N P(u)\,d\mathrm{vol}=\int_N u^2\,d\mathrm{vol},
-\]
-so $u=0$. Every ordinary family therefore vanishes, by restriction
-to each parameter value. On the other hand, the equation over
-the double point is $\Delta v=0$ for $u=\varepsilon v$. Hence the
-solutions over $D$ are the functions $\varepsilon a$ with $a\in\R$.
-
-A candidate lift to $D_2=\Spec(\R[\varepsilon]/(\varepsilon^3))$
-has the form $\varepsilon a+\varepsilon^2w$, with error
-\[
-  P(\varepsilon a+\varepsilon^2w)=\varepsilon^2(\Delta w+a^2).
-\]
-Taking the mean identifies $\operatorname{coker}\Delta$ with $\R$,
-by the solvability theorem for the Laplacian on a closed connected
-manifold. The obstruction is $a^2$, so the restriction
-$\Sol(P;0)(D_2)\to\Sol(P;0)(D)$ has image just the zero family.
-
-Over $D_2$ we can therefore have a nonzero coefficient of
-$\varepsilon^2$ but no linear term. More generally, if $c$ has
-first nonzero term $a\varepsilon^j$, then $c^2$ vanishes modulo
-$\varepsilon^{r+1}$ precisely when $2j>r$. For the first few
-parameters this gives the following list, with $a,b\in\R$.
-\[
-  \begin{array}{c@{\qquad}l}
-    \toprule
-    \text{Parameter} & \text{Solutions of }c^2=0\\
-    \midrule
-    *   & 0\\
-    D_1 & a\varepsilon\\
-    D_2 & a\varepsilon^2\\
-    D_3 & a\varepsilon^2+b\varepsilon^3\\
-    D_4 & a\varepsilon^3+b\varepsilon^4\\
-    \bottomrule
-  \end{array}
-\]
-Each entry gives a family of solutions of the differential
-equation by taking constant functions on $N$. The remarkable
-point is that these exhaust the solutions at every order.
-
-\begin{proposition}[All solutions over truncated polynomial rings are constant]
-  \label[proposition]{prop:Solutions_Truncated_Polynomials}
-  For every $r\geq1$, the map \eqref{eq:Constants_To_Solution_Stack}
-  induces a bijection on families over
-  $D_r=\Spec(\R[\varepsilon]/(\varepsilon^{r+1}))$.
-\end{proposition}
-
-\begin{proof}
-  As in \Cref{ex:Section_Stack_Tangent_Vectors}, multiplication by
-  $t^{r+1}$ on $\Cinfty(N\times\R)$ is injective, so by Taylor
-  expansion through order $r$ the functions on $D_r\times N$ form
-  the discrete ring $\Cinfty(N)[\varepsilon]/(\varepsilon^{r+1})$.
-  In particular the solution anima is a set.
-
-  Since the only ordinary solution is zero, we can write
-  $u=\sum_{j=1}^r\varepsilon^j u_j$. Differentiating
-  coefficientwise as in \Cref{ex:Two_Infinitesimal_Variables} gives
-  \[
-    \Delta u_j=-\sum_{\substack{a+b=j\\a,b\geq1}}u_a u_b.
-  \]
-  For $j=1$ the sum is empty, so $u_1$ is harmonic and hence
-  constant. If $u_1,\ldots,u_{j-1}$ are constant, then $\Delta u_j$
-  is constant and has mean zero, so again $u_j$ is harmonic and
-  hence constant. Thus $u$ is constant with value
-  $c\in\R[\varepsilon]/(\varepsilon^{r+1})$ and the equation
-  reduces to $c^2=0$.
-\end{proof}
-
-Thus the two equations agree on all ordinary manifolds and on
-every $D_r$. The example of a flat function in
-\Cref{ex:Flat_Equation_And_Zero_Equation} shows that even the
-full Taylor series at a point can miss nearby solutions. Here
-we know all the ordinary solutions as well, but there is still
-a difficulty. All the parameters we have used have discrete
-rings of functions, so none of them can even distinguish the
-derived self-intersection of the origin from a point
-(\Cref{ex:Families_Of_Zero_Equation}).
 
 \section{Exercises}
 

@@ -14,6 +14,7 @@
 \maketitle
 
 \begin{KeepFromToc}
+  \linespread{1.12}\selectfont
   \tableofcontents
 \end{KeepFromToc}
 
@@ -197,6 +198,88 @@ We write $T_xM$ for an ordinary tangent space and $\mathbb T_xX$
 for a tangent complex. At a zero $x$ of a section $s$ of
 $E\to M$, the tangent complex of the derived zero locus is
 $[T_xM\xrightarrow{D_xs}E_x]$ in degrees $0,-1$.
+
+\chapter*{A guide to the chapters}
+\addcontentsline{toc}{chapter}{A guide to the chapters}
+
+To follow the proof of elliptic representability in
+\Cref{chap:Elliptic_Equations_Kuranishi_Models}, one can leave
+bordism for later and go directly from Kuranishi charts in
+\Cref{chap:Local_Derived_Geometry_Kuranishi_Charts} to stacks in
+\Cref{chap:Coherence_Descent_Local_Representability}. The table lists
+the earlier chapters used most directly in each argument and the
+sections one can put off on a first reading.
+
+\medskip
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}r p{.52\linewidth} l l@{}}
+  \toprule
+  Ch. & Main result or construction & Uses & For later \\
+  \midrule
+  \ref{chap:Why_Derived_Manifolds}
+    & \raggedright The tangency of a line and a parabola gives a second-order obstruction.
+    & --- & \S\ref{sec:Transverse_Fiber_Products} if familiar \\
+  \addlinespace[3pt]
+  \ref{chap:Smooth_Geometry_Through_Cinfty_Rings}
+    & \raggedright The $\Cinfty$-ring of functions determines the manifold.
+    & --- & \S\ref{sec:How_Large_Smooth_Algebra_Can_Be} \\
+  \addlinespace[3pt]
+  \ref{chap:Manifolds_As_Cinfty_Rings}
+    & \raggedright Transverse pullbacks give pushouts of $\Cinfty$-rings.
+    & \ref{chap:Smooth_Geometry_Through_Cinfty_Rings} & \S\ref{sec:Further_Transverse_Proof} \\
+  \addlinespace[3pt]
+  \ref{chap:Ordinary_Finite_Limit_Completion_Manifolds}
+    & \raggedright The finite-limit completion is dual to finitely presented $\Cinfty$-rings.
+    & \ref{chap:Smooth_Geometry_Through_Cinfty_Rings}, \ref{chap:Manifolds_As_Cinfty_Rings} & Proof in \S\ref{sec:Ordinary_Finite_Limit_Envelope} \\
+  \midrule
+  \ref{chap:From_Smooth_Algebra_To_Derived_Manifolds}
+    & \raggedright Derived manifolds are dual to finitely presented animated $\Cinfty$-rings.
+    & \ref{chap:Manifolds_As_Cinfty_Rings}, \ref{chap:Ordinary_Finite_Limit_Completion_Manifolds} & \S\S\ref{sec:Animated_Regular_Zero_Loci}--\ref{sec:From_Smooth_Algebra_Summary_Supplementary_Materials} \\
+  \addlinespace[3pt]
+  \ref{chap:Derived_Zero_Loci_And_Tangent_Complexes}
+    & \raggedright The Koszul algebra computes a derived zero locus.
+    & \ref{chap:From_Smooth_Algebra_To_Derived_Manifolds} & \S\ref{sec:Koszul_Base_Change_Proof} \\
+  \addlinespace[3pt]
+  \ref{chap:Stable_Linearization_And_Tangent_Complexes}
+    & \raggedright The linearization at a zero computes the tangent complex.
+    & \ref{chap:From_Smooth_Algebra_To_Derived_Manifolds}, \ref{chap:Derived_Zero_Loci_And_Tangent_Complexes} & \S\ref{sec:Cones_Stability} \\
+  \addlinespace[3pt]
+  \ref{chap:Local_Derived_Geometry_Kuranishi_Charts}
+    & \raggedright Quasi-smooth derived schemes admit local Kuranishi charts.
+    & \ref{chap:Derived_Zero_Loci_And_Tangent_Complexes}, \ref{chap:Stable_Linearization_And_Tangent_Complexes} & \S\S\ref{sec:Recovering_Equations}--\ref{sec:Flatness_Smooth_Localization} \\
+  \addlinespace[3pt]
+  \ref{chap:Derived_Bordism_And_Fundamental_Classes}
+    & \raggedright Derived and classical bordism agree.
+    & \ref{chap:Local_Derived_Geometry_Kuranishi_Charts} & \S\S\ref{sec:Proof_Bordism_Comparison}--\ref{sec:Pontryagin_Thom_Section} \\
+  \addlinespace[3pt]
+  \ref{chap:Coherence_Descent_Local_Representability}
+    & \raggedright An open atlas presents a derived scheme.
+    & \ref{chap:Local_Derived_Geometry_Kuranishi_Charts} & \S\ref{sec:Additional_Descent_Gluing} \\
+  \midrule
+  \ref{chap:Section_Stacks_Jets_Solution_Stacks}
+    & \raggedright A differential equation defines a stack of solution families.
+    & \ref{chap:Derived_Zero_Loci_And_Tangent_Complexes}, \ref{chap:Stable_Linearization_And_Tangent_Complexes}, \ref{chap:Coherence_Descent_Local_Representability} & \S\ref{sec:Solutions_Truncated_Rings} \\
+  \addlinespace[3pt]
+  \ref{chap:Elliptic_Representability_Smooth_Derived_Bridge}
+    & \raggedright Augmenting an elliptic equation gives a local chart, assuming the analytic input.
+    & \ref{chap:Local_Derived_Geometry_Kuranishi_Charts}, \ref{chap:Coherence_Descent_Local_Representability}, \ref{chap:Section_Stacks_Jets_Solution_Stacks} & \S\ref{sec:Submersion_Comparison_Details} \\
+  \addlinespace[3pt]
+  \ref{chap:Elliptic_Representability_Derived_Charts}
+    & \raggedright Fredholm theory and elliptic regularity supply the required augmentation.
+    & \ref{chap:Elliptic_Representability_Smooth_Derived_Bridge} & \S\ref{sec:Running_Example_Double_Point} \\
+  \addlinespace[3pt]
+  \ref{chap:Elliptic_Equations_Kuranishi_Models}
+    & \raggedright The local charts glue to represent the elliptic solution problem over its base.
+    & \ref{chap:Coherence_Descent_Local_Representability}--\ref{chap:Elliptic_Representability_Derived_Charts} & \S\ref{sec:Global_Circle_Solutions} \\
+  \addlinespace[3pt]
+  \ref{chap:Pseudo_Holomorphic_Curves_Derived_Moduli}
+    & \raggedright For a fixed domain, pseudo-holomorphic maps form a quasi-smooth derived scheme.
+    & \ref{chap:Elliptic_Representability_Derived_Charts}, \ref{chap:Elliptic_Equations_Kuranishi_Models} & \S\S\ref{sec:Pseudo_Holomorphic_Families_Representability_Fourteen}--\ref{sec:Pseudoholomorphic_Boundary_Fourteen} \\
+  \bottomrule
+\end{tabular*}\par
+\endgroup
 
 \mainmatter
 

@@ -16,10 +16,15 @@ in the opposite direction,
   u^*\colon\Cinfty(N)\longrightarrow\Cinfty(M),
   \qquad h\longmapsto h\circ u.
 \]
-If we can recover manifolds and smooth maps from their rings of
-functions and the homomorphisms between them, we can try to go
-further and give a geometric interpretation to rings which do
-not arise from manifolds. For instance, we can take the quotient
+Our goal is to recover $M$ up to diffeomorphism from $\Cinfty(M)$.
+We will prove in \Cref{sec:Recovering_Smooth_Spaces_From_Functions}
+that if we remember how to apply smooth functions to elements of
+these rings, every homomorphism $\Cinfty(N)\to\Cinfty(M)$
+preserving these operations is $u^*$ for a unique smooth map $u\colon M\to N$.
+
+This suggests a way to make sense of maps from spaces whose
+function rings do not arise from manifolds. For instance, we can
+take the quotient
 $\Cinfty(\R)/(t^2)$ as the ring of functions on the double point
 $D$ and interpret a homomorphism $\Cinfty(M)\to\Cinfty(\R)/(t^2)$
 as a map $D\to M$.
@@ -37,8 +42,8 @@ position and velocity at time zero. We will see that every map
 $D\to M$ arises in this way and determines both the point and
 the tangent vector uniquely.
 
-Our first task is to decide what algebraic structure we want to
-retain on $\Cinfty(M)$ and hence which homomorphisms to consider.
+Let us make precise what it means to apply a smooth function to
+elements of a ring.
 We follow \cite[Chapter~I, Section~1]{Moerdijk_Reyes_Smooth_Infinitesimal_Analysis}.
 For a modern account of smooth rings and their spectra see
 \cite[Sections~2--3]{Joyce_Introduction_Cinfty_Schemes}.
@@ -926,8 +931,13 @@ generates all relations among these functions.
 \section{Infinite jets and Borel's theorem}
 \label[section]{sec:How_Large_Smooth_Algebra_Can_Be}
 
+The presentation of $\Cinfty(U)$ above is what we will need to
+study intersections. We end with a different application of
+the description of smooth rings by generators and relations,
+concerning the information carried by infinitesimal points.
+
 In passing from the ordinary point to the double point we
-retained one more Taylor coefficient of each smooth function.
+kept one more Taylor coefficient of each smooth function.
 Continuing in this way gives a sequence of quotient rings
 \[
   \Cinfty(\R)/(t)
@@ -946,10 +956,37 @@ formal power series, giving an isomorphism of $\R$-algebras
 \[
   \varprojlim_{k\geq0}\Cinfty(\R)/(t^{k+1})\cong\R[[t]].
 \]
-For each finite jet we could choose the Taylor polynomial itself
-as a smooth representative. It is much less clear that we can
-find a single smooth function representing all the jets in a
-compatible family. For instance, the series $\sum_{k\geq0}k!\,t^k$
+
+Two smooth functions with the same infinite jet need not agree
+on any neighborhood of the origin.
+
+\begin{example}[An equation invisible to all Taylor coefficients]
+  \label[example]{ex:Flat_Equation_And_Zero_Equation}
+  Define
+  \[
+    f(x)=
+    \begin{cases}
+      e^{-1/x^2},&x\neq0,\\
+      0,&x=0.
+    \end{cases}
+  \]
+  Every derivative away from zero is a polynomial in $1/x$ times
+  $e^{-1/x^2}$ and tends to zero as $x\to0$. Successive
+  differentiation therefore shows that $f$ is smooth and flat
+  at zero. In each of the rings $\Cinfty(\R)/(x^{k+1})$ the
+  equation $f(x)=0$ reduces to $0=0$, although on the real line
+  only the origin solves $f(x)=0$.
+\end{example}
+
+This is one reason why, in comparing the elliptic equation
+$\Delta u+u^2=0$ with $c^2=0$, we will have to go beyond the
+comparison of their solutions over truncated polynomial rings.
+
+We have seen that the infinite jet at zero does not determine
+a smooth function near zero. In the other direction, we might
+wonder whether every infinite jet comes from a smooth function.
+For a finite jet we could simply take its Taylor polynomial, but
+an infinite series such as $\sum_{k\geq0}k!\,t^k$
 diverges at every $t\ne0$. Borel's theorem says that even this
 series occurs as the Taylor series of a smooth function, and
 the result holds in any finite number of variables.
@@ -981,6 +1018,13 @@ order vanishes at the origin. The Taylor homomorphism is
 This is the case without parameters of
 \citet[Chapter~I, Theorem~1.3]{Moerdijk_Reyes_Smooth_Infinitesimal_Analysis}.
 
+Thus the variables $x_1,\ldots,x_n$ generate even the entire
+formal power series ring as a $\Cinfty$-ring. The idea of the
+proof is to multiply each homogeneous part of the series by a
+cutoff function. This leaves its Taylor coefficients unchanged
+and allows us to arrange convergence of the series and all its
+derivatives.
+
 \begin{proof}
   The kernel is immediate from the definition. Write a prescribed
   formal series as $\sum_{k\geq0}P_k(x)$ with $P_k$ homogeneous of
@@ -1010,34 +1054,6 @@ This is the case without parameters of
   contributes to $D^\alpha f(0)$. Hence $f$ has the prescribed
   Taylor series.
 \end{proof}
-
-Thus the variables $x_1,\ldots,x_n$ generate even the entire
-formal power series ring as a $\Cinfty$-ring. The kernel of
-$T_0$ is equally important for geometry. Two smooth equations
-can agree on every infinitesimal neighborhood of the origin and
-still have different solutions arbitrarily close to it.
-
-\begin{example}[An equation invisible to all Taylor coefficients]
-  \label[example]{ex:Flat_Equation_And_Zero_Equation}
-  Define
-  \[
-    f(x)=
-    \begin{cases}
-      e^{-1/x^2},&x\neq0,\\
-      0,&x=0.
-    \end{cases}
-  \]
-  Every derivative away from zero is a polynomial in $1/x$ times
-  $e^{-1/x^2}$ and tends to zero as $x\to0$. Successive
-  differentiation therefore shows that $f$ is smooth and flat
-  at zero. In each of the rings $\Cinfty(\R)/(x^{k+1})$ the
-  equation $f(x)=0$ reduces to $0=0$, although on the real line
-  only the origin solves $f(x)=0$.
-\end{example}
-
-This is one reason why, in comparing the elliptic equation
-$\Delta u+u^2=0$ with $c^2=0$, we will have to go beyond the
-comparison of their solutions over truncated polynomial rings.
 
 \section{Exercises}
 \label[section]{sec:Exercises_Smooth_Rings}

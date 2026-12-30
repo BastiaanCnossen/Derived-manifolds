@@ -46,16 +46,23 @@ example exploits the noncompactness of $\R$, whereas our manifold
 $N$ is closed. It does show that we will need to use more than
 the invertibility of the derivative on smooth functions.
 
-The idea is to construct the coordinates first on a Banach space
-in which we control only finitely many derivatives. To return to smooth
-sections we will use elliptic regularity twice, in rather different
-ways. Nonlinear regularity ensures that a smooth right-hand side
-gives a smooth solution, whereas linear regularity applied to the
-equation for variations will allow us to prove smooth dependence on
-parameters. It is this last point that we need for
-\Cref{prop:Elliptic_Augmentation_Exists}.
+In \Crefrange{sec:Sobolev_Sections}{sec:Fredholm_Neighborhood}
+we construct the coordinates on a Banach space in which we
+control only finitely many derivatives. To return to smooth
+sections in \Cref{sec:Fredholm_Smooth_Families} we will use
+elliptic regularity twice, in rather different ways. Nonlinear
+regularity ensures that a smooth right-hand side gives a smooth
+solution, whereas linear regularity applied to the equation for
+variations will allow us to prove smooth dependence on parameters.
+
+Allowing the operator itself to vary in
+\Cref{sec:Fredholm_Coefficients} will complete the proof of
+\Cref{prop:Elliptic_Augmentation_Exists}. We then compute the
+tangent complex of the resulting chart in \Cref{sec:Fredholm_Tangent}
+and return to $\Delta u+u^2=0$ in \Cref{sec:Running_Example_Double_Point}.
 
 \section{Sobolev spaces of sections}
+\label[section]{sec:Sobolev_Sections}
 
 Let us first keep the coefficients of the equation fixed, so that
 the only parameter we allow is the right-hand side. As in
@@ -346,6 +353,7 @@ $\Pi$ to be the mean. This gives exactly the linear coordinates
 from the introduction.
 
 \section{One neighborhood for all right-hand sides}
+\label[section]{sec:Fredholm_Neighborhood}
 
 To pass from linear to nonlinear coordinates we will use the Banach
 implicit function theorem in a form that leaves the variables in
@@ -385,54 +393,12 @@ so that the symbol is invertible at every jet in $W$ for every
 nonzero covector. We use $Q$ and $Q_{k+\ell}$ for the resulting
 smaller domains.
 
-In choosing the Sobolev level we now have to take account of the
-regularity theorem we will use. The bound $\ell>n/2$ sufficed to
-make the nonlinear operator smooth between Banach spaces. To
-deduce higher regularity of its solutions we will use the stronger
-bound $\ell>k+n/2$.
-
-\begin{fact}[Gain of one derivative]
-  \label[fact]{fact:Nonlinear_Elliptic_Regularity}
-  Suppose $\ell>k+n/2$ and $u\in Q_{k+\ell}$. Then
-  \[
-    \widetilde P_\ell(u)\in H^{\ell+1}(N;E)
-    \quad\Longrightarrow\quad u\in H^{k+\ell+1}(N;F).
-  \]
-  In particular, if $\widetilde P_\ell(u)$ is smooth then $u$
-  is smooth.
-\end{fact}
-
-For $k>0$ we use
-\cite[Theorem~1.2.D]{Taylor_Pseudodifferential_Nonlinear_PDE}
-in local coordinates with $m=k$, $s=\ell$ and $p=2$.
-For this Sobolev scale Taylor's condition $s-m\in\Sigma$
-reads $\ell-k>n/2$. Iterating the gain of one derivative proves the
-smoothness statement used in
-\cite[Lemma~3.4.6]{Steffens_Representability_Elliptic_Moduli}.
-
-For order zero on a positive-dimensional domain, ellipticity means
-that the fiber derivative of $\widetilde p$ is invertible. The
-ordinary inverse function theorem and Sobolev composition then give
-the same gain of one derivative locally. On a zero-dimensional
-domain all sections are smooth.
-
-The difficulty in deducing this fact from linear regularity is
-already visible if we differentiate $\widetilde p(x,j^ku)=f$
-in a coordinate direction $x_i$. We obtain a linear equation for
-$\partial_i u$,
-\[
-  \sum_{|\alpha|\leq k}
-    \frac{\partial\widetilde p}{\partial y_\alpha}(x,j^ku)
-    \,\partial^\alpha(\partial_i u)
-  =\partial_i f-\frac{\partial\widetilde p}{\partial x_i}(x,j^ku),
-\]
-where the $y_\alpha$ are the jet coordinates. Although the operator
-on the left is elliptic, its coefficients are only known to belong
-to $H^\ell$. It is elliptic regularity for coefficients of this
-limited differentiability that enters Taylor's theorem.
-
-Fix once and for all an integer $\ell_0>k+n/2$. For $\ell\geq\ell_0$
-define
+We will need just one application of the inverse function theorem
+to choose the neighborhood of $(t,0)$. Fix an integer
+$\ell_0>k+n/2$. This is slightly more regularity than we need
+for the inverse function theorem itself, but it will allow us to
+apply \Cref{fact:Nonlinear_Elliptic_Regularity} to the solutions
+we find. For $\ell\geq\ell_0$ put
 \[
   G_\ell(u,a)=\widetilde P_\ell(u)+\iota(a),\qquad
   \Phi_\ell(u,a)=\bigl(\Pi(u-t),G_\ell(u,a)\bigr).
@@ -522,16 +488,71 @@ differentiation on the circle we obtained all of $T\times\R$ in
 this way. Here we may have to restrict both the parameter and
 the kernel coordinate to stay within our coordinate neighborhood.
 
-So far we have a smooth family of solutions with values in
-$H^{k+\ell_0}(N;F)\times V$. Since each $h(z)$ is a smooth
-section on $N$, nonlinear elliptic regularity will tell us that
-each of the solutions is itself smooth on $N$.
+We have now found the manifold we would like to use for our
+family of solutions. The map $\Psi$ takes values a priori in
+$H^{k+\ell_0}(N;F)\times V$. Let us first check that its values
+at the points $(c,h(z))$ are smooth on $N$.
 
-We would like to conclude that we have a \emph{smooth family of
-smooth sections}. There is still something to prove here. Knowing
-that each member of a family has derivatives of all orders tells
-us very little about how these derivatives vary with the parameter.
-For instance, as we saw in
+\begin{fact}[Gain of one derivative]
+  \label[fact]{fact:Nonlinear_Elliptic_Regularity}
+  Suppose $\ell>k+n/2$ and $u\in Q_{k+\ell}$. Then
+  \[
+    \widetilde P_\ell(u)\in H^{\ell+1}(N;E)
+    \quad\Longrightarrow\quad u\in H^{k+\ell+1}(N;F).
+  \]
+  In particular, if $\widetilde P_\ell(u)$ is smooth then $u$
+  is smooth.
+\end{fact}
+
+For $k>0$ we use
+\cite[Theorem~1.2.D]{Taylor_Pseudodifferential_Nonlinear_PDE}
+in local coordinates with $m=k$, $s=\ell$ and $p=2$.
+For this Sobolev scale Taylor's condition $s-m\in\Sigma$
+reads $\ell-k>n/2$. Iterating the gain of one derivative proves the
+smoothness statement used in
+\cite[Lemma~3.4.6]{Steffens_Representability_Elliptic_Moduli}.
+
+For order zero on a positive-dimensional domain, ellipticity means
+that the fiber derivative of $\widetilde p$ is invertible. The
+ordinary inverse function theorem and Sobolev composition then give
+the same gain of one derivative locally. On a zero-dimensional
+domain all sections are smooth.
+
+\begin{remark}[Why smooth coefficients matter]
+  The difficulty in deducing this fact from linear regularity is
+  already visible if we differentiate $\widetilde p(x,j^ku)=f$
+  in a coordinate direction $x_i$. We obtain a linear equation for
+  $\partial_i u$,
+  \[
+    \sum_{|\alpha|\leq k}
+      \frac{\partial\widetilde p}{\partial y_\alpha}(x,j^ku)
+      \,\partial^\alpha(\partial_i u)
+    =\partial_i f-\frac{\partial\widetilde p}{\partial x_i}(x,j^ku),
+  \]
+  where the $y_\alpha$ are the jet coordinates. Although the operator
+  on the left is elliptic, its coefficients are only known to belong
+  to $H^\ell$. It is elliptic regularity for coefficients of this
+  limited differentiability that enters Taylor's theorem.
+\end{remark}
+
+Fix $(z,c)\in B_h$ and put $(u,a)=\Psi(c,h(z))$. The equation
+satisfied by $u$ is
+\[
+  \widetilde P_{\ell_0}(u)=h(z)-\iota(a).
+\]
+Since the right-hand side is smooth on $N$,
+\Cref{fact:Nonlinear_Elliptic_Regularity} implies that $u$ is
+smooth as well. In particular $(u,a)$ belongs to $U$, and all the
+inclusions $W_\ell\to W_{\ell_0}$ for $\ell\geq\ell_0$ are
+bijections.
+Thus as a set the space of smooth solutions over $T$ is already
+identified with $B_h$.
+
+To show that $B_h$ represents the pullback in smooth stacks we
+need a \emph{smooth family of smooth sections}. Knowing that
+each member of a family has derivatives of all orders tells us
+very little about how they vary with the parameter. For instance,
+as we saw in
 \Cref{ex:Intersecting_Sobolev_Neighborhoods}, even a sequence of
 smooth functions converging to zero in one Sobolev norm can be
 unbounded in a higher norm.
@@ -543,22 +564,11 @@ unbounded in a higher norm.
 \end{lemma}
 
 \begin{proof}
-  Fix $(z,c)\in B_h$ and put $(u,a)=\Psi(c,h(z))$. The equation
-  satisfied by $u$ is
-  \[
-    \widetilde P_{\ell_0}(u)=h(z)-\iota(a).
-  \]
-  Since the right-hand side is smooth on $N$,
-  \Cref{fact:Nonlinear_Elliptic_Regularity} implies that $u$ is
-  smooth as well. In particular $(u,a)$ belongs to $U$, and all the
-  inclusions $W_\ell\to W_{\ell_0}$ for $\ell\geq\ell_0$ are
-  bijections.
-
-  Since $u$ is smooth, the linearization $D_u$ of $\widetilde P$
-  at this section has smooth coefficients. We can therefore use
-  linear elliptic regularity to show
-  that the inverse function theorem applies at $(u,a)$ at every
-  higher Sobolev level.
+  Fix $(z,c)\in B_h$ and write $(u,a)=\Psi(c,h(z))$. We will
+  show that our parametrization is smooth into each higher
+  Sobolev space. Since we now know that $u$ is smooth, the
+  linearization $D_u$ has smooth coefficients. This allows us to
+  apply linear elliptic regularity to the variations of $u$.
 
   For $\ell\geq\ell_0$ consider the commutative square
   \[
@@ -633,6 +643,7 @@ having to assume that $j_!$ preserves this limit
 \cite[Remark~3.4.7]{Steffens_Representability_Elliptic_Moduli}.
 
 \section{Allowing the coefficients to vary}
+\label[section]{sec:Fredholm_Coefficients}
 
 Recall the family $su=0$ of \Cref{ex:Augmented_Jumping_Family}.
 At $s=0$ both the kernel and the cokernel are $\R$, whereas for
@@ -734,6 +745,7 @@ derived zero locus of this finite-dimensional map describes all
 nearby solutions of the original equation over $S$.
 
 \section{The tangent complex of the chart}
+\label[section]{sec:Fredholm_Tangent}
 
 In constructing the chart we have replaced two spaces of sections
 by finite-dimensional spaces. We can compare the resulting

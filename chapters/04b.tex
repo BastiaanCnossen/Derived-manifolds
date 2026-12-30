@@ -400,23 +400,9 @@ following comparison with ordinary commutative algebra.
   with the other module and take homology in degree $k$.
 \end{fact}
 
-We use this fact without proof. A map of animated $\Cinfty$-rings
-is an effective epimorphism precisely when it is surjective on
-$\pi_0$. For pushouts along such a map we may forget the smooth
-operations and compute the pushout in simplicial commutative
-$\R$-algebras
-\cite[Theorem~3.9, Remark~3.18 and Corollary~4.7]{Carchedi_Steffens_Universal_Derived_Manifolds}.
-For ordinary inputs, the Tor spectral sequence for that pushout has
-only its internal-degree-zero row, giving the formula above
-\cite[Remark~4.2]{Carchedi_Steffens_Universal_Derived_Manifolds}.
-
-Without the surjectivity hypothesis even the degree-zero formula
-can fail. For example, the ordinary tensor product over $\R$ of two
-copies of $\Cinfty(\R)$ misses the function $e^{xy}$ on the plane,
-as we saw in \Cref{sec:Coproducts_Impose_Equations}.
-
-The surjection we need in our example is evaluation at the
-origin. Writing $B=\Cinfty(\R)$ with coordinate $x$, we have
+We will use this fact without proof. In our example the
+surjection is evaluation at the origin. Writing
+$B=\Cinfty(\R)$ with coordinate $x$, we have
 a free resolution of $\R$ over $B$ given by
 \[
   0\longrightarrow B\xrightarrow{x}B\xrightarrow{0^*}\R
@@ -482,13 +468,40 @@ by the identity and zero, respectively. Thus the functor
 $F=\Hom_{\mathrm{DMfd}}(P,i(-))$ gives the promised example in
 \Cref{sec:Derived_Manifolds_Universal_Pair}.
 
-It remains to prove
-\Cref{thm:Universal_Property_Derived_Manifolds_Cinfty_Rings}.
-The first row of the calculation suggests how to begin. We
-will show that for every transverse intersection the positive
-homotopy groups vanish, and then return to the description
-of solution objects in \eqref{eq:Ordinary_Solution_Object} to
-prove the universal property.
+For the calculation it mattered that we imposed an equation,
+taking a fiber over a point. Without the surjectivity hypothesis
+in \Cref{fact:Animated_Pushout_Tor}, even the degree-zero formula
+can fail. For example, the ordinary tensor product over $\R$ of two
+copies of $\Cinfty(\R)$ misses the function $e^{xy}$ on the plane
+(\Cref{sec:Coproducts_Impose_Equations}).
+
+\begin{remark}[Why ordinary Tor suffices]
+  The point of the surjectivity assumption is that it lets us
+  forget the smooth operations when computing this pushout.
+  Indeed, a map of animated $\Cinfty$-rings is an effective
+  epimorphism precisely when it is surjective on $\pi_0$, and
+  pushouts along such maps can be computed in simplicial
+  commutative $\R$-algebras
+  \cite[Theorem~3.9, Remark~3.18 and Corollary~4.7]{Carchedi_Steffens_Universal_Derived_Manifolds}.
+  For ordinary inputs the Tor spectral sequence for that pushout
+  has only its internal-degree-zero row, giving the formula above
+  \cite[Remark~4.2]{Carchedi_Steffens_Universal_Derived_Manifolds}.
+\end{remark}
+
+The calculation of $P$ used the description of derived manifolds
+in \Cref{thm:Universal_Property_Derived_Manifolds_Cinfty_Rings}.
+For further calculations one can continue directly with
+\Cref{chap:Derived_Zero_Loci_And_Tangent_Complexes}. We devote
+the rest of this chapter to proving the theorem.
+
+There are two things to check. The first is geometric. Just as
+the two axes in our table meet in an ordinary point, every
+transverse pullback of manifolds should give the ordinary answer.
+The second is a question about functors. Once we know which
+pullbacks are preserved, we must show that a functor out of
+manifolds preserving them and the point extends essentially
+uniquely to a finite-limit-preserving functor on derived manifolds.
+We return to this question in \Cref{sec:Animated_Envelope_Proof}.
 
 \section{Regular zero loci and compactness of function rings}
 \label[section]{sec:Animated_Regular_Zero_Loci}

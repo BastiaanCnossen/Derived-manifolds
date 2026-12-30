@@ -279,51 +279,11 @@ a strict pushout, regardless of any relations among the $f_i$.
   is a pushout both in $\Cinfty$-dg-algebras and in $D$.
 \end{lemma}
 
-\begin{proof}
-  In the strict pushout we adjoin to $A$ the same generators
-  $e_i$, now with $d e_i=u(b_i)$. This gives the indicated square
-  even if we forget the smooth operations, since the degree-zero
-  algebra on the bottom right is just $A$.
-
-  To check that this square is a derived pushout we use the
-  criterion of
-  \citet[Lemma~3.3.14]{Steffens_Derived_Cinfty_Geometry_I}.
-  It suffices that the left arrow be surjective on $H_0$ and that
-  the underlying square of commutative dg-algebras compute a derived
-  pushout. On $H_0$ the left arrow is the quotient
-  $B\to B/(b_1,\ldots,b_r)$, so the first condition holds.
-
-  For the second condition we can work entirely with ordinary
-  commutative dg-algebras. Recall that to compute a derived
-  pushout over $B$ we may take a \emph{semifree resolution} of
-  each algebra over $B$ and form their ordinary tensor product
-  over $B$. Here a semifree resolution of $A$ is a
-  quasi-isomorphism $P\to A$ over $B$, where $P$ is built from
-  $B$ by successively adjoining free graded generators whose
-  differentials lie in the preceding stage.
-
-  In our case $K_B(b)$ is already semifree over $B$, since the
-  differentials of all its generators belong to $B$ itself.
-  Choosing a semifree resolution $P\to A$, we are thus reduced
-  to showing that the comparison
-  \[
-    P\otimes_B K_B(b)\longrightarrow A\otimes_B K_B(b)=K_A(u(b))
-  \]
-  is a quasi-isomorphism.
-
-  On either side let $F_p$ consist of sums of monomials
-  containing at most $p$ of the Koszul generators $e_i$, with
-  coefficients in $P$ or $A$ respectively. Differentiating a
-  coefficient leaves this number unchanged, while differentiating
-  an $e_i$ lowers it by one. Thus $F_p$ is a subcomplex, and on
-  $F_p/F_{p-1}$ only the differential on the coefficients
-  remains. For each monomial $e_{i_1}\cdots e_{i_p}$ with
-  $i_1<\cdots<i_p$ the comparison on this quotient is just a
-  copy of $P\to A$ shifted by $p$ degrees. Starting with
-  $F_0=P$ on the left and $F_0=A$ on the right, the long exact
-  sequences in homology now give the result by induction up to
-  $F_r$.
-\end{proof}
+In the strict pushout we simply substitute $u(b_i)$ for $b_i$
+in the differential of each $e_i$. To justify the same rule in
+$D$ we must check that resolving $A$ before making the substitution
+would give a quasi-isomorphic answer. We do this in
+\Cref{sec:Koszul_Base_Change_Proof}.
 
 \begin{proof}[Proof of \Cref{thm:Koszul_Presentation_Derived_Zero_Locus}]
   After replacing $B\to\R$ by $B\to K_B(t)$ in
@@ -824,6 +784,63 @@ so the underlying complex is contractible there.
   return to this example in
   \Cref{ex:Mobius_Obstruction_Line,ex:Mobius_Line_Derived_Self_Intersection}.
 \end{example}
+
+\section{Why substitution computes the derived pushout}
+\label[section]{sec:Koszul_Base_Change_Proof}
+
+We return to the base change lemma used to compute with Koszul
+algebras. Given $u\colon B\to A$ and elements $b_1,\ldots,b_r$
+of $B$, we want to know why we can use $K_A(u(b))$ for the
+pushout of $A\leftarrow B\to K_B(b)$ even when some of the
+elements $u(b_i)$ vanish. The useful feature of a Koszul algebra
+here is that it is free as a graded algebra, independently of
+what the differential does.
+
+\begin{proof}[Proof of \Cref{lem:Koszul_Base_Change}]
+  In the strict pushout we adjoin to $A$ the same generators
+  $e_i$, now with $d e_i=u(b_i)$. This gives the indicated square
+  even if we forget the smooth operations, since the degree-zero
+  algebra on the bottom right is just $A$.
+
+  To check that this square is a derived pushout we use the
+  criterion of
+  \citet[Lemma~3.3.14]{Steffens_Derived_Cinfty_Geometry_I}.
+  It suffices that the left arrow be surjective on $H_0$ and that
+  the underlying square of commutative dg-algebras compute a derived
+  pushout. On $H_0$ the left arrow is the quotient
+  $B\to B/(b_1,\ldots,b_r)$, so the first condition holds.
+
+  For the second condition we can work entirely with ordinary
+  commutative dg-algebras. Recall that to compute a derived
+  pushout over $B$ we may take a \emph{semifree resolution} of
+  each algebra over $B$ and form their ordinary tensor product
+  over $B$. Here a semifree resolution of $A$ is a
+  quasi-isomorphism $P\to A$ over $B$, where $P$ is built from
+  $B$ by successively adjoining free graded generators whose
+  differentials lie in the preceding stage.
+
+  In our case $K_B(b)$ is already semifree over $B$, since the
+  differentials of all its generators belong to $B$ itself.
+  Choosing a semifree resolution $P\to A$, we are thus reduced
+  to showing that the comparison
+  \[
+    P\otimes_B K_B(b)\longrightarrow A\otimes_B K_B(b)=K_A(u(b))
+  \]
+  is a quasi-isomorphism.
+
+  On either side let $F_p$ consist of sums of monomials
+  containing at most $p$ of the Koszul generators $e_i$, with
+  coefficients in $P$ or $A$ respectively. Differentiating a
+  coefficient leaves this number unchanged, while differentiating
+  an $e_i$ lowers it by one. Thus $F_p$ is a subcomplex, and on
+  $F_p/F_{p-1}$ only the differential on the coefficients
+  remains. For each monomial $e_{i_1}\cdots e_{i_p}$ with
+  $i_1<\cdots<i_p$ the comparison on this quotient is just a
+  copy of $P\to A$ shifted by $p$ degrees. Starting with
+  $F_0=P$ on the left and $F_0=A$ on the right, the long exact
+  sequences in homology now give the result by induction up to
+  $F_r$.
+\end{proof}
 
 \section{Exercises}
 

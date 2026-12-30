@@ -73,8 +73,15 @@ Spivak's comparison theorem goes a step further. Whenever two
 ordinary manifolds are joined by a derived cobordism, we can
 already join them by an ordinary one. Thus we can use derived
 manifolds to represent classes in the classical bordism groups.
-We will use this freedom to compute intersection products and
-Euler classes and to associate homology classes to singular zero loci.
+
+In \Cref{sec:From_Perturbations_To_Derived_Cobordisms,sec:Classical_And_Derived_Bordism}
+we make this comparison precise, starting with the figure eight.
+We then use it to compute intersection products and Euler classes
+in \Cref{sec:Intersection_Products_And_Euler_Classes} and to associate
+homology classes to singular zero loci in
+\Cref{sec:Fundamental_Classes_And_Their_Limits}. The proof that we
+can perturb a cobordism while keeping its ends fixed comes in
+\Cref{sec:Proof_Bordism_Comparison}.
 
 Throughout the chapter we work with quasi-smooth objects of
 $\mathrm{DMfd}$ and use unoriented bordism unless specified
@@ -328,191 +335,26 @@ For $T=*$ this is
 arbitrary manifold $T$ it is
 \citet[Corollary~3.13]{Spivak_Derived_Smooth_Manifolds}.
 
-The idea of the proof is to apply transversality twice. To prove
-surjectivity we start with a compact quasi-smooth derived manifold,
-present it as the zero locus of a section and perturb the section
-to make it transverse. The homotopy of sections then supplies a
-cobordism to an ordinary manifold, just as it did for the figure
-eight.
+The inverse has a useful geometric description. Given $[X,a]$,
+write $X$ as the derived zero locus of a section $s$ on a manifold
+$U$. Since the target $T$ is a manifold, we can extend the map
+$a\colon |X|\to T$ to a neighborhood of the zero set. After
+shrinking $U$ to this neighborhood, perturb $s$ to a transverse
+section $s'$ with the perturbation supported in a compact subset
+of $U$. Then
+\[
+  i_*^{-1}[X,a]=[Z(s'),\widetilde a|_{Z(s')}],
+\]
+where $\widetilde a$ is the extension of $a$. Indeed, the
+homotopy of sections gives a cobordism over $T$ just as it did
+for the figure eight.
 
-For injectivity we start with two ordinary manifolds joined by a
-derived cobordism. We can apply the very same argument to the
-cobordism itself, with one important proviso. We want to keep the
-two given manifolds as its ends. Fortunately, the section presenting
-the cobordism is already transverse along the collars, so we will
-be able to confine the perturbation to the interior.
-
-Let us prepare the ingredients of this argument. The first is a
-single system of equations on which we can perform the perturbation.
-For a derived manifold we have just such a presentation by
-\Cref{thm:Global_Normal_Form_Affine}, and the virtual dimension
-determines how many equations we need once we have chosen the
-ambient space.
-
-\begin{corollary}[Global zero-locus presentation]
-  \label[corollary]{cor:Compact_Derived_Manifold_Global_Zero_Locus}
-  Every compact quasi-smooth derived manifold $X$ of virtual
-  dimension $d$ admits a presentation
-  \[
-    X\cong Z^{\mathrm{der}}(s),\qquad
-    s\colon U\to E,\qquad U\subseteq\R^N\text{ open},
-  \]
-  where $s$ is a section of a rank-$(N-d)$ bundle and $Z(s)$
-  is compact in $U$.
-\end{corollary}
-
-\begin{proof}
-  Apply \Cref{thm:Global_Normal_Form_Affine} and discard the
-  components of $U$ disjoint from $Z(s)$. Every remaining component
-  contains a zero $x$, at which $d=N-\operatorname{rank}E_x$, so
-  $E$ has rank $N-d$ throughout. The zero set $Z(s)=|X|$ is compact
-  by hypothesis.
-\end{proof}
-
-The next difficulty arises even if we only want to perturb a
-single representative $a\colon |X|\to T$. The new zeros may lie
-off $|X|$, where $a$ is undefined. This is where we use the
-hypothesis that our target is a manifold.
-
-\begin{lemma}[Extending the map to the target]
-  \label[lemma]{lem:Extend_Map_Bordism_Target}
-  Let $Z$ be a closed subset of a manifold $U$. Every continuous
-  map $a\colon Z\to T$ extends continuously to an open neighborhood
-  of $Z$ in $U$.
-\end{lemma}
-
-\begin{proof}
-  Embed $T$ as a closed submanifold of a Euclidean space and
-  choose a retraction of a tubular neighborhood onto $T$. Extend
-  the coordinate functions of $a$ to $U$ by the Tietze extension
-  theorem. The inverse image of the tubular neighborhood is the
-  desired open set, and composing with the retraction gives the
-  extension.
-\end{proof}
-
-Finally we need to control where the perturbation takes place,
-both to keep zeros from escaping to infinity and to leave the
-collars of a cobordism undisturbed.
-
-\begin{lemma}[Perturbation with prescribed support]
-  \label[lemma]{lem:Relative_Transversality_Bordism}
-  Let $s$ be a section of a vector bundle $E\to U$ transverse
-  to the zero section outside the interior of a compact set
-  $K\subseteq U$. There is a transverse section $s'$ with
-  $\operatorname{supp}(s'-s)\subseteq\operatorname{int}K$.
-\end{lemma}
-
-\begin{proof}
-  The nontransverse zeros form a compact subset of
-  $\operatorname{int}K$. Cover them by finitely many bundle charts
-  in $\operatorname{int}K$, each with a compactly supported bump
-  function equal to one on a smaller open set, so that the smaller
-  sets still cover the nontransverse zeros. Multiply each local
-  frame by its bump function and extend by zero. The resulting
-  sections $e_1,\ldots,e_k$ span every fiber over the union $V$
-  of the smaller sets.
-
-  Consider the family
-  \[
-    s_\lambda(x)=s(x)+\sum_{j=1}^k\lambda_j e_j(x),
-    \qquad \lambda\in\R^k.
-  \]
-  Over $V$ the parameter derivatives alone span the fiber, so
-  the family is transverse to the zero section. By parametric
-  transversality we can choose $\lambda$ arbitrarily close to zero
-  for which $s_\lambda$ is transverse on $V$
-  \cite[Chapter~3, \S2, Theorem~2.7]{Hirsch_Differential_Topology}.
-  On the compact remainder $K\setminus V$ transversality already
-  holds for $\lambda=0$ and persists for small $\lambda$. Outside
-  $K$ nothing has changed.
-\end{proof}
-
-\begin{proof}[Proof of \Cref{thm:Spivak_Derived_Bordism_Comparison}]
-  \emph{Surjectivity.}
-  Let $[X,a]\in\Omega_d^{\mathrm{der}}(T)$. By
-  \Cref{cor:Compact_Derived_Manifold_Global_Zero_Locus} we can
-  present $X$ as $Z^{\mathrm{der}}(s)$ and by
-  \Cref{lem:Extend_Map_Bordism_Target} we can shrink $U$ around
-  $|X|$ so that $a$ extends to $\widetilde a\colon U\to T$.
-  Choosing a compact neighborhood $K$ of $Z(s)$ in $U$, we can
-  now perturb $s$ inside $K$ by \Cref{lem:Relative_Transversality_Bordism}.
-  The resulting $Z(s')$ is an ordinary $d$-manifold, compact
-  since it is closed in $K$. Composing the cobordism over $U$ of
-  \Cref{prop:Homotopy_Of_Sections_Derived_Cobordism} with
-  $\widetilde a$ gives
-  \[
-    [X,a]=i_*[Z(s'),\widetilde a|_{Z(s')}].
-  \]
-  In particular, if $d<0$ the perturbed zero set is empty, since
-  the derivative at a zero could never surject onto a fiber of
-  rank greater than $\dim U$.
-
-  \emph{Injectivity.}
-  We may assume $d\geq0$. Suppose two ordinary closed manifolds
-  $M_0,M_1$ over $T$ are joined by a derived cobordism
-  $p\colon W\to\R$ with map $a\colon |W|\to T$. Our aim is to
-  perturb a presentation of $W$ and then cut out the part of the
-  resulting manifold between times $0$ and $1$. As with the map
-  to $T$, the time function $p$ is initially defined only on $W$.
-  This time we want to be able to take smooth level sets, so we
-  will arrange for time to be one of the ambient coordinates.
-
-  Since \Cref{thm:Global_Normal_Form_Affine} also applies to the
-  possibly noncompact $W$, write $W\cong Z^{\mathrm{der}}(\sigma)$
-  for a section $\sigma$ of a bundle $F\to V$ on an open subset
-  $V\subseteq\R^n$. Discard components of $V$ disjoint from
-  $|W|$ so that $F$ has rank $n-d-1$. The degree-zero homology
-  of the Koszul model in \Cref{prop:Vector_Bundle_Koszul_Presentation} gives
-  \[
-    \pi_0\mathcal O(W)\cong
-    \Cinfty(V)\big/\{\lambda(\sigma):\lambda\in\Gamma(V,F^\vee)\}.
-  \]
-  In particular we can lift $[p]\in\pi_0\Hom(W,\R)=\pi_0\mathcal
-  O(W)$ to a smooth function $g\colon V\to\R$ and choose a path
-  from $g|_W$ to $p$ in $\Hom(W,\R)$. In $V\times\R$ the equation
-  $t-g(v)=0$ cuts out the graph of $g$ transversely, and imposing
-  $\sigma=0$ on this graph recovers $W$. Pasting the two pullbacks
-  gives
-  \[
-    W\cong Z^{\mathrm{der}}(s),
-    \qquad
-    s(v,t)=\bigl(\sigma(v),\,t-g(v)\bigr),
-  \]
-  where $s$ is a section of $\operatorname{pr}_V^*F\oplus\underline{\R}$.
-  The coordinate $t$ restricts to $g|_W$, so the chosen path makes this
-  an isomorphism over $\R$.
-
-  We now restrict to $-\varepsilon<t<1+\varepsilon$ for some
-  $0<\varepsilon<1/2$ within both collars and again shrink the
-  ambient open set $U$ around the zero set so that $a$ extends to
-  $\widetilde a\colon U\to T$. To see why we can leave the collars
-  untouched, recall that on a collar $W$ is a product of the
-  ordinary manifold $M_i$ with an interval. Its obstruction space
-  $H_{-1}(\mathbb T_xW)$ therefore vanishes at each point of the
-  collar. By \Cref{thm:Tangent_Complex_Derived_Zero_Locus} this
-  space is the cokernel of the derivative of $s$, so $s$ is
-  already transverse there.
-
-  Choose $0<\delta<\varepsilon$. Properness makes the zero set over
-  $[\delta,1-\delta]$ compact. Take a compact neighborhood $K$ of
-  this set in $U$ contained in $\{\delta/2<t<1-\delta/2\}$.
-  Outside the interior of $K$ every zero lies in a collar. We
-  can therefore perturb $s$ to a transverse section $s'$ by
-  \Cref{lem:Relative_Transversality_Bordism}, keeping the smaller
-  collars of radius $\delta/2$ fixed.
-
-  In particular $0$ and $1$ are regular values of $t$ on $Z(s')$.
-  Cutting out
-  \[
-    C=Z(s')\cap\{0\le t\le1\}
-  \]
-  gives an ordinary manifold with boundary $M_0\sqcup M_1$.
-  It is compact since it is closed in $U$ and contained in the
-  compact set $K\cup |p|^{-1}([0,1])$, using the graph presentation
-  to view the latter set in $U$. The restriction of $\widetilde a$
-  to $C$ extends the two original maps to $T$. This is the required
-  classical cobordism over $T$.
-\end{proof}
+The important point is that we get the same ordinary bordism
+class whatever presentation and perturbation we use. Two ordinary
+representatives of the same derived class are joined by a derived
+cobordism. Perturbing the cobordism itself, this time keeping the
+collars fixed, gives an ordinary cobordism between them. We give
+the proof in \Cref{sec:Proof_Bordism_Comparison}.
 
 \begin{example}[The square and the cube in bordism]
   \label[example]{ex:Double_Point_Bordism}
@@ -820,10 +662,9 @@ Suppose now that $X$ is a compact quasi-smooth derived manifold
 of virtual dimension $d$ and $a\colon |X|\to T$ is a continuous
 map to a manifold. By \Cref{thm:Spivak_Derived_Bordism_Comparison}
 we can choose an ordinary representative of its bordism class
-over $T$ and apply the preceding construction. Concretely, if we
-present $X$ by a section $s$, extend $a$ to $\widetilde a$ and
-perturb $s$ to a transverse section $s'$ as in the surjectivity
-proof, we obtain
+over $T$ and apply the preceding construction. In terms of the
+perturbation $s'$ and extension $\widetilde a$ describing the
+inverse of $i_*$, we obtain
 \[
   [X,a]_{\mathbf F_2}
     =(\widetilde a|_{Z(s')})_*[Z(s')]_{\mathbf F_2}
@@ -950,6 +791,180 @@ the resulting space is compact. In particular, a compactification
 may introduce new kinds of solutions for which we need additional
 charts. Moduli stacks with isotropy also lie beyond the bordism
 comparison proved here, and an integral count requires an orientation.
+
+\section{Proof of the bordism comparison theorem}
+\label[section]{sec:Proof_Bordism_Comparison}
+
+To prove \Cref{thm:Spivak_Derived_Bordism_Comparison} we perturb
+a representative for surjectivity and a cobordism for injectivity.
+In each case we need a single section to perturb, a map to the
+target defined at the new zeros, and control over the support of
+the perturbation.
+
+\begin{corollary}[Global zero-locus presentation]
+  \label[corollary]{cor:Compact_Derived_Manifold_Global_Zero_Locus}
+  Every compact quasi-smooth derived manifold $X$ of virtual
+  dimension $d$ admits a presentation
+  \[
+    X\cong Z^{\mathrm{der}}(s),\qquad
+    s\colon U\to E,\qquad U\subseteq\R^N\text{ open},
+  \]
+  where $s$ is a section of a rank-$(N-d)$ bundle and $Z(s)$
+  is compact in $U$.
+\end{corollary}
+
+\begin{proof}
+  Apply \Cref{thm:Global_Normal_Form_Affine} and discard the
+  components of $U$ disjoint from $Z(s)$. Every remaining component
+  contains a zero $x$, at which $d=N-\operatorname{rank}E_x$, so
+  $E$ has rank $N-d$ throughout. The zero set $Z(s)=|X|$ is compact
+  by hypothesis.
+\end{proof}
+
+The next difficulty arises even if we only want to perturb a
+single representative $a\colon |X|\to T$. The new zeros may lie
+off $|X|$, where $a$ is undefined. This is where we use the
+hypothesis that our target is a manifold.
+
+\begin{lemma}[Extending the map to the target]
+  \label[lemma]{lem:Extend_Map_Bordism_Target}
+  Let $Z$ be a closed subset of a manifold $U$. Every continuous
+  map $a\colon Z\to T$ extends continuously to an open neighborhood
+  of $Z$ in $U$.
+\end{lemma}
+
+\begin{proof}
+  Embed $T$ as a closed submanifold of a Euclidean space and
+  choose a retraction of a tubular neighborhood onto $T$. Extend
+  the coordinate functions of $a$ to $U$ by the Tietze extension
+  theorem. The inverse image of the tubular neighborhood is the
+  desired open set, and composing with the retraction gives the
+  extension.
+\end{proof}
+
+Finally we need to control where the perturbation takes place,
+both to keep zeros from escaping to infinity and to leave the
+collars of a cobordism undisturbed.
+
+\begin{lemma}[Perturbation with prescribed support]
+  \label[lemma]{lem:Relative_Transversality_Bordism}
+  Let $s$ be a section of a vector bundle $E\to U$ transverse
+  to the zero section outside the interior of a compact set
+  $K\subseteq U$. There is a transverse section $s'$ with
+  $\operatorname{supp}(s'-s)\subseteq\operatorname{int}K$.
+\end{lemma}
+
+\begin{proof}
+  The nontransverse zeros form a compact subset of
+  $\operatorname{int}K$. Cover them by finitely many bundle charts
+  in $\operatorname{int}K$, each with a compactly supported bump
+  function equal to one on a smaller open set, so that the smaller
+  sets still cover the nontransverse zeros. Multiply each local
+  frame by its bump function and extend by zero. The resulting
+  sections $e_1,\ldots,e_k$ span every fiber over the union $V$
+  of the smaller sets.
+
+  Consider the family
+  \[
+    s_\lambda(x)=s(x)+\sum_{j=1}^k\lambda_j e_j(x),
+    \qquad \lambda\in\R^k.
+  \]
+  Over $V$ the parameter derivatives alone span the fiber, so
+  the family is transverse to the zero section. By parametric
+  transversality we can choose $\lambda$ arbitrarily close to zero
+  for which $s_\lambda$ is transverse on $V$
+  \cite[Chapter~3, \S2, Theorem~2.7]{Hirsch_Differential_Topology}.
+  On the compact remainder $K\setminus V$ transversality already
+  holds for $\lambda=0$ and persists for small $\lambda$. Outside
+  $K$ nothing has changed.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:Spivak_Derived_Bordism_Comparison}]
+  \emph{Surjectivity.}
+  Let $[X,a]\in\Omega_d^{\mathrm{der}}(T)$. By
+  \Cref{cor:Compact_Derived_Manifold_Global_Zero_Locus} we can
+  present $X$ as $Z^{\mathrm{der}}(s)$ and by
+  \Cref{lem:Extend_Map_Bordism_Target} we can shrink $U$ around
+  $|X|$ so that $a$ extends to $\widetilde a\colon U\to T$.
+  Choosing a compact neighborhood $K$ of $Z(s)$ in $U$, we can
+  now perturb $s$ inside $K$ by \Cref{lem:Relative_Transversality_Bordism}.
+  The resulting $Z(s')$ is an ordinary $d$-manifold, compact
+  since it is closed in $K$. Composing the cobordism over $U$ of
+  \Cref{prop:Homotopy_Of_Sections_Derived_Cobordism} with
+  $\widetilde a$ gives
+  \[
+    [X,a]=i_*[Z(s'),\widetilde a|_{Z(s')}].
+  \]
+  In particular, if $d<0$ the perturbed zero set is empty, since
+  the derivative at a zero could never surject onto a fiber of
+  rank greater than $\dim U$.
+
+  \emph{Injectivity.}
+  We may assume $d\geq0$. Suppose two ordinary closed manifolds
+  $M_0,M_1$ over $T$ are joined by a derived cobordism
+  $p\colon W\to\R$ with map $a\colon |W|\to T$. Our aim is to
+  perturb a presentation of $W$ and then cut out the part of the
+  resulting manifold between times $0$ and $1$. As with the map
+  to $T$, the time function $p$ is initially defined only on $W$.
+  This time we want to be able to take smooth level sets, so we
+  will arrange for time to be one of the ambient coordinates.
+
+  Since \Cref{thm:Global_Normal_Form_Affine} also applies to the
+  possibly noncompact $W$, write $W\cong Z^{\mathrm{der}}(\sigma)$
+  for a section $\sigma$ of a bundle $F\to V$ on an open subset
+  $V\subseteq\R^n$. Discard components of $V$ disjoint from
+  $|W|$ so that $F$ has rank $n-d-1$. The degree-zero homology
+  of the Koszul model in \Cref{prop:Vector_Bundle_Koszul_Presentation} gives
+  \[
+    \pi_0\mathcal O(W)\cong
+    \Cinfty(V)\big/\{\lambda(\sigma):\lambda\in\Gamma(V,F^\vee)\}.
+  \]
+  In particular we can lift $[p]\in\pi_0\Hom(W,\R)=\pi_0\mathcal
+  O(W)$ to a smooth function $g\colon V\to\R$ and choose a path
+  from $g|_W$ to $p$ in $\Hom(W,\R)$. In $V\times\R$ the equation
+  $t-g(v)=0$ cuts out the graph of $g$ transversely, and imposing
+  $\sigma=0$ on this graph recovers $W$. Pasting the two pullbacks
+  gives
+  \[
+    W\cong Z^{\mathrm{der}}(s),
+    \qquad
+    s(v,t)=\bigl(\sigma(v),\,t-g(v)\bigr),
+  \]
+  where $s$ is a section of $\operatorname{pr}_V^*F\oplus\underline{\R}$.
+  The coordinate $t$ restricts to $g|_W$, so the chosen path makes this
+  an isomorphism over $\R$.
+
+  We now restrict to $-\varepsilon<t<1+\varepsilon$ for some
+  $0<\varepsilon<1/2$ within both collars and again shrink the
+  ambient open set $U$ around the zero set so that $a$ extends to
+  $\widetilde a\colon U\to T$. To see why we can leave the collars
+  untouched, recall that on a collar $W$ is a product of the
+  ordinary manifold $M_i$ with an interval. Its obstruction space
+  $H_{-1}(\mathbb T_xW)$ therefore vanishes at each point of the
+  collar. By \Cref{thm:Tangent_Complex_Derived_Zero_Locus} this
+  space is the cokernel of the derivative of $s$, so $s$ is
+  already transverse there.
+
+  Choose $0<\delta<\varepsilon$. Properness makes the zero set over
+  $[\delta,1-\delta]$ compact. Take a compact neighborhood $K$ of
+  this set in $U$ contained in $\{\delta/2<t<1-\delta/2\}$.
+  Outside the interior of $K$ every zero lies in a collar. We
+  can therefore perturb $s$ to a transverse section $s'$ by
+  \Cref{lem:Relative_Transversality_Bordism}, keeping the smaller
+  collars of radius $\delta/2$ fixed.
+
+  In particular $0$ and $1$ are regular values of $t$ on $Z(s')$.
+  Cutting out
+  \[
+    C=Z(s')\cap\{0\le t\le1\}
+  \]
+  gives an ordinary manifold with boundary $M_0\sqcup M_1$.
+  It is compact since it is closed in $U$ and contained in the
+  compact set $K\cup |p|^{-1}([0,1])$, using the graph presentation
+  to view the latter set in $U$. The restriction of $\widetilde a$
+  to $C$ extends the two original maps to $T$. This is the required
+  classical cobordism over $T$.
+\end{proof}
 
 \section{Gluing derived cobordisms}
 \label[section]{sec:Derived_Bordism_Summary_And_Supplements}
@@ -1212,6 +1227,7 @@ basepoint. Contracting the normal radii as above also contracts
 $\widetilde a$ on the tube to its restriction to the zero manifold.
 After stabilization we obtain $[X,a]_{MO}\in MO_d(T)$.
 
+\Needspace{26\baselineskip}
 \section{Exercises}
 
 \begin{exercise}[Collapsing the double point]

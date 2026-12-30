@@ -485,11 +485,29 @@ origins.
   of $v'=0$.
 \end{example}
 
-In this example the domain and target were fixed, so the same
-map $u_0$ served as a reference map throughout the family. For
-a general family even the domain $M_s$ of a section may vary
-with $s$. Here the properness assumption enters. By Ehresmann's
-theorem the proper submersion $M\to S$ admits a trivialization
+In this example we used the same reference map $u_0$ for every
+parameter. In general even the domain $M_s$ of a section may
+vary with $s$. We need coordinates in which the bundles and the
+open set of allowed jets can both be fixed.
+
+\begin{proposition}[Reduction over a manifold of parameters]
+  \label[proposition]{prop:Parameter_Vector_Bundle_Reduction}
+  Let $M\to S$ be a proper submersion of manifolds and let $t$
+  be a solution of a differential moduli problem $\mathcal E$
+  over $s_0\in S$. Over a neighborhood $S_0$ of $s_0$ there is
+  a family of operators $\widetilde P_s$ on fixed vector bundles
+  over $N=M_{s_0}$ as in \Cref{thm:Elliptic_Vector_Bundle_Charts}
+  and an open inclusion over $S_0$
+  \[
+    \Sol(\widetilde P)\longrightarrow\Sol(\mathcal E)|_{S_0}
+  \]
+  taking $(s_0,0)$ to $t$. The linearization of
+  $\widetilde P_{s_0}$ at zero identifies with the linearized
+  matching operator at $t$.
+\end{proposition}
+
+We first construct the coordinates. By Ehresmann's theorem
+the proper submersion $M\to S$ admits a trivialization
 \[
   M|_{S_0}\cong S_0\times N,\qquad N=M_{s_0},
 \]
@@ -595,40 +613,45 @@ $T\times N\to V_F$ over $N$. Openness follows by the same
 projection argument as in \Cref{lem:Open_Sections_Compact_Domain}.
 See \cite[Lemma~3.2.21]{Steffens_Representability_Elliptic_Moduli}.
 
-We now have coordinates on fixed bundles $F_1,F_2,E$ for both
-sources and the common target. To apply the vector-bundle theorem
-we still have to choose a common domain for the operators in
-these coordinates. Relative jets differentiate only along $N$
-and commute with restriction to opens and smooth base change
-\cite[Proposition~3.3.9]{Steffens_Representability_Elliptic_Moduli}.
-Thus for each $i$ the jets for which the source coordinates are
-defined and the output lies in the target chart form an open
-subset
-\[
-  \mathcal W_i\subseteq S_0\times J_N^k(F_i).
-\]
-Since the two zero sections give the chosen solution at $s_0$,
-this open contains $\{s_0\}\times j^k0(N)$. Applying
-\Cref{lem:Common_Neighborhood_Compact_Fiber} to the compact set
-$j^k0(N)$ and shrinking $S_0$ for both operators, we obtain
-open neighborhoods $W_i$ of $j^k0(N)$ with
-$S_0\times W_i\subseteq\mathcal W_i$.
+\begin{proof}[Proof of \Cref{prop:Parameter_Vector_Bundle_Reduction}]
+  Apply the construction to the two input sections and their common
+  output at $t$. We obtain coordinates on fixed bundles $F_1,F_2,E$.
+  It remains to choose a common domain for the operators in
+  these coordinates. Relative jets differentiate only along $N$
+  and commute with restriction to opens and smooth base change
+  \cite[Proposition~3.3.9]{Steffens_Representability_Elliptic_Moduli}.
+  Thus for each $i$ the jets for which the source coordinates are
+  defined and the output lies in the target chart form an open
+  subset
+  \[
+    \mathcal W_i\subseteq S_0\times J_N^k(F_i).
+  \]
+  Since the two zero sections give the chosen solution at $s_0$,
+  this open contains $\{s_0\}\times j^k0(N)$. Applying
+  \Cref{lem:Common_Neighborhood_Compact_Fiber} to the compact set
+  $j^k0(N)$ and shrinking $S_0$ for both operators, we obtain
+  open neighborhoods $W_i$ of $j^k0(N)$ with
+  $S_0\times W_i\subseteq\mathcal W_i$.
 
-As over a point, $W=W_1\times_N W_2$ defines a single open
-$Q\subseteq\Sec_N(F_1\oplus F_2)$. Subtraction in each fiber gives
-a smooth jet map $S_0\times W\to E$ and hence an operator
-\[
-  S_0\times Q\longrightarrow S_0\times\Sec_N(E),\qquad
-  (s,v)\longmapsto(s,\widetilde P_s(v)).
-\]
-Naturality of jet prolongation applies just as before, now on
-$T\times N$ for any $T\to S_0$. We can therefore use
-\Cref{lem:Open_Restriction_Cospan} and the pullback square for
-subtraction with all products taken over $S_0$. Thus the relative
-zero locus is open in $\Sol(\mathcal E)|_{S_0}$ and contains our
-solution. We have $\widetilde P_{s_0}(0)=0$ and the required
-elliptic vertical derivative there. As in the circle example,
-$\widetilde P_s(0)$ may well be nonzero.
+  As over a point, $W=W_1\times_N W_2$ defines a single open
+  $Q\subseteq\Sec_N(F_1\oplus F_2)$. Subtraction in each fiber gives
+  a smooth jet map $S_0\times W\to E$ and hence an operator
+  \[
+    S_0\times Q\longrightarrow S_0\times\Sec_N(E),\qquad
+    (s,v)\longmapsto(s,\widetilde P_s(v)).
+  \]
+  Naturality of jet prolongation applies just as before, now on
+  $T\times N$ for any $T\to S_0$. We can therefore use
+  \Cref{lem:Open_Restriction_Cospan} and the pullback square for
+  subtraction with all products taken over $S_0$. Thus the relative
+  zero locus is open in $\Sol(\mathcal E)|_{S_0}$ and contains our
+  solution. At $s_0$ we used the original exponential coordinates,
+  so the derivative is the difference of the two linearizations
+  computed for a fixed domain.
+\end{proof}
+
+As in the circle example we know that $\widetilde P_{s_0}(0)=0$,
+but $\widetilde P_s(0)$ may well be nonzero.
 
 \section{Open covers and parameter families}
 \label[section]{sec:Open_Covers_Parameter_Families}
@@ -648,9 +671,10 @@ locally on its base (\Cref{ex:Finite_Quotient_Relative}).
 
 \begin{proof}[Proof of \Cref{thm:Relative_Elliptic_Representability}]
   Suppose first that $S$ is a manifold. For each real solution
-  $t$ over $s_0\in S$ apply \Cref{thm:Elliptic_Vector_Bundle_Charts}
-  to the operator just constructed at $(s_0,0)$. We obtain an
-  open neighborhood of $t$
+  $t$ over $s_0\in S$, \Cref{prop:Parameter_Vector_Bundle_Reduction}
+  gives an equation on vector bundles with elliptic linearization
+  at $(s_0,0)$. Applying \Cref{thm:Elliptic_Vector_Bundle_Charts}
+  gives an open neighborhood of $t$
   \[
     \Sol(\mathcal E)_t\cong Z_t\times_{V_t}^{\mathrm{der}}\{0\}
   \]

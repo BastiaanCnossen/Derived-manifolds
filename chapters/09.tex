@@ -58,6 +58,16 @@ to a derived $\Cinfty$-scheme representing $\mathcal F$
 (\Cref{thm:Open_Local_Representability}). The line with two
 origins will illustrate both constructions.
 
+On a first reading we suggest following the two gluing arguments
+through \Cref{sec:Gluing_An_Open_Atlas}. For equations with varying
+parameters we will also need
+\Cref{sec:Local_Lifts_And_Effective_Epimorphisms,sec:Representability_Parameter_Stack}.
+The comparison of smooth and derived stacks in
+\Cref{sec:Smooth_Stacks_As_Derived_Stacks} can wait until we study
+families of sections in \Cref{chap:Section_Stacks_Jets_Solution_Stacks}.
+We have collected the details of the descent and gluing arguments
+in \Cref{sec:Additional_Descent_Gluing} for reference.
+
 \section{Gluing families over a parameter}
 \label[section]{sec:Open_Topology_And_Descent}
 
@@ -400,8 +410,9 @@ restriction. For an elliptic equation we will know the stack of
 solutions and have to construct the representing object from
 its charts.
 
-\section{Open charts and local lifts}
+\section{Gluing an open atlas}
 \label[section]{sec:Open_Charts_And_Local_Lifts}
+\label[section]{sec:Gluing_An_Open_Atlas}
 
 Suppose we have found a candidate chart $h_U\to\mathcal F$.
 Given a family $x\in\mathcal F(T)$, we would like to know on
@@ -483,72 +494,33 @@ contractible. In other words, an open inclusion is a
 \emph{monomorphism}. In particular $\mathcal V\times_{\mathcal
 F}\mathcal V\cong\mathcal V$.
 
-Suppose we have a collection of open inclusions
-$p_i\colon h_{U_i}\to\mathcal F$ and write $T_i(x)$ for the
-corresponding open subsets of $T$. To say that the charts cover
-is to require that every family $x$ can be described locally in
-some chart. More explicitly, every $T$ should admit an open cover,
-depending on $x$, on each member of which $x$ lifts to one of the
-$h_{U_i}$. Equivalently, the $T_i(x)$ should cover $T$.
-
-The same lifting problem makes sense for an arbitrary map
-$p\colon\mathcal U\to\mathcal F$. Here a family may admit several
-different lifts on the same open, and we would like to keep track
-of the identifications between their images in $\mathcal F$.
-This leads to a diagram closely related to the one we used in
-the definition of a stack.
-
-The \emph{\v{C}ech nerve} of $p$ is the simplicial stack with terms
-\[
-  \check C(p)_n=
-  \underbrace{\mathcal U\times_{\mathcal F}\cdots
-    \times_{\mathcal F}\mathcal U}_{n+1\text{ factors}}.
-\]
-The face maps forget a factor and the degeneracies repeat a factor.
-The projections to $\mathcal F$ give an augmentation. We give
-the full construction in \Cref{sec:Additional_Cech_Details}.
-
-\begin{definition}[Effective epimorphism]
-  \label[definition]{def:Effective_Epimorphism}
-  A map $p\colon\mathcal U\to\mathcal F$ is an \emph{effective
-  epimorphism} if the augmentation induces an isomorphism
-  \[
-    |\check C(p)_\bullet|
-    =\operatorname*{colim}_{[n]\in\Delta^{\mathrm{op}}}\check C(p)_n
-    \iso\mathcal F .
-  \]
-\end{definition}
-
-The colimit on the left is called the geometric realization.
-To compute a colimit of stacks we first take the pointwise colimit
-of prestacks and then sheafify. Sheafification is left adjoint to
-the inclusion of stacks in prestacks and preserves finite limits
-\href{https://animarium.org/tag/028B/}{[Topos, Theorem~6.2]}.
-
-\begin{lemma}[Local lifting criterion]
-  \label[lemma]{lem:Effective_Epimorphism_Local_Lifting}
-  A map $p\colon\mathcal U\to\mathcal F$ is an effective
-  epimorphism if and only if every $x\in\mathcal F(T)$ admits
-  lifts to $\mathcal U$ on an open cover of $T$, for every derived
-  manifold $T$. Effective epimorphisms are stable under pullback.
-\end{lemma}
-
-The reason is that realizing the \v{C}ech nerve on each $T$ picks
-out the components of $\mathcal F(T)$ met by $\mathcal U(T)$.
-Sheafification then allows membership in this image to be checked
-locally. We prove the lemma in \Cref{sec:Local_Lifts_And_Sheaf_Gluing}.
+For instance, let $x$ be the family visiting both origins in
+\Cref{ex:Line_Two_Origins}. Neither chart describes $x$ on the
+whole parameter line, but the two opens on which the charts
+apply cover the line. This is all we ask of an atlas.
 
 \begin{definition}[Open atlas]
   \label[definition]{def:Open_Atlas}
-  An \emph{open atlas} of $\mathcal F$ is a small family of open
-  inclusions $h_{U_i}\to\mathcal F$ from derived schemes for which
-  $\coprod_i h_{U_i}\to\mathcal F$ is an effective epimorphism.
+  An \emph{open atlas} of a stack $\mathcal F$ is a small family
+  of open inclusions $p_i\colon h_{U_i}\to\mathcal F$ from derived
+  schemes such that, for every $x\in\mathcal F(T)$, the corresponding
+  open subsets $T_i(x)$ cover $T$.
 \end{definition}
 
-A map into a coproduct of stacks locally lands in a single
-summand, since the coproduct is sheafified. Thus the local lifting
-criterion says exactly that for each $x$ the opens $T_i(x)$ cover
-$T$. Once openness is known we can check this on real points.
+The main result of this chapter says that these are exactly the
+data we need to construct a global space of solutions.
+
+\begin{theorem}[Open local representability, {\cite[Proposition~2.1.48]{Steffens_Representability_Elliptic_Moduli}}]
+  \label[theorem]{thm:Open_Local_Representability}
+  A stack is represented by a derived $\Cinfty$-scheme locally of
+  finite presentation if and only if it admits an open atlas.
+  Equivalently, it admits an open atlas by derived manifolds.
+\end{theorem}
+
+In applications the two requirements on the charts take quite
+different amounts of work. To show that a proposed chart is open,
+we have to pull it back along arbitrary families. Once we know
+this, we can check coverage one solution at a time.
 
 \begin{corollary}[Testing coverage at real points]
   \label[corollary]{cor:Open_Atlas_Real_Points}
@@ -563,64 +535,6 @@ $T$. Once openness is known we can check this on real points.
   gives $t^*x\in\mathcal F(*)$. A lift of $t^*x$ to chart $i$
   says precisely that $t\in |T_i(x)|$. These opens therefore cover.
 \end{proof}
-
-\begin{example}[A bijection on real points that misses a family]
-  The inclusion $*\to D$ of the reduced point in the double point
-  $D=\Spec(\R[\varepsilon]/(\varepsilon^2))$ is bijective on real
-  points. Yet the family $\mathrm{id}_D$ cannot lift even locally,
-  since $D$ has only one nonempty open and a map factoring through
-  $*$ kills $\varepsilon$. Thus we cannot drop the openness
-  hypothesis from \Cref{cor:Open_Atlas_Real_Points}.
-\end{example}
-
-\begin{example}[The doubled line as a pushout of stacks]
-  Let us recover the doubled line of \Cref{ex:Line_Two_Origins}
-  by gluing the two charts directly in stacks. Write
-  \[
-    \mathcal F=h_{U_1}\sqcup_{h_V}h_{U_2}
-  \]
-  for the pushout in stacks. If we first take the pushout in
-  prestacks, every component of its value on $T$ contains a
-  family from one of the two lines. In particular its image in
-  $h_X(\R)$ misses the lift of $g(t)=t(t-1)$ that visits both
-  origins. The restrictions of this lift to $T_1$ and $T_2$,
-  however, already occur in the pointwise pushout and agree on
-  their overlap. Sheafification therefore supplies the missing
-  family.
-
-  More generally, every family in $\mathcal F$ locally lifts to
-  one of the two lines. Indeed the pointwise map from the
-  coproduct of the lines to the presheaf pushout is surjective
-  on components, so its \v{C}ech nerve realizes to the pushout.
-  Sheafification preserves both \v{C}ech nerves and their
-  realizations, giving an effective epimorphism
-  $h_{U_1}\sqcup h_{U_2}\to\mathcal F$.
-
-  The two maps from $h_V$ are monomorphisms. In a topos their
-  pushout square is also a pullback and the maps into the pushout
-  are again monomorphisms
-  \href{https://animarium.org/tag/021Y/}{[Topos, Proposition~3.11]}.
-  Thus
-  \[
-    h_{U_1}\times_{\mathcal F}h_{U_2}\cong h_V,\qquad
-    h_{U_i}\times_{\mathcal F}h_{U_i}\cong h_{U_i}.
-  \]
-  To pull the first chart back along a family over $T$, choose
-  local lifts on a cover $\{T_a\}$. By these formulas, on an
-  open with a lift to $U_1$ the pullback is all of $T_a$, and
-  on one with a lift to $U_2$ it is the open where that lift has
-  nonzero coordinate. Since both descriptions compute the same
-  pullback on intersections, they glue to an open in $T$
-  representing the pullback by descent. Interchanging the indices
-  gives the other open.
-
-  Thus the two lines form an open atlas of $\mathcal F$, with
-  overlap the punctured line. We will see in the next section
-  why this identifies $\mathcal F$ with $h_X$.
-\end{example}
-
-\section{Gluing an open atlas}
-\label[section]{sec:Gluing_An_Open_Atlas}
 
 So far we have used a family over $T$ to find the open subsets
 of $T$ on which a given chart applies. There is one particularly
@@ -678,118 +592,169 @@ identifications in $\mathcal F(T)$, as in
   \label[figure]{fig:Three_Chart_Overlap}
 \end{figure}
 
-For a whole atlas the \v{C}ech nerve of the map from the coproduct
-of the charts to $\mathcal F$ provides these triangles and all
-their higher compatibilities. This is the main idea behind the
-following theorem.
+We can now see how to prove \Cref{thm:Open_Local_Representability}.
+In one direction, an affine open cover of a derived scheme $X$
+gives an atlas of $h_X$, since every family $T\to X$ pulls it
+back to an open cover of $T$.
 
-\begin{theorem}[Open local representability, {\cite[Proposition~2.1.48]{Steffens_Representability_Elliptic_Moduli}}]
-  \label[theorem]{thm:Open_Local_Representability}
-  A stack is represented by a derived $\Cinfty$-scheme locally of
-  finite presentation if and only if it admits an open atlas.
-  Equivalently, it admits an open atlas by derived manifolds.
-\end{theorem}
+Conversely, suppose we have an open atlas of $\mathcal F$. We may
+cover each chart by affine opens, so we are in the situation of
+the diagram above. The overlaps and all their higher intersections
+are opens in these affine charts. We can therefore glue the
+charts as derived schemes, using the identifications in $\mathcal F$ on
+all these intersections. Write $X$ for the resulting scheme.
 
-To carry out the gluing, we need a geometric result about diagrams
-of charts $U_i$, overlaps $U_{ij}$, triple overlaps $U_{ijk}$ and
-so on. Thinking of a point of $U_{ij}$ as an arrow from chart $i$
-to chart $j$, we can regard a point of $U_{ijk}$ as two composable
-arrows. Forgetting the middle index gives their composite. The
-notion of a \emph{groupoid object} expresses these composition and
-invertibility conditions by pullback diagrams, which we spell out
-in \Cref{sec:Groupoid_Objects_Atlas}.
+To check that $X$ represents $\mathcal F$, consider a family over
+$T$. Locally on $T$ we can describe it in individual charts.
+On the intersections of these opens the descriptions agree as
+maps to $X$, precisely because we glued along the overlaps taken
+over $\mathcal F$. Conversely a map $T\to X$ gives such local
+descriptions by pulling back the open cover of $X$. The stack
+condition glues them to a family in $\mathcal F(T)$.
 
-\begin{lemma}[Gluing derived schemes]
-  \label[lemma]{lem:Gluing_Derived_Schemes}
-  Let $C_\bullet$ be a groupoid object in derived schemes with
-  decompositions
-  \[
-    C_n=\coprod_{(i_0,\ldots,i_n)\in I^{n+1}}U_{i_0\cdots i_n}
-  \]
-  indexed by a set $I$, compatible with omitting and repeating
-  indices. Suppose that on each summand every simplicial structure
-  map is an open embedding into the corresponding summand.
-  Then there is a derived scheme $X$ with open cover
-  $\{U_i\to X\}_{i\in I}$ whose \v{C}ech nerve is $C_\bullet$.
-  Moreover $h_X\cong|h_{C_\bullet}|$ in stacks.
-\end{lemma}
-
-The open embedding condition concerns each individual overlap.
-For instance, several opens $U_{ij}$ may meet inside $U_i$, so
-the entire projection $C_1\to C_0$ need not be injective.
-We sketch the proof of the lemma in
-\Cref{sec:Gluing_Scheme_Diagram}, following
-\cite[Propositions~2.1.18(2), 2.1.31(5) and~2.1.35(2)]
-{Steffens_Representability_Elliptic_Moduli}.
-
-\begin{proof}[Proof of \Cref{thm:Open_Local_Representability}]
-  If $\mathcal F=h_X$, choose an affine open cover of $X$.
-  Any family $T\to X$ pulls it back to an open cover of $T$, so
-  these affine opens form an atlas.
-
-  Conversely, given an open atlas, refine each chart by an affine
-  open cover. Indeed the inverse image of a smaller chart in $T$
-  is open in $T_i(x)$, and these smaller opens cover $T_i(x)$.
-  We may thus take the charts $p_i\colon h_{U_i}\to\mathcal F$
-  to be affine. Put $p\colon\coprod_i h_{U_i}\to\mathcal F$.
-
-  \emph{The overlaps.}
-  Applying the construction above to two and three charts gives
-  \[
-    \begin{aligned}
-      h_{U_{ij}} &\cong h_{U_i}\times_{\mathcal F}h_{U_j},\\
-      h_{U_{ijk}} &\cong h_{U_{ij}}\times_{h_{U_j}}h_{U_{jk}}
-        \cong h_{U_i}\times_{\mathcal F}h_{U_j}
-                      \times_{\mathcal F}h_{U_k}.
-    \end{aligned}
-  \]
-  In chart $i$ the triple overlap is the intersection of the two
-  open subsets $U_{ij}$ and $U_{ik}$. Omitting $j$ gives the map
-  $U_{ijk}\to U_{ik}$ corresponding to composition in
-  \Cref{fig:Three_Chart_Overlap}.
-
-  \emph{The coherent diagram.}
-  In every degree the same calculation identifies
-  $\check C(p)_n$ with $h_{C_n}$, where
-  \[
-    C_n=\coprod_{i_0,\ldots,i_n}U_{i_0\cdots i_n},\qquad
-    U_{i_0\cdots i_n}=\bigcap_{k=1}^n U_{i_0i_k}\subseteq U_{i_0}.
-  \]
-  Here pullbacks distribute over coproducts in stacks, and the
-  functor of points takes disjoint unions to coproducts of stacks
-  \cite[Proposition~2.1.35(3)]{Steffens_Representability_Elliptic_Moduli}.
-  By full faithfulness of the functor of points, the entire
-  simplicial diagram lifts to derived schemes, including the maps
-  recording the chart indices. This is where we obtain all the
-  higher compatibilities. They are already present in the
-  \v{C}ech nerve of $p$.
-
-  \emph{Gluing.}
-  The pullback identities making the nerve a groupoid object
-  carry over to $C_\bullet$ by full faithfulness. On each summand,
-  omitting an index is an open embedding and repeating an index
-  gives an isomorphism since the charts are monomorphisms.
-  Now \Cref{lem:Gluing_Derived_Schemes} gives a derived scheme
-  $X$. Since $p$ is an effective epimorphism, we obtain
-  \[
-    h_X\cong|h_{C_\bullet}|\cong|\check C(p)_\bullet|\cong\mathcal F .
-  \]
-\end{proof}
-
-In particular the pushout of stacks in the preceding section is
-represented by the doubled line of \Cref{ex:Doubled_Line_Scheme},
-since we glue the same two lines along the same punctured line.
-Its global functions could not distinguish the two origins, yet
-its functor of points even remembers which origin the family
-of \Cref{ex:Line_Two_Origins} visits at each zero of $t(t-1)$.
+Making this argument precise requires keeping track of all the
+identifications on multiple overlaps. We give the gluing lemma
+and the proof of the theorem in
+\Cref{sec:Gluing_Scheme_Diagram,sec:Atlas_Proof}.
 
 For the problem raised in \Cref{sec:Local_Zero_Loci_Not_Enough},
-the crucial step was to construct $\mathcal F$ before choosing
-the local reductions. Once we have identified each chart with
-an open part of $\mathcal F$, the comparisons on overlaps and
-their higher compatibilities come from the families of solutions
-themselves. The openness assumption matters here, as the following
-example illustrates.
+the crucial step is therefore to construct the stack $\mathcal F$
+of solutions before choosing the local reductions. The families
+of solutions then supply the comparisons on overlaps and all
+their higher compatibilities. Once we know that a neighborhood
+of each real solution is described by a Kuranishi chart on all
+derived families, \Cref{cor:Open_Atlas_Real_Points} gives us an
+atlas and \Cref{thm:Open_Local_Representability} gives us the
+derived scheme of solutions.
+
+\begin{example}[A bijection on real points that misses a family]
+  The inclusion $*\to D$ of the reduced point in the double point
+  $D=\Spec(\R[\varepsilon]/(\varepsilon^2))$ is bijective on real
+  points. Yet the family $\mathrm{id}_D$ cannot lift even locally,
+  since $D$ has only one nonempty open and a map factoring through
+  $*$ kills $\varepsilon$. Thus we cannot drop the openness
+  hypothesis from \Cref{cor:Open_Atlas_Real_Points}.
+\end{example}
+
+\section{Local lifts and effective epimorphisms}
+\label[section]{sec:Local_Lifts_And_Effective_Epimorphisms}
+
+When we allow the domain of an equation to vary, we may have to
+choose local trivializations of a family of domains before we can
+solve the equation. Even over a point there can be many ways
+to trivialize a bundle. We would like to use a cover that
+remembers these choices and how to pass between them.
+
+To see how to do this, let us first collect the charts of an
+open atlas into a single stack. Write $\mathcal U=\coprod_i h_{U_i}$
+and let $p\colon\mathcal U\to\mathcal F$ be the map given by the
+charts. A family in $\mathcal U\times_{\mathcal F}\mathcal U$
+amounts to two lifts together with an identification of their
+images. Keeping track of three or more lifts in the same way
+gives the following construction for any map $p$ of stacks.
+
+The \emph{\v{C}ech nerve} of $p$ is the simplicial stack with terms
+\[
+  \check C(p)_n=
+  \underbrace{\mathcal U\times_{\mathcal F}\cdots
+    \times_{\mathcal F}\mathcal U}_{n+1\text{ factors}}.
+\]
+The face maps forget a factor and the degeneracies repeat a factor.
+The projections to $\mathcal F$ give an augmentation. We give
+the full construction in \Cref{sec:Additional_Cech_Details}.
+
+\begin{definition}[Effective epimorphism]
+  \label[definition]{def:Effective_Epimorphism}
+  A map $p\colon\mathcal U\to\mathcal F$ is an \emph{effective
+  epimorphism} if the augmentation induces an isomorphism
+  \[
+    |\check C(p)_\bullet|
+    =\operatorname*{colim}_{[n]\in\Delta^{\mathrm{op}}}\check C(p)_n
+    \iso\mathcal F .
+  \]
+\end{definition}
+
+The colimit on the left is called the geometric realization.
+To compute a colimit of stacks we first take the pointwise colimit
+of prestacks and then sheafify. Sheafification is left adjoint to
+the inclusion of stacks in prestacks and preserves finite limits
+\href{https://animarium.org/tag/028B/}{[Topos, Theorem~6.2]}.
+
+\begin{lemma}[Local lifting criterion]
+  \label[lemma]{lem:Effective_Epimorphism_Local_Lifting}
+  A map $p\colon\mathcal U\to\mathcal F$ is an effective
+  epimorphism if and only if every $x\in\mathcal F(T)$ admits
+  lifts to $\mathcal U$ on an open cover of $T$, for every derived
+  manifold $T$. Effective epimorphisms are stable under pullback.
+\end{lemma}
+
+The reason is that realizing the \v{C}ech nerve on each $T$ picks
+out the components of $\mathcal F(T)$ met by $\mathcal U(T)$.
+Sheafification then allows membership in this image to be checked
+locally. We prove the lemma in \Cref{sec:Local_Lifts_And_Sheaf_Gluing}.
+
+In particular, a small family of open inclusions
+$h_{U_i}\to\mathcal F$ is an open atlas precisely when
+$\coprod_i h_{U_i}\to\mathcal F$ is an effective epimorphism.
+Indeed, a map into a coproduct of stacks locally lands in a single
+summand, since the coproduct is sheafified. Thus a local lift to
+the coproduct gives, after possibly shrinking the open set, a
+description of our family in a single chart.
+
+\begin{example}[The doubled line as a pushout of stacks]
+  Let us recover the doubled line of \Cref{ex:Line_Two_Origins}
+  by gluing the two charts directly in stacks. Write
+  \[
+    \mathcal F=h_{U_1}\sqcup_{h_V}h_{U_2}
+  \]
+  for the pushout in stacks. If we first take the pushout in
+  prestacks, every component of its value on $T$ contains a
+  family from one of the two lines. In particular its image in
+  $h_X(\R)$ misses the lift of $g(t)=t(t-1)$ that visits both
+  origins. The restrictions of this lift to $T_1$ and $T_2$,
+  however, already occur in the pointwise pushout and agree on
+  their overlap. Sheafification therefore supplies the missing
+  family.
+
+  More generally, every family in $\mathcal F$ locally lifts to
+  one of the two lines. Indeed the pointwise map from the
+  coproduct of the lines to the presheaf pushout is surjective
+  on components, so its \v{C}ech nerve realizes to the pushout.
+  Sheafification preserves both \v{C}ech nerves and their
+  realizations, giving an effective epimorphism
+  $h_{U_1}\sqcup h_{U_2}\to\mathcal F$.
+
+  The two maps from $h_V$ are monomorphisms. In a topos their
+  pushout square is also a pullback and the maps into the pushout
+  are again monomorphisms
+  \href{https://animarium.org/tag/021Y/}{[Topos, Proposition~3.11]}.
+  Thus
+  \[
+    h_{U_1}\times_{\mathcal F}h_{U_2}\cong h_V,\qquad
+    h_{U_i}\times_{\mathcal F}h_{U_i}\cong h_{U_i}.
+  \]
+  To pull the first chart back along a family over $T$, choose
+  local lifts on a cover $\{T_a\}$. By these formulas, on an
+  open with a lift to $U_1$ the pullback is all of $T_a$, and
+  on one with a lift to $U_2$ it is the open where that lift has
+  nonzero coordinate. Since both descriptions compute the same
+  pullback on intersections, they glue to an open in $T$
+  representing the pullback by descent. Interchanging the indices
+  gives the other open.
+
+  Thus the two lines form an open atlas of $\mathcal F$, with
+  overlap the punctured line. Gluing this atlas as in
+  \Cref{sec:Gluing_An_Open_Atlas} recovers $X$, so $\mathcal F\cong h_X$.
+  Although the global functions on $X$ cannot distinguish the two
+  origins, its functor of points even remembers which origin the
+  family of \Cref{ex:Line_Two_Origins} visits at each zero of $t(t-1)$.
+\end{example}
+
+In this example we used both properties of an open atlas. Local
+lifts allowed us to describe every family by maps to the two
+lines, and openness allowed us to glue the lines along a common
+open subset. The next example shows what can happen when we only
+have local lifts.
 
 \begin{example}[A cover that is not an open atlas]
   \label[example]{ex:Classifying_Stack_Finite_Group}
@@ -815,25 +780,15 @@ example illustrates.
   by evaluation in the discrete ring $\R$, whereas $BG(*)$ has
   a point with automorphism group $G$.
 
-  The nerve of $*\to BG$ has terms $h_{G^n}$. Its realization
+  The \v{C}ech nerve of $*\to BG$ has terms $h_{G^n}$. Its realization
   identifies $BG$ with the quotient $[*/G]$. For the general
   action groupoid and classification of torsors see
   \href{https://animarium.org/tag/0295/}{[Topos, Definition~6.29]} and
   \href{https://animarium.org/tag/029E/}{[Topos, Theorem~6.38]}.
 \end{example}
 
-The distinction between constructing a chart and checking that the
-charts cover will matter when we apply the open atlas criterion in
-\Cref{chap:Elliptic_Equations_Kuranishi_Models}. Over an ordinary
-parameter manifold, identifying a chart around a real solution $t$
-with an open substack $\Sol(\mathcal E)_t$ requires us to compare
-families over \emph{every} derived manifold $T$. To check coverage
-it suffices by \Cref{cor:Open_Atlas_Real_Points} to work with real
-solutions. We can then apply \Cref{thm:Open_Local_Representability}
-to obtain the representing scheme. For a stack of parameters we
-will apply the same argument after pulling back to manifolds.
-
 \section{Representability over a parameter stack}
+\label[section]{sec:Representability_Parameter_Stack}
 
 The automorphisms of a torsor prevent $BG$ from being represented
 by a derived scheme. If we include the torsor in the parameter,
@@ -1210,7 +1165,7 @@ over the nonnegative degrees whenever $\mathcal F$ is a stack.
 We first explain how the entire diagram, including its higher
 compatibilities, is determined by the cover, and prove the local
 lifting criterion of \Cref{lem:Effective_Epimorphism_Local_Lifting}.
-We then apply the same construction to an atlas. The last three
+We then apply the same construction to an atlas. The remaining
 subsections supply the details about groupoid objects, structure
 sheaves and gluing used in
 \Cref{prop:Scheme_Functor_Of_Points,thm:Open_Local_Representability}.
@@ -1596,6 +1551,37 @@ such data.
 \subsection{From the overlap diagram to a derived scheme}
 \label[subsection]{sec:Gluing_Scheme_Diagram}
 
+To carry out the gluing, we need a geometric result about diagrams
+of charts $U_i$, overlaps $U_{ij}$, triple overlaps $U_{ijk}$ and
+so on. Thinking of a point of $U_{ij}$ as an arrow from chart $i$
+to chart $j$, we can regard a point of $U_{ijk}$ as two composable
+arrows. Forgetting the middle index gives their composite. The
+notion of a \emph{groupoid object} expresses these composition and
+invertibility conditions by pullback diagrams, which we studied
+in \Cref{sec:Groupoid_Objects_Atlas}.
+
+\begin{lemma}[Gluing derived schemes]
+  \label[lemma]{lem:Gluing_Derived_Schemes}
+  Let $C_\bullet$ be a groupoid object in derived schemes with
+  decompositions
+  \[
+    C_n=\coprod_{(i_0,\ldots,i_n)\in I^{n+1}}U_{i_0\cdots i_n}
+  \]
+  indexed by a set $I$, compatible with omitting and repeating
+  indices. Suppose that on each summand every simplicial structure
+  map is an open embedding into the corresponding summand.
+  Then there is a derived scheme $X$ with open cover
+  $\{U_i\to X\}_{i\in I}$ whose \v{C}ech nerve is $C_\bullet$.
+  Moreover $h_X\cong|h_{C_\bullet}|$ in stacks.
+\end{lemma}
+
+The open embedding condition concerns each individual overlap.
+For instance, several opens $U_{ij}$ may meet inside $U_i$, so
+the entire projection $C_1\to C_0$ need not be injective.
+We sketch the proof following
+\cite[Propositions~2.1.18(2), 2.1.31(5) and~2.1.35(2)]
+{Steffens_Representability_Elliptic_Moduli}.
+
 For the doubled line we first identified corresponding nonzero
 points of the two lines and then identified the smooth functions
 on the common open subset. We will follow the same procedure
@@ -1702,6 +1688,68 @@ For the doubled line the last realization is the pushout
 $h_{U_1}\sqcup_{h_V}h_{U_2}$ in stacks by the two-open formula.
 In particular its value on the parameter line contains the
 family visiting both origins in \Cref{ex:Line_Two_Origins}.
+
+\subsection{Proof of open local representability}
+\label[subsection]{sec:Atlas_Proof}
+
+We can now carry out the gluing argument for an arbitrary atlas.
+The point to check is that the entire \v{C}ech nerve of the atlas
+comes from a diagram of derived schemes to which we can apply
+\Cref{lem:Gluing_Derived_Schemes}.
+
+\begin{proof}[Proof of \Cref{thm:Open_Local_Representability}]
+  If $\mathcal F=h_X$, choose an affine open cover of $X$.
+  Any family $T\to X$ pulls it back to an open cover of $T$, so
+  these affine opens form an atlas.
+
+  Conversely, given an open atlas, refine each chart by an affine
+  open cover. Indeed the inverse image of a smaller chart in $T$
+  is open in $T_i(x)$, and these smaller opens cover $T_i(x)$.
+  We may thus take the charts $p_i\colon h_{U_i}\to\mathcal F$
+  to be affine. Put $p\colon\coprod_i h_{U_i}\to\mathcal F$.
+
+  \emph{The overlaps.}
+  Taking the pullbacks of two and three charts gives
+  \[
+    \begin{aligned}
+      h_{U_{ij}} &\cong h_{U_i}\times_{\mathcal F}h_{U_j},\\
+      h_{U_{ijk}} &\cong h_{U_{ij}}\times_{h_{U_j}}h_{U_{jk}}
+        \cong h_{U_i}\times_{\mathcal F}h_{U_j}
+                      \times_{\mathcal F}h_{U_k}.
+    \end{aligned}
+  \]
+  In chart $i$ the triple overlap is the intersection of the two
+  open subsets $U_{ij}$ and $U_{ik}$. Omitting $j$ gives the map
+  $U_{ijk}\to U_{ik}$ corresponding to composition in
+  \Cref{fig:Three_Chart_Overlap}.
+
+  \emph{The coherent diagram.}
+  In every degree the same calculation identifies
+  $\check C(p)_n$ with $h_{C_n}$, where
+  \[
+    C_n=\coprod_{i_0,\ldots,i_n}U_{i_0\cdots i_n},\qquad
+    U_{i_0\cdots i_n}=\bigcap_{k=1}^n U_{i_0i_k}\subseteq U_{i_0}.
+  \]
+  Here pullbacks distribute over coproducts in stacks, and the
+  functor of points takes disjoint unions to coproducts of stacks
+  \cite[Proposition~2.1.35(3)]{Steffens_Representability_Elliptic_Moduli}.
+  By full faithfulness of the functor of points, the entire
+  simplicial diagram lifts to derived schemes, including the maps
+  recording the chart indices. This is where we obtain all the
+  higher compatibilities. They are already present in the
+  \v{C}ech nerve of $p$.
+
+  \emph{Gluing.}
+  The pullback identities making the nerve a groupoid object
+  carry over to $C_\bullet$ by full faithfulness. On each summand,
+  omitting an index is an open embedding and repeating an index
+  gives an isomorphism since the charts are monomorphisms.
+  Now \Cref{lem:Gluing_Derived_Schemes} gives a derived scheme
+  $X$. Since $p$ is an effective epimorphism, we obtain
+  \[
+    h_X\cong|h_{C_\bullet}|\cong|\check C(p)_\bullet|\cong\mathcal F .
+  \]
+\end{proof}
 
 \section{Exercises}
 

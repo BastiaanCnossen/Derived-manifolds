@@ -30,11 +30,23 @@ know how to multiply tangent vectors to $Z$ by $i$. This allows
 us to work with an almost complex target throughout. The output
 of the equation is a form along the unknown map $u$, so the
 vector space in which the equation takes its values varies
-with $u$. We will see how to write the equation locally in a
-fixed vector bundle and then allow the complex structure of the
-domain to vary. In this way we can study how deformations of
-the domain can remove obstructions to deforming a map and how
-reparametrizations enter the expected dimension.
+with $u$. By writing the equation locally in a fixed vector
+bundle we will prove that, for fixed $\Sigma$, the stack of
+pseudo-holomorphic maps is represented by a quasi-smooth derived
+$\Cinfty$-scheme. Its tangent complex at $u$ is given by the
+linearization of the Cauchy--Riemann equation
+(\Cref{thm:Fixed_Domain_Tangent_Complex_Fourteen}).
+
+The fixed-domain argument occupies
+\Crefrange{sec:Cauchy_Riemann_Equation_Fourteen}{sec:Pseudo_Holomorphic_Deformation_Theory_Fourteen},
+and we work out the case of constant maps in \Cref{sec:Chart_Constant_Maps}.
+When we let the domain vary in
+\Cref{sec:Pseudo_Holomorphic_Families_Representability_Fourteen,sec:Pseudoholomorphic_Summary_Supplements_Fourteen},
+we will see how its deformations can remove obstructions to
+deforming the map and how reparametrizations enter the expected
+dimension. We conclude in \Cref{sec:Pseudoholomorphic_Boundary_Fourteen}
+with an example of a family of spheres that explains why counting
+curves requires a compactification.
 
 \section{The Cauchy--Riemann equation}
 \label[section]{sec:Cauchy_Riemann_Equation_Fourteen}
@@ -262,6 +274,35 @@ from $(u,\bar\partial_Ju)$ to $(v,0)$. Projecting to $\mathcal B$
 gives a path from $u$ to $v$. Over an ordinary manifold the
 conditions reduce to $u=v$ and $\bar\partial_Ju=0$ on each
 fiber.
+
+We can now state the result for a fixed domain. We write $D_u$
+for the linearization of $\bar\partial_J$ at a solution $u$.
+Just as for a section of a finite-dimensional vector bundle,
+this means differentiating in the fiber direction at a zero.
+
+\begin{theorem}[Fixed-domain representability and tangent complex]
+  \label[theorem]{thm:Fixed_Domain_Tangent_Complex_Fourteen}
+  The stack $\mathcal M_{(\Sigma,j)}(Z,J)$ is represented by a
+  quasi-smooth derived $\Cinfty$-scheme locally of finite
+  presentation. At a pseudo-holomorphic map $u$ its tangent
+  complex is
+  \begin{equation}\label{eq:Fixed_Domain_Tangent_Complex_Fourteen}
+    \mathbb T_u\mathcal M_{(\Sigma,j)}(Z,J)
+    \simeq
+    \bigl[\Gamma(\Sigma;u^*TZ)\xrightarrow{D_u}
+      \Omega^{0,1}(\Sigma,u^*TZ)\bigr]
+  \end{equation}
+  in homological degrees $0,-1$.
+\end{theorem}
+
+The two terms have a simple interpretation. A section of $u^*TZ$
+tells us how to move each point of the map, and $D_u$ measures
+the resulting first-order error in the Cauchy--Riemann equation.
+We will prove the theorem in
+\Cref{sec:Pseudo_Holomorphic_Deformation_Theory_Fourteen} once
+we have written the equation in fixed vector bundles and checked
+ellipticity. Taking the theorem for granted, readers interested in
+constant maps can go directly to \Cref{sec:Chart_Constant_Maps}.
 
 For a finite-dimensional bundle we could have left the repeated
 variable in the equations. Here that would prevent us from
@@ -561,27 +602,12 @@ corresponding calculation on the nonlinear equation itself.
 \section{The derived space of maps from a fixed surface}
 \label[section]{sec:Pseudo_Holomorphic_Deformation_Theory_Fourteen}
 
-With the domain fixed we can apply the vector-bundle theorem
-directly to the equation in exponential coordinates. Its
-linearization $D_u$ will allow us to describe the tangent complex
-without reference to the choice of chart.
+We have written the equation near $u$ as an equation on sections
+of fixed vector bundles, and we know that its linearization is
+elliptic. These are precisely the hypotheses needed to apply the
+local theorem for vector bundles.
 
-\begin{theorem}[Fixed-domain representability and tangent complex]
-  \label[theorem]{thm:Fixed_Domain_Tangent_Complex_Fourteen}
-  The stack $\mathcal M_{(\Sigma,j)}(Z,J)$ is represented by a
-  quasi-smooth derived $\Cinfty$-scheme locally of finite
-  presentation. At a pseudo-holomorphic map $u$ its tangent
-  complex is
-  \begin{equation}\label{eq:Fixed_Domain_Tangent_Complex_Fourteen}
-    \mathbb T_u\mathcal M_{(\Sigma,j)}(Z,J)
-    \simeq
-    \bigl[\Gamma(\Sigma;u^*TZ)\xrightarrow{D_u}
-      \Omega^{0,1}(\Sigma,u^*TZ)\bigr]
-  \end{equation}
-  in homological degrees $0,-1$.
-\end{theorem}
-
-\begin{proof}
+\begin{proof}[Proof of \Cref{thm:Fixed_Domain_Tangent_Complex_Fourteen}]
   At each real solution $u$, use
   \Cref{prop:Cauchy_Riemann_Local_Trivialization_Fourteen} to
   write an open neighborhood as the derived zero locus of $\widetilde P$.
@@ -988,10 +1014,29 @@ over its classifying stack.
 \section{Deformations and automorphisms of the domain}
 \label[section]{sec:Pseudoholomorphic_Summary_Supplements_Fourteen}
 
-To compute the expected dimension when the domain varies, we have
-to take into account both its deformations and its infinitesimal
-automorphisms. Write $\mathcal M=\mathcal M(Z,J)$ and
-$S=\operatorname{Surf}_{\mathbb C}$.
+Let $E=\mathbb C/(\Z+i\Z)$ be the square torus and compare the
+identity map $E\to E$ with a constant map to the same target.
+In the translation-invariant frame of $TE$ both linearizations
+are the scalar Dolbeault operator. Thus with the domain fixed
+each map has a complex line of deformations and a complex line
+of obstructions (\Cref{ex:Square_Torus_Fourier}).
+
+Now allow the domain to vary, keeping the target fixed. A
+constant map remains holomorphic for every complex structure on
+the domain. Moreover, on the square torus every translation is a
+holomorphic automorphism preserving the constant map. A degree-one
+holomorphic map to $E$, on the other hand, identifies
+its domain biholomorphically with $E$. Even the apparent freedom
+to translate the image of the identity map disappears, since
+we can undo the translation by reparametrizing the domain.
+
+To see how the same fixed-domain calculation can give such
+different answers, consider the map which forgets $u$ and
+remembers its domain,
+\[
+  \mathcal M=\mathcal M(Z,J)\longrightarrow
+  S=\operatorname{Surf}_{\mathbb C}.
+\]
 By \Cref{thm:Fixed_Domain_Tangent_Complex_Fourteen}, computing
 in the fiber over $(\Sigma,j)$ gives
 \begin{equation}\label{eq:Relative_Tangent_Complex_Final_Fourteen}
@@ -1011,31 +1056,39 @@ Dualizing transitivity at the given point gives a fiber sequence
   \mathbb T_u\mathcal M\longrightarrow
   \mathbb T_{(\Sigma,j)}S .
 \end{equation}
-We can compute the last term by applying transitivity once more,
-this time to an atlas $B\to S$. Choose a lift $b$ of the given
-surface, and write $s,t\colon B\times_S B\to B$ for source and
-target. We have a fiber sequence
-\[
-  T_b(B/S)\longrightarrow T_bB\longrightarrow
-  \mathbb T_{(\Sigma,j)}S .
-\]
-The fiber of the atlas over our surface identifies with the
-source fiber through the identity arrow $1_b$. Its map to $B$
-is the target map. Hence the tangent complex of $S$ at our
-surface is
-\[
-  \bigl[\ker(d_{1_b}s)\xrightarrow{d_{1_b}t}T_bB\bigr]
-  \qquad\text{in degrees }1,0.
-\]
-This is dual to the atlas description of the cotangent complex
-of a differentiable stack in
-\cite[Proposition~3.5.30]{Pascarella_Cotangent_Complex_Derived_Differential_Geometry}.
-The differential takes an infinitesimal arrow with fixed source
-to the motion of its target. Its kernel thus consists of
-infinitesimal automorphisms, and its cokernel describes
-first-order deformations up to isomorphism.
+The last term depends only on the surface. Its homology in
+degree one consists of infinitesimal automorphisms, and in
+degree zero it describes first-order deformations of the complex
+structure up to reparametrization. We recall how to read these
+two groups off from an atlas before computing the maps in the
+sequence.
 
-For a Riemann surface these are the holomorphic vector fields and
+\begin{remark}[The tangent complex of the stack of domains]
+  Apply transitivity to an atlas $B\to S$. Choose a lift $b$ of the given
+  surface, and write $s,t\colon B\times_S B\to B$ for source and
+  target. We have a fiber sequence
+  \[
+    T_b(B/S)\longrightarrow T_bB\longrightarrow
+    \mathbb T_{(\Sigma,j)}S .
+  \]
+  The fiber of the atlas over our surface identifies with the
+  source fiber through the identity arrow $1_b$. Its map to $B$
+  is the target map. Hence the tangent complex of $S$ at our
+  surface is
+  \[
+    \bigl[\ker(d_{1_b}s)\xrightarrow{d_{1_b}t}T_bB\bigr]
+    \qquad\text{in degrees }1,0.
+  \]
+  This is dual to the atlas description of the cotangent complex
+  of a differentiable stack in
+  \cite[Proposition~3.5.30]{Pascarella_Cotangent_Complex_Derived_Differential_Geometry}.
+  The differential takes an infinitesimal arrow with fixed source
+  to the motion of its target. Its kernel thus consists of
+  infinitesimal automorphisms, and its cokernel describes
+  first-order deformations up to isomorphism.
+\end{remark}
+
+For a Riemann surface the two groups are the holomorphic vector fields and
 the first-order changes of complex structure up to
 reparametrization. The calculation of the automorphism Lie algebra
 and the tangent space to Teichm\"uller space in
@@ -1103,13 +1156,11 @@ surface.
 
 \begin{example}[Two maps from a torus to itself]
   \label[example]{ex:Two_Torus_Maps}
-  Let $E=\mathbb C/(\Z+i\Z)$ with its usual complex structure
-  $j$, and consider a constant map $E\to E$ and the identity
-  map. The target has a translation-invariant complex frame.
-  In this frame both fixed-domain deformation operators are the
-  scalar Dolbeault operator of \Cref{ex:Square_Torus_Fourier}, so
-  in both cases the kernel and cokernel have complex dimension
-  one.
+  Let us return to the two maps from the square torus $E$ to
+  itself. We write $j$ for its complex structure. Since the two
+  fixed-domain operators agree, all the difference between the
+  two calculations must come from the arrows $du$ and $\delta$
+  in \eqref{eq:Absolute_Map_Long_Exact}.
 
   For the constant map both connecting maps vanish because
   $du=0$. Hence $T_1$ consists of the infinitesimal translations
@@ -1149,10 +1200,8 @@ surface.
       \bottomrule
     \end{array}
   \]
-  Geometrically, a degree-one holomorphic map from a torus to the
-  fixed target $E$ identifies its domain with $E$. Up to a change
-  of parametrization there is no freedom left, even to vary the
-  complex structure of the domain.
+  In particular we recover infinitesimally the rigidity of the
+  identity map up to reparametrization.
 \end{example}
 
 Although the two connecting maps can change each of the three
@@ -1444,6 +1493,7 @@ moduli problem on smooth domains.
   by base change.
 \end{exercise}
 
+\Needspace{20\baselineskip}
 \section*{The obstruction space and the obstruction map}
 
 We began these notes with a line tangent to a parabola

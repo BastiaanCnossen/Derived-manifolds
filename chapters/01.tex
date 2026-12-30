@@ -663,12 +663,11 @@ linearization at every solution, we would still have to distinguish
 $c^2=0$ from $c^3=0$, as we saw in
 \Cref{ex:Square_And_Cube_Infinitesimal_Tests}.
 
-Even if we were content to make one choice of reduction, the
-implicit function theorem only gives us such a reduction in a
-neighborhood of a chosen solution. To describe the whole space of
-solutions we may have to use many such neighborhoods. Wherever
-two of them overlap we will need to compare the corresponding
-derived zero loci.
+There is a second reason to compare different presentations.
+Even if we made our choices once and for all near one solution,
+the implicit function theorem would still give us only a local
+description. As soon as we need a second chart, we have to say
+how the two descriptions agree on their overlap.
 
 Recall how we deal with this situation for an ordinary manifold.
 If a point has coordinates in two charts, we can pass from one
@@ -714,15 +713,20 @@ solution. The self-intersection of the origin in
 further still and allow derived parameter spaces, over which
 there can be more than one way to witness that an equation holds.
 
-The \emph{solution stack} $\mathcal S$ assigns to each derived
-parameter space $T$ the families of solutions over $T$, including
-the data witnessing that the equation holds. As this description
-is independent of any choices made in the reduction, we can
-compare each chart directly with $\mathcal S$. For each derived
-zero locus $X_i$ obtained by finite-dimensional reduction, we
-want to show that maps $T\to X_i$ describe precisely the families
-in some open part of $\mathcal S$, compatibly with changes of
-parameter space.
+Consider now the two reductions with which we began this section.
+For a family of constant functions, taking the mean on $N$ and
+evaluating at $p$ give exactly the same family of numbers $c$.
+Thus we can compare the two descriptions by going back to the
+functions they describe.
+
+We will use this idea even when the two charts have different
+numbers of variables. We call the assignment to each derived
+parameter space $T$ of the families of solutions over $T$ the
+\emph{solution stack} $\mathcal S$. It includes the data witnessing
+that the equation holds. For each derived zero locus $X_i$ obtained
+by finite-dimensional reduction, we want to show that maps
+$T\to X_i$ describe precisely the families in some open part
+of $\mathcal S$, compatibly with changes of parameter space.
 
 Once we have done this, the overlap of two charts is simply
 \[
@@ -738,18 +742,19 @@ these compatibilities. For this approach see the survey
 \cite[Sections~1--2]{Pardon_Representability_Elliptic_Fredholm},
 where Pardon also sketches the nonlinear argument in Section~5.
 
-The main theorem of the seminar, due to Steffens
-(\Cref{thm:Relative_Elliptic_Representability}), says that the
-solution stack can indeed be covered by such charts, even
-when both the equation and the manifold on which it is defined
-vary with a parameter in a smooth stack $S$. More precisely,
-for a family of elliptic problems on a proper family
-of manifolds over $S$, the morphism $\mathcal S\to S$ is
-representable by quasi-smooth derived $\Cinfty$-schemes locally
-of finite presentation
+The main theorem of the seminar, due to Steffens, says that for
+an elliptic problem on a closed manifold we can indeed cover
+the solution stack by such charts. Thus near each solution a
+single finite-dimensional system of equations describes all the
+families we have been considering, including the infinitesimal
+ones.
+
+We can even allow the equation and its domain to vary. Over a
+manifold of parameters $S$ the variables of a local model then
+range over a finite-dimensional manifold submersive over $S$.
+We give the precise statement, allowing also a smooth stack of
+parameters, in \Cref{thm:Relative_Elliptic_Representability}
 \cite[Theorem~3.4.3]{Steffens_Representability_Elliptic_Moduli}.
-Over a manifold $S$ this gives local models by finitely many
-equations on finite-dimensional manifolds submersive over $S$.
 
 To prove this theorem we will first have to construct the category
 in which we can form the desired intersections. We begin with the

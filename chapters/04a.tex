@@ -75,7 +75,7 @@ preserving the point and transverse pullbacks. In order to extend
 $F$ to a functor preserving finite limits we have no choice about
 the value to assign to the double point. We must take the
 intersection in $C$ of the images under $F$ of the horizontal
-axis and the parabola. The theorem asserts that we can do this
+axis and the parabola. The theorem says that we can do this
 consistently for \emph{all} intersections, however many ways
 there may be to present the same object as an intersection.
 Moreover, every natural transformation between two such functors
@@ -209,13 +209,19 @@ inclusion of Euclidean spaces and $j=i_0q$, so that
     \Hom_C(c,\widehat R(A))
     \cong \Hom_{\Cinfty\text{-}\mathrm{Ring}}(A,B_c).
   \end{equation}
-  Since the right side depends only on $A$, Yoneda identifies
-  the objects obtained from any two presentations of $A$.
-  Moreover, the right side is contravariant in $A$ and covariant
-  in $R$, so the representing objects form a functor $\widehat R$
-  depending functorially on $R$. This functor preserves finite
-  limits since mapping a colimit of rings into $B_c$ gives a
-  limit of sets for every $c$.
+  For example, when $A=\Cinfty(\R)/(x^2)$, the right side is
+  the set of square-zero elements of $B_c$. Thus we recover
+  precisely the description of maps from $c$ to $D_L$ with
+  $L=R(\R)$.
+
+  In general the right side depends only on $A$, so Yoneda
+  identifies the objects obtained from any two presentations.
+  A homomorphism $A\to A'$ acts by precomposition, giving
+  $\widehat R(A')\to\widehat R(A)$, and a map of ring objects
+  acts by postcomposition on $B_c$. This makes the extension
+  functorial in both arguments. It preserves finite limits in
+  the variable $A$ viewed in the opposite category, since mapping
+  a colimit of rings into $B_c$ gives a limit of sets for every $c$.
 
   On free rings we recover $R$ by taking no equations. Conversely, if
   $G$ preserves finite limits and $R=Gj$, applying $G$ to the left

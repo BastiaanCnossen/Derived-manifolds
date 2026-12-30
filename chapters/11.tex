@@ -9,35 +9,28 @@ an isomorphism between the derived spaces of solutions of
 \[
   c^2=0 \qquad\text{and}\qquad \Delta u+u^2=0.
 \]
-By \Cref{prop:Solutions_Truncated_Polynomials} we already know
-that this inclusion gives a bijection on families of solutions
-over every truncated polynomial ring
-$\R[\varepsilon]/(\varepsilon^{r+1})$. It remains to compare
-the two spaces of families over an arbitrary derived manifold.
-
-At first sight this seems to require a rather substantial extension
-of the methods of elliptic analysis. The usual implicit function
-theorem for smooth families of solutions concerns ordinary
-parameters, whereas we would like to draw a conclusion about
-families parametrized by derived manifolds.
+For this we have to compare families of solutions over an arbitrary
+derived manifold. The usual implicit function theorem, however,
+concerns families of solutions over ordinary parameters.
 
 The idea is to apply the implicit function theorem to a slightly
-different equation. Since the image of the Laplacian consists
-precisely of the functions of mean zero, we can supply the missing
-direction in the image of the linearization at the origin by
-allowing an unknown constant $a$ in our equation
+different equation. The image of the Laplacian consists precisely
+of the functions of mean zero, so we can supply the missing direction
+by allowing an unknown constant $a$ in our equation
 \[
   \Delta u+u^2+a=0.
 \]
-We already know a whole curve of solutions of this equation, given
-by the constant functions
+The derivative $(v,b)\mapsto\Delta v+b$ at the origin is now
+surjective. Its kernel is the tangent line to the curve of solutions
 \[
-  (u,a)=(c,-c^2).
+  (u,a)=(c,-c^2)
 \]
-Moreover, the derivative $(v,b)\mapsto\Delta v+b$ of the augmented
-operator at the origin is surjective, and its kernel is precisely
-the tangent line to this curve. This suggests that the curve
-accounts for all nearby solutions of the augmented equation.
+given by the constant functions, which suggests that this curve
+accounts for all nearby solutions. To return to the original equation
+we impose the additional condition $a=0$. As we see in
+\Cref{fig:Projection_Augmented_Parabola}, this amounts to intersecting
+a parabola with its tangent line, so the derived intersection is the
+double point.
 
 \begin{figure}[ht]
   \centering
@@ -64,37 +57,46 @@ accounts for all nearby solutions of the augmented equation.
   \label[figure]{fig:Projection_Augmented_Parabola}
 \end{figure}
 
-Suppose for a moment that we could establish this assertion even
-for families over derived parameters. To recover the solutions of
-our original equation we would simply have to impose the additional
-condition $a=0$. In \Cref{fig:Projection_Augmented_Parabola} we
-recognize the tangency from \Cref{fig:Two_Intersections}. In the
-coordinate $c$ on the curve, imposing this condition amounts to
-taking the derived zero locus of $c\mapsto -c^2$, which is precisely
-the double point.
-
-We will see how to deduce the assertion about derived families
-from an implicit function theorem for ordinary families in which
-we allow the right-hand side of the augmented equation to vary.
-Taking this analytic result for granted until
-\Cref{chap:Elliptic_Representability_Derived_Charts}, we can give
-the argument for any elliptic operator between sections of vector
-bundles. In \Cref{chap:Elliptic_Equations_Kuranishi_Models} we will
-reduce the general elliptic moduli problem to this case.
+The same strategy applies to any elliptic equation $\widetilde P(u)=0$
+between sections of vector bundles. Near a given solution we will
+present the derived solution stack as the derived zero locus of a
+smooth map $\kappa\colon Z\to V$ from a finite-dimensional manifold
+to a finite-dimensional vector space
+(\Cref{thm:Elliptic_Vector_Bundle_Charts}). The argument has four steps.
+\begin{enumerate}
+  \item \emph{Thicken the equation.} Allow an error term in a
+    finite-dimensional space $V$. For now we can choose any
+    such space and any linear map from it to the space of
+    right-hand sides.
+  \item \emph{Solve the thickened equation in ordinary families.}
+    Fredholm theory allows us to choose the error directions so
+    that the linearization becomes surjective. We then show that
+    for every smooth family of right-hand sides the nearby
+    solutions form a finite-dimensional manifold submersive over
+    the parameters.
+  \item \emph{Pass to derived families.} For submersive maps,
+    ordinary families already determine the derived fibers. The
+    derived solution stack of the thickened equation is therefore
+    represented by an ordinary manifold $Z$.
+  \item \emph{Set the error terms equal to zero.} The derived zero
+    locus of the projection $\kappa\colon Z\to V$ is the derived
+    solution stack of the original equation.
+\end{enumerate}
+For any choice of error terms we can recover the original
+equation by setting them equal to zero. We prove this formal
+identity in \Cref{sec:Recovering_Equation_From_Thickening}.
+The passage to derived families relies on two theorems of
+Steffens, discussed in
+\Cref{sec:Section_Stack_Charts_Twelve,sec:Smooth_Derived_Fibers_Submersions}.
+We leave the choice of error directions and the analysis of
+ordinary families to \Cref{chap:Elliptic_Representability_Derived_Charts}.
 
 \section{The local theorem for vector bundles}
 
-Two features of the example make it particularly easy to describe
-the augmented equation. We can add an error term to the left-hand
-side, and we can vary $u$ by adding a small smooth function.
-Both operations still make sense for an equation on sections of a
-vector bundle $F$ with values in sections of another vector bundle
-$E$. The equation itself may of course be nonlinear.
-
 Let $F,E$ be finite-rank vector bundles on a closed manifold $N$.
-Since the coordinates we use in reducing to this case may only be
-defined locally, we allow the operator to be defined on an open
-$W\subseteq J_N^k(F)$. For instance, a term $1/u$ in a scalar
+We consider a possibly nonlinear equation on sections of $F$ with
+values in sections of $E$. We allow the operator to be defined on
+an open $W\subseteq J_N^k(F)$. For instance, a term $1/u$ in a scalar
 equation requires $u(x)\ne0$ everywhere.
 
 Write $Q$ for the open substack of sections whose jets lie in $W$.
@@ -138,93 +140,41 @@ over $S$.
 
 This is the local statement we extract from the proof of
 \cite[Theorem~3.4.3]{Steffens_Representability_Elliptic_Moduli}.
-To spell out what the isomorphism asserts, let $T\to S$ be any
-derived manifold over $S$. A family of solutions in the indicated
-neighborhood parametrized by $T$ amounts to a map $z\colon T\to Z$
-over $S$ together with a path
+It describes families of solutions over every derived manifold
+$T\to S$. Such a family in the indicated neighborhood amounts to a
+map $z\colon T\to Z$ over $S$ together with a path
 \[
   \kappa\circ z\simeq 0\qquad\text{in }\Hom(T,V).
 \]
-The equivalence of these spaces of data is natural in $T$. In
-particular, the same finite-dimensional chart describes the
-ordinary solutions, their infinitesimal deformations and all the
-higher homotopies between families.
+Since this holds naturally in $T$, the same finite-dimensional chart
+describes the ordinary solutions, their infinitesimal deformations and
+all homotopies between families.
+
+In \Cref{chap:Elliptic_Equations_Kuranishi_Models} we will reduce
+the general elliptic moduli problem to this theorem.
 
 Notice that the hypothesis concerns the derivative in the section
-variable at a \emph{single} solution. We need no family of solutions
-through $(s_0,t)$. For instance, $u^2=s$ has a solution at
-$(s,u)=(0,0)$ and no real solutions at all for $s<0$.
+variable at a \emph{single} solution. There may be no solutions at
+all over some nearby parameters. For instance, $u^2=s$ has a solution
+at $(s,u)=(0,0)$ and no real solutions for $s<0$. On a first reading
+one can take $S$ to be a point throughout the chapter.
 
 \section{Recovering the equation from a thickening}
+\label[section]{sec:Recovering_Equation_From_Thickening}
 
-Before dealing with the analysis, let us see how much of the
-construction we can carry out for an arbitrary equation. We begin
-with the finite-dimensional equation that we hope to obtain at the
-end of our calculation for $\Delta u+u^2=0$.
-
-\begin{example}[The parabola]
-  \label[example]{ex:Augmented_Parabola}
-  If we allow a constant error in $x^2=0$, we obtain the equation
-  $\overline f(x,a)=x^2+a=0$. Since the derivative in $a$ is
-  the identity, the derived zero locus of $\overline f$ is the
-  ordinary parabola $Z=\{a=-x^2\}$ of \Cref{ex:Parabola_Derived_Fibers},
-  with $s=-a$. To recover the original equation we set $a=0$, which
-  in the coordinate $x$ on $Z$ means taking the fiber over zero of
-  \[
-    \kappa\colon Z\longrightarrow\R,\qquad x\longmapsto -x^2.
-  \]
-  The derivative vanishes at the origin. As in
-  \Cref{ex:Double_Point_Smooth_Target}, taking this fiber in smooth
-  stacks gives a point, whereas taking it in derived stacks gives
-  the double point $\Spec(\R[x]/(x^2))$.
-\end{example}
-
-In this example we allowed every possible error in the original
-equation. For a differential operator the errors lie in
-$\Gamma(N;E)$, which can be infinite-dimensional. Fortunately we
-can often get by with very few error directions, as the following
-example illustrates.
-
-\begin{example}[Thickening one of two equations]
-  \label[example]{ex:Augmented_Cubic}
-  Recall from \Cref{fig:Eliminating_Parabola} the pair of equations
-  \[
-    y-z^2=0,\qquad yz=0.
-  \]
-  At the origin the image of the derivative is the first coordinate
-  line, so let us allow an error only in the second equation. The
-  augmented equations
-  \[
-    y-z^2=0,\qquad yz+a=0
-  \]
-  can be solved successively for $y$ and $a$, giving the smooth
-  curve $(y,z,a)=(z^2,z,-z^3)$. Indeed, the derivative in $(y,a)$
-  is invertible everywhere, so this curve already represents the
-  derived zero locus. Projection to $a$ gives the Kuranishi map
-  $z\mapsto -z^3$. Up to a change of sign in the target we have
-  recovered the very same cubic that we obtained by eliminating
-  the first equation in
-  \Cref{chap:Local_Derived_Geometry_Kuranishi_Charts}.
-\end{example}
-
-In both examples we chose the errors so that the augmented
-equations would cut out a smooth manifold. The fact that we
-can recover the original equation by setting the errors equal
-to zero is independent of this choice.
-
-For the moment let $S=*$ and choose a linear map $\iota\colon
-V\to\Gamma(N;E)$ from a finite-dimensional vector space $V$. In a
-basis of $V$ it is clear that the evaluation
+Choose a linear map $\iota\colon V\to\Gamma(N;E)$ from a
+finite-dimensional vector space $V$, whose elements we think of as
+the errors we allow in the equation. The evaluation
 $(a,x)\mapsto\iota(a)(x)$ is smooth, so by adjunction we may regard
 $\iota$ as a map $V\to\Sec_N(E)$. We define the \emph{augmented
 operator} by
 \[
-  \overline P\colon Q\times V\longrightarrow\Sec_N(E),
-  \qquad (u,a)\longmapsto\widetilde P(u)+\iota(a).
+  \overline P\colon S\times Q\times V\longrightarrow\Sec_N(E),
+  \qquad (s,u,a)\longmapsto\widetilde P_s(u)+\iota(a).
 \]
-We call the passage from $\widetilde P(u)=0$ to $\overline
-P(u,a)=0$ a \emph{thickening} of the equation. Projection to the
-new variables defines a map $\pi\colon\Sol(\overline P)\to V$.
+We call the passage from $\widetilde P_s(u)=0$ to
+$\overline P(s,u,a)=0$ a \emph{thickening} of the equation. Projection
+to the new variables defines a map $\pi\colon\Sol(\overline P)\to V$.
 
 \begin{proposition}[The augmentation identity]
   \label[proposition]{prop:Augmentation_Pullback_Identity}
@@ -245,91 +195,82 @@ new variables defines a map $\pi\colon\Sol(\overline P)\to V$.
     \begin{tikzcd}[column sep=large]
       \Sol(\widetilde P) \rar \dar \drar[pullback]
          & \Sol(\overline P) \rar \dar \drar[pullback] & * \dar["0"]\\
-      Q \rar["{(\mathrm{id},0)}"'] \dar \drar[pullback]
-         & Q\times V \rar["\overline P"'] \dar["\mathrm{pr}_V"] & B\\
+      S\times Q \rar["{(\mathrm{id},0)}"'] \dar \drar[pullback]
+         & S\times Q\times V \rar["\overline P"'] \dar["\mathrm{pr}_V"] & B\\
       \{0\} \rar & V .
     \end{tikzcd}
   \]
   The upper right square and the rectangle across the top are
   pullbacks by definition of the two solution stacks, since
-  $\overline P(u,0)=\widetilde P(u)$. It follows that the upper
+  $\overline P(s,u,0)=\widetilde P_s(u)$ and the zero section of
+  $S\times B$ is the pullback of $0\colon *\to B$ along projection. It follows that the upper
   left square is a pullback as well. Pasting it with the lower
   square, which is a pullback by construction, gives the desired
   square.
 \end{proof}
 
-We can also see the effect of this pasting on families. A map
-from a derived manifold $T$ to $\Sol(\overline P)\times_V\{0\}$
-gives a pair $(u,a)$ together with paths
+We can also see this on families. A map from a derived manifold $T$ to
+$\Sol(\overline P)\times_V\{0\}$ gives a triple $(s,u,a)$ together with
+paths
 \[
-  \widetilde P(u)+\iota(a)\simeq 0,\qquad a\simeq 0.
+  \widetilde P_s(u)+\iota(a)\simeq 0,\qquad a\simeq 0.
 \]
 Transporting the first path along the second gives the path from
-$\widetilde P(u)$ to zero required in the original problem.
-Conversely, we can take $a=0$ with the constant path at zero.
-These operations are inverse up to homotopy, since the space of
-pairs consisting of $a$ and a path from $a$ to zero is contractible.
+$\widetilde P_s(u)$ to zero required in the original problem.
+Conversely, we can take $a=0$ with the constant path at zero. These
+operations are inverse up to homotopy, since the space of pairs
+consisting of $a$ and a path from $a$ to zero is contractible.
 
-The calculation works on any open neighborhood $U\subseteq Q\times V$
-of $(t,0)$. Let $H$ be its inverse image under $u\mapsto(u,0)$
-and put $\mathcal Z_U=\Sol(\overline P|_U)$. We get
+The identity holds for every augmentation. It becomes useful once
+the augmented equation is easier to solve than the original one.
+
+\begin{example}[The parabola]
+  \label[example]{ex:Augmented_Parabola}
+  If we allow a constant error in $x^2=0$, we obtain the equation
+  $x^2+a=0$. Since the derivative in $a$ is the identity, its derived
+  zero locus is the ordinary parabola $Z=\{a=-x^2\}$. To recover the
+  original equation we set $a=0$, which in the coordinate $x$ on $Z$
+  means taking the fiber over zero of
+  \[
+    \kappa\colon Z\longrightarrow\R,\qquad x\longmapsto -x^2.
+  \]
+  Taking this fiber in derived stacks gives the double point
+  $\Spec(\R[x]/(x^2))$.
+\end{example}
+
+We will only be able to control the solutions of the augmented
+equation near the given solution $(s_0,t)$. Let $U$ be an open
+neighborhood of $(s_0,t,0)$ in $S\times Q\times V$ and write $H$ for
+its inverse image under $(s,u)\mapsto(s,u,0)$, an open neighborhood
+of $(s_0,t)$ in $S\times Q$. With $\mathcal Z_U=\Sol(\overline P|_U)$
+the same argument gives
 \begin{equation}\label{eq:Local_Augmentation_Identity}
   \Sol(\widetilde P|_H)\cong\mathcal Z_U\times_V^{\mathrm{der}}\{0\}.
 \end{equation}
-The left side is an open neighborhood of $t$ in $\Sol(\widetilde
-P)$ by pullback from $H\subseteq Q$. If $\mathcal Z_U$ is
-represented by a finite-dimensional manifold $Z_U$, we may read off
-the Kuranishi chart of \Cref{def:Kuranishi_Chart} directly from
-\eqref{eq:Local_Augmentation_Identity}. It is $(Z_U,Z_U\times
-V,\kappa)$ with $\kappa\colon Z_U\to V$ the projection to the
-auxiliary variables.
+The left side is an open neighborhood of $(s_0,t)$ in
+$\Sol(\widetilde P)$. If $\mathcal Z_U$ is represented by a
+finite-dimensional manifold $Z_U$, we can therefore read off a
+Kuranishi chart $(Z_U,Z_U\times V,\kappa)$ in the sense of
+\Cref{def:Kuranishi_Chart}, with $\kappa\colon Z_U\to V$ the
+projection to the auxiliary variables.
 
-\begin{example}[Choosing the error directions for a linear map]
-  \label[example]{ex:Linear_Augmentation}
-  Let $f\colon A\to B$ be a linear map of finite-dimensional
-  vector spaces. To make $(x,a)\mapsto f(x)+\iota(a)$ surjective,
-  it suffices to choose $\iota\colon V\to B$ whose composite
-  with $B\to\operatorname{coker}f$ is surjective. The augmented
-  zero locus is then the ordinary vector space
-  \[
-    Z=\{(x,a)\in A\oplus V:f(x)+\iota(a)=0\}.
-  \]
-  If we take $V=\operatorname{coker}f$ and choose a splitting
-  $\iota$ of the quotient map, projecting the equation to the
-  cokernel forces $a=0$. In this case $Z=\ker f\times\{0\}$ and
-  $\kappa\colon Z\to V$ vanishes identically. It is precisely by
-  taking the \emph{derived} zero locus of this zero map that we
-  recover the cokernel in the tangent complex $[\ker
-  f\xrightarrow{0}\operatorname{coker}f]$ at the origin.
-\end{example}
-
-For a nonlinear operator the same choice of representatives, now
-for the cokernel of the linearization at $t$, makes the derivative
-of the augmented operator surjective at $(t,0)$. In finite
-dimensions we could finish the construction just as in
-\Cref{prop:Minimal_Kuranishi_Chart}. For an equation on sections
-we have to explain how an implicit function theorem about smooth
-families can tell us that a manifold represents the \emph{derived}
-fiber $\mathcal Z_U$.
+It remains to represent the \emph{derived} stack $\mathcal Z_U$ by a
+manifold, using only what an implicit function theorem can tell us
+about ordinary families of solutions. We first do this for the
+section stacks on which the augmented operator is defined, and then
+for its zero fiber.
 
 \section{From smooth section spaces to section stacks}
 \label[section]{sec:Section_Stack_Charts_Twelve}
 
 So far we have described a family of sections of $E$ parametrized
-by an ordinary manifold $T$ as a smooth map
-\[
-  T\times N\longrightarrow E
-\]
-over $N$. To apply an implicit function theorem we would like to
-regard the same family as a smooth map
+by an ordinary manifold $T$ as a smooth map $T\times N\to E$ over $N$.
+To apply an implicit function theorem we would like to regard the
+same family as a smooth map
 \[
   T\longrightarrow\Gamma(N;E)
 \]
-into a space of sections. For this we need to specify what it
-means for a map into this infinite-dimensional vector space to be
-smooth. We will then have to explain how much of the derived
-section stack $\Sec_N(E)$ we can recover from these ordinary
-families.
+into an infinite-dimensional vector space.
 
 The topology we use on $\Gamma(N;E)$ is that of uniform convergence
 of sections together with all their derivatives. More precisely,
@@ -340,57 +281,26 @@ choose metrics and a connection on $E\to N$. The seminorms
 \]
 make $\Gamma(N;E)$ a Fr\'echet space, that is, a complete metrizable
 locally convex vector space. The topology is independent of these
-choices. In the next chapter we will approximate this space by
-Banach spaces in which we control only finitely many derivatives.
-
-We use the convenient calculus to talk about smooth maps between
-these spaces. A locally convex space is \emph{convenient} if every
-smooth curve in it admits a smooth antiderivative. Fr\'echet spaces,
-in particular Banach spaces, are convenient. Smoothness of a map
-can be tested by composing with smooth curves. On Fr\'echet spaces
-this agrees with the calculus using jointly continuous iterated
-directional derivatives
-\cite[Section~3.1]{Steffens_Representability_Elliptic_Moduli}.
-
-Following Steffens, we take convenient manifolds to be paracompact
-Hausdorff manifolds modeled on $c^\infty$-open subsets of convenient
-vector spaces with smooth transition maps. A subset is $c^\infty$-open
-if its inverse image under every smooth curve is open. For the
-Fr\'echet spaces we use, this is the usual topology. For a convenient
-manifold $B$ we write
+choices. A map between open subsets of Fr\'echet spaces is smooth if
+it takes smooth curves to smooth curves. For such an open subset $B$
+we write
 \[
   j_{\mathrm{Con}}(B)(T)=\Cinfty(T,B),\qquad T\in\mathrm{Mfd},
 \]
-for its smooth stack of families. The functor $j_{\mathrm{Con}}$
-is fully faithful
-\cite[Proposition~3.1.7]{Steffens_Representability_Elliptic_Moduli}.
-Indeed, a natural transformation determines a map of sets by
-evaluation at the point. Naturality with respect to the points
-of each $T$ forces the transformation to be composition with
-this map. Taking $T=\R$ shows that it sends smooth curves to
-smooth curves, so it is smooth.
-
-Moreover, $j_{\mathrm{Con}}$ preserves all limits that exist in
-convenient manifolds. For each $T$ this is just the fact that
-maps from $T$ into a limit form the limit of the mapping sets.
-In particular, when we express the space of smooth sections as
-a limit of Sobolev spaces in the next chapter, we can take this
-limit in smooth stacks.
+for its smooth stack of families. The functor $j_{\mathrm{Con}}$ is
+fully faithful, so we lose nothing by passing to families. The
+subscript refers to the larger category of convenient manifolds, which
+we describe in \Cref{sec:Submersion_Comparison_Details}.
 
 Recall from \Cref{sec:Smooth_Stacks_As_Derived_Stacks} that
 restriction to ordinary manifolds $j^*$ has a fully faithful left
-adjoint $j_!$. Thus our two problems about families of sections
-amount to showing that both arrows in
-\[
-  j_!j_{\mathrm{Con}}\Gamma(N;E)
-    \longrightarrow j_!j^*\Sec_N(E)
-    \longrightarrow \Sec_N(E)
-\]
-are isomorphisms. The first isomorphism follows from the
-exponential law, whereas the second is a substantial theorem of
-Steffens. Indeed, we saw in \Cref{ex:Double_Point_Smooth_Target}
-that the counit $j_!j^*\mathcal X\to\mathcal X$ can lose information
-even for the double point, where it picks out just the reduced point.
+adjoint $j_!$, which regards a smooth stack as a derived stack. For
+a general derived stack $\mathcal X$ the counit
+$j_!j^*\mathcal X\to\mathcal X$ need not be an isomorphism. For the
+double point it only picks out the reduced point
+(\Cref{ex:Double_Point_Smooth_Target}). It is a substantial theorem
+of Steffens that section stacks of vector bundles are determined by
+their ordinary families.
 
 \begin{proposition}[The two descriptions of a family of sections]
   \label[proposition]{prop:Section_Families_Comparison}
@@ -410,63 +320,53 @@ even for the double point, where it picks out just the reduced point.
   For an ordinary manifold $T$ the exponential law identifies
   a smooth map $T\to\Gamma(N;E)$ with a jointly smooth section
   on $T\times N$ by evaluation
-  \[
-    u\longmapsto\bigl((t,x)\longmapsto u(t)(x)\bigr).
-  \]
-  This identifies the smooth stacks
   \cite[Proposition~3.1.9]{Steffens_Representability_Elliptic_Moduli}.
-  After applying $j_!$ we can use the theorem of Steffens invoked
-  in \Cref{ex:Averaging_Section_Stack}, which says precisely that
-  the counit $j_!j^*\Sec_N(E)\to\Sec_N(E)$ is an isomorphism
+  This gives the first isomorphism. After applying $j_!$ the second
+  follows from the theorem that the counit
+  $j_!j^*\Sec_N(E)\to\Sec_N(E)$ is an isomorphism
   \cite[Lemma~3.2.11]{Steffens_Representability_Elliptic_Moduli}.
 \end{proof}
 
-We also need the comparison on open subsets. For instance, let
-$Q_{\mathrm{an}}\subseteq\Gamma(N;F)$ consist of sections with
-$k$-jet in $W$. This is open since $N$ is compact and jet
-prolongation is continuous. By
+The same holds on open subsets. The sections of $F$ with $k$-jet in
+$W$ form an open subset $Q_{\mathrm{an}}\subseteq\Gamma(N;F)$, since
+$N$ is compact and jet prolongation is continuous. By
 \cite[Propositions~3.1.11(1) and~3.1.12]{Steffens_Representability_Elliptic_Moduli},
-open substacks of $j_!j_{\mathrm{Con}}(B)$ correspond to open
-subsets of $B$. The subset corresponding to $Q$ is determined
-by its ordinary points, so
-\[
-  j_!j_{\mathrm{Con}}(Q_{\mathrm{an}})\cong Q.
-\]
+open substacks of $j_!j_{\mathrm{Con}}(B)$ correspond to open subsets
+of $B$, and hence $j_!j_{\mathrm{Con}}(Q_{\mathrm{an}})\cong Q$.
 Since $j_!$ preserves finite products by
-\Cref{prop:Smooth_Extension_Fully_Faithful}, this also identifies
-open subsets of $Q_{\mathrm{an}}\times V$ with open substacks of
-$Q\times V$. We use $Q$ and $U$ for the corresponding open sets
-of smooth sections as well.
+\Cref{prop:Smooth_Extension_Fully_Faithful}, open subsets of
+$S\times Q_{\mathrm{an}}\times V$ likewise correspond to open
+substacks of $S\times Q\times V$. We use $Q$ and $U$ for the
+corresponding open sets of smooth sections as well.
 
-Consider now the operator on smooth sections
+On smooth sections the augmented operator gives the map
+\begin{equation}\label{eq:Augmented_Operator_Smooth_Sections}
+  G\colon U\longrightarrow S\times\Gamma(N;E),\qquad
+  (s,u,a)\longmapsto\bigl(s,\widetilde P_s(u)+\iota(a)\bigr).
+\end{equation}
+This map is smooth since it takes jointly smooth families to
+jointly smooth families. Under the identifications above its
+extension to derived stacks is
 \[
-  G=\overline P|_U\colon U\longrightarrow\Gamma(N;E).
+  j_!j_{\mathrm{Con}}G \simeq
+  (\operatorname{pr}_S,\overline P)|_U
+  \colon U\longrightarrow S\times\Sec_N(E).
 \]
-On an ordinary family, taking jets in the $N$-direction and applying
-the smooth map on jets gives a jointly smooth family. Adding
-$\iota(a)$ preserves this property. Thus $G$ is smooth, by the
-exponential law and the curve criterion. Its extension
-$j_!j_{\mathrm{Con}}G$ agrees with the augmented operator on derived
-stacks, since the maps agree on ordinary families and their source
-lies in the essential image of $j_!$.
-
-We have now recovered the source and target of the augmented
-operator, and the map between them, from ordinary families.
-To recover its zero fiber by the same procedure we would need
-$j_!$ to preserve a particular pullback.
+Indeed, the two maps agree on ordinary families and their source
+lies in the essential image of $j_!$. To recover the solutions
+of the augmented equation we still have to take the pullback
+along the zero section $S\to S\times\Sec_N(E)$.
 
 \section{Smooth and derived fibers of submersions}
+\label[section]{sec:Smooth_Derived_Fibers_Submersions}
 
 Consider the two equations $x=0$ and $x^2=0$. Over every ordinary
 manifold $T$ each has precisely one solution, the zero function
 on $T$. Thus both zero fibers in smooth stacks are represented by
-a point. On the other hand, the derived zero fiber of the second
-equation is the double point of \Cref{ex:Double_Point_Smooth_Target}.
-
-We can detect the difference using ordinary manifolds if we allow
-the right-hand side to vary. In \Cref{fig:Varying_Right_Hand_Side}
-we have drawn the solutions of $x=b$ and $x^2=b$ as $b$ varies
-over the real line.
+a point, although the derived zero fiber of the second equation is
+the double point. We can detect the difference using ordinary
+manifolds if we allow the right-hand side to vary, as in
+\Cref{fig:Varying_Right_Hand_Side}.
 
 \begin{figure}[ht]
   \centering
@@ -497,11 +397,9 @@ over the real line.
   \label[figure]{fig:Varying_Right_Hand_Side}
 \end{figure}
 
-Although the two curves are both smooth, they behave quite
-differently under projection to the parameter line. On the left
-we can lift any small variation in $b$ to a variation of the
-solution, whereas on the right a smooth choice of solution $x(b)$
-through the origin would give $2x(0)x'(0)=1$.
+On the left we can lift any small variation in $b$ to a variation
+of the solution, whereas on the right a smooth choice of solution
+$x(b)$ through the origin would give $2x(0)x'(0)=1$.
 
 For an equation with values in $\Gamma(N;E)$ we cannot take the
 entire space of right-hand sides as our ordinary parameter
@@ -524,18 +422,11 @@ manifold.
   map to $T$ is a submersion.
 \end{definition}
 
-For a map of ordinary manifolds we can take $h$ to be the identity
-of the target, as we did in \Cref{fig:Varying_Right_Hand_Side}.
-This one test suffices, since an ordinary submersion is locally a
-projection and this description persists under pullback. As usual,
-a submersion need not be surjective, so some fibers may be empty.
-
-For this definition we follow Steffens in allowing $W_h$ to be
-any smooth space locally modeled on open subsets of Euclidean
-spaces, possibly non-Hausdorff or not second countable
-\cite[Definition~2.1.53]{Steffens_Representability_Elliptic_Moduli}.
-For example, the line with two origins is submersive over a point.
-The manifolds constructed by the analytic argument in
+For a map of ordinary manifolds this recovers the usual notion of
+a submersion, which need not be surjective. Following Steffens
+\cite[Definition~2.1.53]{Steffens_Representability_Elliptic_Moduli},
+we allow $W_h$ to be non-Hausdorff or not second countable in this
+definition. The manifolds we construct in
 \Cref{chap:Elliptic_Representability_Derived_Charts} will be
 Hausdorff and second countable.
 
@@ -560,11 +451,16 @@ followed by inclusion.
   is an isomorphism.
 \end{theorem}
 
-In \Cref{chap:Section_Stacks_Jets_Solution_Stacks} we used this
-theorem to change the base of a family of domains. Here we apply
-it to a map between infinite-dimensional spaces of sections. If
-$j_{\mathrm{Con}}G$ is submersive, taking $\mathcal C=*$ mapping
-to zero gives
+This follows from
+\cite[Propositions~2.2.17(3) and~2.2.18(3) and Corollary~2.2.19]{Steffens_Representability_Elliptic_Moduli}.
+We give the argument for our site in
+\Cref{sec:Submersion_Comparison_Details}. The idea is that a derived
+space submersive over an ordinary manifold is glued from ordinary
+manifolds along open subsets, and $j_!$ preserves such colimits.
+
+This is precisely what we need for the augmented equation. If $S$ is a
+point and $j_{\mathrm{Con}}G$ is submersive, we can take $\mathcal C=*$
+mapping to zero and obtain
 \[
   j_!\bigl(j_{\mathrm{Con}}U
     \times^{\mathrm{Sm}}_{j_{\mathrm{Con}}\Gamma(N;E)}*\bigr)
@@ -572,89 +468,91 @@ to zero gives
     \times^{\mathrm{der}}_{\Sec_N(E)}*
   =\mathcal Z_U.
 \]
-On the left we can compute the fiber using ordinary families of
-smooth sections. On the right we have precisely the derived fiber
-that occurs in \eqref{eq:Local_Augmentation_Identity}.
+On the left we can compute the fiber using ordinary families of smooth
+sections. On the right we have the derived fiber that occurs in
+\eqref{eq:Local_Augmentation_Identity}.
 
-For the comparison of submersions we use
-\cite[Proposition~2.2.18(3) and Corollary~2.2.19]{Steffens_Representability_Elliptic_Moduli}.
-The pullback formula is a special case of Proposition~2.2.17(3)
-there. We give the argument for our site in
-\Cref{sec:Submersion_Comparison_Details}.
-
-Let us spell out what we have to prove about the augmented
-operator in order to apply this theorem. For every ordinary
-manifold $T$ and smooth family of right-hand sides
-$h\colon T\to\Gamma(N;E)$ we need to show that
+To check that $G$ is submersive for general $S$, we have to
+consider a smooth map $(s,h)\colon T\to S\times\Gamma(N;E)$ from an
+ordinary manifold. It specifies both the parameter and the right-hand
+side of the equation. We need to show that
 \begin{equation}\label{eq:Augmented_Right_Hand_Sides}
-  W_h=\{(z,u,a)\in T\times U:\widetilde P(u)+\iota(a)=h(z)\}
+  W_{s,h}=\{(z,u,a)\in T\times Q\times V:
+    (s(z),u,a)\in U,\ \widetilde P_{s(z)}(u)+\iota(a)=h(z)\}
 \end{equation}
-is a finite-dimensional manifold submersive over $T$ representing
-the pullback. This prescribes its smooth structure. A map
-$R\to W_h$ from an ordinary manifold is smooth precisely when
-$z,u,a$ are smooth, with $u$ a jointly smooth section on $R\times
-N$. The same neighborhood $U$ of $(t,0)$ must work for all $T$ and
-$h$.
+is a finite-dimensional manifold submersive over $T$. More precisely,
+it must represent the pullback, so that a map $R\to W_{s,h}$ from an
+ordinary manifold is smooth precisely when $z,u,a$ are smooth, with
+$u$ a jointly smooth section on $R\times N$. We refer to this
+requirement as the \emph{family condition}. The same neighborhood $U$
+must work for all $T$, $s$ and $h$.
 
 \section{The local Kuranishi criterion}
 
-It is worth distinguishing the roles of the two maps in the
-construction. For the parabola of \Cref{ex:Augmented_Parabola}
-these are
-\[
-  \begin{aligned}
-    \overline f\colon \R^2&\longrightarrow\R,
-      & (x,a)&\longmapsto x^2+a,\\
-    \kappa\colon Z&\longrightarrow\R,
-      & (x,-x^2)&\longmapsto -x^2.
-  \end{aligned}
-\]
-The first map is a submersion everywhere, which is why we can
-identify its derived zero fiber with the ordinary curve $Z$.
-The second is the projection drawn in
-\Cref{fig:Projection_Augmented_Parabola}. Its critical point at
-the origin is exactly what remains of the failure of
-transversality in the original equation. Accordingly, in the
-following criterion we impose the submersion condition only on
-the augmented operator $G$.
+We can now carry out the last two steps of the argument for any
+augmentation satisfying this condition.
 
 \begin{theorem}[Local Kuranishi criterion]
   \label[theorem]{thm:Local_Kuranishi_Criterion}
   Suppose the map of smooth stacks
   \[
     j_{\mathrm{Con}}G\colon j_{\mathrm{Con}}U
-    \longrightarrow j_{\mathrm{Con}}\Gamma(N;E)
+    \longrightarrow S\times j_{\mathrm{Con}}\Gamma(N;E)
   \]
-  is submersive. Then the derived zero fiber $\mathcal Z_U$
-  of the augmented operator is represented by an ordinary
-  finite-dimensional manifold $Z_U$ in the sense of
-  \Cref{def:Submersive_Smooth_Stack_Map}. Projection to $V$ gives
-  a Kuranishi map $\kappa\colon Z_U\to V$ with
+  is submersive. Then the derived solution stack $\mathcal Z_U$
+  of the augmented equation is represented by an ordinary
+  finite-dimensional manifold $Z_U$ submersive over $S$, in the
+  sense of \Cref{def:Submersive_Smooth_Stack_Map}. Projection to $V$
+  gives a Kuranishi map $\kappa\colon Z_U\to V$ and an isomorphism
+  over $S$
   \[
     \Sol(\widetilde P|_H)\cong Z_U\times_V^{\mathrm{der}}\{0\}.
   \]
 \end{theorem}
 
 \begin{proof}
-  With $T=*$ and $h=0$ in \eqref{eq:Augmented_Right_Hand_Sides},
-  submersiveness identifies the smooth zero fiber with a manifold
-  $Z_U$, which by \Cref{thm:Smooth_Derived_Submersion_Comparison}
-  also represents $\mathcal Z_U$. The result now follows from
+  Take $T=S$, $s=\mathrm{id}$ and $h=0$ in
+  \eqref{eq:Augmented_Right_Hand_Sides}. By submersiveness the
+  pullback in smooth stacks
+  \[
+    \begin{tikzcd}
+      Z_U \rar \dar \drar[pullback]
+         & j_{\mathrm{Con}}U \dar["j_{\mathrm{Con}}G"]\\
+      S \rar["{(\mathrm{id},0)}"']
+         & S\times j_{\mathrm{Con}}\Gamma(N;E)
+    \end{tikzcd}
+  \]
+  is a manifold submersive over $S$. By
+  \Cref{thm:Smooth_Derived_Submersion_Comparison} it remains a pullback
+  after applying $j_!$. Using
+  \eqref{eq:Section_Stack_Convenient_Comparison} to identify the
+  derived stacks in the resulting square, we see that $Z_U$ represents
+  $\mathcal Z_U$. The isomorphism now follows from
   \eqref{eq:Local_Augmentation_Identity}.
 \end{proof}
 
-If necessary we may restrict $Z_U$ to a coordinate neighborhood
-of $(t,0)$ and hence obtain a chart with the usual separation
-and countability properties. Its zero locus is open in the
-original solution stack by pullback.
+It is worth distinguishing the roles of the two maps $G$ and $\kappa$.
+For the parabola of \Cref{ex:Augmented_Parabola} these are
+\[
+  \begin{aligned}
+    \R^2&\longrightarrow\R, & (x,a)&\longmapsto x^2+a,\\
+    \kappa\colon Z&\longrightarrow\R, & (x,-x^2)&\longmapsto -x^2.
+  \end{aligned}
+\]
+The first map is a submersion everywhere, which is why we can identify
+its derived zero fiber with the ordinary curve $Z$. The second is the
+projection drawn in \Cref{fig:Projection_Augmented_Parabola}. Its
+critical point at the origin is exactly what remains of the failure of
+transversality in the original equation. The criterion only asks for
+submersiveness of the first map.
 
 \begin{example}[Differentiation on the circle]
   \label[example]{ex:Augmented_Circle_Derivative}
   Let us carry out the whole construction for the operator
-  $\widetilde P(u)=u'$ on $N=\R/\Z$. Since the derivative of a
-  periodic function has integral zero, we allow a constant error
-  $a$ and take $U=\Cinfty(N)\times\R$. To describe the fiber of
-  $G(u,a)=u'+a$ over a given function $h$ we have to solve
+  $\widetilde P(u)=u'$ on $N=\R/\Z$, with $S$ a point. Since the
+  derivative of a periodic function has integral zero, we allow a
+  constant error $a$ and take $U=\Cinfty(N)\times\R$. To describe the
+  fiber of $G(u,a)=u'+a$ over a given function $h$ we have to solve
   \[
     u'(x)+a=h(x)
   \]
@@ -677,86 +575,72 @@ original solution stack by pullback.
   The second integral is periodic because the integrand has mean
   zero, and differentiation under the integral sign shows that
   $u_{z,c}(x)$ is jointly smooth in $(z,c,x)$. Since the formulas
-  commute with pullback in $z$, they identify $W_h$ with
-  $T\times\R$ as a smooth stack over $T$, with the free coordinate
-  given by $c=u(0)$. Thus $G$ satisfies the required family
-  condition on all of $U$.
+  commute with pullback in $z$, they identify the pullback of $G$
+  along $h$ with $T\times\R$ as a smooth stack over $T$, with the
+  free coordinate given by $c=u(0)$. Thus $G$ satisfies the
+  hypothesis of the criterion on all of $U$.
 
   Taking $T=*$ and $h=0$ gives $Z_U=\R$ with coordinate $c$ and $a=0$.
-  Hence $\kappa\colon\R\to\R$ is the zero map. The criterion gives
+  Hence $\kappa\colon\R\to\R$ is the zero map and we obtain
   \[
     \Sol(\widetilde P)\cong
     \R\times\bigl(*\times_\R^{\mathrm{der}}*\bigr).
   \]
-  As for the harmonic equation in
-  \Cref{ex:Harmonic_Solution_Retract}, we see a factor recording
-  the value of the constant solution and a derived self-intersection
-  of the origin. The latter has tangent complex $\R$ in degree
-  $-1$, recording the obstruction to solving $u'=h$ when $h$ has
-  nonzero mean. While for the harmonic equation we had only
-  exhibited this product as a retract, here the integration
-  formulas show that it accounts for the entire solution stack. In
-  \Cref{ex:Maps_To_Circle_Coordinates} we will meet $u'$ again in
-  local coordinates for maps to a circle.
+  The first factor records the value of the constant solution. The
+  second has tangent complex $\R$ in degree $-1$, recording the
+  obstruction to solving $u'=h$ when $h$ has nonzero mean. For the
+  harmonic equation in \Cref{ex:Harmonic_Solution_Retract} we had only
+  exhibited such a product as a retract of the solution stack. Here the
+  integration formulas show that it is the entire solution stack.
 \end{example}
 
-\section{The chart over a manifold of parameters}
+\section{Proof of the local theorem}
 
-For a family of operators $\widetilde P_s$ as in
-\Cref{thm:Elliptic_Vector_Bundle_Charts}, one might try to choose
-the auxiliary space $V$ separately at each solution by taking
-the cokernel of the vertical derivative. Even for a family of
-linear maps these cokernels need not form a vector bundle.
+It remains to choose the augmentation. At the given solution
+$(s_0,t)$ we want the derivative of the augmented equation in the
+variables $(u,a)$ to be surjective. Writing $D=D_t\widetilde P_{s_0}$,
+this derivative is
+\[
+  \Gamma(N;F)\oplus V\longrightarrow\Gamma(N;E),\qquad
+  (v,b)\longmapsto Dv+\iota(b).
+\]
+It suffices to take $V=\operatorname{coker}D$ and to let $\iota$
+choose a representative for each class. This is where we use that
+$N$ is closed and $D$ is elliptic, since under these hypotheses the
+cokernel is finite-dimensional
+(\Cref{thm:Elliptic_Fredholm_Regularity}).
+
+A linear map $f\colon A\to B$ of finite-dimensional vector spaces shows
+what this choice achieves. If $\iota$ splits the quotient map
+$B\to V=\operatorname{coker}f$, then projecting the equation
+$f(x)+\iota(a)=0$ to the cokernel forces $a=0$. Hence $Z=\ker f$, and
+$\kappa\colon Z\to V$ is the zero map. By taking its \emph{derived} zero
+locus we recover the cokernel in the tangent complex
+$[\ker f\xrightarrow{0}\operatorname{coker}f]$.
+
+We make this choice once, at $(s_0,t)$, and keep the same $V$ and
+$\iota$ for nearby parameters and sections. The cokernels at nearby
+points may well be smaller.
 
 \begin{example}[Jumping cokernels]
   \label[example]{ex:Augmented_Jumping_Family}
-  Consider again the family $su=0$ of
-  \Cref{ex:Relative_Tangent_Jumping_Family}, writing $s$ for the
-  parameter. The vertical derivative $L_s$ of $u\mapsto su$ is
-  multiplication by $s$. If we choose
-  $V$ to be the cokernel at $s=0$ and keep this choice for all
-  $s$, we get
-  \[
-    \begin{array}{c c c c}
-      \toprule
-       & \ker L_s & \operatorname{coker}L_s & V\\
-      \midrule
-      s=0    & \R & \R & \R\\
-      s\ne 0 & 0 & 0 & \R\\
-      \bottomrule
-    \end{array}
-  \]
-  For arbitrary smooth functions $s,h$ on $T$ we can solve
-  $s(z)u+a=h(z)$ simply by putting $a=h(z)-s(z)u$, leaving $u$
-  free. Thus the pullback is $T\times\R$ even if $s$ passes through zero.
-  Taking $T$ to be the parameter line itself and $h=0$ gives a
-  single chart on the $(s,u)$-plane with
+  Consider the family of equations $su=0$ in one real variable $u$,
+  with parameter $s\in\R$. The derivative in $u$ is multiplication
+  by $s$, so its kernel and cokernel are both $\R$ for $s=0$ and
+  both vanish for $s\neq0$. Let us take $V=\R$ to be the cokernel
+  at $s=0$ and keep this choice for all $s$. For arbitrary smooth
+  functions $s,h$ on $T$ we can solve $s(z)u+a=h(z)$ by putting
+  $a=h(z)-s(z)u$, leaving $u$ free. Thus the solutions form the manifold
+  $T\times\R$ even if $s$ passes through zero. Taking $T$ to be the
+  parameter line and $h=0$ gives a single chart on the $(s,u)$-plane with
   \[
     \kappa(s,u)=-su.
   \]
   Over $s=0$ this chart is minimal. Over every other value of $s$
-  the equation determines $u$ uniquely and we could have done
-  without the auxiliary variable.
+  we could have done without the auxiliary variable.
 \end{example}
 
-Likewise, for the family of elliptic operators we choose $V$ and
-$\iota$ once at $(s_0,t)$ and use them also for nearby parameters.
-On an open neighborhood $U$ of $(s_0,t,0)$ in $S\times Q\times V$
-the map on smooth sections takes the form
-\[
-  G\colon U\longrightarrow S\times\Gamma(N;E),\qquad
-  (s,u,a)\longmapsto\bigl(s,\widetilde P_s(u)+\iota(a)\bigr).
-\]
-To check submersiveness we specify both a map $s\colon T\to S$
-and a right-hand side $h\colon T\to\Gamma(N;E)$. The equation
-in \eqref{eq:Augmented_Right_Hand_Sides} becomes
-\[
-  \widetilde P_{s(z)}(u)+\iota(a)=h(z),\qquad (s(z),u,a)\in U.
-\]
-
-Choosing representatives for the cokernel at the given solution
-makes the augmented vertical derivative there surjective. The
-analytic problem is to find a single neighborhood $U$ on which
+The analytic problem is to find a single neighborhood $U$ on which
 the family condition holds, before we are given $T$, $s$ or $h$.
 
 \begin{proposition}[Analytic input]
@@ -764,60 +648,30 @@ the family condition holds, before we are given $T$, $s$ or $h$.
   Under the hypotheses of \Cref{thm:Elliptic_Vector_Bundle_Charts}
   there exist a finite-dimensional vector space $V$, a linear map
   $\iota\colon V\to\Gamma(N;E)$ and an open neighborhood $U$ of
-  $(s_0,t,0)$ on which $j_{\mathrm{Con}}G$ is submersive as a map
-  of smooth stacks. Explicitly, for every ordinary manifold $T$
-  and every pair of smooth maps $s\colon T\to S$ and
+  $(s_0,t,0)$ in $S\times Q\times V$ on which $j_{\mathrm{Con}}G$ is
+  submersive as a map of smooth stacks. Explicitly, for every ordinary
+  manifold $T$ and every pair of smooth maps $s\colon T\to S$ and
   $h\colon T\to\Gamma(N;E)$, the smooth stack of solutions
-  \[
-    \{(z,u,a)\in T\times Q\times V:(s(z),u,a)\in U,
-       \widetilde P_{s(z)}(u)+\iota(a)=h(z)\}
-  \]
-  is represented by a finite-dimensional manifold submersive
-  over $T$.
+  \eqref{eq:Augmented_Right_Hand_Sides} is represented by a
+  finite-dimensional manifold submersive over $T$.
 \end{proposition}
 
-This is the only step that uses ellipticity. We assume the
-proposition for the rest of this chapter and prove it in
+This is the second step of our argument and the only one that uses
+ellipticity. We prove it in
 \Cref{chap:Elliptic_Representability_Derived_Charts}.
 
 \begin{proof}[Proof of \Cref{thm:Elliptic_Vector_Bundle_Charts} assuming \Cref{prop:Elliptic_Augmentation_Exists}]
-  Choose $V,\iota,U$ as in the proposition. In smooth stacks form
-  the pullback along the zero section
-  \[
-    \begin{tikzcd}
-      Z_U \rar \dar \drar[pullback]
-         & j_{\mathrm{Con}}U \dar["j_{\mathrm{Con}}G"]\\
-      S \rar["{(\mathrm{id},0)}"']
-         & S\times j_{\mathrm{Con}}\Gamma(N;E).
-    \end{tikzcd}
-  \]
-  By \Cref{def:Submersive_Smooth_Stack_Map}, $Z_U$ is a manifold
-  submersive over $S$, possibly in the wider sense allowed there.
-  Since $j_{\mathrm{Con}}G$ is submersive, applying $j_!$
-  gives a pullback in derived stacks by
-  \Cref{thm:Smooth_Derived_Submersion_Comparison}. Using
-  \eqref{eq:Section_Stack_Convenient_Comparison}, we conclude that
-  $Z_U$ represents the derived solution stack of
-  $\widetilde P_s(u)+\iota(a)=0$ in $U$.
+  Choose $V,\iota,U$ as in the proposition. By
+  \Cref{thm:Local_Kuranishi_Criterion} the open neighborhood
+  $\Sol(\widetilde P|_H)$ of $(s_0,t)$ is isomorphic over $S$ to
+  $Z_U\times_V^{\mathrm{der}}\{0\}$. We restrict $Z_U$ to a coordinate
+  neighborhood $Z$ of $(s_0,t,0)$ in which the map to $S$ is a
+  projection. This ensures that $Z$ is Hausdorff and second countable,
+  and the derived zero locus
+  $i\colon X=Z\times_V^{\mathrm{der}}\{0\}\to Z$ still describes an
+  open neighborhood of our solution.
 
-  Let $\kappa\colon Z_U\to V$ be projection to $a$ and let $H$
-  be the inverse image of $U$ under $(s,u)\mapsto(s,u,0)$.
-  Applying \Cref{prop:Augmentation_Pullback_Identity} over $S$ gives
-  \[
-    \Sol(\widetilde P|_H)
-    \cong Z_U\times_{S\times V}^{\mathrm{der}}S
-    \cong Z_U\times_V^{\mathrm{der}}\{0\}.
-  \]
-  For the second isomorphism we used that the zero section of
-  $S\times V$ is the pullback of $\{0\}\to V$ along projection.
-  The left side is open in $\Sol(\widetilde P)$ and contains
-  $(s_0,t)$.
-
-  Finally we choose a coordinate neighborhood $Z\subseteq Z_U$ of
-  $(s_0,t,0)$ in which the map to $S$ is a projection. The derived
-  zero locus $i\colon X=Z\times_V^{\mathrm{der}}\{0\}\to Z$ still
-  describes an open neighborhood of our solution.
-
+  It remains to check that $X$ is quasi-smooth over $S$.
   By \Cref{thm:Tangent_Complex_Derived_Zero_Locus} the absolute
   cotangent complex is the cofiber of the dual derivative of
   $\kappa$ pulled back to $X$. In the product coordinates we can
@@ -837,24 +691,50 @@ proposition for the rest of this chapter and prove it in
 
 This is the pullback argument following claim~$(*)$ in the proof
 of \cite[Theorem~3.4.3]{Steffens_Representability_Elliptic_Moduli}.
-In \Cref{chap:Elliptic_Representability_Derived_Charts} we will
-verify the family condition for $\Delta u+u^2+a=h$ and show that
-for $h=0$ the curve $(c,-c^2)$ accounts for all nearby solutions.
+For $\Delta u+u^2=0$ the next chapter will show that the constant
+functions account for all nearby solutions of the augmented equation.
+The chart is then given by $\kappa(c)=-c^2$, as we expected at the
+beginning of the chapter.
 
-\section{Why extension preserves pullbacks along submersions}
+\section{Further details on smooth and derived stacks}
 \label[section]{sec:Submersion_Comparison_Details}
 
-The geometric reason for the pullback formula in
-\Cref{thm:Smooth_Derived_Submersion_Comparison} is easiest to see
-after base change to an ordinary manifold $T$. A derived space
-submersive over $T$ is locally a product of an open subset of $T$
-with an open subset of a Euclidean space. Thus we can build the
-pullback by gluing ordinary manifolds along ordinary open subsets,
-a construction that $j_!$ preserves because it is a colimit.
+We record two details that we used above. The first is the
+definition of the category in which our infinite-dimensional spaces
+live. The second is the proof of
+\Cref{thm:Smooth_Derived_Submersion_Comparison}.
 
-We first explain how the comparison of submersions on our site
-follows from Steffens's results on the larger site. We can then
-use this gluing argument to prove the pullback formula.
+A locally convex space is \emph{convenient} if every smooth curve in
+it admits a smooth antiderivative. Fr\'echet spaces, in particular
+Banach spaces, are convenient. Smoothness of a map can be tested by
+composing with smooth curves. On Fr\'echet spaces this agrees with the
+calculus using jointly continuous iterated directional derivatives
+\cite[Section~3.1]{Steffens_Representability_Elliptic_Moduli}.
+
+Following Steffens, we take convenient manifolds to be paracompact
+Hausdorff manifolds modeled on $c^\infty$-open subsets of convenient
+vector spaces with smooth transition maps. A subset is $c^\infty$-open
+if its inverse image under every smooth curve is open. For the
+Fr\'echet spaces we use, this is the usual topology. The functor $j_{\mathrm{Con}}$ is defined on convenient manifolds by
+the same formula as before and is fully faithful
+\cite[Proposition~3.1.7]{Steffens_Representability_Elliptic_Moduli}.
+Indeed, a natural transformation determines a map of sets by
+evaluation at the point. Naturality with respect to the points
+of each $T$ forces the transformation to be composition with
+this map. Taking $T=\R$ shows that it sends smooth curves to
+smooth curves, so it is smooth.
+
+Moreover, $j_{\mathrm{Con}}$ preserves all limits that exist in
+convenient manifolds, since maps from $T$ into a limit form the
+limit of the mapping sets. In the next chapter we will use this to
+express the space of smooth sections as a limit of Sobolev spaces
+in smooth stacks.
+
+We turn to the comparison of pullbacks along submersions. We first
+explain how the comparison of submersions on our site follows from
+Steffens's results on the larger site of all affine derived schemes.
+We can then prove the pullback formula by gluing ordinary manifolds
+along open subsets.
 
 \begin{proof}[Proof of \Cref{thm:Smooth_Derived_Submersion_Comparison}]
   Suppose $\mathcal A\to\mathcal B$ is submersive in smooth stacks.
@@ -930,22 +810,37 @@ use this gluing argument to prove the pullback formula.
 \end{exercise}
 
 \begin{exercise}[The tangent complex of a linear equation]
-  In \Cref{ex:Linear_Augmentation} assume only that the composite
-  $V\xrightarrow{\iota} B\to\operatorname{coker}f$ is surjective.
-  Show that projection to $A$ in
-  degree zero and $-\iota$ in degree $-1$ give a quasi-isomorphism
+  Let $f\colon A\to B$ be a linear map of finite-dimensional vector
+  spaces and let $\iota\colon V\to B$ be a linear map whose composite
+  with $B\to\operatorname{coker}f$ is surjective. The augmented zero
+  locus is the vector space
+  \[
+    Z=\{(x,a)\in A\oplus V:f(x)+\iota(a)=0\},
+  \]
+  and $\kappa\colon Z\to V$ is the projection. Show that projection
+  to $A$ in degree zero and $-\iota$ in degree $-1$ give a
+  quasi-isomorphism
   \[
     [Z\xrightarrow{\kappa}V]\longrightarrow[A\xrightarrow{f}B].
   \]
+  What are $Z$ and $\kappa$ if $V=\operatorname{coker}f$ and $\iota$
+  splits the quotient map?
 \end{exercise}
 
 \begin{exercise}[Thickening the cubic]
-  In \Cref{ex:Augmented_Cubic} compare the two descriptions of
-  the derived zero locus by using coordinates $w=y-z^2$ and $z$.
-  Find the change of frame that takes the original equations to
-  $(w,z^3)$ and account for the sign of the Kuranishi map in
-  the thickening construction. Exhibit the resulting
-  quasi-isomorphism of tangent complexes at the origin.
+  Recall from \Cref{fig:Eliminating_Parabola} the pair of equations
+  $y-z^2=0$ and $yz=0$. At the origin the image of the derivative is
+  the first coordinate line, so we allow an error only in the second
+  equation,
+  \[
+    y-z^2=0,\qquad yz+a=0.
+  \]
+  Show that the augmented zero locus is a smooth curve with coordinate
+  $z$ and that the Kuranishi map is $z\mapsto-z^3$. In the coordinates
+  $w=y-z^2$ and $z$, find the change of frame that takes the original
+  equations to $(w,z^3)$ and account for the difference in sign.
+  Exhibit the resulting quasi-isomorphism of tangent complexes at
+  the origin.
 \end{exercise}
 
 \begin{exercise}[Enlarging the auxiliary space]
