@@ -321,10 +321,20 @@ their ordinary families.
   a smooth map $T\to\Gamma(N;E)$ with a jointly smooth section
   on $T\times N$ by evaluation
   \cite[Proposition~3.1.9]{Steffens_Representability_Elliptic_Moduli}.
-  This gives the first isomorphism. After applying $j_!$ the second
-  follows from the theorem that the counit
-  $j_!j^*\Sec_N(E)\to\Sec_N(E)$ is an isomorphism
-  \cite[Lemma~3.2.11]{Steffens_Representability_Elliptic_Moduli}.
+  This gives the first isomorphism. For the second,
+  \citet[Lemma~3.2.11]{Steffens_Representability_Elliptic_Moduli}
+  proves that the counit $j_!j^*\Sec_N(E)\to\Sec_N(E)$ is an
+  isomorphism on the site of all affine derived schemes.
+
+  To restrict this result to our site, observe that extension
+  from ordinary manifolds to all affines factors through our
+  site by composition of left adjoints. The second extension is
+  fully faithful by
+  \cite[Proposition~2.1.40]{Steffens_Representability_Elliptic_Moduli},
+  so restricting the source of the counit gives $j_!$ applied to
+  the same smooth stack. On the target, a derived manifold $T$
+  still tests sections over $T\times N$, itself a derived manifold.
+  Thus restriction gives exactly the counit on our site.
 \end{proof}
 
 The same holds on open subsets. The sections of $F$ with $k$-jet in
@@ -422,13 +432,17 @@ manifold.
   map to $T$ is a submersion.
 \end{definition}
 
-For a map of ordinary manifolds this recovers the usual notion of
-a submersion, which need not be surjective. Following Steffens
-\cite[Definition~2.1.53]{Steffens_Representability_Elliptic_Moduli},
-we allow $W_h$ to be non-Hausdorff or not second countable in this
-definition. The manifolds we construct in
-\Cref{chap:Elliptic_Representability_Derived_Charts} will be
-Hausdorff and second countable.
+For maps of ordinary manifolds this recovers the usual notion of
+a submersion, which need not be surjective. In this definition
+we only require $W_h$ to be locally diffeomorphic to open subsets
+of finite-dimensional Euclidean spaces, as in
+\cite[Definition~2.1.53]{Steffens_Representability_Elliptic_Moduli}.
+Its dimensions may be unbounded across components, and it need
+be neither Hausdorff nor second countable. We test its functor of
+points on ordinary manifolds $T$ subject to our usual conventions.
+The manifolds we construct in
+\Cref{chap:Elliptic_Representability_Derived_Charts} satisfy
+these conventions as well.
 
 For derived stacks the analogous condition uses derived manifolds
 $T$ as parameters. Each pullback must be represented by a derived
@@ -753,9 +767,12 @@ along open subsets.
   Conversely, suppose $j_!\mathcal A\to j_!\mathcal B$ is submersive
   on our site. For an ordinary parameter $T\to\mathcal B$ the
   derived pullback is locally a projection $T'\times L\to T'$ of
-  ordinary manifolds. Applying $j^*$ preserves the pullback and
-  gives precisely the smooth submersion required in
-  \Cref{def:Submersive_Smooth_Stack_Map}.
+  ordinary manifolds. These products glue along open subsets
+  to a locally Euclidean manifold over $T$. Its dimension can
+  vary without bound from chart to chart, which explains the
+  convention in \Cref{def:Submersive_Smooth_Stack_Map}. Applying
+  $j^*$ preserves the pullback and identifies it with the smooth
+  stack of this manifold, whose map to $T$ is a submersion.
 
   To compare pullbacks along $\mathcal C\to\mathcal B$ it suffices
   to take $\mathcal C=h_T$ for an ordinary manifold $T$. Indeed,

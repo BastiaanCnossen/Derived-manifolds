@@ -44,9 +44,10 @@ When we let the domain vary in
 \Cref{sec:Pseudo_Holomorphic_Families_Representability_Fourteen,sec:Pseudoholomorphic_Summary_Supplements_Fourteen},
 we will see how its deformations can remove obstructions to
 deforming the map and how reparametrizations enter the expected
-dimension. We conclude in \Cref{sec:Pseudoholomorphic_Boundary_Fourteen}
-with an example of a family of spheres that explains why counting
-curves requires a compactification.
+dimension. In \Cref{sec:Pseudoholomorphic_Boundary_Fourteen} a family
+of spheres illustrates why counting curves requires a
+compactification. We leave two details about the stack of
+domains to \Cref{sec:Surface_Atlas_Details}.
 
 \section{The Cauchy--Riemann equation}
 \label[section]{sec:Cauchy_Riemann_Equation_Fourteen}
@@ -409,6 +410,8 @@ for the choice of target of the Cauchy--Riemann operator.
   in place of the matching reduction in the proof of
   \Cref{thm:Relative_Elliptic_Representability} and apply
   \Cref{thm:Elliptic_Vector_Bundle_Charts} to $\widetilde P$ directly.
+  In \Cref{ex:Extra_Equations_Complex_Line} we will see the effect
+  of the redundant equations even for maps to $\mathbb C$.
 \end{warning}
 
 \section{Linearization and ellipticity}
@@ -636,9 +639,16 @@ complex dimension $n$, Riemann--Roch gives
   =n\chi(\Sigma)+2\langle c_1(u^*TZ),[\Sigma]\rangle
 \end{equation}
 where we count real dimensions even when $D_u$ is complex linear.
-We use this formula in all genera as an input.
-\citet[Theorem~3.22]{Wendl_Lectures_Holomorphic_Curves} states
-the general result and explains the argument for the sphere.
+Indeed, we may choose a holomorphic structure on $u^*TZ$, for
+instance by taking the $(0,1)$-part of a complex connection.
+Its integrability condition is automatic on a Riemann surface.
+The corresponding Dolbeault operator has the same symbol as
+$D_u$, so their difference has order zero and is compact as
+an operator from $H^1$ to $L^2$ by the Rellich theorem. They
+therefore have the same real index, which for the Dolbeault
+operator is twice the complex index given by Riemann--Roch.
+Cf.\ \citet[Theorem~3.22]{Wendl_Lectures_Holomorphic_Curves}
+for the formula and a discussion of the sphere.
 
 \begin{definition}[Regular pseudo-holomorphic map]
   \label[definition]{def:Regular_Pseudo_Holomorphic_Map_Fourteen}
@@ -818,6 +828,43 @@ equation the constant function $c$ already has an error of order
 two (\Cref{cor:Elliptic_Double_Point}), whereas in the other two
 examples every small constant gives an actual solution.
 
+\begin{example}[The extra equations for maps to the complex line]
+  \label[example]{ex:Extra_Equations_Complex_Line}
+  For maps from the sphere to $\mathbb C$ we have just found
+  that the obstruction space at the zero map vanishes. Let us
+  see what happens if we use the full jet target of
+  \Cref{warn:Steffens_Five_Tuple_Fourteen}.
+
+  Since $T\mathbb C$ is trivial, the complex-linear part of the
+  output takes values in a fixed stack $L$ of smooth $(1,0)$-forms
+  on the sphere. The two maps into the full target are
+  \[
+    u\longmapsto(u,0,\bar\partial u),\qquad
+    v\longmapsto(v,0,0).
+  \]
+  Taking the pullback in the middle coordinate gives an extra
+  factor $*\times_L^{\mathrm{der}}*$ in the solution stack.
+  We can already detect the problem with this factor using
+  finite-dimensional spaces of forms.
+
+  For any $r$, choose $r$ disjoint coordinate disks and a smooth
+  $(1,0)$-form supported in each disk which equals $dz$ near
+  its center. Taking real linear combinations gives a map
+  $\R^r\to L$. Evaluating at the centers and taking real parts
+  of the coefficients of $dz$ gives a retraction $L\to\R^r$.
+  Both constructions work in families by
+  \Cref{prop:Section_Families_Comparison}.
+
+  Taking derived self-intersections of zero and fixing the zero
+  map in the other factor, we obtain
+  $*\times_{\R^r}^{\mathrm{der}}*$ as a pointed retract of the
+  full pullback. If this pullback were a derived scheme locally
+  of finite presentation, its tangent complex at the zero map
+  would thus have $\R^r$ as a summand in homology in degree $-1$
+  for every $r$. This contradicts perfection of the cotangent
+  complex.
+\end{example}
+
 \section{Varying the domain}
 \label[section]{sec:Pseudo_Holomorphic_Families_Representability_Fourteen}
 
@@ -973,10 +1020,29 @@ We use the atlas criterion for derived Artin stacks as an input.
 For a smooth Artin stack the submersive atlas can be taken to
 consist of ordinary manifolds. In the derived setting a submersive
 atlas by quasi-smooth derived schemes with representable overlaps
-presents a quasi-smooth derived Artin stack. To apply this
-criterion we need a further geometric result about the stack of
-surfaces, in addition to the relative representability we just
-proved.
+presents a quasi-smooth derived Artin stack. Here we can obtain
+such an atlas by choosing families of domains. The result we
+need from Kodaira--Spencer theory is the following
+\cite[Remark~4.0.3]{Steffens_Representability_Elliptic_Moduli}.
+
+\begin{fact}[An atlas for the stack of domains]
+  \label[fact]{fact:Atlas_Riemann_Surfaces}
+  There are smooth families of Riemann surfaces over ordinary
+  manifolds $B$ whose classifying maps $B\to S$ form a submersive
+  atlas. In particular, for any family $C\to T$ the triples
+  \[
+    (t,b,f),\qquad f\colon C_t\xrightarrow{\sim}\Sigma_b
+    \text{ a biholomorphism},
+  \]
+  form a manifold submersive over $T$, where $\Sigma_b$ is the
+  surface over $b\in B$.
+\end{fact}
+
+The freedom to vary $b$ is essential. For a fixed surface
+$\Sigma_b$ the nearby fibers of $C\to T$ need not be isomorphic
+to it. We sketch in \Cref{sec:Surface_Atlas_Details} how to
+choose the family so that varying $b$ removes the obstructions
+to deforming $f$.
 
 \begin{corollary}[The total moduli stack]
   \label[corollary]{cor:Total_Artin_Moduli_Fourteen}
@@ -985,11 +1051,9 @@ proved.
 \end{corollary}
 
 \begin{proof}
-  We use one further input from Kodaira--Spencer theory, quoted
-  in \cite[Remark~4.0.3]{Steffens_Representability_Elliptic_Moduli}.
-  The stack $S$ is smooth Artin. Choose a submersive atlas
-  by ordinary manifolds $B\to S$, writing $B$ for one chart
-  at a time. These maps remain submersive by
+  Choose an atlas as in \Cref{fact:Atlas_Riemann_Surfaces},
+  writing $B\to S$ for one chart at a time. These maps remain
+  submersive by
   \Cref{thm:Smooth_Derived_Submersion_Comparison}. They still
   jointly admit local lifts, since $j_!$ preserves the colimit
   of the \v{C}ech nerve and the comparison identifies all its
@@ -999,8 +1063,10 @@ proved.
   \]
   The source is a derived scheme quasi-smooth over $B$ by
   \Cref{thm:Pseudoholomorphic_Representability_Fourteen}, hence
-  quasi-smooth over the point since $B$ is smooth. The overlaps
-  are representable by base change of the atlas map.
+  quasi-smooth over the point since $B$ is smooth. Pulling back
+  a second atlas chart over this source gives a derived scheme,
+  as we see by base change on its affine opens and gluing by
+  \Cref{thm:Open_Local_Representability}.
 \end{proof}
 
 One can add marked points by including disjoint sections of the
@@ -1045,12 +1111,10 @@ in the fiber over $(\Sigma,j)$ gives
     \Omega^{0,1}(\Sigma,u^*TZ)\bigr].
 \end{equation}
 
-For the absolute tangent complex we take as input the extension
-of transitivity (\Cref{thm:Cotangent_Complex_Transitivity}) to
-derived Artin stacks. For the corresponding fiber sequence of
-derivations under the hypothesis of infinitesimal cohesiveness see
-\cite[Remark~3.5.18]{Pascarella_Cotangent_Complex_Derived_Differential_Geometry}.
-Dualizing transitivity at the given point gives a fiber sequence
+To include the motion of the domain, we use transitivity of the
+cotangent complex for derived Artin stacks, in the form of
+\cite[Remark~6.1.26 and Corollary~6.2.9]{Nuiten_Lie_Algebroids_Derived_Differential_Topology}.
+Dualizing at the given point gives a fiber sequence
 \begin{equation}\label{eq:Absolute_Tangent_Fiber_Sequence_Fourteen}
   \mathbb T_u(\mathcal M/S)\longrightarrow
   \mathbb T_u\mathcal M\longrightarrow
@@ -1059,9 +1123,9 @@ Dualizing transitivity at the given point gives a fiber sequence
 The last term depends only on the surface. Its homology in
 degree one consists of infinitesimal automorphisms, and in
 degree zero it describes first-order deformations of the complex
-structure up to reparametrization. We recall how to read these
-two groups off from an atlas before computing the maps in the
-sequence.
+structure up to reparametrization. We can read both groups off
+from an atlas. In \Cref{sec:Surface_Atlas_Details} we explain
+how the same atlas gives the entire fiber sequence.
 
 \begin{remark}[The tangent complex of the stack of domains]
   Apply transitivity to an atlas $B\to S$. Choose a lift $b$ of the given
@@ -1128,20 +1192,36 @@ after allowing reparametrizations. For a constant map the whole
 space of holomorphic vector fields lies in the kernel, whereas
 for an immersion the kernel is zero.
 
-The other connecting map asks whether a first-order change of
-complex structure lifts to a deformation of the pair $(j,u)$.
-Represent the change by $\dot j$ with $\dot j j+j\dot j=0$.
-Differentiating \eqref{eq:Nonlinear_Cauchy_Riemann_Operator_Fourteen}
-in both variables gives the equation
+For the other connecting map, represent a first-order deformation
+of the surface by a velocity in $B$ inducing $\dot j$ with
+$\dot j j+j\dot j=0$. We would like to lift this velocity to a
+deformation of the pair $(j,u)$. We can always lift it to the
+\emph{augmented} solution manifold of \Cref{sec:Fredholm_Coefficients},
+since that manifold is submersive over $B$.
+
+Write $\xi$ for the variation of the map and $\beta\in V$ for
+the variation of the auxiliary variable along such a lift.
+Differentiating the augmented equation gives
 \[
-  D_u\xi+\tfrac12 J(u)\circ du\circ\dot j=0 .
+  D_u\xi+\tfrac12 J(u)\circ du\circ\dot j+\iota(\beta)=0 .
 \]
-Thus the obstruction is the class of the second summand in
-$\operatorname{coker}D_u$. A change induced by reparametrization
-gives zero in the cokernel, since we can reparametrize $u$ at the
-same time. This describes the map
-$H^1(\Sigma,T\Sigma)\to\operatorname{coker}D_u$ up to the sign
-convention for connecting maps. At a constant map it vanishes.
+Indeed, in \eqref{eq:Family_Local_Cauchy_Riemann_Operator_Fourteen}
+the derivative of the identification of the output bundles
+multiplies the value of the equation at the solution, which is zero.
+
+In the chart the connecting map takes the lift to its image
+$\beta$ under $d\kappa$. Changing the lift adds the image of
+a vertical tangent vector under $d\kappa$, so the class is
+well defined. By \Cref{prop:Elliptic_Chart_Tangent_Complex}
+this gives, up to the sign convention for connecting maps,
+\[
+  \delta([\dot j])=[-\iota(\beta)]
+  =\bigl[\tfrac12 J(u)\circ du\circ\dot j\bigr]
+  \quad\text{in }\operatorname{coker}D_u .
+\]
+A change induced by reparametrization gives zero since we
+can reparametrize $u$ at the same time, taking $\beta=0$.
+At a constant map $\delta$ vanishes for every change of domain.
 
 When the domain varies, regularity means surjectivity of the
 combined linearization in $(\dot j,\xi)$. Equivalently, the
@@ -1415,6 +1495,138 @@ and a virtual class accounting for the isotropy of stable maps,
 with suitable orientations for a signed count. The
 representability theorem proved in this chapter concerns the
 moduli problem on smooth domains.
+
+\section{Further details on the stack of domains}
+\label[section]{sec:Surface_Atlas_Details}
+
+In passing from a fixed domain to a varying one, we used a
+submersive atlas of the stack of surfaces twice. It gave us
+charts for the total moduli stack, and it allowed us to compute
+the contribution of the domain to the tangent complex. We give
+some details of both uses here.
+
+\subsection{Families of isomorphisms}
+
+\begin{proof}[Sketch of \Cref{fact:Atlas_Riemann_Surfaces}]
+  Fix a surface $(\Sigma,j)$. To find a suitable family through
+  it, consider the changes of complex structure we can obtain
+  just by changing coordinates. Pulling $j$ back along the flow
+  of a vector field $X$ gives the infinitesimal change
+  $\mathcal L_Xj$. The operator
+  \[
+    X\longmapsto\mathcal L_Xj,\qquad
+    \Gamma(\Sigma;T\Sigma)\longrightarrow
+    \{H\in\Gamma(\Sigma;\operatorname{End}(T\Sigma)):Hj+jH=0\}
+  \]
+  has finite-dimensional cokernel. Indeed, writing the
+  holomorphicity equation for a diffeomorphism $f$ as
+  $f^*j=j$ identifies this operator with the linearization at
+  the identity, up to an invertible change of output.
+  Cf.\ \Cref{cor:Cauchy_Riemann_Fredholm_Fourteen} and
+  \cite[Theorem~4.30]{Wendl_Lectures_Holomorphic_Curves}.
+
+  Choose smooth representatives $H_1,\ldots,H_r$ of a basis of
+  this cokernel. For $b$ in a small ball $B$ around zero in
+  $\R^r$, put
+  \[
+    H_b=\sum_i b_iH_i,\qquad
+    g_b=1-\tfrac12 H_bj,\qquad j_b=g_bjg_b^{-1}.
+  \]
+  Compactness of $\Sigma$ guarantees that $g_b$ is invertible
+  for all sufficiently small $b$, and every almost complex
+  structure on a surface is integrable. Differentiating gives
+  $d_0(j_b)(\dot b)=H_{\dot b}$. Thus the linearization of
+  $f^*j_b=j$ in $(f,b)$ at $(\mathrm{id},0)$ is the surjection
+  \[
+    (X,\dot b)\longmapsto\mathcal L_Xj+H_{\dot b}.
+  \]
+
+  We need this surjectivity at every isomorphism to a surface
+  in the family. First consider the identity of $(\Sigma,j_b)$,
+  holding the source fixed and varying the target. At one
+  sufficiently high Sobolev level the displayed surjection has
+  a bounded right inverse by \Cref{con:Fredholm_Augmentation}.
+  After identifying the varying bundles as in the proof of
+  \Cref{thm:Pseudoholomorphic_Representability_Fourteen}, the
+  operators depend continuously on $b$ in operator norm.
+  Split surjectivity is open, so we may shrink $B$ once more.
+  Linear elliptic regularity gives surjectivity on smooth
+  sections, and precomposition with any biholomorphism to
+  $(\Sigma,j_b)$ transports the calculation to that map.
+
+  Now let $C\to T$ be a family. Around a triple $(t,b,f)$ as in
+  the statement, trivialize the source family and write $j_t'$
+  for its complex structures. We can restrict to diffeomorphisms
+  since these form an open subset of the smooth maps between
+  the two closed surfaces. In the Cauchy--Riemann equation
+  \[
+    \tfrac12(df+j_b\circ df\circ j_t')
+      =\tfrac12 df\circ(f^*j_b-j_t')\circ j_t'
+  \]
+  the factors on either side of $f^*j_b-j_t'$ are invertible.
+  Thus the preceding surjectivity calculation applies to this
+  equation at its zeros.
+
+  Use \Cref{sec:Fredholm_Coefficients} with $(t,b)$ as parameters,
+  choosing $V$ to be the cokernel of the linearization in $f$
+  alone at our triple. In the resulting coordinates the ordinary
+  solutions are cut out by $\kappa(t,b,c)=0$, where $c$ is the
+  kernel coordinate. To compute the derivative in $b$, hold
+  $t,c$ fixed and differentiate the augmented equation. Modulo
+  the image of the linearization in $f$, the variation in $b$
+  is canceled by $\iota(d_b\kappa(\dot b))$. Since the variations
+  in $f$ and $b$ together span the output, $d_b\kappa$ is
+  surjective. The ordinary implicit function theorem now shows
+  that the zero locus is a manifold submersive over $T$.
+
+  By the smooth-family property of these coordinates the charts
+  represent open subfunctors of $T\times_S B$, so they glue
+  along the open subsets where they describe the same triples.
+  Taking such a family through each isomorphism class of surfaces
+  gives local lifts as well. Indeed, over any $t$ we may choose
+  a chart through $C_t$, and the submersion just constructed
+  admits a local section through the chosen isomorphism.
+\end{proof}
+
+\subsection{The tangent sequence from the two atlases}
+
+Choose a lift $b\in B$ of the domain of $u$ and let $a$ be the
+corresponding lift of $u$ to $A=\mathcal M\times_S B$. The fiber
+of $A\to\mathcal M$ at $u$ is the fiber of $B\to S$ at the domain.
+Writing $P=T_b(B/S)$, transitivity for the two atlas maps gives
+a diagram of fiber sequences
+\[
+  \begin{tikzcd}
+    P \rar \dar[equal] & \mathbb T_a A \rar \dar
+      & \mathbb T_u\mathcal M \dar \\
+    P \rar & T_bB \rar & \mathbb T_{(\Sigma,j)}S .
+  \end{tikzcd}
+\]
+Taking fibers of the vertical maps identifies the fiber on the
+right with $\mathbb T_a(A/B)$, since the fiber on the left
+vanishes. This recovers \eqref{eq:Absolute_Tangent_Fiber_Sequence_Fourteen}
+with precisely the relative term computed in the chart.
+
+To apply the results of \citet{Nuiten_Lie_Algebroids_Derived_Differential_Topology},
+who works on the site of all affines, we can use these same
+atlases. Take the \v{C}ech groupoids of the full atlases, allowing
+all the charts $B$ and their pullbacks $A$. Their terms are
+derived schemes, and the source and target maps are locally
+product projections. They therefore give derived Lie
+$1$-groupoids in the sense of
+\cite[Definitions~5.2.8 and~5.2.14]{Nuiten_Lie_Algebroids_Derived_Differential_Topology}.
+Realize them on the larger site. Restriction preserves colimits
+by \cite[Proposition~2.1.40]{Steffens_Representability_Elliptic_Moduli},
+so on our site we recover the original stacks.
+
+For these geometric stacks, infinitesimal cohesiveness and the
+existence and computation of cotangent complexes on the atlas
+are given in
+\cite[Proposition~6.2.6, Lemma~6.2.7 and Corollary~6.2.9]{Nuiten_Lie_Algebroids_Derived_Differential_Topology}.
+Transitivity then applies by
+\cite[Remark~6.1.26]{Nuiten_Lie_Algebroids_Derived_Differential_Topology}.
+For the argument via derivations see also
+\cite[Remark~3.5.18 and Propositions~3.5.24--3.5.25]{Pascarella_Cotangent_Complex_Derived_Differential_Geometry}.
 
 \section{Exercises}
 
