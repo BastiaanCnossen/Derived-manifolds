@@ -258,8 +258,9 @@ const guide=book.split('\\chapter*{A guide to the chapters}')[1].split('\\mainma
 const rows=[...guide.matchAll(/\\ref\{(chap:[^}]+)\}\s*&\s*\\raggedright ([^&]+)&([^&]+)&([^&]+?)\\\\/g)];
 assert.equal(rows.length,chapters.length);
 const about='These notes grew out of the MIGOS seminar on derived manifolds at the University of Regensburg in the winter semester 2026/27, organized by Bastiaan Cnossen and Sil Linskens.';
-home.html=`<p class="lead">Two curves in the plane meet at a point. If they meet tangentially, a small displacement can split the point into two or make it disappear. What information about the intersection does the point alone leave out?</p>
-<p>We follow this question from smooth functions and derived intersections to finite-dimensional models of elliptic equations, ending with the moduli of pseudo-holomorphic curves.</p>
+home.html=`<p class="lead">${inline('If we impose $k$ smooth equations on an $n$-dimensional manifold, we generally expect the space of solutions to be a manifold of dimension $n-k$. The implicit function theorem tells us that this is indeed the case if the differentials of the equations are linearly independent at every solution.')}</p>
+<p>${inline('One of the motivations for developing a theory of derived manifolds is to be able to do differential geometry on spaces of solutions even when this transversality assumption fails. For instance, the derived space of solutions still has a well-defined \\emph{virtual dimension}, which in the situation above is always $n-k$.')}</p>
+<p>In these notes we give an introduction to derived differential geometry from a homotopy-theoretic perspective. Our main goal is to explain a theorem of Pelle Steffens which allows us to apply this theory to spaces of solutions of nonlinear elliptic differential equations. As an application, we study the moduli space of pseudo-holomorphic curves.</p>
 <p>${about} Bastiaan Cnossen prepared this edition for Animarium using AI.</p>
 <p><a href="${link(chapters[0])}">Start with Chapter 1 →</a>   <a href="${link(conventions)}">Conventions</a></p>
 <h2 id="chapters">A guide to the chapters</h2>
